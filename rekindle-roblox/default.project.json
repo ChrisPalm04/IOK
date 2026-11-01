@@ -1,0 +1,23 @@
+{
+  "name": "Rekindle",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Rekindle": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Rekindle": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}
