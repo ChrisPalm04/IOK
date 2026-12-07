@@ -6,15 +6,15 @@
 # overlapping rules with a comma (two Cache-Control values, or two CSPs that are both enforced),
 # so security headers live under /* and Cache-Control lives in rules that never overlap.
 #
-# CSP: this header is the baseline for every path. It still allows the Census geocoder host because
-# geo.html (the sandboxed JSONP bridge, finding SEC-03) needs it, and index.html needs it until that
-# bridge ships. Pages tighten it further with their own <meta> CSP (both policies are enforced), so
-# index.html ends up with script-src 'self' only. Requires the inline <script> blocks of index.html
-# and donate.html to be moved to app.js / donate.js (SEC-04) and Google Fonts to be self-hosted
-# (SEC-06); until then those pages break under this policy.
+# CSP: this header is the baseline for every path: script-src 'self' only. Pages tighten it further
+# with their own <meta> CSP (both policies are enforced). The one exception is geo.html, the JSONP
+# bridge to the Census geocoder (SEC-03): its rule below detaches the baseline ("! header" is
+# Cloudflare Pages syntax) and sets an opaque-origin sandbox policy that alone may load the Census
+# host (SR-02). On Netlify, which has no "!", keep the Census host in /* instead and add a second,
+# separate "Content-Security-Policy: sandbox allow-scripts" on /geo.html; both policies are enforced.
 
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://geocoding.geo.census.gov; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -23,6 +23,11 @@
   # HSTS: *.pages.dev is already preloaded. On the custom domain, add includeSubDomains (and preload)
   # only once every subdomain serves HTTPS.
   Strict-Transport-Security: max-age=31536000
+
+# The geocoder bridge: the only document that may load the Census host, always an opaque-origin sandbox.
+/geo.html
+  ! Content-Security-Policy
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'self' https://geocoding.geo.census.gov; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
 
 # ---- caching (non-overlapping rules) ----
 # HTML: always revalidate so a deploy is picked up at once.

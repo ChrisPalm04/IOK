@@ -12,10 +12,33 @@ function headersFor(p) {
     const line = raw.replace(/\s+$/, "");
     if (!line || /^\s*#/.test(line)) continue;
     if (!/^\s/.test(line)) { const re = new RegExp("^" + line.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$"); match = re.test(p); continue; }
-    if (match) { const i = line.indexOf(":"); out[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim(); }
+    if (!match) continue;
+    const t = line.trim();
+    if (t.startsWith("!")) { delete out[t.slice(1).trim().toLowerCase()]; continue; } // Cloudflare: detach a header an earlier rule set
+    const i = t.indexOf(":"), k = t.slice(0, i).trim().toLowerCase(), v = t.slice(i + 1).trim();
+    out[k] = k in out ? out[k] + ", " + v : v; // Cloudflare joins a header set by two matching rules with a comma
+
   }
   return out;
 }
+
+test("_headers: only geo.html may load the Census host, and only as an opaque sandbox (SR-02)", () => {
+  test.skip(!fs.existsSync(FILE), "no _headers file");
+  for (const p of ["/", "/index.html", "/donate.html", "/icons/og-template.html", "/data/plans.json"]) {
+    const csp = headersFor(p)["content-security-policy"];
+    expect(csp, p).toContain("script-src 'self';");
+    expect(csp, p).not.toContain("geocoding.geo.census.gov");
+    expect(csp.split(",").length, `${p}: one CSP, not two joined`).toBe(1);
+  }
+  const geo = headersFor("/geo.html")["content-security-policy"];
+  expect(geo.startsWith("sandbox allow-scripts;")).toBe(true);
+  expect(geo).toContain("script-src 'self' https://geocoding.geo.census.gov;");
+  expect(geo.split(",").length, "baseline CSP detached on geo.html").toBe(1);
+  for (const p of ["/", "/app.js", "/data/plans.json", "/geo.html"]) {
+    const cc = headersFor(p)["cache-control"] || "";
+    expect(cc.split(",").filter(x => /max-age/.test(x)).length, `${p}: one Cache-Control rule`).toBeLessThanOrEqual(1);
+  }
+});
 
 test.describe("under the _headers CSP", () => {
   test.skip(!fs.existsSync(FILE), "no _headers file");
