@@ -1,0 +1,484 @@
+{
+ "checked": "2026-12-07",
+ "plans": [
+  {
+   "c": "Visible",
+   "p": "Visible",
+   "net": "V",
+   "t": [
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.visible.com/plans",
+   "cov": "https://www.visible.com/coverage-map",
+   "n": "Taxes and fees included. Regular price, not the short-term promo codes. Data can slow in busy areas.",
+   "src": "https://www.visible.com/plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Visible",
+   "p": "Visible+",
+   "net": "V",
+   "t": [
+    35,
+    70,
+    105,
+    140,
+    175
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.visible.com/plans",
+   "cov": "https://www.visible.com/coverage-map",
+   "n": "Taxes and fees included. Adds premium data.",
+   "src": "https://www.visible.com/plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Visible",
+   "p": "Visible+ Pro",
+   "net": "V",
+   "t": [
+    45,
+    90,
+    135,
+    180,
+    225
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.visible.com/plans",
+   "cov": "https://www.visible.com/coverage-map",
+   "n": "Taxes and fees included. Unlimited premium data; $450/yr if paid annually.",
+   "src": "https://www.visible.com/plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "US Mobile",
+   "p": "Unlimited Starter",
+   "net": "VT",
+   "t": [
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.usmobile.com/",
+   "cov": "https://www.usmobile.com/coverage-map",
+   "n": "Taxes and fees included. Pick its Verizon or T-Mobile network, not its AT&T option. $22.50/mo if paid yearly.",
+   "src": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "US Mobile",
+   "p": "Unlimited Premium",
+   "net": "VT",
+   "t": [
+    44,
+    88,
+    132,
+    176,
+    220
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.usmobile.com/",
+   "cov": "https://www.usmobile.com/coverage-map",
+   "n": "Taxes and fees included. Priority data and hotspot. Pick its Verizon or T-Mobile network.",
+   "src": "https://www.usmobile.com/blog/family-phone-plans/",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Mint Mobile",
+   "p": "Unlimited",
+   "net": "T",
+   "t": [
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.mintmobile.com/plans/",
+   "cov": "https://www.mintmobile.com/coverage-map/",
+   "n": "Priced at the 12-month renewal rate ($360 a line paid upfront). New customers pay $15 a line for the first term. Taxes extra.",
+   "pre": 360,
+   "src": "https://www.mintmobile.com/plans/",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Google Fi",
+   "p": "Unlimited Essentials",
+   "net": "T",
+   "t": [
+    35,
+    60,
+    80,
+    90,
+    113
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://fi.google.com/about/plans/unlimited-essentials",
+   "cov": "https://fi.google.com/coverage",
+   "n": "30 GB of full-speed data a line. Taxes and government fees extra.",
+   "src": "https://fi.google.com/about/plans/unlimited-essentials",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Google Fi",
+   "p": "Unlimited Standard",
+   "net": "T",
+   "t": [
+    50,
+    80,
+    90,
+    100,
+    125
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://fi.google.com/about/plans",
+   "cov": "https://fi.google.com/coverage",
+   "n": "50 GB of full-speed data and 25 GB hotspot a line. Strong for international travel. Taxes extra.",
+   "src": "https://fi.google.com/about/plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total MAX 5G",
+   "net": "V",
+   "t": [
+    50,
+    80,
+    95,
+    105,
+    135
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+   "cov": "https://www.totalwireless.com/coverage-map",
+   "n": "With $5 Auto Pay discount. Taxes counted on top to be safe.",
+   "src": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Metro by T-Mobile",
+   "p": "Flex Unlimited",
+   "net": "T",
+   "t": [
+    50,
+    null,
+    null,
+    120,
+    null
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.metrobyt-mobile.com/phone-plans",
+   "cov": "https://www.metrobyt-mobile.com/coverage/coverage-map",
+   "n": "With Auto Pay. Metro now includes sales tax and regulatory fees in the price. Only 1- and 4-line prices confirmed.",
+   "src": "https://www.metrobyt-mobile.com/phone-plans",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Boost Mobile",
+   "p": "Unlimited",
+   "net": "B",
+   "t": [
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.boostmobile.com/plans",
+   "cov": "https://www.boostmobile.com/coverage-map",
+   "n": "Boost's own 5G core; phones also ride other carriers' towers, which can include AT&T. $25 a line with Auto Pay ($30 without), 30 GB premium data, taxes extra.",
+   "src": "https://www.boostmobile.com/plans",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Spectrum Mobile",
+   "p": "Unlimited",
+   "net": "V",
+   "t": [
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.spectrum.com/mobile/plans",
+   "cov": "https://www.spectrum.com/mobile/coverage-map",
+   "n": "Needs Spectrum Internet and Auto Pay. $10 more a line if internet ends. Promo: first line free for 1 year (not counted).",
+   "bund": 1,
+   "src": "https://www.spectrum.com/mobile/plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Xfinity Mobile",
+   "p": "Mobile Select",
+   "net": "V",
+   "t": [
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "cov": "https://www.xfinity.com/mobile/network-coverage",
+   "n": "Needs Xfinity Internet (price includes multi-product discount).",
+   "bund": 1,
+   "src": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Xfinity Mobile",
+   "p": "Mobile Plus",
+   "net": "V",
+   "t": [
+    45,
+    90,
+    135,
+    180,
+    225
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "cov": "https://www.xfinity.com/mobile/network-coverage",
+   "n": "Needs Xfinity Internet (price includes multi-product discount). More premium data and hotspot.",
+   "bund": 1,
+   "src": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Essentials Saver",
+   "net": "T",
+   "tax": false,
+   "fee": 5.49,
+   "act": 35,
+   "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "t": [
+    50,
+    null,
+    null,
+    null,
+    null
+   ],
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "n": "With $5 Auto Pay discount. Single line only. Not eligible for Keep & Switch.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Essentials",
+   "net": "T",
+   "tax": false,
+   "fee": 5.49,
+   "act": 35,
+   "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "t": [
+    60,
+    90,
+    90,
+    100,
+    125
+   ],
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "n": "With $5/line Auto Pay discount. 3 lines include the 3rd-line-free credit; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Experience More",
+   "net": "T",
+   "tax": false,
+   "fee": 5.49,
+   "act": 35,
+   "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "t": [
+    85,
+    140,
+    140,
+    170,
+    200
+   ],
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Keep & Switch pays off up to $800 a phone (prepaid card).",
+   "kp": 800,
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Experience Beyond",
+   "net": "T",
+   "tax": false,
+   "fee": 5.49,
+   "act": 35,
+   "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "t": [
+    100,
+    170,
+    170,
+    215,
+    260
+   ],
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Adds satellite texting and streaming. Keep & Switch up to $800 a phone.",
+   "kp": 800,
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "flag": 1,
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Verizon",
+   "p": "Unlimited Welcome",
+   "net": "V",
+   "tax": false,
+   "fee": 4.69,
+   "act": 35,
+   "u": "https://www.verizon.com/plans/unlimited/myplan/",
+   "cov": "https://www.verizon.com/coverage-map/",
+   "src": "https://www.verizon.com/plans/unlimited/myplan/",
+   "t": [
+    65,
+    110,
+    120,
+    120,
+    150
+   ],
+   "n": "With $10/line Auto Pay + paper-free discount. No phone payoff deal confirmed right now.",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "Verizon",
+   "p": "Unlimited Plus",
+   "net": "V",
+   "tax": false,
+   "fee": 4.69,
+   "act": 35,
+   "u": "https://www.verizon.com/plans/unlimited/myplan/",
+   "cov": "https://www.verizon.com/coverage-map/",
+   "src": "https://www.verizon.com/plans/unlimited/myplan/",
+   "t": [
+    80,
+    140,
+    165,
+    180,
+    225
+   ],
+   "n": "With $10/line Auto Pay + paper-free discount. Adds hotspot and priority data.",
+   "checked": "2026-12-07"
+  }
+ ],
+ "att": [
+  {
+   "c": "AT&T",
+   "p": "Unlimited Value 2.0",
+   "net": "A",
+   "tax": false,
+   "fee": 3.99,
+   "act": 35,
+   "u": "https://www.att.com/plans/unlimited-data-plans/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://www.att.com/plans/unlimited-data-plans/",
+   "flag": 1,
+   "t": [
+    50,
+    90,
+    105,
+    120,
+    150
+   ],
+   "n": "With $10/line Auto Pay + paperless discount.",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "AT&T",
+   "p": "Unlimited Extra 2.0",
+   "net": "A",
+   "tax": false,
+   "fee": 3.99,
+   "act": 35,
+   "u": "https://www.att.com/plans/unlimited-data-plans/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://www.att.com/plans/unlimited-data-plans/",
+   "flag": 1,
+   "t": [
+    70,
+    120,
+    150,
+    160,
+    200
+   ],
+   "n": "With $10/line Auto Pay + paperless discount.",
+   "checked": "2026-12-07"
+  },
+  {
+   "c": "AT&T",
+   "p": "Unlimited Premium 2.0",
+   "net": "A",
+   "tax": false,
+   "fee": 3.99,
+   "act": 35,
+   "u": "https://www.att.com/plans/unlimited-data-plans/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://www.att.com/plans/unlimited-data-plans/",
+   "flag": 1,
+   "t": [
+    90,
+    160,
+    195,
+    200,
+    250
+   ],
+   "n": "With $10/line Auto Pay + paperless discount. 4+ lines at the current $50/line price (brochure lists $55).",
+   "checked": "2026-12-07"
+  }
+ ],
+ "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) were NOT reachable from this container (DNS blocked); prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery fee shown as up to $5.49/line on current plan pages (other T-Mobile pages say $4.49 from 1/21/26); AT&T Administrative & Regulatory Cost Recovery fee $3.99/line per its fee schedule (other pages say $3.49-$4.99). Excluded: AT&T-network MVNOs (Cricket, H2O, Red Pocket AT&T SIM, Consumer Cellular AT&T SIM); Straight Talk (network assigned by device/SIM, can be AT&T); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry)."
+}
