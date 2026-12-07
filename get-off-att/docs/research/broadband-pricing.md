@@ -80,3 +80,33 @@ reach ~99.7%, which makes a plain union figure meaningless.
   Cox (6.37% of locations) is the main gain.
 - The largest gaps left: Hughesnet (99.6%, satellite), Frontier (6.3%), Optimum (5.1%), Brightspeed (3.4%),
   Astound (3.2%), Mediacom (2.1%).
+
+## Follow-up: PM-09 and FQ-08 (2026-12-07)
+
+**PM-09:** Sparklight Internet 300 `price_after` 45 → **65** and Sparklight 1 Gig 50 → **60** (same bug; both are the
+low end of the regular range, not the months 13-24 step). GoNetspeed 1 Gig 79.99 → **89.99** (month 25 on;
+`intro_months` stays 12, and the note gives the $79.99 step for months 13-24). C Spire Fiber 200 `equipment` null →
+**2.11** (network maintenance fee). New boolean **`starting: true`** on 11 floor-price plans: Rise Residential 50 and
+Fiber 300 ($55-75), unWired Broadband, Etheric, Cal.net, Unwired, Watch Essential, VTX1, GigFire Fiber, Bertram,
+AirFiber. Plus Fort Collins 2 Gig (below). Plans whose note only says "varies by area" (Xfinity, Spectrum, Cox, Viasat...)
+were **not** flagged: their prices are regional list prices, not floors. `validate.py` now raises `isp-starting`
+(an error) when the field isn't a boolean, and `isp-starting-unmarked` (a warning) when a note or name says
+"starting" without the flag.
+
+**FQ-08, new providers** (national_share estimated from data/fixed locations / 114.0 M):
+
+| id | Provider | Plans (monthly, standard) | Source |
+|---|---|---|---|
+| 190134 | EPB | 300 $57.99, 1 Gig $67.99, 2.5 Gig $77.99 (symmetrical) | epb.com 5 Gig press release (Jul 2026) |
+| 280014 | NextLight | 100 Mbps $39.95, 1 Gig $69.95 | mynextlight.com broadband labels. An older residential page shows other tier names; the 2.5 Gig tier is above NextLight's 1 Gbps FCC maximum, so it was left out |
+| 190219 | LFT Fiber | 250 $55, 500 $65, 1 Gig $85, 2 Gig $120 | lftfiber.com/internet ("Everyday Price") |
+| 470045 | KUB Fiber | The Gig $65, Gig 2.5 $150 | KUB Fiber Schedule of Fees and Charges v8.28.2026 |
+| 360014 | CarolinaConnect | 350 $49.95, 1 Gig $79.95, 2.5 Gig $99.95 | carolinaconnect.com/residential (some co-op order pages are lower) |
+| 131459 | West Carolina Tel | 250 $50, 500 $65, 1 Gig $80 | wctel.com/internet (2.5 Gig price conflicts, left out) |
+| 450052 | GVEC Internet | 250 $64.95, 500 $74.95, 1 Gig $99.95 (regular, not the expired promos) | gvec.net |
+| 410018 | Fort Collins Connexion | Classic 1 Gig $70, Enhanced 2 Gig $100 (starting) | fcconnexion.com/residential |
+
+Skipped municipal/co-op providers: UTOPIA (open access: a $30 infrastructure fee plus the ISP's own price, so there
+is no single price), United Electric Cooperative Services 430166 (it is in Texas; the "United Fiber" prices found
+belong to a different Missouri co-op), Ben Lomand (pages ~6 years old), Pioneer Telephone Coop and WK&T (nothing
+first-party found), Eastex (bundle sheet only).

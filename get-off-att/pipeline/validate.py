@@ -618,6 +618,12 @@ def check_isp(R, d, acc, fcc_names, today):
             note = (x.get("price_note") or "").lower()
             if not im and pa is None and re.search(r"\bpromo|intro|first[- ]year|limited[- ]time|new[- ]customer|12[- ]mo", note) and "no promo" not in note:
                 R.agg("warn", "isp-promo-unmarked", "note says promotional but no intro_months/price_after: the site compares it as a regular price", pn)
+            # "starting": true marks a floor price ("starting at", a range, quote by address); the site labels it and
+            # keeps it out of the best-alternative pick.
+            if "starting" in x and not isinstance(x["starting"], bool):
+                R.err("isp-starting", f"{pn}: starting must be a boolean, got {x['starting']!r}")
+            elif x.get("starting") is not True and re.search(r"\bstarting\b", note + " " + (x.get("name") or "").lower()):
+                R.agg("warn", "isp-starting-unmarked", "note or name says 'starting' but the plan lacks starting: true", pn)
             dn, up = x.get("down"), x.get("up")
             if dn is None:
                 R.agg("warn", "isp-down-null", "download speed unknown (site shows a dash; plan cannot be matched to the user's speed)", pn)

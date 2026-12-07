@@ -997,7 +997,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.risebroadband.com/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     },
     {
      "name": "Fiber 300 Mbps",
@@ -1015,7 +1016,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.risebroadband.com/fiber-internet/texas/ferris/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -1233,9 +1235,9 @@
      "typical_down": null,
      "typical_up": null,
      "price": 24.95,
-     "price_note": "autopay & paperless; new customers; $45 months 13-24; regular $65-80 varies by area",
+     "price_note": "autopay & paperless; new customers; 12-mo promo, $45 months 13-24, then regular $65-80 by area (price_after = $65, low end); varies by area",
      "intro_months": 12,
-     "price_after": 45,
+     "price_after": 65,
      "equipment": null,
      "one_time": null,
      "data_cap_gb": null,
@@ -1251,9 +1253,9 @@
      "typical_down": null,
      "typical_up": null,
      "price": 40,
-     "price_note": "12-mo sale price; $45-55 months 13-24; regular $60-105 varies by area",
+     "price_note": "12-mo sale price; $45-55 months 13-24, then regular $60-105 by area (price_after = $60, low end); varies by area",
      "intro_months": 12,
-     "price_after": 50,
+     "price_after": 60,
      "equipment": null,
      "one_time": null,
      "data_cap_gb": null,
@@ -1465,7 +1467,8 @@
      "data_cap_gb": null,
      "contract_months": null,
      "src": "https://www.broadbandsearch.net/provider/unwired-broadband",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -1604,7 +1607,8 @@
      "data_cap_gb": null,
      "contract_months": null,
      "src": "https://ethericnetworks.com/internet-provider-in-burlingame-ca",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -1654,10 +1658,10 @@
      "typical_down": null,
      "typical_up": null,
      "price": 39,
-     "price_note": "$11 credit for 60 mo; reg $50; +$2.11 network maint. fee",
+     "price_note": "$11 credit for 60 mo; reg $50; equipment = $2.11/mo network maintenance fee",
      "intro_months": 60,
      "price_after": 50,
-     "equipment": null,
+     "equipment": 2.11,
      "one_time": null,
      "data_cap_gb": null,
      "contract_months": 0,
@@ -1922,7 +1926,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.cal.net/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -1950,7 +1955,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.unwiredltd.com/unwired-ltd-internet-with-integrity-in-the-bay-area/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     },
     {
      "name": "Residential 100 Mbps",
@@ -2135,7 +2141,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://watchcomm.net/mm1/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     },
     {
      "name": "Watch Preferred",
@@ -2403,7 +2410,8 @@
      "contract_months": 0,
      "src": "https://www.vtx1.net/",
      "checked": "2026-12-07",
-     "price_after_unknown": true
+     "price_after_unknown": true,
+     "starting": true
     }
    ]
   },
@@ -2460,7 +2468,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://gigfire.com/faq",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     },
     {
      "name": "Fixed wireless Family",
@@ -2617,7 +2626,8 @@
      "data_cap_gb": null,
      "contract_months": null,
      "src": "https://ispreports.org/internet-service-providers-53939/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -2645,7 +2655,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://broadbandnow.com/AirFiber-WISP",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "starting": true
     }
    ]
   },
@@ -2684,9 +2695,9 @@
      "typical_down": null,
      "typical_up": null,
      "price": 54.99,
-     "price_note": "autopay (+$10 without); 12-mo promo, +$25 after year 1 and +$10 after 24 mo; varies by city",
+     "price_note": "autopay (+$10 without); 12-mo promo, then $79.99 months 13-24 (+$25), then $89.99 from month 25 (+$10); varies by city",
      "intro_months": 12,
-     "price_after": 79.99,
+     "price_after": 89.99,
      "equipment": 0,
      "one_time": null,
      "data_cap_gb": null,
@@ -3205,6 +3216,493 @@
      "checked": "2026-12-07"
     }
    ]
+  },
+  "190134": {
+   "name": "EPB",
+   "brands": [
+    "EPB",
+    "EPB Fiber Optics"
+   ],
+   "labels_url": "https://epb.com/fi-speed-internet/",
+   "plans_url": "https://epb.com/fi-speed-internet/",
+   "plans": [
+    {
+     "name": "Fi-Speed 300 Mbps",
+     "tech": "fiber",
+     "down": 300,
+     "up": 300,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 57.99,
+     "price_note": "standard price (EPB Jul 2026 release); symmetrical; no contract; free install; equipment = optional Smart Net Plus managed WiFi $17.99/mo",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 17.99,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://epb.com/newsroom/press-releases/new-5-gig-service/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fi-Speed 1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": 1000,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 67.99,
+     "price_note": "standard price (EPB Jul 2026 release); symmetrical; no contract; free install; equipment = optional Smart Net Plus managed WiFi $14.99/mo",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 14.99,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://epb.com/newsroom/press-releases/new-5-gig-service/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fi-Speed 2.5 Gig",
+     "tech": "fiber",
+     "down": 2500,
+     "up": 2500,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 77.99,
+     "price_note": "standard price (EPB Jul 2026 release); symmetrical; no contract; free install; Smart Net Plus price for this tier not found",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://epb.com/newsroom/press-releases/new-5-gig-service/",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "280014": {
+   "name": "NextLight",
+   "brands": [
+    "NextLight"
+   ],
+   "labels_url": "https://mynextlight.com/support-resource/broadband-labels/",
+   "plans_url": "https://mynextlight.com/residential/",
+   "plans": [
+    {
+     "name": "100 Mbps",
+     "tech": "fiber",
+     "down": 100,
+     "up": 100,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 39.95,
+     "price_note": "broadband label: standard price, no promo period; no contract; equipment = optional WiFi router $12.95/mo (single-family; $8.95 apartment); older residential page shows different tier names, so check by address; label typical speed 105/98 Mbps",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 12.95,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://mynextlight.com/support-resource/broadband-labels/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": 1000,
+     "typical_down": 940,
+     "typical_up": 940,
+     "price": 69.95,
+     "price_note": "broadband label: standard price, no promo period; no contract; equipment = optional WiFi router $12.95/mo (single-family; $8.95 apartment); older residential page shows different tier names, so check by address",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 12.95,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://mynextlight.com/support-resource/broadband-labels/",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "190219": {
+   "name": "LFT Fiber",
+   "brands": [
+    "LFT Fiber",
+    "Lafayette Utilities System"
+   ],
+   "labels_url": "https://www.lftfiber.com/resources/fcc-net-neutrality-disclosure",
+   "plans_url": "https://www.lftfiber.com/internet",
+   "plans": [
+    {
+     "name": "250 Mbps",
+     "tech": "fiber",
+     "down": 250,
+     "up": 250,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 55,
+     "price_note": "Everyday Price (no promo; stays the same unless LFT changes it); no contract; no data caps; excl. taxes/fees; equipment = optional WiFi service $15/mo; self-install free, pro install $50",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 15,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.lftfiber.com/internet",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "500 Mbps",
+     "tech": "fiber",
+     "down": 500,
+     "up": 500,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 65,
+     "price_note": "Everyday Price (no promo; stays the same unless LFT changes it); no contract; no data caps; excl. taxes/fees; equipment = optional WiFi service $15/mo; self-install free, pro install $50",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 15,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.lftfiber.com/internet",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": 1000,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 85,
+     "price_note": "Everyday Price (no promo; stays the same unless LFT changes it); no contract; no data caps; excl. taxes/fees; equipment = optional WiFi service $15/mo; self-install free, pro install $50",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 15,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.lftfiber.com/internet",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "2 Gig",
+     "tech": "fiber",
+     "down": 2000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 120,
+     "price_note": "Everyday Price (no promo; stays the same unless LFT changes it); WiFi 7 service included; no contract; no data caps; excl. taxes/fees; self-install free, pro install $50",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 0,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.lftfiber.com/internet",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "470045": {
+   "name": "KUB Fiber",
+   "brands": [
+    "KUB",
+    "KUB Fiber",
+    "Knoxville Utilities Board"
+   ],
+   "labels_url": "https://www.kub.org/fiber-shopping/pricing",
+   "plans_url": "https://www.kub.org/fiber-shopping/residential",
+   "plans": [
+    {
+     "name": "The Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": 1000,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 65,
+     "price_note": "fixed price, no promotional rates (KUB Fiber Schedule of Fees and Charges v8.28.2026); no contract; no install charge; equipment = optional Smart Gig managed WiFi $15/mo",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 15,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://myaccount.kub.org/uploads/Schedule_of_Fees_and_Charges.pdf",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "The Gig 2.5",
+     "tech": "fiber",
+     "down": 2500,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 150,
+     "price_note": "fixed price (KUB Fiber Schedule of Fees and Charges v8.28.2026); no contract; no install charge; equipment = optional Smart Gig managed WiFi $15/mo",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 15,
+     "one_time": 0,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://myaccount.kub.org/uploads/Schedule_of_Fees_and_Charges.pdf",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "360014": {
+   "name": "CarolinaConnect",
+   "brands": [
+    "CarolinaConnect",
+    "CarolinaConnect Cooperative Inc"
+   ],
+   "labels_url": "https://www.carolinaconnect.com/residential",
+   "plans_url": "https://www.carolinaconnect.com/residential",
+   "plans": [
+    {
+     "name": "350 Mbps",
+     "tech": "fiber",
+     "down": 350,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 49.95,
+     "price_note": "all-in monthly price on CarolinaConnect's main residential page; no contract; first month free and no install fee for electric co-op members (may differ for non-members); some co-op order pages show lower prices",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.carolinaconnect.com/residential",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "1 Gig (Digital Minimalist)",
+     "tech": "fiber",
+     "down": 1000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 79.95,
+     "price_note": "all-in monthly price on CarolinaConnect's main residential page; no contract; first month free and no install fee for electric co-op members (may differ for non-members); some co-op order pages show lower prices",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.carolinaconnect.com/residential",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "2.5 Gig (Connected Family)",
+     "tech": "fiber",
+     "down": 2500,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 99.95,
+     "price_note": "all-in monthly price on CarolinaConnect's main residential page; no contract; first month free and no install fee for electric co-op members (may differ for non-members); some co-op order pages show lower prices",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://www.carolinaconnect.com/residential",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "131459": {
+   "name": "West Carolina Tel (WCFiber)",
+   "brands": [
+    "West Carolina Tel",
+    "WCFiber",
+    "West Carolina Rural Telephone Cooperative Inc"
+   ],
+   "labels_url": "https://wctel.com/internet/",
+   "plans_url": "https://wctel.com/internet/",
+   "plans": [
+    {
+     "name": "250 Mbps",
+     "tech": "fiber",
+     "down": 250,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 50,
+     "price_note": "provider internet page; WiFi X service fee not stated for this tier",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://wctel.com/internet/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "500 Mbps",
+     "tech": "fiber",
+     "down": 500,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 65,
+     "price_note": "provider internet page; equipment = WiFi X service $9.99/mo",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 9.99,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://wctel.com/internet/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 80,
+     "price_note": "provider internet page; WiFi X service fee not stated for this tier",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://wctel.com/internet/",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "450052": {
+   "name": "GVEC Internet",
+   "brands": [
+    "GVEC",
+    "GVEC Internet",
+    "Guadalupe Valley Electric Coop"
+   ],
+   "labels_url": "https://www.gvec.net/internet-plans/residential-plans/",
+   "plans_url": "https://www.gvec.net/internet-plans/residential-plans/",
+   "plans": [
+    {
+     "name": "Fiber 250 Mbps",
+     "tech": "fiber",
+     "down": 250,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 64.95,
+     "price_note": "regular rate (struck-through price on GVEC homepage; lower limited offers ran to 30 Jun 2026; none confirmed now); equipment = WiFi router $6/mo (mesh pods +$2 each)",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 6,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://www.gvec.net/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fiber 500 Mbps",
+     "tech": "fiber",
+     "down": 500,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 74.95,
+     "price_note": "regular rate (struck-through price on GVEC homepage; lower limited offers ran to 30 Jun 2026; none confirmed now); equipment = WiFi router $6/mo (mesh pods +$2 each)",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 6,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://www.gvec.net/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fiber 1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 99.95,
+     "price_note": "regular rate (struck-through price on GVEC homepage; lower limited offers ran to 30 Jun 2026; none confirmed now); equipment = WiFi router $6/mo (mesh pods +$2 each)",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": 6,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://www.gvec.net/",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "410018": {
+   "name": "Fort Collins Connexion",
+   "brands": [
+    "Fort Collins Connexion",
+    "Connexion"
+   ],
+   "labels_url": "https://fcconnexion.com/broadband-labels/",
+   "plans_url": "https://fcconnexion.com/residential/",
+   "plans": [
+    {
+     "name": "Classic 1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": null,
+     "typical_down": 940,
+     "typical_up": null,
+     "price": 70,
+     "price_note": "standard rate; no contract; unlimited data; broadband label typical download 940 Mbps",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://fcconnexion.com/residential/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Enhanced 2 Gig",
+     "tech": "fiber",
+     "down": 2000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 100,
+     "price_note": "\"starting at\" $100/mo per provider page; no contract; unlimited data",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://fcconnexion.com/residential/",
+     "checked": "2026-12-07",
+     "starting": true
+    }
+   ]
   }
  },
  "national_share": {
@@ -3267,7 +3765,15 @@
   "131181": 0.004,
   "370141": 0.0093,
   "131016": 0.008,
-  "130937": 0.0009
+  "130937": 0.0009,
+  "190134": 0.0012,
+  "280014": 0.0003,
+  "190219": 0.0008,
+  "470045": 0.0012,
+  "360014": 0.001,
+  "131459": 0.001,
+  "450052": 0.0004,
+  "410018": 0.0004
  },
  "missing": [
   {
