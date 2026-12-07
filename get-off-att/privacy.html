@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Get Off AT&amp;T</title>
+<meta name="description" content="What Get Off AT&amp;T does with your address and answers: your browser keeps them. Nothing is sold, no ads, no analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
+.chapter .side{position:sticky;top:96px;align-self:start}
+@media(max-width:760px){.chapter .side{position:static}}
+.body>*+*{margin-top:var(--s4)}
+.body p,.body li{font-size:17px;max-width:66ch}
+.body ul{padding-left:1.2em}
+.body li+li{margin-top:var(--s2)}
+.body code{font-size:15px}
+.body table{border-collapse:collapse;width:100%;font-size:15px}
+.body th,.body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.body th{font-weight:600;color:var(--ink-2)}
+.draft{background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<!-- TODO(owner): remove this banner after review. Contact email and hosting provider are placeholders. -->
+<div class="draft">Draft for the owner's review. Contact email and hosting details are placeholders.</div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#short">Short version</a><a href="#address">Your address</a><a href="#browser">Your answers</a><a href="#others">Who else sees what</a><a href="donate.html">Support</a></div>
+  <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
+</div></nav>
+
+<header class="band"><div class="wrap stack-m">
+  <h1>Privacy</h1>
+  <p class="lead">This site has no accounts, no ads, no analytics and nothing to sell. Your address and answers stay in your browser. Here is exactly what goes where.</p>
+  <p class="meta">Last updated December 7, 2026.</p>
+</div></header>
+
+<section class="band tint" id="short"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Short version</span><h2>What we keep</h2></div>
+  <div class="body">
+    <ul>
+      <li><b>We never receive your address.</b> Your browser sends it straight to the U.S. Census Bureau's geocoder.</li>
+      <li><b>Your answers stay on your device.</b> Your bill, lines and the rest are saved in your browser's local storage, not sent to us.</li>
+      <li><b>No cookies, no analytics, no ads, no tracking pixels.</b> We don't set cookies and don't use any analytics or advertising service.</li>
+      <li><b>Our web host keeps standard server logs</b>, like every website: your IP address, the time, and which files your browser asked for.</li>
+      <li><b>Some files load from other companies</b>: fonts from Google, map code from Cloudflare's cdnjs, and the address lookup from the Census Bureau. They see your IP address, as any website you load would.</li>
+      <li><b>We don't sell or share data.</b> There's nothing to sell.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="address"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Your address</span><h2>Where it goes</h2></div>
+  <div class="body">
+    <p>When you check an address, your browser sends it directly to the U.S. Census Bureau's public geocoder at <code>geocoding.geo.census.gov</code>. The Census Bureau returns the matched address, its coordinates, ZIP code, county and 2020 census block. Our server is not in the middle and never sees the address.</p>
+    <p>The Census Bureau receives the address and your IP address, as with any request to its site. Its own <a href="https://www.census.gov/about/policies/privacy/privacy-policy.html" target="_blank" rel="noopener">privacy policy</a> covers what it does with them.</p>
+    <p>Your browser then asks our server for data files about your area: for example, the file for your county and the map files for your state. Those requests show up in our host's logs, so the logs can show <b>which county and state</b> you looked up. They don't show your street address, block or coordinates.</p>
+    <p>A ZIP or city typed into the map search stays in your browser. The site matches it against files it has already downloaded.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="browser"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Your answers</span><h2>What your browser keeps</h2></div>
+  <div class="body">
+    <p>So you don't have to start over, the site saves your last answers in your browser's local storage, under the name <code>goa</code>. They never leave your device. That includes:</p>
+    <ul>
+      <li>what you have with AT&amp;T (phone, internet or both), your monthly bills, plan speed, number of lines and what you owe on phones;</li>
+      <li>your state and ZIP code, your signal rating, and whether you have Spectrum or Xfinity internet.</li>
+    </ul>
+    <p><b>Your street address</b>, census block and coordinates are saved <b>only if you tick "Remember"</b>. Untick it and look up again, and the address is no longer saved.</p>
+    <p>To erase everything, clear this site's data in your browser settings (often under "Cookies and site data"). Private or incognito windows erase it when you close them.</p>
+  </div>
+</div></section>
+
+<section class="band" id="others"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Other companies</span><h2>Who else sees what</h2></div>
+  <div class="body">
+    <p>Loading any web page sends your IP address, browser type and the page address to the server that hosts each file. These are the outside servers this site uses:</p>
+    <table>
+      <tr><th>Service</th><th>Why</th><th>When</th></tr>
+      <tr><td>Our web host, GitHub Pages <!-- TODO(owner): update if the site moves to Cloudflare Pages; add log retention if known. Do not turn on Cloudflare Web Analytics without updating this page. --></td><td>Serves the site and its data files. Keeps standard access logs.</td><td>Every visit</td></tr>
+      <tr><td>Google Fonts (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>)</td><td>The Inter and Inter Tight typefaces</td><td>Every page</td></tr>
+      <!-- TODO(front-end): delete this row once index.html loads vendor/d3 and vendor/topojson (docs/DEPLOY.md handoff 1), and the cdnjs sentence in "Short version". -->
+      <tr><td>cdnjs by Cloudflare (<code>cdnjs.cloudflare.com</code>)</td><td>D3 and TopoJSON, the code that draws the map</td><td>Home page</td></tr>
+      <tr><td>U.S. Census Bureau geocoder</td><td>Matches your address to a census block</td><td>Only when you look up an address</td></tr>
+    </table>
+    <p>None of them get your answers. Links to carriers, providers, the FCC and other sites take you to their pages, under their own privacy policies.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="donations"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Donations</span><h2>If you give</h2></div>
+  <div class="body">
+    <p>Nothing from a payment company loads on this site. The donate page only links out. If you give, you pay on Stripe's checkout page (or Liberapay or GitHub Sponsors, if listed), under that company's privacy policy.</p>
+    <p>The payment company tells us what it tells any recipient: your name, email, amount and date. It doesn't give us your full card number. We use that only to send a refund you ask for and to keep the books. Monthly reports show totals, never donor names, unless you ask to be named.</p>
+  </div>
+</div></section>
+
+<section class="band" id="rest"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">The rest</span><h2>Changes and contact</h2></div>
+  <div class="body">
+    <p><b>Children.</b> This site isn't aimed at children under 13 and collects nothing that identifies anyone.</p>
+    <p><b>Changes.</b> If this page changes, the date at the top changes too. If the site ever starts collecting something new, this page will say so before it happens.</p>
+    <p><b>Questions.</b> Email <a href="mailto:hello@getoffatt.example">hello@getoffatt.example</a>. <!-- TODO(owner): replace with the real contact address --></p>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support the site</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h4>Policies</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+</div></footer>
+</body>
+</html>

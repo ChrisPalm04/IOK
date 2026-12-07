@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we get the numbers | Get Off AT&amp;T</title>
+<meta name="description" content="Every dataset behind Get Off AT&amp;T, what it means, what it doesn't, and how current it is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
+.chapter .side{position:sticky;top:96px;align-self:start}
+@media(max-width:760px){.chapter .side{position:static}}
+.body>*+*{margin-top:var(--s4)}
+.body p,.body li{font-size:17px;max-width:66ch}
+.body ul{padding-left:1.2em}
+.body li+li{margin-top:var(--s2)}
+.body code{font-size:15px}
+.body table{border-collapse:collapse;width:100%;font-size:15px}
+.body th,.body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.body th{font-weight:600;color:var(--ink-2)}
+.draft{background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<!-- TODO(owner): remove this banner after review. -->
+<div class="draft">Draft for the owner's review. Figures match the data files as of December 7, 2026.</div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#glance">At a glance</a><a href="#internet">Home internet</a><a href="#coverage">Coverage</a><a href="#prices">Prices</a><a href="#limits">Limits</a></div>
+  <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
+</div></nav>
+
+<header class="band"><div class="wrap stack-m">
+  <h1>How we get the numbers</h1>
+  <p class="lead">Every figure on this site comes from a public dataset or a provider's own published page. Here is each one, what it tells you, what it doesn't, and how old it is.</p>
+  <p class="meta">Last updated December 7, 2026.</p>
+</div></header>
+
+<section class="band tint" id="glance"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">At a glance</span><h2>Sources and dates</h2></div>
+  <div class="body">
+    <table>
+      <tr><th>What</th><th>Source</th><th>As of</th></tr>
+      <tr><td>Your census block</td><td>U.S. Census Bureau geocoder, 2020 Census blocks</td><td>Live, when you search</td></tr>
+      <tr><td>Home internet providers and speeds</td><td>FCC Broadband Data Collection (National Broadband Map), fixed broadband</td><td>Filings as of June 30, 2026, files dated November 24, 2026</td></tr>
+      <tr><td>Carrier coverage</td><td>FCC Broadband Data Collection, mobile broadband</td><td>Filings as of June 30, 2026</td></tr>
+      <tr><td>Measured speeds</td><td>Speedtest by Ookla open data</td><td>July&ndash;September 2026 (Q3)</td></tr>
+      <tr><td>Planned builds</td><td>NTIA BEAD Final Proposal overviews, statewide</td><td>NTIA updates from November 2025 to July 2026, compiled July 17, 2026</td></tr>
+      <tr><td>Phone plan prices</td><td>Carriers' own plan pages</td><td>Checked December 7, 2026</td></tr>
+      <tr><td>Home internet prices</td><td>Providers' plan pages and FCC broadband labels, some third-party listings</td><td>Checked December 7, 2026</td></tr>
+      <tr><td>Wireless taxes</td><td>Tax Foundation, wireless taxes by state, 2026 (July 2026 rates)</td><td>Published September 28, 2026</td></tr>
+      <tr><td>Maps and boundaries</td><td>U.S. Census Bureau counties, Connecticut planning regions, ZIP areas and places</td><td>2020 Census and 2023 gazetteer</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="address"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Your address</span><h2>Finding your block</h2></div>
+  <div class="body">
+    <p>Your browser sends your address to the <a href="https://geocoding.geo.census.gov/geocoder/" target="_blank" rel="noopener">U.S. Census Bureau geocoder</a> (current address ranges, current geographies). It returns the matched address, coordinates, county and 2020 census block. Everything else is looked up from that block, that county, or the map square the coordinates fall in.</p>
+    <p><b>What it doesn't do:</b> a census block is a small area, often a city block, not your house. If the geocoder can't match your address, you can continue with your ZIP, which gives county figures only.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="internet"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Home internet</span><h2>Who can wire your home</h2></div>
+  <div class="body">
+    <p>Every internet provider must file with the FCC, location by location, where it offers service, with what technology and at what top advertised speed. We use the <a href="https://broadbandmap.fcc.gov/home" target="_blank" rel="noopener">FCC National Broadband Map</a> fixed broadband files for all 50 states and DC, filings as of June 30, 2026.</p>
+    <ul>
+      <li>We keep residential offers and drop business-only ones.</li>
+      <li>For each block we list every provider and technology, its top advertised download and upload speed, and how many of the block's homes and businesses it serves.</li>
+      <li>Satellite is listed by county, because satellite providers file almost every location. We show the share of the county's homes each one covers.</li>
+    </ul>
+    <p><b>What it means:</b> the provider told the FCC it serves, or could serve within 10 business days, at least one location on your block.</p>
+    <p><b>What it doesn't mean:</b> that it serves your exact address, that you'll get the advertised speed, or what it costs. If a provider serves only part of your block, we say so, but we can't tell which homes. Check the FCC map for your address, and <a href="https://help.bdc.fcc.gov/hc/en-us/articles/10476040597787-How-to-File-an-Availability-Challenge" target="_blank" rel="noopener">challenge it</a> if it's wrong. It's free, and the provider has 60 days to respond.</p>
+  </div>
+</div></section>
+
+<section class="band" id="coverage"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Phone coverage</span><h2>Where each network claims signal</h2></div>
+  <div class="body">
+    <p>AT&amp;T, Verizon and T-Mobile each file maps of their 4G LTE and 5G coverage with the FCC twice a year. We use the June 30, 2026 filings in two ways:</p>
+    <ul>
+      <li><b>By county:</b> the share of the county's land each carrier claims 4G LTE or better on, outdoors standing still and in a moving car, from the FCC's provider summary by geography.</li>
+      <li><b>Around your address:</b> carriers file coverage as small hexagons, about 0.1 km&sup2; each. We count how much of each map square, about 2 km across, each carrier covers, in 5% steps.</li>
+    </ul>
+    <p>Nationally, the filings claim 4G LTE outdoors on 62.1% of U.S. land for Verizon, 58.6% for AT&amp;T and 50.0% for T-Mobile.</p>
+    <p><b>What it means:</b> where the carrier says a phone outdoors should get at least the FCC's minimum 4G LTE speed (5 Mbps down, 1 Mbps up).</p>
+    <p><b>What it doesn't mean:</b> indoor signal, which is usually weaker, or speed. These are the carriers' own claims, modeled on their engineering, not tests. Squares that are partly water or across the border read lower. Coverage by land area rewards rural reach, which isn't the same as where most people live.</p>
+    <p>Visible, Mint, Google Fi and other smaller carriers run on these three networks. We rate them by the network they use. A smaller carrier's customers can get lower priority when the network is busy.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="speeds"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Measured speeds</span><h2>What real tests show</h2></div>
+  <div class="body">
+    <p>Measured speeds come from Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps, July&ndash;September 2026. Ookla publishes average download, upload and latency for squares about 600 m across, separately for mobile and home internet. We average them by county and around your address, weighted by number of tests, as Ookla recommends.</p>
+    <p><b>What it means:</b> what people near you actually measured when they ran a speed test.</p>
+    <p><b>What it doesn't mean:</b> any one carrier or provider's speed, since all are combined. People choose when to test, often when something feels slow, and home tests include slow Wi-Fi. Where there are few tests, we say so.</p>
+    <p class="meta">Based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026, accessed from AWS. Ookla trademarks used under license and reprinted with permission. The Ookla data and our files built from it are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+  </div>
+</div></section>
+
+<section class="band" id="future"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Coming soon</span><h2>Funded builds</h2></div>
+  <div class="body">
+    <p>The federal BEAD program pays providers to bring internet to homes and businesses that lack it. For each state, we show NTIA's overview of the state's approved Final Proposal: how many locations will be connected, with what technology, and for how much. Nationally that is 3.79 million locations: 2.39 million with fiber, 0.83 million by low-orbit satellite, 0.50 million with fixed wireless and 0.07 million with cable. NTIA has posted overviews for 53 of 56 states and territories; none yet for DC, Puerto Rico or the U.S. Virgin Islands.</p>
+    <p><b>What it doesn't mean:</b> that your address is in a project. These are statewide totals. NTIA calls them subject to change, and money awarded isn't service installed. Your state broadband office publishes the address-level lists. We'll add address-level BEAD awards and FCC RDOF awards when we can load them; every item will link to its source and date.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="prices"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Prices</span><h2>Out the door</h2></div>
+  <div class="body">
+    <p><b>Phone plans.</b> Prices for 1 to 5 lines come from each carrier's published plan pages, checked December 7, 2026, with the autopay discount where the carrier offers one. Where a carrier's pages disagreed, we used the higher price and flagged the plan. Some carrier pages couldn't be opened directly on that date, so we read them through search engines' copies of the same pages. Flagged plans say "Some figures unconfirmed": check them on the carrier's site. We add each carrier's own monthly line fee (AT&amp;T $3.99, Verizon $4.69, T-Mobile up to $5.49 a line) and one-time activation fees. We leave out carriers that run on AT&amp;T's network, such as Cricket, because leaving AT&amp;T's network is the point.</p>
+    <p><b>Home internet.</b> Prices come from each provider's plan pages and FCC broadband labels, checked December 7, 2026. For some smaller providers we used third-party price listings when the provider's own page couldn't be reached. Each price links to its source. We compare on the regular price after any intro rate, and show both, with equipment fees included.</p>
+    <p><b>Taxes.</b> For plans that don't include taxes, we add your state's combined federal, state and local rate from the <a href="https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/" target="_blank" rel="noopener">Tax Foundation's 2026 wireless tax table</a> (rates as of July 2026), or its national average of 28.81% if we don't have your state. Your real taxes depend on your city and county, and on how much of your bill is taxable, so treat this line as an estimate.</p>
+    <p><b>Your phone balance.</b> If you owe AT&amp;T on phones, leaving makes that balance due. We show it on every option, minus any payoff deal the new carrier advertises, up to its limit.</p>
+  </div>
+</div></section>
+
+<section class="band" id="geo"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Geography</span><h2>Maps and boundaries</h2></div>
+  <div class="body">
+    <p>Counties, ZIP-to-county matches and place names come from the U.S. Census Bureau. Blocks are 2020 Census blocks, the same ones the FCC uses.</p>
+    <p><b>Connecticut</b> replaced its eight counties with nine planning regions in 2022. Census maps use the regions; the FCC still reports by the old counties. We convert using the land area of the towns that make up each region. Regions that straddle old counties are marked as estimates.</p>
+  </div>
+</div></section>
+
+<section class="band tint" id="limits"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Limits</span><h2>Before you switch</h2></div>
+  <div class="body">
+    <ul>
+      <li><b>Providers file this data themselves.</b> Coverage and availability are claims, not verified service. Check with the provider at your exact address before you switch.</li>
+      <li><b>Advertised, not delivered.</b> FCC speeds are the top speed a provider advertises. Ookla speeds are measured, but all providers combined.</li>
+      <li><b>Block level, not address level.</b> A provider listed on your block may not reach your house.</li>
+      <li><b>Satellite reaches almost everywhere</b> with a clear view of the sky, so we list it separately instead of counting it as a local choice.</li>
+      <li><b>Data ages.</b> The FCC updates twice a year, Ookla every quarter, prices whenever carriers change them. Dates are shown next to every number.</li>
+      <li><b>No money moves the data.</b> No carrier or provider pays to be listed or ranked, and donations don't change results.</li>
+    </ul>
+    <p>See something wrong? Email <a href="mailto:hello@getoffatt.example">hello@getoffatt.example</a>. <!-- TODO(owner): replace with the real contact address --></p>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support the site</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h4>Policies</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+</div></footer>
+</body>
+</html>
