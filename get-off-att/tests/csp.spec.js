@@ -41,6 +41,7 @@ test.describe("under the _headers CSP", () => {
         await heroSearch(page, ADDR.hartford.q);
         await expectFilled(page, "r-net");
       }
+      await page.waitForLoadState("networkidle"); // let site.js's manifest fetch finish before the route is torn down
       expect(violations).toEqual([]);
     });
   }

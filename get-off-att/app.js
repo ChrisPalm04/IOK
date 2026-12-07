@@ -5,22 +5,11 @@
 {
 /* ======== DATA. Fallbacks only: live values come from data/plans.json and data/taxes.json ======== */
 let CHECKED = "7 Dec 2026";
-// t: plan totals for 1..5 lines (null = not published). tax: taxes & fees included. fee: carrier fee per line. act: activation per line.
-let PLANS = [
-  {c:"Visible",p:"Visible",net:"V",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Data can slow in busy areas."},
-  {c:"Visible",p:"Visible+",net:"V",t:[35,70,105,140,175],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Adds premium data."},
-  {c:"US Mobile",p:"Unlimited Starter",net:"VT",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.usmobile.com/",cov:"https://www.usmobile.com/coverage-map",n:"Pick its Verizon or T-Mobile network, not its AT&T option.",flag:1},
-  {c:"Mint Mobile",p:"Unlimited",net:"T",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.mintmobile.com/plans/",cov:"https://www.mintmobile.com/coverage-map/",n:"Priced at the renewal rate, paid 12 months upfront. New customers pay $15 a line for the first term.",pre:360},
-  {c:"Google Fi",p:"Unlimited Essentials",net:"T",t:[35,60,80,90,113],tax:false,fee:0,act:0,u:"https://fi.google.com/about/plans",cov:"https://fi.google.com/coverage",n:"30 GB of full-speed data a line. Strong for international travel."},
-  {c:"Total Wireless",p:"Total MAX 5G",net:"V",t:[50,80,95,105,135],tax:false,fee:0,act:0,u:"https://www.totalwireless.com/m/plans",cov:"https://www.totalwireless.com/coverage-map",n:"With $5 autopay discount. Taxes counted on top to be safe."},
-  {c:"Metro by T-Mobile",p:"Flex Unlimited",net:"T",t:[50,null,null,120,null],tax:false,fee:0,act:0,u:"https://www.metrobyt-mobile.com/",cov:"https://www.metrobyt-mobile.com/coverage/coverage-map",n:"Only 1- and 4-line prices published. Taxes counted on top to be safe.",flag:1},
-  {c:"Spectrum Mobile",p:"Unlimited",net:"V",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.spectrum.com/mobile/plans",cov:"https://www.spectrum.com/mobile/coverage-map",n:"Needs Spectrum Internet. $10 more a line if internet ends.",bund:1},
-  {c:"Xfinity Mobile",p:"Mobile Select",net:"V",t:[30,60,90,120,null],tax:false,fee:0,act:0,u:"https://www.xfinity.com/mobile/plans",cov:"https://www.xfinity.com/mobile/network-coverage",n:"Needs Xfinity Internet.",bund:1,flag:1},
-  {c:"T-Mobile",p:"Experience More",net:"T",t:[85,140,170,200,230],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"With $5/line autopay discount. Keep & Switch pays off up to $800 a phone.",kp:800},
-  {c:"T-Mobile",p:"Essentials Saver",net:"T",t:[50,null,null,null,null],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"Single line only. Not eligible for Keep & Switch."},
-  {c:"Verizon",p:"Unlimited Welcome",net:"V",t:[65,110,120,120,150],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"No phone payoff deal confirmed right now.",flag:1},
-  {c:"Verizon",p:"Unlimited Plus",net:"V",t:[80,140,165,180,225],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"Adds hotspot and priority data.",flag:1}
-];
+// Plans come only from data/plans.json (no hard-coded copy to go stale). If it fails to load, the phone
+// results say so instead of comparing against old prices.
+// t: plan totals for 1..5 lines (null = not published, or not sold at that many lines when maxl says so).
+// tax: taxes & fees included. fee: carrier fee per line. act: activation per line. maxl: sold only up to this many lines.
+let PLANS = [];
 let TAX = {AL:27.12,AK:29.09,AZ:27.34,AR:36.43,ID:17.78,IL:39.41,OR:23.96,WA:36.24}; // Tax Foundation 2026, combined %
 let TAX_AVG = 28.81;
 // Live values replace these fallbacks once data/plans.json and data/taxes.json load
@@ -31,7 +20,8 @@ const longDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? new Date(s +
 const cleanPlan = p => {
   if (!p || typeof p !== "object" || !Array.isArray(p.t)) return null;
   const n = v => v == null || !isFinite(+v) ? null : +v;
-  return {...p, t: p.t.slice(0, 5).map(n), fee: n(p.fee) || 0, act: n(p.act) || 0, pre: n(p.pre) || 0, kp: n(p.kp) || 0, tax: p.tax === true};
+  const maxl = n(p.maxl) >= 1 ? Math.floor(n(p.maxl)) : null;
+  return {...p, t: p.t.slice(0, 5).map((v, k) => maxl && k >= maxl ? null : n(v)), fee: n(p.fee) || 0, act: n(p.act) || 0, pre: n(p.pre) || 0, kp: n(p.kp) || 0, tax: p.tax === true, maxl};
 };
 const getJSON = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
 const dataReady = Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.json")]).then(([p, t]) => {
@@ -45,12 +35,16 @@ const dataReady = Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.j
   document.querySelectorAll(".tax-yr").forEach(e => e.textContent = TAX_YEAR);
   $("taxAvg").textContent = TAX_AVG.toFixed(2) + "%";
 });
-// "Data as of" dates come from data/manifest.json, so a data refresh updates the page copy too
-const manifestReady = getJSON("data/manifest.json").then(m => {
+// "Data as of" dates come from data/manifest.json: site.js fills every [data-asof] in the page; the results
+// reuse its copy (one request). Without site.js, fall back to a direct read.
+let OOKLA = "July–September 2026";
+const manifestReady = (window.goaSite ? goaSite.manifest : getJSON("data/manifest.json").then(m => {
   const by = {}; for (const d of (m && Array.isArray(m.datasets) ? m.datasets : [])) if (d && typeof d.id === "string") by[d.id] = d;
-  document.querySelectorAll("[data-asof]").forEach(e => { const d = by[e.dataset.asof], t = d && longDate(d.as_of); if (t) e.textContent = t; });
+  document.querySelectorAll("[data-asof]").forEach(e => { const d = by[e.dataset.asof], t = d && !e.dataset.asofFmt && longDate(d.as_of); if (t) e.textContent = t; });
   return by;
-});
+})).then(by => { const o = by && by["ookla-counties"], q = o && window.goaSite && goaSite.fmtDate(o.as_of, "quarter"); if (q) OOKLA = q; return by || {}; });
+// Polite mode (site.js POLITE) for markup rendered here
+const politeIn = el => { if (window.goaSite && el) goaSite.polite(el); };
 // The results page links to donate.html only once a real payment link exists
 const hasHttps = o => o && typeof o === "object" && Object.entries(o).some(([k, v]) => typeof v === "string" ? /url$/.test(k) && /^https:\/\/\S+$/.test(v.trim()) : hasHttps(v));
 const donateReady = getJSON("data/donate.json").then(hasHttps);
@@ -204,7 +198,7 @@ const zipOk = () => { const z = $("w-zip").value; return z.length === 5 && !!sta
 const check = () => {
   const k = flow()[i];
   const bad = (id, m) => { const f = $(id); if (f) f.setAttribute("aria-invalid", "true"); return m; };
-  if (k === "bill" && !(num($("w-bill").value) > 0)) return bad("w-bill", "Enter your monthly phone bill.");
+  if (k === "bill" && !(num($("w-bill").value) > 0)) return bad("w-bill", "Enter your monthly phone plan cost.");
   if (k === "ibill" && !(num($("w-ibill").value) > 0)) return bad("w-ibill", "Enter your monthly internet bill.");
   if (k === "loc" && !$("w-addr").value.trim()) {
     if (svc() !== "w" && !zipOk()) return bad("w-zip", "Enter your street address, or at least your 5-digit ZIP.");
@@ -277,7 +271,7 @@ const loadingSec = (id, label, what) => `<section class="res-sec" id="${id}" ari
 const secHd = (label, title, id) => `<div class="meta">${label}</div><h2 id="${id}-h">${title}</h2>`;
 
 async function render(S){
-  const my = ++tok; await dataReady; if (my !== tok) return;
+  const my = ++tok; await Promise.all([dataReady, manifestReady]); if (my !== tok) return;
   const A = !!S.geo, g = S.geo, h = [], phoneOn = S.sv !== "i" && S.bill > 0;
   if (!A && S.zip && window.goaMap) { try { await goaMap.lookups(); } catch (e) { /* ZIP lookups unavailable: state-level results */ } if (my !== tok) return; }
   const cty = () => window.goaMap ? (A ? goaMap.countyById(g.county) || goaMap.county(g.zip) : goaMap.county(S.zip)) : null;
@@ -288,6 +282,7 @@ async function render(S){
     h.push(loadingSec("r-fut", "Coming to your area", "Looking up planned builds…"));
     h.push(loadingSec("r-cov", "Phone coverage at your address", "Loading carrier filings and speed tests…"));
     h.push(phoneOn ? loadingSec("r-plans", "Phone plans", "Comparing plans…") : `<section class="res-sec" id="r-plans">${secHd("Phone plans", "Compare phone plans, out the door", "r-plans")}<p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your address.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button></section>`);
+    h.push(OPT_SLOTS);
     h.push(`<div class="note" style="margin-top:var(--s7)"><svg aria-hidden="true"><use href="#info"/></svg><span>Something wrong for your address? Providers and carriers file this data themselves. ${link("https://broadbandmap.fcc.gov/home", "Check the FCC map for your exact address and challenge wrong data")}. It's free, and providers must respond. <a href="methodology.html">How we get the numbers</a>.</span></div>`);
   } else {
     if (S.sv !== "w") h.push(internet(S, cty(), S.sv === "i"));
@@ -295,9 +290,11 @@ async function render(S){
     if (phoneOn) h.push(`<div style="${S.sv === "b" ? "margin-top:var(--s7)" : ""}">${phone(S, {cty: cty()}, true)}</div>`);
     // Wireless without a bill (e.g. a ZIP-only start): never an empty page (QA-01)
     if (S.sv === "w" && !phoneOn) h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans${S.st && NAMES[S.st] ? ` in ${esc(NAMES[S.st])}` : ""}</div><h2 id="res-h" tabindex="-1">Compare phone plans, out the door</h2></div></div><p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your area.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button>`);
+    h.push(OPT_SLOTS);
   }
-  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2 id="fo-h">${phoneOn ? "Done comparing?" : "Ready to leave?"}</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo" aria-controls="exit">Tell AT&amp;T to fuck off</button></div></div><p class="meta" id="donateLine" hidden style="margin-top:var(--s4)">This site has no ads and takes no commissions. If it helped, you can <a href="donate.html">chip in toward hosting</a>.</p>`);
+  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2 id="fo-h">${phoneOn ? "Done comparing?" : "Ready to leave?"}</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo" aria-controls="exit" data-polite="Show me how to leave">Tell AT&amp;T to fuck off</button></div></div><p class="meta" id="donateLine" hidden style="margin-top:var(--s4)">This site has no ads and takes no commissions. If it helped, you can <a href="donate.html">chip in toward hosting</a>.</p>`);
   $("resIn").innerHTML = h.join("");
+  politeIn($("resIn"));
   $("results").hidden = false;
   // The first heading of the results takes focus; the page doesn't read out the whole block (a11y B1)
   const rh = $("resIn").querySelector("h2");
@@ -311,7 +308,9 @@ async function render(S){
   if (rh && !S.quiet) rh.focus({preventScroll: true});
   say(`Results ready for ${A ? g.address : S.zip ? "ZIP " + S.zip : NAMES[S.st] || "your area"}.${A ? " Sections fill in as they load; links below the heading jump to each one." : ""}`);
   if (window.goaMap) { if (A) goaMap.mark(g.lat, g.lng, "Your address", g.county); else if (S.zip) goaMap.search(S.zip); }
+  const fx = {};
   if (!A) {
+    optSecs(my, null);
     const c = cty();
     if ($("r-fut") && c) futureSec(my, {block: null, county: c.id}, false, S.st).then(x => fill(my, "r-fut", x));
     return;
@@ -319,7 +318,9 @@ async function render(S){
   // Address mode: everything below loads in parallel and fills in as it arrives
   const sqP = goaAddr.carriers(g.st, g.lat, g.lng).catch(() => null);
   const msP = goaAddr.measured(g.st, g.lat, g.lng, 1).catch(() => null);
-  fixedSec(S, msP).then(x => fill(my, "r-net", x)).catch(() => fill(my, "r-net", secHd("Home internet", "Home internet providers didn't load", "r-net") + `<p class="meta">Refresh to try again.</p>`));
+  const netP = fixedSec(S, msP, fx);
+  optSecs(my, netP.then(() => fx.pids || null, () => null));
+  netP.then(x => fill(my, "r-net", x)).catch(() => fill(my, "r-net", secHd("Home internet", "Home internet providers didn't load", "r-net") + `<p class="meta">Refresh to try again.</p>`));
   futureSec(my, {block: g.block, county: g.block.slice(0, 5)}, true, g.st).then(x => fill(my, "r-fut", x));
   Promise.all([sqP, msP]).then(([sq, ms]) => fill(my, "r-cov", coverageSec(S, sq, ms, cty())));
   if (phoneOn) sqP.then(sq => fill(my, "r-plans", phone(S, {sq, cty: cty()}, false)));
@@ -353,26 +354,47 @@ const PROMO_ONLY = "promo price; regular price not published";
 const fccSpd = n => +n > 0 ? mbps(+n) : "";
 const spdPair = (dn, up) => +dn > 0 ? `up to ${mbps(+dn)} down${+up > 0 ? ` / ${mbps(+up)} up` : ""} advertised` : "speed not reported";
 // Cheapest plan at about the user's current speed (or the cheapest at all), among plans this block can get
+// Plan families for matching a provider's own plans to what it filed: cable and fiber are one wired family,
+// since cable companies often file fiber and the reverse (PM-08)
+const pfam = t => /^fw_|^fixed_wireless$/.test(t) ? "fixed_wireless" : t === "gso" || t === "ngso" || t === "satellite" ? "satellite" : t === "cable" || t === "fiber" ? "wired" : t;
+// "Starting at" prices vary by area: labeled, and never picked as the best alternative (PM-09)
+const isStarting = p => p.starting === true;
+/* Cheapest plan at about the user's current speed (or the cheapest at all), among plans this block can get.
+   eff: the speed we credit a plan with. Fixed wireless and satellite are sold as one product, so their
+   advertised speed is capped at the FCC filing for the block (PM-02); null = not published (PM-03). */
 function pickPlan(prov, offers, need){
-  // plan techs are families: fiber, cable, fixed_wireless, satellite
-  const fam = t => /^fw_/.test(t) ? "fixed_wireless" : t === "gso" || t === "ngso" ? "satellite" : t;
-  const top = {}; offers.forEach(o => { const f = fam(o.tech); top[f] = Math.max(top[f] || 0, o.down || 0); });
+  const top = {}; offers.forEach(o => { const f = pfam(o.tech); top[f] = Math.max(top[f] || 0, +o.down || 0); });
   const maxAll = Math.max(0, ...Object.values(top));
-  const ok = ((prov && prov.plans) || []).filter(p => p.price != null && (!p.tech || top[fam(p.tech)] != null) && (/^(fixed_wireless|satellite)$/.test(fam(p.tech)) || !(p.down > (p.tech ? top[fam(p.tech)] : maxAll) * 1.1)));
-  // 5G home internet and satellite are sold as one product everywhere; the FCC figure is the local signal, not a plan tier
-  if (!ok.length) return {ok, best: null};
-  const meets = ok.filter(p => !(need > 0) || (p.down || 0) >= need * .9);
-  const best = meets.length ? meets.sort((a,b) => laterSort(a) - laterSort(b) || monthly(a) - monthly(b))[0] : ok.sort((a,b) => (b.down||0) - (a.down||0))[0];
-  return {ok: ok.sort((a,b) => (a.down||0) - (b.down||0) || monthly(a) - monthly(b)), best, short: !meets.length};
+  const wl = p => /^(fixed_wireless|satellite)$/.test(pfam(p.tech));
+  const ok = ((prov && prov.plans) || []).filter(p => p.price != null && (!p.tech || top[pfam(p.tech)] != null) && (wl(p) || !(p.down > (p.tech ? top[pfam(p.tech)] : maxAll) * 1.1)))
+    .map(p => { const f = top[pfam(p.tech)], d = +p.down > 0 ? +p.down : null;
+      const eff = wl(p) ? (f > 0 ? (d ? Math.min(d, f) : null) : d) : d;
+      return {...p, eff, capped: wl(p) && d != null && f > 0 && f < d}; });
+  const unmatched = !ok.length && !!(prov && prov.plans && prov.plans.length);
+  if (!ok.length) return {ok, best: null, unmatched};
+  const meets = ok.filter(p => !(need > 0) || (p.eff != null && p.eff >= need * .9));
+  const cheap = (a, b) => (isStarting(a) ? 1 : 0) - (isStarting(b) ? 1 : 0) || laterSort(a) - laterSort(b) || monthly(a) - monthly(b);
+  const known = ok.filter(p => p.eff != null);
+  const best = meets.length ? meets.slice().sort(cheap)[0] : known.length ? known.slice().sort((a,b) => b.eff - a.eff)[0] : ok.slice().sort(cheap)[0];
+  // Cheapest plan of any known speed, for the "if you can live with a slower plan" line (PM-01)
+  const any = ok.filter(p => !isStarting(p) && later(p) != null).sort(cheap)[0] || null;
+  return {ok: ok.sort((a,b) => (a.down||0) - (b.down||0) || monthly(a) - monthly(b)), best, any, short: !meets.length && best.eff != null, unknown: !meets.length && best.eff == null};
 }
+// "$40.00/mo for 12 months, then $85.00/mo": promo and regular price at the same weight (FQ-07)
+function priceTxt(p){
+  const m = monthly(p), r = later(p), mo = +p.intro_months > 0 ? ` for ${int(+p.intro_months)} month${+p.intro_months === 1 ? "" : "s"}` : "";
+  if (regUnknown(p)) return `${usd(m,2)}/mo${mo}, promo; regular price not published`;
+  return r != null && Math.abs(r - m) > .005 ? `${usd(m,2)}/mo${mo}, then ${usd(r,2)}/mo` : `${usd(m,2)}/mo`;
+}
+const equipTxt = p => p.equipment == null ? ", equipment fee not published" : +p.equipment ? `, includes ${usd(+p.equipment,2)}/mo equipment` : "";
 function planRows(ps){
   const spd = p => [+p.down > 0 ? `${mbps(p.down)} down` : "", +p.up > 0 ? `${mbps(p.up)} up` : ""].filter(Boolean).join(" / ") || "Speed not published";
-  return ps.map(p => `<tr><td>${esc(p.name || "Plan")}<br><span class="meta">${spd(p)}${+p.typical_down > 0 ? `, typically ${mbps(p.typical_down)}` : ""}${+p.data_cap_gb > 0 ? `, ${int(+p.data_cap_gb)} GB data cap` : ""}${+p.contract_months > 0 ? `, ${int(+p.contract_months)}-month contract` : ""}${+p.equipment ? `, includes ${usd(+p.equipment,2)}/mo equipment` : ""}${+p.one_time ? `, ${usd(+p.one_time,2)} one-time` : ""}${p.price_note ? `. ${esc(p.price_note)}` : ""}${p.src ? ` · ${link(p.src, "source")}${p.checked ? `, checked ${esc(fmtDate(p.checked))}` : ""}` : ""}</span></td><td>${usd(monthly(p),2)}/mo${regUnknown(p) ? `<br><span class="meta">${PROMO_ONLY}</span>` : later(p) != null && Math.abs(later(p) - monthly(p)) > .005 ? `<br><span class="meta">then ${usd(later(p),2)}</span>` : ""}</td></tr>`).join("");
+  return ps.map(p => `<tr><td>${esc(p.name || "Plan")}<br><span class="meta">${spd(p)}${p.capped ? `, FCC filing here ${mbps(p.eff)}` : ""}${+p.typical_down > 0 ? `, typically ${mbps(p.typical_down)}` : ""}${+p.data_cap_gb > 0 ? `, ${int(+p.data_cap_gb)} GB data cap` : ""}${+p.contract_months > 0 ? `, ${int(+p.contract_months)}-month contract` : ""}${equipTxt(p)}${+p.one_time ? `, ${usd(+p.one_time,2)} one-time` : ""}${isStarting(p) ? ", starting price" : ""}${p.price_note ? `. ${esc(p.price_note)}` : ""}${p.src ? ` · ${link(p.src, "source")}${p.checked ? `, checked ${esc(fmtDate(p.checked))}` : ""}` : ""}</span></td><td>${priceTxt(p)}</td></tr>`).join("");
 }
-async function fixedSec(S, msP){
+async function fixedSec(S, msP, fx = {}){
   const g = S.geo, L = "Home internet";
   const ms = await msP, f = ms && ms.f;
-  const meas = f && f.tests ? `<div class="kv"><span>Measured home internet within ${nf(f.within)} km, all providers</span><b class="num">${mbps(f.down)} down / ${mbps(f.up)} up</b></div><p class="meta" style="margin-top:6px">${int(f.tests)} speed test${f.tests === 1 ? "" : "s"} in ${f.near.length} square${f.near.length === 1 ? "" : "s"} of about 600 m, Ookla Speedtest open data, July–Sept 2026.</p>` : "";
+  const meas = f && f.tests ? `<div class="kv"><span>Measured home internet within ${nf(f.within)} km, all providers</span><b class="num">${mbps(f.down)} down / ${mbps(f.up)} up</b></div><p class="meta" style="margin-top:6px">${int(f.tests)} speed test${f.tests === 1 ? "" : "s"} in ${f.near.length} square${f.near.length === 1 ? "" : "s"} of about 600 m, Ookla Speedtest open data, ${esc(OOKLA)}.</p>` : "";
   const notYet = () => secHd(L, "Providers by address aren't available yet", "r-net") + `<p class="lead" style="margin-top:var(--s3)">We're still loading the FCC's provider-by-address data into this site. Until then, the FCC's own map lists every provider at your address.</p><div style="margin-top:var(--s4)">${meas}</div><div style="margin-top:var(--s4)">${link("https://broadbandmap.fcc.gov/home", "Check my address on the FCC map", "btn btn-primary btn-sm")}</div>`;
   if (!window.goaFixed) return notYet();
   const [r, isp] = await Promise.all([goaFixed.lookup(g.block).catch(() => undefined), goaAddr.json("data/isp_plans.json")]);
@@ -387,6 +409,7 @@ async function fixedSec(S, msP){
     const prov = P[pid], name = (prov && prov.name) || os[0].brand || "Unknown provider";
     return {pid, os, prov, name, att: isAtt(pid, name), wired: os.some(o => WIRED.has(o.tech)), pk: pickPlan(prov, os, need)};
   }).sort((a,b) => tl(a.os[0].tech)[1] - tl(b.os[0].tech)[1] || (b.os[0].down||0) - (a.os[0].down||0));
+  fx.pids = new Set([...G.map(x => x.pid), ...sats.map(x => String(x.pid))]);
   const wired = G.filter(x => x.wired), rivals = wired.filter(x => !x.att);
   let title;
   if (!G.length) title = n ? "No home internet provider files service on your block" : "The FCC counts no homes on your census block";
@@ -396,31 +419,44 @@ async function fixedSec(S, msP){
   const lead = [];
   if (n) lead.push(`The FCC records home internet location by location. ${n === 1 ? "The FCC counts one home or business on your census block" : `Your census block has ${int(n)} homes and businesses`}; a provider listed here serves at least one of them, so check that it serves yours.`);
   if (wired.length && !rivals.length) lead.push(`Your only other choices are ${G.length > wired.length ? "wireless home internet and " : ""}satellite.`);
-  // Cheapest real alternative to the AT&T internet bill
+  // Cheapest real alternative to the AT&T internet bill, at the user's speed or faster (PM-01). A slower plan
+  // only appears as a labeled second line. Only published regular prices count; "starting at" prices don't.
+  const NOT_INCL = " (plan price only; taxes, fees and install not included)";
   let cmp = "";
   if (ib) {
-    // Only plans with a published regular price can be compared over the long run
-    const alts = G.filter(x => !x.att && x.pk.best && later(x.pk.best) != null).map(x => ({x, p: x.pk.best, m: later(x.pk.best)})).sort((a,b) => a.m - b.m);
-    const b = alts[0], promoOnly = G.filter(x => !x.att && x.pk.best && later(x.pk.best) == null).length;
-    cmp = b ? `<div class="vs" style="margin-top:var(--s5)"><div class="meta">Monthly, regular price${need ? `, about ${mbps(need)} or the closest` : ""}</div>
-      <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${Math.min(100, ib / Math.max(ib, b.m) * 100)}%"></i></div><span class="num">${usd(ib,2)}</span></div>
-      <div class="r"><span>${esc(b.x.name)}</span><div class="bar save"><i style="width:${Math.min(100, b.m / Math.max(ib, b.m) * 100)}%"></i></div><span class="num">${usd(b.m,2)}</span></div></div>
-      <p style="margin-top:var(--s3)">${b.m < ib ? `<b>${esc(b.x.name)} ${esc(b.p.name || "")}</b> costs ${usd(ib - b.m,2)} a month less than you pay AT&amp;T, ${usd((ib - b.m) * 12)} a year, at its regular price.` : `No provider on your block beats your ${usd(ib,2)} AT&amp;T bill at its regular price${need ? " for that speed" : ""}.`}${promoOnly ? ` ${promoOnly === 1 ? "One provider publishes" : `${int(promoOnly)} providers publish`} only a promo price, so ${promoOnly === 1 ? "it isn't" : "they aren't"} in this comparison.` : ""}</p>`
+    const cand = G.filter(x => !x.att), byM = (a, b) => a.m - b.m;
+    const b = cand.filter(x => x.pk.best && !x.pk.short && !x.pk.unknown && !isStarting(x.pk.best) && later(x.pk.best) != null).map(x => ({x, p: x.pk.best, m: later(x.pk.best)})).sort(byM)[0];
+    const slow = need ? cand.filter(x => x.pk.any && x.pk.any.eff != null && x.pk.any.eff < need * .9).map(x => ({x, p: x.pk.any, m: later(x.pk.any)})).filter(a => a.m < ib && (!b || a.m < b.m)).sort(byM)[0] : null;
+    const promoOnly = cand.filter(x => x.pk.best && !x.pk.short && later(x.pk.best) == null).length;
+    const nm = a => `<b>${esc(a.x.name)} ${esc(a.p.name || "")}</b>`, less = a => `costs ${usd(ib - a.m,2)} a month less than you pay AT&amp;T, ${usd((ib - a.m) * 12)} a year, at its regular price`;
+    const v = b || slow, bars = v ? `<div class="vs" style="margin-top:var(--s5)" role="img" aria-label="Monthly, regular price: AT&amp;T today ${usd(ib,2)}, ${esc(v.x.name)} ${usd(v.m,2)}"><div class="meta">Monthly, regular price, plan price only${need ? (b ? `, about ${mbps(need)} or faster` : ", slower than your plan") : ""}</div>
+      <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${Math.min(100, ib / Math.max(ib, v.m) * 100)}%"></i></div><span class="num">${usd(ib,2)}</span></div>
+      <div class="r"><span>${esc(v.x.name)}</span><div class="bar save"><i style="width:${Math.min(100, v.m / Math.max(ib, v.m) * 100)}%"></i></div><span class="num">${usd(v.m,2)}</span></div></div>` : "";
+    const main = b ? (b.m < ib ? `${nm(b)} ${less(b)}${need ? `, at about your ${mbps(need)} or faster` : ""}${NOT_INCL}.` : need ? `Nothing on your block at about ${mbps(need)} or faster costs less than your ${usd(ib,2)} AT&amp;T bill at its regular price.` : `No provider on your block beats your ${usd(ib,2)} AT&amp;T bill at its regular price.`)
+      : need && slow ? `No other provider here publishes a regular price for a plan at about ${mbps(need)} or faster.` : "";
+    const second = slow ? ` If you can live with ${mbps(slow.p.eff)}: ${nm(slow)} ${less(slow)}${NOT_INCL}.` : "";
+    const promo = promoOnly ? ` ${promoOnly === 1 ? "One provider publishes" : `${int(promoOnly)} providers publish`} only a promo price, so ${promoOnly === 1 ? "it isn't" : "they aren't"} in this comparison.` : "";
+    cmp = main || second ? bars + `<p style="margin-top:var(--s3)">${main}${second}${promo}</p>`
       : promoOnly ? `<p class="meta" style="margin-top:var(--s4)">The providers we have prices for on your block publish only a promo price, so we can't say what you'd pay after it ends or compare it to your ${usd(ib,2)} AT&amp;T bill. Their FCC broadband labels show the regular price.</p>`
-      : (rivals.length ? `<p class="meta" style="margin-top:var(--s4)">We don't have prices yet for the other providers on your block, so we can't compare them to your ${usd(ib,2)} AT&amp;T bill. Their FCC broadband labels show the full monthly price.</p>` : "");
+      : (rivals.length ? `<p class="meta" style="margin-top:var(--s4)">We don't have regular prices yet for the other providers on your block${need ? ` at about ${mbps(need)}` : ""}, so we can't compare them to your ${usd(ib,2)} AT&amp;T bill. Their FCC broadband labels show the full monthly price.</p>` : "");
   }
   const card = x => {
     const p = x.pk.best, lbl = x.prov && x.prov.labels_url;
-    const reg = p ? later(p) : null, save = ib && p && !x.att && reg != null ? ib - reg : null;
-    return `<div class="opt prov"><div class="opt-top"><h3>${esc(x.name)}${x.att && !/^AT&T/i.test(x.name) ? ' <span class="tag red">AT&amp;T</span>' : ""}</h3>${p ? `<span class="num">${usd(monthly(p),2)}/mo</span>${save != null ? `<span class="num sv ${save > 0 ? "" : "neg"}">${save > 0 ? "Save " + usd(save * 12) + "/yr" : usd(-save * 12) + "/yr more"}</span>` : reg == null ? `<span class="meta">Promo price</span>` : "<span></span>"}` : `<span class="meta">Price not collected yet</span><span></span>`}</div>
+    const reg = p ? later(p) : null, save = ib && p && !x.att && reg != null && !x.pk.short && !x.pk.unknown && !isStarting(p) ? ib - reg : null;
+    const yr = save == null ? 0 : Math.round(Math.abs(save) * 12), atReg = p && reg != null && Math.abs(reg - monthly(p)) > .005 ? ` at its ${usd(reg,2)} regular price` : "";
+    const sv = save == null ? "<span></span>" : yr < 1 ? `<span class="sv neg">Same as you pay</span>` : `<span class="sv ${save > 0 ? "" : "neg"}">${save > 0 ? `Save <span class="num">${usd(save * 12)}/yr</span>` : `<span class="num">${usd(-save * 12)}/yr</span> more`}${atReg}</span>`;
+    const why = !p ? "" : x.pk.short ? " (the fastest they sell here; slower than your plan)" : x.pk.unknown ? " (speed not published)" : reg == null ? ` (${PROMO_ONLY})` : isStarting(p) ? " (starting price; varies by area)" : need ? " (cheapest at about your speed or faster, regular price)" : " (cheapest at regular price)";
+    const spd = p ? (p.capped ? `${mbps(p.down)} advertised, FCC filing here ${mbps(p.eff)}, ` : +p.down > 0 ? `${mbps(p.down)}, ` : "speed not published, ") : "";
+    const techName = t => { const l = tl(t)[0]; return /^[A-Z][a-z]/.test(l) ? l.toLowerCase() : l; };
+    return `<div class="opt prov"><div class="opt-top"><h3>${esc(x.name)}${x.att && !/^AT&T/i.test(x.name) ? ' <span class="tag red">AT&amp;T</span>' : ""}</h3>${p ? `<span class="price">${priceTxt(p)}</span>${sv}` : `<span class="meta">${x.pk.unmatched ? `No published plan for its ${esc(techName(x.os[0].tech))} service here` : "Price not collected yet"}</span><span></span>`}</div>
       <div class="tags">${x.os.map(o => `<span class="tag ${o.tech === "fiber" ? "save" : ""}">${esc(tl(o.tech)[0])}</span>`).join("")}${x.os.some(o => pct(o.share) != null && pct(o.share) < .5) ? '<span class="tag warn">Serves part of your block</span>' : ""}</div>
       <ul class="facts">${x.os.map(o => `<li><b>${o.tech === "copper" && +o.down > 140 ? "Copper (DSL/G.fast)" : esc(tl(o.tech)[2])}:</b> ${spdPair(o.down, o.up)}${o.flagged ? " (as filed with the FCC; likely a filing error)" : ""}${o.lowLat === false ? ", high latency" : ""}. ${esc(reach(o, n))}.</li>`).join("")}
-        ${p ? `<li><b>${esc(p.name || "Cheapest plan")}</b>${x.pk.short ? " (the fastest they sell here; slower than your plan)" : reg == null ? ` (${PROMO_ONLY})` : need ? " (cheapest at about your speed, regular price)" : " (cheapest at regular price)"}: ${+p.down > 0 ? `${mbps(p.down)}, ` : ""}${usd(monthly(p),2)}/mo${+p.equipment ? ` including ${usd(+p.equipment,2)} equipment` : ""}${reg != null && Math.abs(reg - monthly(p)) > .005 ? (+p.intro_months > 0 ? `, ${usd(reg,2)}/mo after ${int(+p.intro_months)} months` : `, then ${usd(reg,2)}/mo`) : ""}${+p.one_time ? `, plus ${usd(+p.one_time,2)} up front` : ""}.</li>` : ""}</ul>
+        ${p ? `<li><b>${esc(p.name || "Cheapest plan")}</b>${why}: ${spd}${priceTxt(p)}${equipTxt(p).replace(", includes", ", including")}${+p.one_time ? `, plus ${usd(+p.one_time,2)} up front` : ""}.</li>` : ""}</ul>
       <details><summary>${x.pk.ok.length ? `All ${x.pk.ok.length} plan${x.pk.ok.length === 1 ? "" : "s"} available here, fees and sources` : "Where to find prices"}</summary>${x.pk.ok.length ? `<table>${planRows(x.pk.ok)}</table>` : ""}
         <p>${lbl ? link(lbl, "FCC broadband labels") + " (every fee, by law)" : "Ask for the FCC broadband label: providers must show the full monthly price and every fee."}${x.prov && x.prov.plans_url ? ` · ${link(x.prov.plans_url, "Plan page")}` : ""}${isp && isp.checked ? ` · Prices checked ${esc(fmtDate(isp.checked))}` : ""}</p></details></div>`;
   };
-  const sat = sats.length ? `<details class="sat"><summary>Satellite, available almost anywhere with a clear view of the sky (${sats.length})</summary>${sats.map(s => { const pr = P[String(s.pid)], pk = pickPlan(pr, [{tech: s.tech, down: s.down}], 0), p = pk.ok.slice().sort((a,b) => monthly(a) - monthly(b))[0];
-      return `<div class="kv"><span><b>${esc((pr && pr.name) || s.brand)}</b> · ${s.tech === "ngso" ? "low-orbit" : "geostationary, high latency"} · ${+s.down > 0 ? `up to ${mbps(s.down)}${+s.up > 0 ? ` / ${mbps(s.up)}` : ""}` : "speed not reported"}${pct(s.countyShare) != null ? ` · offered at ${Math.round(pct(s.countyShare) * 100)}% of your county's locations` : ""}</span><b class="num">${p ? `from ${usd(monthly(p),2)}/mo` : ""}</b></div>`; }).join("")}</details>` : "";
+  const sat = sats.length ? `<details class="sat"><summary>Satellite, available almost anywhere with a clear view of the sky (${sats.length})</summary>${sats.map(s => { const pr = P[String(s.pid)], pk = pickPlan(pr, [{tech: s.tech, down: s.down}], 0), p = pk.ok.slice().sort((a,b) => laterSort(a) - laterSort(b) || monthly(a) - monthly(b))[0];
+      return `<div class="kv"><span><b>${esc((pr && pr.name) || s.brand)}</b> · ${s.tech === "ngso" ? "low-orbit" : "geostationary, high latency"} · ${+s.down > 0 ? `up to ${mbps(s.down)}${+s.up > 0 ? ` / ${mbps(s.up)}` : ""}` : "speed not reported"}${pct(s.countyShare) != null ? ` · offered at ${Math.round(pct(s.countyShare) * 100)}% of your county's locations` : ""}</span><b class="num">${p ? (regUnknown(p) ? `from ${usd(monthly(p),2)}/mo, promo` : Math.abs(later(p) - monthly(p)) > .005 ? `${usd(monthly(p),2)}/mo promo, then ${usd(later(p),2)}` : `from ${usd(monthly(p),2)}/mo`) : ""}</b></div>`; }).join("")}</details>` : "";
   return secHd(L, title, "r-net") + (lead.length ? `<p class="lead" style="margin-top:var(--s3)">${lead.join(" ")}</p>` : "") + cmp
     + (G.length ? `<div style="margin-top:var(--s5)">${G.map(card).join("")}</div>` : `<p class="meta" style="margin-top:var(--s3)">${n ? "" : "The FCC's location list has no residential location on your block, so no wired provider is listed for it. "}Check the FCC map for your exact address: filings change every six months, and you can add a missing location.</p>`)
     + sat + (meas ? `<div style="margin-top:var(--s5)">${meas}</div>` : "")
@@ -442,7 +478,7 @@ function internet(S, c, solo){
       <div class="stmt-total"><div><div class="meta">Your AT&amp;T internet</div><div class="big num" style="color:var(--ink)">${usd(ibill,2)}<span style="font-size:.4em;letter-spacing:0">/mo</span></div></div>${ispd>0?`<span class="tag">${nf(ispd)} Mbps plan</span>`:""}</div></div>
     <div class="res-side"><div class="stack-s"><div class="meta">Who can serve your address</div><p style="font-size:15px;color:var(--ink-2)">Wired internet depends on your exact street address. Enter it at the top of the page and we'll list every provider the FCC has on your block, with prices.</p></div>
       ${perMbps}<a class="btn btn-primary btn-sm" href="#hAddr" id="toAddr">Look up my address</a>
-      <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>Averages are Ookla Speedtest data, July–Sept 2026, all providers combined.</span></div></div></div>
+      <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>Averages are Ookla Speedtest data, ${esc(OOKLA)}, all providers combined.</span></div></div></div>
     <p class="meta" style="margin-top:var(--s4)">${DISCLAIM}</p>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("#toAddr, #footAddr")) { e.preventDefault(); $("top").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); $("h-addr").focus({preventScroll: true}); } });
@@ -455,7 +491,7 @@ async function beadState(st){
   const d = await goaAddr.json("data/future/states.json"), x = d && d.states && d.states[st];
   if (!x || !x.locations) return "";
   const t = x.tech || {}, parts = [["fiber","with fiber"],["fixed_wireless","with fixed wireless"],["cable","with cable"],["satellite","by satellite"]].filter(([k]) => t[k] > 0).map(([k, w]) => `${int(t[k])} ${w}`);
-  return `<div class="note" style="margin-top:var(--s4)"><svg><use href="#info"/></svg><span><b>Statewide, not your address:</b> ${esc(x.name)}'s federal BEAD grants will pay to connect ${int(x.locations)} homes and businesses that lack good internet${parts.length ? `, ${parts.join(", ")}` : ""}${x.bead_cost_usd ? `, for ${usd(+x.bead_cost_usd)}` : ""} (${link(x.source || x.page, "NTIA")}${x.ntia_updated ? `, updated ${esc(fmtDate(x.ntia_updated))}` : ""}). Address-level award lists are published by your state's broadband office; ${link(x.page, `see ${esc(x.name)}'s BEAD page`)}.</span></div>`;
+  return `<div class="note" style="margin-top:var(--s4)"><svg><use href="#info"/></svg><span><b>Statewide, not your address:</b> ${esc(x.name)}'s federal BEAD grants will pay to connect ${int(x.locations)} homes and businesses that lack good internet${parts.length ? `, ${parts.join(", ")}` : ""}${x.bead_cost_usd ? `, for ${usd(+x.bead_cost_usd)}` : ""} (${safeUrl(x.locations_source) ? `location count: ${link(x.locations_source, "source")}${x.locations_source_date ? `, ${esc(fmtDate(x.locations_source_date))}` : ""}; ` : ""}${link(x.source || x.page, "NTIA")}${x.ntia_updated ? `, updated ${esc(fmtDate(x.ntia_updated))}` : ""}). Address-level award lists are published by your state's broadband office; ${link(x.page, `see ${esc(x.name)}'s BEAD page`)}.</span></div>`;
 }
 async function futureSec(my, q, addr, st){
   const L = "Coming to your area";
@@ -477,33 +513,112 @@ async function futureSec(my, q, addr, st){
 }
 
 /* ---- 3. Phone coverage at the address ---- */
-function coverageSec(S, sq, ms, c){
+// Coverage figures as a real table, so each percentage is tied to its carrier and column (UX-07)
+const covTable = (cap, d) => `<table class="cov-t"><caption>${cap}</caption><thead><tr><th scope="col">Carrier</th><th scope="col">Outdoors</th><th scope="col">In a car</th></tr></thead><tbody>${Object.keys(CARR).map(k => `<tr${k === "att" ? ' class="kv-att"' : ""}><th scope="row">${CARR[k]}</th><td class="num">${nf(d[k][0])}%</td><td class="num">${nf(d[k][1])}%</td></tr>`).join("")}</tbody></table>`;
+// The heading leads with the answer to "will I lose signal?" (UX-20); sum gets the same line for the summary
+function coverageSec(S, sq, ms, c, sum = {}){
   const L = "Phone coverage at your address", m = ms && ms.m, cf = c && c.fcc;
   let title = "Carrier filings for your spot didn't load", body = "";
+  const verdict = (d, where) => {
+    const a = +d.att[0] || 0, best = ["vz","tm"].sort((x,y) => d[y][0] - d[x][0])[0], other = best === "vz" ? "tm" : "vz", gap = (+d[best][0] || 0) - a;
+    const bothNear = Math.abs(gap) < 5 && Math.abs((+d[other][0] || 0) - a) < 5;
+    return gap <= -5 ? `AT&amp;T claims more coverage ${where} than the others. Test before you switch.` : gap >= 5 ? `${CARR[best]} claims more coverage ${where} than AT&amp;T`
+      : bothNear ? `All three networks claim about the same coverage ${where}` : `${CARR[best]} claims about the same coverage as AT&amp;T ${where}`;
+  };
+  const claims = d => `AT&amp;T claims 4G or 5G signal outdoors on ${nf(d.att[0])}% of it, Verizon ${nf(d.vz[0])}% and T-Mobile ${nf(d.tm[0])}%.`;
   if (sq) {
-    const a = +sq.att[0] || 0, best = ["vz","tm"].sort((x,y) => sq[y][0] - sq[x][0])[0], other = best === "vz" ? "tm" : "vz", gap = (+sq[best][0] || 0) - a;
-    title = !sq.found ? "No carrier files 4G LTE coverage around you" : `AT&amp;T claims 4G LTE on ${nf(a)}% of the 2 km square around you, outdoors`;
-    // Compare the best rival with AT&T, and only say "both" when the other rival is also close (QA-04)
-    const near = gap > -5 && gap < 5, bothNear = near && Math.abs((+sq[other][0] || 0) - a) < 5;
-    body = `<p class="lead" style="margin-top:var(--s3)">${!sq.found ? "None of AT&amp;T, Verizon or T-Mobile filed 4G LTE coverage in the 2 km square around your address with the FCC." : gap >= 5 ? `${CARR[best]} claims ${nf(sq[best][0])}%, ${nf(gap)} points more.` : gap <= -5 ? "That's more than Verizon or T-Mobile claim here." : bothNear ? "Verizon and T-Mobile claim about the same." : `${CARR[best]} claims about the same; ${CARR[other]} claims ${nf(sq[other][0])}%.`} These are the carriers' own claims. Indoors is usually weaker.</p>
-      <div class="cov-grid"><div><div class="kv kv-cols"><span>2 km square around you, 4G LTE or better</span><b>Outdoors <span class="meta">· In a car</span></b></div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(sq[k][0])}% <span class="meta">· ${nf(sq[k][1])}%</span></b></div>`).join("")}</div>
-      ${cf ? `<div><div class="kv kv-cols"><span>All of ${esc(cName(c))}</span><b>Outdoors <span class="meta">· In a car</span></b></div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(cf[k][0])}% <span class="meta">· ${nf(cf[k][1])}%</span></b></div>`).join("")}</div>` : ""}</div>`;
+    title = !sq.found ? "No carrier files 4G coverage around you" : verdict(sq, "around you");
+    body = `<p class="lead" style="margin-top:var(--s3)">${!sq.found ? "None of AT&amp;T, Verizon or T-Mobile told the FCC they cover the 2 km (1¼ mile) square around your address with 4G LTE." : `In the 2 km (1¼ mile) square around your address, ${claims(sq)}`} These are the carriers' own claims. Indoors is usually weaker.</p>
+      <div class="cov-grid">${covTable("2 km square around you, 4G LTE or better", sq)}${cf ? covTable(`All of ${esc(cName(c))}`, cf) : ""}</div>`;
   } else if (cf) {
-    title = `AT&amp;T claims 4G LTE on ${nf(cf.att[0])}% of ${esc(cName(c))}`;
-    body = `<div class="cov-grid"><div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(cf[k][0])}% <span class="meta">· ${nf(cf[k][1])}% in a car</span></b></div>`).join("")}</div></div>`;
+    title = verdict(cf, `across ${esc(cName(c))}`);
+    body = `<p class="lead" style="margin-top:var(--s3)">Across the county, ${claims(cf)} These are the carriers' own claims.</p><div class="cov-grid">${covTable(`All of ${esc(cName(c))}, 4G LTE or better`, cf)}</div>`;
   }
+  sum.cov = sq || cf ? title.replace(/\.?$/, ".") : "";
   const near = m && m.near.length ? `<div class="kv-h" style="margin-top:var(--s5)">Measured mobile speeds within ${nf(m.within)} km, all carriers</div>
     <div class="kv"><span>Average of ${int(m.tests)} test${m.tests === 1 ? "" : "s"}</span><b class="num">${mbps(m.down)} down / ${mbps(m.up)} up</b></div>
     ${m.near.slice(0, 5).map(s => `<div class="kv"><span>${s.here ? "Your square" : `${s.d < .1 ? "Next door" : s.d.toFixed(1) + " km away"}`} <span class="meta">· ${int(s.tests)} test${s.tests === 1 ? "" : "s"}</span></span><b class="num">${mbps(s.down)} / ${mbps(s.up)}</b></div>`).join("")}
     ${m.tests < 10 ? `<p class="meta" style="margin-top:6px">Few tests here, so treat these as a hint, not a verdict.</p>` : ""}`
     : `<p class="meta" style="margin-top:var(--s4)">No mobile speed tests recorded within 3 km of your address.</p>`;
   return secHd(L, title, "r-cov") + body + near
-    + `<p class="src">Coverage: FCC National Broadband Map, carriers' own 4G LTE filings${sq && sq.asof ? ` as of ${esc(fmtDate(sq.asof))}` : ""}, share of land in the zoom-14 map square (about 2 km) holding your address. Speeds: Ookla Speedtest open data, July–Sept 2026, about 600 m squares, test-weighted.</p>`;
+    + `<p class="src">Coverage: FCC National Broadband Map, carriers' own 4G LTE filings${sq && sq.asof ? ` as of ${esc(fmtDate(sq.asof))}` : ""}, share of land in the 2 km (1¼ mile) map square holding your address. Speeds: Ookla Speedtest open data, ${esc(OOKLA)}, about 600 m squares.</p>`;
+}
+
+/* ---- 5. Optional sections: "Cheaper options if money is tight" (data/assistance.json) and "What AT&T has
+   charged and raised" (data/att_fees.json). Each renders only when data/manifest.json lists its file and the
+   file validates; otherwise nothing is requested and nothing is shown. Every string is escaped; links are
+   https only. ---- */
+const OPT_SLOTS = `<div id="r-help-slot"></div><div id="r-fees-slot"></div>`;
+const isStr = v => typeof v === "string" && v.trim() !== "" && v.length < 2000;
+const isDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v)) && !isNaN(Date.parse(v));
+const isMonth = v => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v));
+const amt = v => typeof v === "number" && isFinite(v) && v >= 0;
+// "2026-08-05" -> 5 Aug 2026, "2026-08" -> August 2026, other text as written
+const when = v => isDay(v) ? fmtDate(v) : isMonth(v) ? (window.goaSite ? goaSite.fmtDate(v, "month") : v) : String(v);
+// source may list several URLs separated by ";": keep the https ones
+const srcs = v => typeof v === "string" ? v.split(/\s*;\s*/).map(safeUrl).filter(Boolean) : [];
+// Unconfirmed: an explicit flag, or the researcher's own wording ("no AT&T confirmation was found", "; confirm)")
+const UNCONF = /\bunconfirmed\b|\bnot (?:yet )?(?:confirmed|verified)\b|\bno [\w&]+ confirmation\b|;\s*confirm\)/i;
+const unconfirmed = x => x.unconfirmed === true || x.flag === 1 || x.flag === true || Object.values(x).some(v => typeof v === "string" && UNCONF.test(v));
+const optData = {};
+function optJSON(path, check){
+  if (!optData[path]) optData[path] = manifestReady.then(by => Object.values(by).some(d => d && d.path === path) ? getJSON(path) : null)
+    .then(x => { const ok = Array.isArray(x) ? x.filter(i => i && typeof i === "object" && !Array.isArray(i) && check(i)) : []; return ok.length ? ok : null; });
+  return optData[path];
+}
+const okAssist = x => isStr(x.program) && isStr(x.who_qualifies) && isStr(x.what_you_get) && (amt(x.monthly_price_or_discount) || isStr(x.monthly_price_or_discount))
+  && (x.providers == null || (Array.isArray(x.providers) && x.providers.length && x.providers.every(p => /^\d{1,10}$/.test(String(p)))))
+  && !!safeUrl(x.how_to_apply_url) && srcs(x.source).length > 0 && (isDay(x.source_date) || isMonth(x.source_date));
+const okFee = x => isStr(x.item) && (amt(x.amount) || isStr(x.amount)) && (x.since == null || isStr(x.since)) && (x.note == null || typeof x.note === "string")
+  && srcs(x.source).length > 0 && (isDay(x.source_date) || isMonth(x.source_date));
+const srcLine = x => { const u = srcs(x.source); return `${u.map((h, k) => link(h, u.length > 1 ? `Source ${k + 1}` : "Source")).join(", ")}, ${esc(when(x.source_date))}`; };
+const UNC_TAG = '<span class="tag warn">Unconfirmed</span>';
+function helpSec(items, pids, names){
+  // Address mode: nationwide programs plus the plans of providers on the block. ZIP or state: provider plans
+  // go behind a disclosure, since we can't say they serve the address.
+  const all = items.filter(x => !x.providers), prov = items.filter(x => x.providers && (!pids || x.providers.some(p => pids.has(String(p)))));
+  if (!all.length && !prov.length) return "";
+  const who = x => x.providers ? x.providers.map(p => names[String(p)] || `FCC provider ${p}`) : null;
+  const card = x => { const p = x.monthly_price_or_discount, w = who(x), u = unconfirmed(x);
+    return `<div class="opt"><div class="opt-top"><h3>${esc(x.program)}</h3>${amt(p) ? `<span class="num">${usd(p,2)}/mo</span>` : "<span></span>"}<span></span></div>
+      ${u || !w ? `<div class="tags">${w ? "" : '<span class="tag">Any provider in the program</span>'}${u ? UNC_TAG : ""}</div>` : ""}
+      <ul class="facts"><li><b>Who qualifies:</b> ${esc(x.who_qualifies)}</li><li><b>What you get:</b> ${esc(x.what_you_get)}</li>${amt(p) ? "" : `<li><b>Price or discount:</b> ${esc(p)}</li>`}${w ? `<li><b>Offered by:</b> ${esc(w.join(", "))}${pids ? "" : ", only where it serves your address"}</li>` : ""}</ul>
+      <p class="sub">${link(x.how_to_apply_url, `How to apply for ${esc(x.program)}`)} · ${srcLine(x)}</p></div>`; };
+  return `<section class="res-sec" id="r-help">${secHd("If money is tight", "Cheaper options if money is tight", "r-help")}
+    <p class="meta" style="margin-top:var(--s3)">Discount programs and low-cost plans for phone and home internet. Each one has its own rules, so check that you qualify before you apply.${pids ? (prov.length ? " Provider plans are listed because that provider files service on your block." : "") : ""}</p>
+    <div style="margin-top:var(--s4)">${all.map(card).join("")}${pids ? prov.map(card).join("") : ""}</div>
+    ${!pids && prov.length ? `<details class="sat"><summary>Low-cost plans from ${int(prov.length)} provider${prov.length === 1 ? "" : "s"}, if they serve your address</summary>${prov.map(card).join("")}</details>` : ""}</section>`;
+}
+const FEES_SHOWN = 6;
+function feesSec(items){
+  const row = x => `<div class="kv"><span><b>${esc(x.item)}</b>${unconfirmed(x) ? " " + UNC_TAG : ""}<br><span class="meta">${[x.since != null ? `Since ${esc(when(x.since))}` : "", x.note ? esc(x.note) : ""].filter(Boolean).join(". ")}${x.since != null || x.note ? " " : ""}${srcLine(x)}</span></span><b${amt(x.amount) ? ' class="num"' : ""}>${amt(x.amount) ? usd(x.amount,2) : esc(x.amount)}</b></div>`;
+  const top = items.slice(0, FEES_SHOWN), rest = items.slice(FEES_SHOWN);
+  return `<section class="res-sec" id="r-fees">${secHd("AT&amp;T's charges", "What AT&amp;T has charged and raised", "r-fees")}
+    <p class="meta" style="margin-top:var(--s3)">Fees and price increases AT&amp;T has added, each with its public source. Check your own bill for what applies to you.</p>
+    <div style="margin-top:var(--s4)">${top.map(row).join("")}</div>
+    ${rest.length ? `<details class="sat"><summary>${int(rest.length)} more charge${rest.length === 1 ? "" : "s"} and increases</summary>${rest.map(row).join("")}</details>` : ""}</section>`;
+}
+// pidsP: providers on the block (address mode), or null when unknown (ZIP or state results)
+function optSecs(my, pidsP){
+  const put = (slot, id, label, html) => {
+    if (my !== tok || !html || !$(slot)) return;
+    $(slot).outerHTML = html;
+    const toc = $("resIn").querySelector(".res-toc");
+    if (toc) toc.insertAdjacentHTML("beforeend", `<a href="#${id}">${label}</a>`);
+  };
+  Promise.all([optJSON("data/assistance.json", okAssist), pidsP]).then(async ([items, pids]) => {
+    if (!items) return;
+    const isp = items.some(x => x.providers) && window.goaAddr ? await goaAddr.json("data/isp_plans.json") : null, names = {};
+    for (const [k, v] of Object.entries((isp && isp.providers) || {})) if (v && typeof v.name === "string") names[k] = v.name;
+    put("r-help-slot", "r-help", "If money is tight", helpSec(items, pids, names));
+  });
+  optJSON("data/att_fees.json", okFee).then(items => { if (items) put("r-fees-slot", "r-fees", "AT&amp;T's charges", feesSec(items)); });
 }
 
 /* ---- 4. Phone plans ---- */
 function phone(S, cx, zipMode){
   const {bill, owe, lines, st, mine, bund} = S;
+  if (!PLANS.length) return `<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans</div><h2 id="r-plans-h">Phone plan prices didn't load</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div><p class="meta" style="margin-top:var(--s3)">We won't compare your bill against old prices. Refresh to try again.</p>`;
   const rate = TAX[st] ?? TAX_AVG, rateNote = TAX[st] != null ? `${esc(NAMES[st])}'s ${+TAX_YEAR} rate` : `the ${+TAX_YEAR} national average`;
   const otd = p => { const plan = p.t[lines-1], fees = (p.fee || 0) * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax; return {...p, plan, fees, tax, month}; };
   const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
@@ -511,37 +626,46 @@ function phone(S, cx, zipMode){
     return {...r, save: bill - r.month, year: (bill - r.month) * 12, covered, cv: coverage(p.net, mine, cx)};
   }).sort((a,b) => b.year - a.year);
   const att = ATT.filter(p => p.t && p.t[lines-1] != null).map(otd).sort((a,b) => a.month - b.month), a0 = att[0];
-  const missing = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null).map(p => `${p.c} ${p.p}`);
+  const gone = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null), name = p => `${p.c} ${p.p}`;
+  // Past maxl a plan isn't sold at that size: that's "not offered", not an unconfirmed price (RF-5)
+  const notSold = gone.filter(p => p.maxl && lines > p.maxl), missing = gone.filter(p => !(p.maxl && lines > p.maxl)).map(name);
   const b = rows[0], L = `${lines} line${lines>1?"s":""}`, h = [];
   const max = Math.max(bill, b ? b.month : 0, a0 ? a0.month : 0);
-  const receipt = r => `<div class="stmt-row"><span>${esc(r.p)}, ${L}</span><span class="num">${usd(r.plan,2)}</span></div>
-    <div class="stmt-row"><span>Carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</span><span class="num">${usd(r.fees,2)}</span></div>
-    <div class="stmt-row"><span>Taxes and fees ${r.tax?`<span class="meta">${rate.toFixed(2)}%</span>`:`<span class="meta">included in price</span>`}</span><span class="num">${usd(r.tax,2)}</span></div>
-    <div class="stmt-row"><span><b>Monthly, out the door</b></span><span class="num"><b>${usd(r.month,2)}</b></span></div>`;
-  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans: ${L} in ${esc(NAMES[st] || "your state")}, AT&amp;T bill ${usd(bill,2)}</div><h2 id="r-plans-h">${b && b.save > 0 ? `${esc(b.c)} saves you ${usd(b.year)} a year.` : "You're already paying less than every plan we compared."}</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>`);
-  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, best match</h3><span class="tag">${esc(NETN[b.net] || b.net)} network</span></div>${receipt(b)}
+  // A definition list, so each amount is tied to its label (UX-07)
+  const receipt = r => `<dl class="stmt-rows"><div class="stmt-row"><dt>${esc(r.p)}, ${L}</dt><dd class="num">${usd(r.plan,2)}</dd></div>
+    <div class="stmt-row"><dt>Extra carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</dt><dd class="num">${usd(r.fees,2)}</dd></div>
+    <div class="stmt-row"><dt>${r.tax?`Taxes and government fees <span class="meta">est. ${rate.toFixed(2)}%</span>`:"Taxes: already in the price"}</dt><dd class="num">${r.tax ? usd(r.tax,2) : "—"}</dd></div>
+    <div class="stmt-row"><dt><b>Monthly, out the door</b></dt><dd class="num"><b>${usd(r.month,2)}</b></dd></div></dl>`;
+  // Ties name every carrier (PM-13); "saves you $0" never shows (PM-14)
+  const tied = b ? [...new Set(rows.filter(r => Math.abs(r.month - b.month) < .005).map(r => r.c))] : [];
+  const andJoin = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const saves = b && Math.round(b.year) >= 1;
+  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans: ${L} in ${esc(NAMES[st] || "your state")}, AT&amp;T bill ${usd(bill,2)}</div><h2 id="r-plans-h">${saves ? `${esc(andJoin(tied))} save${tied.length > 1 ? "" : "s"} you ${usd(b.year)} a year.` : "You're already paying the same as or less than every plan we compared."}</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>`);
+  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, cheapest${tied.length > 1 ? ` <span class="meta">(tied with ${esc(andJoin(tied.filter(c => c !== b.c)))})</span>` : ""}</h3><span class="tag">${esc(NETN[b.net] || b.net)} network</span></div>${receipt(b)}
     <div class="stmt-total"><div><div class="meta">${b.save > 0 ? "You keep" : "Costs you more"}</div><div class="big num" style="${b.save>0?"":"color:var(--ink)"}">${usd(Math.abs(b.year))}<span style="font-size:.4em;letter-spacing:0">/yr</span></div></div><span class="tag ${b.save>0?"save":""}"><i></i>${usd(Math.abs(b.save),2)} ${b.save>0?"less":"more"} a month</span></div></div>
-    <div class="res-side"><div class="vs"><div class="meta">Monthly, out the door</div>
+    <div class="res-side"><div class="vs" role="img" aria-label="Monthly, out the door: AT&amp;T today ${usd(bill,2)}${a0 ? `, AT&amp;T's own price ${usd(a0.month,2)}` : ""}, ${esc(b.c)} ${usd(b.month,2)}"><div class="meta">Monthly, out the door</div>
       <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${bill / max * 100}%"></i></div><span class="num">${usd(bill,2)}</span></div>
-      ${a0 ? `<div class="r"><span>AT&amp;T's own price</span><div class="bar"><i style="width:${a0.month / max * 100}%"></i></div><span class="num">${usd(a0.month,2)}</span></div>` : ""}
+      ${a0 ? `<div class="r"><span>AT&amp;T's own price${a0 && a0.flag ? " (unconfirmed)" : ""}</span><div class="bar"><i style="width:${a0.month / max * 100}%"></i></div><span class="num">${usd(a0.month,2)}</span></div>` : ""}
       <div class="r"><span>${esc(b.c)}</span><div class="bar save"><i style="width:${b.month / max * 100}%"></i></div><span class="num">${usd(b.month,2)}</span></div></div>
-      ${a0 ? `<p style="font-size:15px;color:var(--ink-2)">AT&amp;T's own ${esc(a0.p)} for ${L} costs ${usd(a0.month,2)} a month out the door today${bill - a0.month >= 5 ? `, ${usd(bill - a0.month,2)} less than you pay. Older plans and add-ons explain some of the gap` : ""}.${a0.flag ? ' <span class="flag">Price needs re-checking.</span>' : ""}</p>` : ""}
+      ${a0 ? `<p style="font-size:15px;color:var(--ink-2)">AT&amp;T's own ${esc(a0.p)} for ${L} costs ${usd(a0.month,2)} a month out the door today${bill - a0.month >= 5 ? `, ${usd(bill - a0.month,2)} less than you pay. Older plans and add-ons explain some of the gap` : a0.month > bill ? ". That's more than you pay now, so you're likely on an older, cheaper plan. Switching AT&amp;T plans wouldn't save you money" : ""}.${a0.flag ? ` <span class="flag">AT&amp;T's price for ${L} is unconfirmed.</span>` : ""}</p>` : ""}
       <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cv.cls}"><i></i>${esc(b.cv.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cv.why)}</p></div>
       ${owe > 0 ? `<div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due on your last AT&amp;T bill, whichever carrier you pick.${b.kp ? ` ${esc(b.c)}'s Keep &amp; Switch covers up to ${usd(b.covered)} of it.` : ""}</span></div>` : ""}
       ${link(b.u, `See ${esc(b.c)} plans`, "btn btn-quiet btn-sm")}</div></div>`);
-  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h3 class="d2" style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h3><p class="meta">Ranked by yearly savings. Taxes use ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${esc(CHECKED)}.</p><p class="meta">${DISCLAIM}</p></div><div style="margin-top:var(--s4)">`);
+  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h3 class="d2" style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h3><p class="meta">Ranked by yearly savings on the monthly price; one-time costs are listed on each plan. Taxes are an estimate: ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${esc(CHECKED)}.</p><p class="meta">${DISCLAIM}</p></div><div style="margin-top:var(--s4)">`);
   h.push(rows.map(r => `<div class="opt"><div class="opt-top"><h3>${esc(r.c)} <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span></h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
     <div class="tags"><span class="tag">${esc(NETN[r.net] || r.net)}</span><span class="tag ${r.cv.cls}"><i></i>Coverage: ${esc(r.cv.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
+    ${r.act || r.pre ? `<p class="sub">One-time: ${[r.act ? `${usd(r.act*lines,2)} activation` : "", r.pre ? `${usd(r.pre*lines,2)} paid upfront for 12 months, before taxes` : ""].filter(Boolean).join(", ")}. Not in the monthly or yearly figures.</p>` : ""}
     <details><summary>Receipt, coverage and source</summary><table>
-      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
-      <tr><td>${r.tax?`Taxes and fees (${rate.toFixed(2)}%)`:"Taxes and fees (included)"}</td><td>${usd(r.tax,2)}</td></tr>
+      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Extra carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
+      <tr><td>${r.tax?`Taxes and government fees (est. ${rate.toFixed(2)}%)`:"Taxes: already in the price"}</td><td>${r.tax ? usd(r.tax,2) : "—"}</td></tr>
       <tr class="t"><td>Monthly, out the door</td><td>${usd(r.month,2)}</td></tr>
-      ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
-      ${owe>0?`<tr><td>Phone balance you'd still pay AT&amp;T</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
+      ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months, before taxes</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
+      ${owe>0?`<tr><td>${r.kp ? "Phone balance after Keep &amp; Switch reimbursement (best case)" : "Phone balance you'd still pay AT&amp;T"}</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
     </table><p>${esc(r.n || "")} ${esc(r.cv.why)}</p><p>${link(r.src || r.u, "Plan page")}${r.checked ? `, checked ${esc(fmtDate(r.checked))}` : ""} · ${link(r.cov, "Check coverage at your address")}</p></details></div>`).join(""));
   h.push(`</div>`);
+  if (notSold.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not offered for ${L}: ${esc(notSold.map(p => `${name(p)} (${p.maxl === 1 ? "single line only" : `up to ${p.maxl} lines`})`).join(", "))}.</p>`);
   if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
-  if (att.length) h.push(`<details class="sat"><summary>AT&amp;T's own current plans for ${L}</summary>${att.map(a => `<div class="kv"><span>${esc(a.p)}${a.flag ? ' <span class="flag">· needs re-checking</span>' : ""}<br><span class="meta">${esc(a.n || "")} ${usd(a.fees,2)} fees, ${usd(a.tax,2)} taxes. ${link(a.src || a.u, "Source")}</span></span><b class="num">${usd(a.month,2)}/mo</b></div>`).join("")}</details>`);
+  if (att.length) h.push(`<details class="sat"><summary>AT&amp;T's own current plans for ${L}</summary>${att.map(a => `<div class="kv"><span>${esc(a.p)}${a.flag ? ` <span class="flag">· price for ${L} unconfirmed</span>` : ""}<br><span class="meta">${esc(a.n || "")} ${usd(a.fees,2)} fees, ${usd(a.tax,2)} taxes. ${link(a.src || a.u, "Source")}</span></span><b class="num">${usd(a.month,2)}/mo</b></div>`).join("")}</details>`);
   return h.join("");
 }
 

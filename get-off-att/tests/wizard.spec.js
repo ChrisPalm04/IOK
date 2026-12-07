@@ -18,7 +18,7 @@ async function pickService(page, label) {
 async function wirelessToLoc(page, { bill = "200", lines = 2 } = {}) {
   await expectStep(page, "What do you have with AT&T?", 1, 6);
   await next(page);
-  await expectStep(page, "What's your monthly AT&T phone bill?", 2, 6);
+  await expectStep(page, "What's your monthly AT&T phone plan cost?", 2, 6);
   await page.locator("#w-bill").fill(bill);
   await next(page);
   await expectStep(page, "How many phone lines?", 3, 6);
@@ -57,8 +57,8 @@ test("Wireless flow with ZIP only renders phone plans for the state", async ({ p
   await expect(page.locator("#wiz")).toBeHidden();
   const res = page.locator("#resIn");
   await expect(res.locator(".res-hd .meta").first()).toHaveText("Phone plans: 2 lines in Alabama, AT&T bill $200.00");
-  await expect(res.locator(".res-hd h2")).toHaveText(/saves you \$[\d,]+ a year\.$/);
-  await expect(res).toContainText("Taxes use Alabama's 2026 rate, 27.12%");
+  await expect(res.locator(".res-hd h2")).toHaveText(/saves? you \$[\d,]+ a year\.$/);
+  await expect(res).toContainText("Taxes are an estimate: Alabama's 2026 rate, 27.12%");
   await expect(page.locator("#r-net")).toHaveCount(0); // no address, no block-level sections
   expect(geo.calls).toEqual([]);
 });
@@ -119,13 +119,13 @@ test("validation messages on each required step", async ({ page }) => {
   await gotoHome(page, { keepWizard: true });
   await next(page);
   await next(page);
-  await expect(err(page)).toHaveText("Enter your monthly phone bill.");
+  await expect(err(page)).toHaveText("Enter your monthly phone plan cost.");
   await page.locator("#w-bill").fill("abc");
   await next(page);
-  await expect(err(page)).toHaveText("Enter your monthly phone bill.");
+  await expect(err(page)).toHaveText("Enter your monthly phone plan cost.");
   await page.locator("#w-bill").fill("0");
   await next(page);
-  await expect(err(page)).toHaveText("Enter your monthly phone bill.");
+  await expect(err(page)).toHaveText("Enter your monthly phone plan cost.");
   await page.locator("#w-bill").fill("150");
   await next(page);
   await expect(err(page)).toHaveText("");
@@ -231,7 +231,7 @@ test("keyboard only: stepper and Back are reachable with Tab", async ({ page }) 
   await page.keyboard.press("Enter"); await page.keyboard.press("Space");
   await expect(page.locator("#w-lines")).toHaveText("4");
   await page.locator("#wb").focus(); await page.keyboard.press("Enter");
-  await expectStep(page, "What's your monthly AT&T phone bill?");
+  await expectStep(page, "What's your monthly AT&T phone plan cost?");
   await expect(page.locator("#w-bill")).toHaveValue("120");
 });
 
@@ -256,7 +256,7 @@ test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans
   const cells = row.locator("table tr");
   await expect(cells.filter({ hasText: "Plan, 2 lines" })).toContainText(usd(plan));
   await expect(cells.filter({ hasText: "Carrier fees" })).toContainText(usd(fees));
-  await expect(cells.filter({ hasText: "Taxes and fees (27.12%)" })).toContainText(usd(tax));
+  await expect(cells.filter({ hasText: "Taxes and government fees (est. 27.12%)" })).toContainText(usd(tax));
   await expect(cells.filter({ hasText: "Monthly, out the door" })).toContainText(usd(month));
   await expect(cells.filter({ hasText: "One-time activation" })).toContainText(usd(p.act * lines));
 
@@ -269,10 +269,13 @@ test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans
   const otd = x => { const pl = x.t[lines - 1], f = (x.fee || 0) * lines; return pl + f + (x.tax ? 0 : (pl + f) * rate / 100); };
   const shown = PLANS.filter(x => !x.bund && x.t[lines - 1] != null);
   const best = shown.reduce((a, b) => (otd(b) < otd(a) ? b : a));
-  await expect(page.locator("#resIn .res-hd h2")).toHaveText(`${best.c} saves you ${usd((bill - otd(best)) * 12, 0)} a year.`);
-  await expect(page.locator("#resIn .opt")).toHaveCount(shown.length);
+  // Ties name every carrier (PM-13)
+  const tied = [...new Set(shown.filter(x => Math.abs(otd(x) - otd(best)) < .005).map(x => x.c))];
+  const names = tied.length < 3 ? tied.join(" and ") : tied.slice(0, -1).join(", ") + " and " + tied[tied.length - 1];
+  await expect(page.locator("#resIn .res-hd h2")).toHaveText(`${names} save${tied.length > 1 ? "" : "s"} you ${usd((bill - otd(best)) * 12, 0)} a year.`);
+  await expect(page.locator("#resIn .opt:not(#r-help .opt)")).toHaveCount(shown.length);
   // plans without a published price for 2 lines are listed as missing, not shown at $0
-  const missing = PLANS.filter(x => !x.bund && x.t[lines - 1] == null).map(x => `${x.c} ${x.p}`);
+  const missing = PLANS.filter(x => !x.bund && x.t[lines - 1] == null && !(x.maxl && lines > x.maxl)).map(x => `${x.c} ${x.p}`);
   if (missing.length) await expect(page.locator("#resIn")).toContainText(`because the carrier doesn't publish that price: ${missing.join(", ")}`);
 });
 

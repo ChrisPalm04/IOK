@@ -38,7 +38,7 @@ for (const k of ["huntsville", "dc", "ekalaka", "hartford"]) {
       await expect(net.locator("h2")).toHaveText(
         x.wired ? `${x.wired} wired provider${x.wired === 1 ? "" : "s"} on your block${wl ? `, plus ${wl} wireless` : ""}` : "No wired internet reaches your block");
       // at least one real price; providers without one say so instead of inventing it
-      await expect(net.locator(".opt.prov .opt-top .num").first()).toHaveText(/^\$\d[\d,]*\.\d\d\/mo$/);
+      await expect(net.locator(".opt.prov .opt-top .price").first()).toHaveText(/^\$\d[\d,]*\.\d\d\/mo/);
     } else {
       await expect(net.locator("h2")).toHaveText(/no homes on your census block|No home internet provider/);
     }
@@ -83,10 +83,13 @@ test("Ekalaka: coverage copy does not call T-Mobile 'about the same' when it cla
 });
 
 test("DC gets statewide BEAD info like every state", async ({ page }) => {
-  knownBug("QA-05", "data/future/states.json has no DC entry, so DC addresses get no BEAD note");
+  // QA-05 fixed: DC is in data/future/states.json. Its location count cites its own source (IR-1).
   await gotoHome(page);
   await heroSearch(page, ADDR.dc.q);
-  await expect(await expectFilled(page, "r-fut")).toContainText("Statewide, not your address");
+  const fut = await expectFilled(page, "r-fut");
+  await expect(fut).toContainText("Statewide, not your address");
+  const dc = readJSON("data/future/states.json").states.DC;
+  await expect(fut.getByRole("link", { name: "source", exact: true })).toHaveAttribute("href", dc.locations_source);
 });
 
 test("no-match address offers ZIP-only and opens the wizard at the first unanswered step (QA-01)", async ({ page, geo }) => {
@@ -97,7 +100,7 @@ test("no-match address offers ZIP-only and opens the wizard at the first unanswe
   await expect(page.locator("#results")).toBeHidden();
   await msg.getByRole("button", { name: "Use ZIP 35805 only" }).click();
   await expect(page.locator("#wiz")).toBeVisible();
-  await expect(page.locator(".wiz-step.on .q")).toHaveText("What's your monthly AT&T phone bill?");
+  await expect(page.locator(".wiz-step.on .q")).toHaveText("What's your monthly AT&T phone plan cost?");
   await expect(page.locator("#w-zip")).toHaveValue("35805");
   await expect(page.locator("#w-st")).toHaveValue("AL");
   await expect(page.locator("#cmapPanel")).toContainText("ZIP 35805 is in");

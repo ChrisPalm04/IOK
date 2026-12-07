@@ -25,6 +25,7 @@
 <title>Privacy | Get Off AT&amp;T</title>
 <meta name="description" content="What Get Off AT&amp;T does with your address and answers: your browser keeps them. Nothing is sold, no ads, no analytics.">
 <link rel="stylesheet" href="theme.css">
+<script defer src="site.js"></script>
 <style>
 .chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
 @media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
@@ -38,7 +39,6 @@
 .body table{border-collapse:collapse;width:100%;font-size:15px}
 .body th,.body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .body th{font-weight:600;color:var(--ink-2)}
-.draft{background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -53,6 +53,7 @@
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<span id="newtab" hidden>Opens in a new tab.</span>
 <main id="main">
 <header class="band"><div class="wrap stack-m">
   <h1>Privacy</h1>
@@ -78,7 +79,7 @@
   <div class="side stack-s"><span class="tag red">Your address</span><h2>Where it goes</h2></div>
   <div class="body">
     <p>When you check an address, your browser sends it directly to the U.S. Census Bureau's public geocoder at <code>geocoding.geo.census.gov</code>. The Census Bureau returns the matched address, its coordinates, ZIP code, county and 2020 census block. Our server is not in the middle and never sees the address.</p>
-    <p>The Census Bureau receives the address and your IP address, as with any request to its site. Its own <a href="https://www.census.gov/about/policies/privacy/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a> covers what it does with them.</p>
+    <p>The Census Bureau receives the address and your IP address, as with any request to its site. Its own <a href="https://www.census.gov/about/policies/privacy/privacy-policy.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">privacy policy</a> covers what it does with them.</p>
     <p>Your browser then asks our server for data files about your area: for example, the file for your county and the map files for your state. Those requests show up in our host's logs, so the logs can show <b>which county and state</b> you looked up. They don't show your street address, block or coordinates.</p>
     <p>A ZIP or city typed into the map search stays in your browser. The site matches it against files it has already downloaded.</p>
   </div>
@@ -134,7 +135,7 @@
   <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
   <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
   <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
-  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for <span data-asof="ookla-counties" data-asof-fmt="q">Q3 2026</span>. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>

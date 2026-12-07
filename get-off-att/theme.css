@@ -55,6 +55,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0}
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .linkish:hover{color:var(--red-ink)}
+/* Draft banners (why, privacy, terms, methodology). LAUNCH SWITCH: set --draft-banners to none to hide them all. */
+:root{--draft-banners:block}
+.draft{display:var(--draft-banners);background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
 
 /* type: four sizes */
 .d1,h1{font:700 clamp(40px,6.2vw,76px)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance;margin:0}
@@ -82,7 +85,24 @@ p{margin:0;max-width:64ch}
 .nav .links{display:flex;gap:var(--s5);margin-right:auto}
 .nav .links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);padding-block:10px}
 .nav .links a:hover{color:var(--ink)}
-@media(max-width:760px){.nav .links{display:none}}
+/* Under 760px: without JS the links wrap to a scrollable second row; site.js adds a "Menu" disclosure
+   (.nav-js) that shows them as a vertical list (a11y N15) */
+.nav-toggle{display:none}
+@media(max-width:760px){
+  .nav .wrap{flex-wrap:wrap;gap:var(--s2) var(--s3);padding-block:10px}
+  .nav .logo{margin-right:auto}
+  .nav .links{order:3;flex:1 1 100%;margin:0;gap:var(--s4);overflow-x:auto;scrollbar-width:none}
+  .nav .links a{display:flex;align-items:center;min-height:44px;padding-block:0;white-space:nowrap}
+  .nav-js .links{display:none}
+  .nav-js.open .links{display:flex;flex-direction:column;gap:0;overflow:visible;padding-bottom:var(--s2)}
+  .nav-js.open .links a{border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+  .nav-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--field-edge);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:600 15px/1 var(--text);cursor:pointer}
+  .nav-toggle::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) top/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat}
+  .nav-toggle[aria-expanded=true]::before{background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+}
+/* Phones: the mark stands in for the name (the name stays the link's accessible name) */
+@media(max-width:480px){.nav .logo{font-size:0;gap:0}.nav .logo svg{width:32px;height:32px}}
+@media(max-width:360px){.nav-toggle::before{display:none}.nav .wrap>.btn-sm{padding:0 12px}}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px/1 var(--display);letter-spacing:-.02em;margin-right:var(--s4)}
 .logo svg{width:28px;height:28px;flex:none}
 .logo:hover{color:inherit}
@@ -242,6 +262,13 @@ pre.msg{white-space:pre-wrap;margin:0;padding:var(--s4);border-radius:var(--r2);
 #cmapPanel .kv-cols b{white-space:normal;text-align:right}
 .kv-att>span:first-child{color:var(--red-ink);font-weight:700}
 #cmap{position:relative;height:clamp(380px,58vh,620px);background:light-dark(#f7f7f8,#101215);--nd:light-dark(#e3e4e7,#2a2d34);--cl:light-dark(#ffffffb0,#0b0c0fa0);--sl:light-dark(#ffffff,#0b0c0f);cursor:grab;touch-action:none}
+/* Touch (a11y N16 / UX-09): one finger scrolls the page, two fingers move the map; "Explore map" (map.js) adds .on */
+@media(pointer:coarse){#cmap{touch-action:pan-y}#cmap.on{touch-action:none}}
+@media(max-width:760px){#cmap{height:min(58vh,360px)}}
+#cmap .cmap-explore{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--field-edge),var(--edge);font:600 14px/1 var(--text);cursor:pointer}
+#cmap .cmap-explore[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cmap .cmap-explore[hidden],#cmap .cmap-tip[hidden]{display:none}
+#cmap .cmap-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;padding:10px 14px;border-radius:var(--r2);background:color-mix(in srgb,var(--ink) 86%,transparent);color:var(--bg);font-size:14px;font-weight:600;text-align:center;pointer-events:none}
 #cmap:active{cursor:grabbing}
 #cmap canvas{position:absolute;inset:0}
 .cmap-status{position:absolute;left:12px;top:12px;font-size:14px;font-weight:600;background:var(--bg);padding:4px 10px;border-radius:999px;box-shadow:var(--edge)}
@@ -307,3 +334,7 @@ pre.msg{white-space:pre-wrap;margin:0;padding:var(--s4);border-radius:var(--r2);
 .wiz-bd .label{display:block;font-weight:600;font-size:15px;margin:var(--s3) 0 6px}
 .wiz-bd .q{display:block}
 #wstat:empty{display:none}
+
+/* internet plan price: promo and regular at the same weight (FQ-07) */
+.opt-top .price{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;max-width:18em}
+.opt-top .sv .num{font-weight:inherit}

@@ -25,6 +25,7 @@
 <title>Terms | Get Off AT&amp;T</title>
 <meta name="description" content="The terms for using Get Off AT&amp;T: free information, no warranty, not legal or financial advice.">
 <link rel="stylesheet" href="theme.css">
+<script defer src="site.js"></script>
 <style>
 .chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
 @media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
@@ -38,7 +39,6 @@
 .body table{border-collapse:collapse;width:100%;font-size:15px}
 .body th,.body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .body th{font-weight:600;color:var(--ink-2)}
-.draft{background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -53,6 +53,7 @@
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<span id="newtab" hidden>Opens in a new tab.</span>
 <main id="main">
 <header class="band"><div class="wrap stack-m">
   <h1>Terms of use</h1>
@@ -86,7 +87,7 @@
   <div class="body">
     <p><b>Links.</b> We link to carriers, internet providers, the FCC, the Census Bureau and other sites so you can check our sources. We don't control those sites and aren't responsible for them. None of our links are affiliate links.</p>
     <p><b>Trademarks.</b> AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Verizon, T-Mobile and the other company names on this site are trademarks of their owners. We use them only to identify the companies we compare. This site isn't affiliated with, endorsed by or sponsored by any of them.</p>
-    <p><b>Data.</b> Coverage and availability come from the FCC National Broadband Map; addresses, blocks and boundaries from the U.S. Census Bureau. Speed data is based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Ookla trademarks used under license and reprinted with permission. Details on the <a href="methodology.html">methodology page</a>.</p>
+    <p><b>Data.</b> Coverage and availability come from the FCC National Broadband Map; addresses, blocks and boundaries from the U.S. Census Bureau. Speed data is based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">CC BY-NC-SA 4.0</a>. Ookla trademarks used under license and reprinted with permission. Details on the <a href="methodology.html">methodology page</a>.</p>
   </div>
 </div></section>
 
@@ -114,7 +115,7 @@
   <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
   <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
   <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
-  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for <span data-asof="ookla-counties" data-asof-fmt="q">Q3 2026</span>. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>

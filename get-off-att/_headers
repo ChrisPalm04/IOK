@@ -43,6 +43,8 @@
   Cache-Control: public, max-age=300, must-revalidate
 /future.js
   Cache-Control: public, max-age=300, must-revalidate
+/site.js
+  Cache-Control: public, max-age=300, must-revalidate
 /donate.js
   Cache-Control: public, max-age=300, must-revalidate
 /geo-bridge.js
