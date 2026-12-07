@@ -450,7 +450,7 @@ const tl = t => TECH[t] || TECH.other;
 const isAtt = (pid, name) => String(pid) === "130077" || /^at&t\b/i.test(name || "");
 const pct = s => s == null ? null : s > 1 ? s / 100 : s;
 function reach(o, n){
-  if (o.served != null && n) return o.served >= n ? `Serves all ${int(n)} homes and businesses the FCC counts on your block` : `Serves ${int(o.served)} of the ${int(n)} homes and businesses the FCC counts on your block`;
+  if (o.served != null && n) return o.served >= n ? (n === 1 ? "Serves the one home or business the FCC counts on your block" : `Serves all ${int(n)} homes and businesses the FCC counts on your block`) : `Serves ${int(o.served)} of the ${int(n)} homes and businesses the FCC counts on your block`;
   const s = pct(o.share); return s != null ? `Serves ${Math.round(s * 100)}% of the locations on your block` : "";
 }
 const monthly = p => (+p.price || 0) + (+p.equipment || 0);
@@ -495,7 +495,7 @@ async function fixedSec(S, msP){
   else if (!wired.length) title = "No wired internet reaches your block";
   else title = `${wired.length} wired provider${wired.length === 1 ? "" : "s"} on your block${G.length > wired.length ? `, plus ${G.length - wired.length} wireless` : ""}`;
   const lead = [];
-  if (n) lead.push(`The FCC records home internet location by location. Your census block has ${int(n)} home${n === 1 ? "" : "s"} and business${n === 1 ? "" : "es"}; a provider listed here serves at least one of them, so check that it serves yours.`);
+  if (n) lead.push(`The FCC records home internet location by location. ${n === 1 ? "The FCC counts one home or business on your census block" : `Your census block has ${int(n)} homes and businesses`}; a provider listed here serves at least one of them, so check that it serves yours.`);
   if (wired.length && !rivals.length) lead.push(`Your only other choices are ${G.length > wired.length ? "wireless home internet and " : ""}satellite.`);
   // Cheapest real alternative to the AT&T internet bill
   let cmp = "";
