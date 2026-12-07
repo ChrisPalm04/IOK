@@ -461,7 +461,8 @@ function pickPlan(prov, offers, need){
   const fam = t => /^fw_/.test(t) ? "fixed_wireless" : t === "gso" || t === "ngso" ? "satellite" : t;
   const top = {}; offers.forEach(o => { const f = fam(o.tech); top[f] = Math.max(top[f] || 0, o.down || 0); });
   const maxAll = Math.max(0, ...Object.values(top));
-  const ok = ((prov && prov.plans) || []).filter(p => p.price != null && (!p.tech || top[fam(p.tech)] != null) && !(p.down > (p.tech ? top[fam(p.tech)] : maxAll) * 1.1));
+  const ok = ((prov && prov.plans) || []).filter(p => p.price != null && (!p.tech || top[fam(p.tech)] != null) && (/^(fixed_wireless|satellite)$/.test(fam(p.tech)) || !(p.down > (p.tech ? top[fam(p.tech)] : maxAll) * 1.1)));
+  // 5G home internet and satellite are sold as one product everywhere; the FCC figure is the local signal, not a plan tier
   if (!ok.length) return {ok, best: null};
   const meets = ok.filter(p => !(need > 0) || (p.down || 0) >= need * .9);
   const best = meets.length ? meets.sort((a,b) => later(a) - later(b))[0] : ok.sort((a,b) => (b.down||0) - (a.down||0))[0];
