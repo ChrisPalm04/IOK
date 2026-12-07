@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Get Off AT&amp;T Exists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s7);align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:var(--s5)}}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:var(--edge)}
+.tally div{background:var(--bg);padding:var(--s5)}
+.tally b{display:block;font:700 clamp(30px,4vw,44px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tally span{font-size:14px;color:var(--ink-2)}
+.chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
+.chapter .side{position:sticky;top:96px;align-self:start}
+@media(max-width:760px){.chapter .side{position:static}}
+.body>*+*{margin-top:var(--s4)}
+.body p{font-size:17px;max-width:66ch}
+.tl{list-style:none;padding:0;margin:var(--s5) 0 0;border-left:2px solid var(--line-2)}
+.tl li{position:relative;padding:0 0 var(--s5) var(--s5)}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--ink)}
+.tl li.hit::before{box-shadow:inset 0 0 0 6px var(--red)}
+.tl time{display:block;font-weight:700;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tl p{font-size:16px;margin-top:4px}
+blockquote{margin:0;padding:var(--s5);border-radius:var(--r2);background:var(--bg-2);border-left:4px solid var(--red)}
+blockquote p{font:600 clamp(18px,2vw,21px)/1.4 var(--display);letter-spacing:-.01em;max-width:none}
+blockquote cite{display:block;margin-top:var(--s3);font-style:normal;font-size:14px;color:var(--ink-3)}
+blockquote.mine{border-left-color:var(--ink)}
+.env{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.env div{border-radius:var(--r2);box-shadow:var(--edge);padding:var(--s4);font-size:14px}
+.env b{display:block;font-size:16px;margin-bottom:4px}
+.env .bad b{color:var(--red-ink);text-decoration:line-through;text-decoration-thickness:2px}
+.env .good b{color:var(--save)}
+@media(max-width:600px){.env{grid-template-columns:1fr}}
+.draft{background:var(--warn-wash);color:var(--warn);font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<div class="draft">Draft for the founder's review. Every fact below comes from the founder's own records. Edit anything before publishing.</div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#customer">As a customer</a><a href="#employee">As an employee</a><a href="#why">Why this site</a></div>
+  <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="stack-m">
+    <h1>I gave AT&amp;T two and a half years. Then it billed me for its own mistakes.</h1>
+    <p class="lead">I was an AT&amp;T wire technician and an AT&amp;T customer. This is what happened, with dates, in AT&amp;T's own written words wherever I have them. Where it's my view, I say so.</p>
+  </div>
+  <div class="tally">
+    <div><b>2.5 yrs</b><span>as an AT&amp;T employee</span></div>
+    <div><b>2</b><span>wrong addresses on one notice</span></div>
+    <div><b>5</b><span>written refusals from AT&amp;T</span></div>
+    <div><b class="num">$343.80</b><span>what I asked them to fix</span></div>
+  </div>
+</div></header>
+
+<section class="band tint" id="customer"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Chapter one</span><h2>As a customer</h2></div>
+  <div class="body">
+    <p>When my job at AT&amp;T ended on April 8, 2026, my employee discount ended too. I don't dispute that. What I dispute is how AT&amp;T told me, or didn't.</p>
+    <p>After I left, both of my accounts showed enrollment in a <b>"Former Employee Program."</b> I read that label the way anyone would: a former-employee discount was still on. It wasn't. AT&amp;T was billing full price under a label that said otherwise.</p>
+    <p>I'm on paperless billing. AT&amp;T didn't email me. It mailed a paper notice, and it mailed it to an address that isn't mine.</p>
+    <div class="env">
+      <div class="bad"><b>Old Fairview Rd</b>Printed on the envelope</div>
+      <div class="bad"><b>Old Fairway Rd</b>Printed on the letter inside</div>
+      <div class="good"><b>Old Monrovia Rd</b>My real address, which AT&amp;T had on file for billing</div>
+    </div>
+    <p>I only learned about it because a stranger at the wrong address tracked me down and handed it over on July 31, 2026, weeks after the higher bills started. For part of that time I was in the hospital, from June 4 to June 18.</p>
+    <ol class="tl">
+      <li><time>April 8, 2026</time><p>Employment ends. Accounts keep showing "Former Employee Program."</p></li>
+      <li><time>June 4–18</time><p>Hospitalized. The first full-price bill arrives around this time.</p></li>
+      <li><time>July 11</time><p>I file a formal Notice of Dispute with AT&amp;T.</p></li>
+      <li><time>By July 23</time><p>I've also filed a complaint with the FCC, and AT&amp;T's Office of the President picks up the case.</p></li>
+      <li class="hit"><time>July 29 and 31</time><p>AT&amp;T's Office of the President refuses, twice.</p></li>
+      <li><time>July 31</time><p>The misaddressed notice finally reaches me, by way of a stranger.</p></li>
+      <li><time>August 1 and 6</time><p>I send AT&amp;T photos of the envelope and letter showing both wrong addresses.</p></li>
+      <li class="hit"><time>August 13, 17 and 19</time><p>AT&amp;T refuses three more times and closes the case.</p></li>
+    </ol>
+    <blockquote><p>"While we are sorry to hear of your personal circumstances, they do not relieve responsibility for charges properly billed to the account, nor is AT&amp;T responsible for notification not being received."</p><cite>AT&amp;T Office of the President, email, July 31, 2026</cite></blockquote>
+    <blockquote><p>"It was your responsibility to verify continued eligibility with AT&amp;T before assuming the discount would remain in place."</p><cite>AT&amp;T Office of the President, email, August 17, 2026</cite></blockquote>
+    <blockquote><p>"Our decision is final, and no adjustments will be issued."</p><cite>AT&amp;T Office of the President, email, August 19, 2026</cite></blockquote>
+    <blockquote class="mine"><p>"I'm not trying to get out of what I legitimately owe. I fully intend to pay my remaining obligations, including the balance on my device."</p><cite>Me, to AT&amp;T, August 13, 2026</cite></blockquote>
+    <p>I asked AT&amp;T to forgive two balances totaling $343.80, the charges that came from a rate change I was never effectively told about. In my view, AT&amp;T's own records, its own label and its own envelope all pointed at AT&amp;T. It said no five times.</p>
+  </div>
+</div></section>
+
+<section class="band" id="employee"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Chapter two</span><h2>As an employee</h2></div>
+  <div class="body">
+    <p>I started at AT&amp;T on December 1, 2023, as a wire technician, a union job installing and repairing service in people's homes. In May 2025 I earned my pro badge.</p>
+    <p>In 2025 I took approved medical leave under the Family and Medical Leave Act for a diagnosed health condition. I came back on October 16, 2025. That same morning I was suspended for five days, for missed meal periods that, before my leave, had only earned coaching.</p>
+    <p>In early 2026 I went back out on medical leave. On April 8, 2026, the day I returned, AT&amp;T fired me.</p>
+    <p>In September 2026 I filed a charge with the U.S. Equal Employment Opportunity Commission, and the EEOC issued me a right-to-sue notice. I feel AT&amp;T punished me for taking leave the law says I was entitled to take. Beyond that, the details belong in the proper forum, not here.</p>
+    <ol class="tl">
+      <li><time>December 1, 2023</time><p>Hired as a wire technician.</p></li>
+      <li><time>2025</time><p>Approved FMLA leave for a diagnosed health condition.</p></li>
+      <li class="hit"><time>October 16, 2025</time><p>Return from leave. Five-day suspension the same morning.</p></li>
+      <li class="hit"><time>April 8, 2026</time><p>Return from medical leave. Fired the same day.</p></li>
+      <li><time>September 2026</time><p>EEOC charge filed; right-to-sue notice issued.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band night" id="why"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Why this site</span><h2>Not for money</h2></div>
+  <div class="body">
+    <p>This site doesn't make a cent. No ads, no commissions, no carrier paying for placement, no data collected. I built it because AT&amp;T taught me, twice, that its systems are built to protect AT&amp;T, and I'd rather that lesson cost you nothing.</p>
+    <p>If you're overpaying, this site will show you by how much, out the door, with sources. If you decide to leave, it will walk you out without losing your number. That's the whole point.</p>
+    <p style="color:#9aa0ab">Christian Palmquist, Huntsville, Alabama</p>
+    <a class="btn btn-red" href="index.html">Compare my bill <svg><use href="#arrow"/></svg></a>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with or endorsed by AT&amp;T Inc. This page describes the author's own experience and opinions. Quotations are from AT&amp;T's written correspondence to the author.</p></div>
+  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li></ul></div>
+  <div><h4>Story</h4><ul><li><a href="#customer">As a customer</a></li><li><a href="#employee">As an employee</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="styleguide.html">Design system</a></li></ul></div>
+</div></footer>
+</body>
+</html>

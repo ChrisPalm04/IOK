@@ -4,266 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Off AT&amp;T</title>
-<meta name="description" content="Type in your AT&T bill. See what you'd pay elsewhere, out the door, with taxes and fees, and how coverage compares. Then tell AT&T to fuck off.">
+<meta name="description" content="Enter your AT&T bill. See what you'd pay elsewhere, out the door, and how coverage compares. Then leave, number intact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-/* VOICE: blunt consumer advocate. Plain numbers, sources on everything, one swear at the end.
-   IDEA: a receipt. You hand over your bill; we hand back an itemized, out-the-door receipt per carrier.
-   PICTURE: the form, then one giant savings number, then itemized receipts.
-   COLOUR and TYPE: white, black, signal red #e4002b, one grey; Archivo wide 800 + Archivo.
-   LAYOUT: one column, strict left edge, thick top rule. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e4002b;--card:light-dark(#f4f4f4,#181818);--ok:light-dark(#0a7a3d,#4cd38a);--warn:light-dark(#9a5b00,#ffb547)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;border-top:10px solid var(--red)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:860px;margin:0 auto}
-a{color:inherit}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
-h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px;line-height:1.2}
-p{max-width:68ch;margin:.5em 0}
-.mute{color:var(--mute)}.small{font-size:14px}
-.brand{font-weight:900;font-stretch:118%;display:flex;gap:8px;align-items:center;margin-bottom:18px}
-.brand i{width:14px;height:14px;background:var(--red)}
-/* form */
-form{display:grid;gap:18px;margin-top:22px;border-top:4px solid var(--ink);padding-top:22px}
-.q{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:6px 20px;align-items:center}
-.q>label,.q>span.l{font-weight:700;font-size:17px}
-.q .hint{grid-column:1;font-size:14px;color:var(--mute);margin:-4px 0 0}
-.q .in{grid-column:2;grid-row:1/span 2}
-@media(max-width:600px){.q{grid-template-columns:1fr}.q .in{grid-column:1;grid-row:auto}}
-.money{display:flex;align-items:center;border:3px solid var(--ink)}
-.money b{padding:0 4px 0 12px;font-size:20px}
-input,select{font:inherit;font-size:20px;font-weight:700;width:100%;padding:9px 12px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:52px}
-.money input{border:0;padding-left:2px}
-.step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;border:3px solid var(--ink)}
-.step button{min-height:46px;padding:0;border:0;font-size:24px}
-.step input{border:0;text-align:center}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink)}
-.seg label{display:flex;justify-content:center;align-items:center;min-height:46px;font-weight:700;cursor:pointer;font-size:15px}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg input:checked+span{background:var(--ink);color:var(--bg)}
-.seg span{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
-.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:-5px}
-.loc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);gap:8px;align-items:center}
-.loc span{color:var(--mute);font-size:14px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-button,.btn{font:inherit;font-weight:800;font-stretch:110%;font-size:17px;min-height:52px;padding:10px 22px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:0}
-button.red{background:var(--red);border-color:var(--red);color:#fff}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
-.err{color:var(--red);font-weight:700;min-height:1.4em;margin:0}
-/* result */
-#res[hidden],#exit[hidden]{display:none}
-.big{font-size:clamp(54px,13vw,128px);font-weight:900;font-stretch:118%;line-height:.95;color:var(--red);font-variant-numeric:tabular-nums;margin:.1em 0}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:4px solid var(--ink);margin:18px 0}
-.sum div{padding:12px 12px 12px 0}
-.sum b{display:block;font-size:clamp(20px,3vw,28px);font-variant-numeric:tabular-nums}
-@media(max-width:600px){.sum{grid-template-columns:1fr 1fr}}
-.rc{border-top:3px solid var(--ink);padding:16px 0 8px}
-.rc .top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
-.rc .top h3{margin:0;margin-right:auto}
-.rc .sav{font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rc .sav.neg{color:var(--mute)}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1.5px solid currentColor;margin:4px 6px 0 0;white-space:nowrap}
-.cv-better{color:var(--ok)}.cv-same{color:var(--ink)}.cv-worse,.cv-mixed{color:var(--warn)}
-details{margin:8px 0}
-summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-td{padding:5px 0;border-bottom:1px dashed var(--line)}
-td:last-child{text-align:right;white-space:nowrap}
-tr.t td{border-bottom:0;border-top:2px solid var(--ink);font-weight:800}
-.note{font-size:14px;color:var(--mute)}
-.flag{color:var(--warn);font-weight:700}
-.callout{border-left:8px solid var(--red);background:var(--card);padding:14px 18px;margin:18px 0}
-/* exit */
-.fo{width:100%;font-size:clamp(22px,4.5vw,40px);min-height:96px;margin-top:10px;letter-spacing:.01em}
-.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s}
-.steps li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:2px 16px;padding:16px 0;border-top:3px solid var(--ink);counter-increment:s}
-.steps li::before{content:counter(s);font-size:clamp(36px,6vw,52px);font-weight:900;font-stretch:120%;line-height:.9;color:var(--red);grid-row:span 2}
-.steps h3{margin:0}.steps p{margin:.3em 0 0;color:var(--mute)}
-pre{white-space:pre-wrap;background:var(--card);padding:14px;font:15px/1.5 Archivo,system-ui,sans-serif;border-left:6px solid var(--ink)}
-.dark{background:#111;color:#f2f2f2}.dark .mute{color:#a8a8a8}
-footer p{font-size:14px}
-.pop{animation:pop .45s ease both}@keyframes pop{from{transform:translateY(8px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s6);align-items:end}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:var(--s4) 0 0;font-size:14px;color:var(--ink-2)}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks svg{width:16px;height:16px;color:var(--save)}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr}}
+.mini{border-radius:var(--r2);background:var(--bg);box-shadow:var(--edge);padding:var(--s4);margin-bottom:var(--s4);min-height:150px;display:grid;align-content:center;gap:10px}
+.mini .input{min-height:48px}.mini .input input{min-height:46px;font-size:18px}
+.mini .ln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.mini .ck{display:flex;gap:10px;align-items:center;font-size:14px}
+.mini .ck i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--line-2);flex:none}
+.mini .ck.on i{background:var(--save);box-shadow:none}
+.mini .ck.on span{color:var(--ink-3);text-decoration:line-through}
+.pr{border-top:1px solid var(--line-2);padding-top:var(--s4)}
+.pr b{display:block;font:700 22px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s7);align-items:center}
+@media(max-width:860px){.why{grid-template-columns:1fr;gap:var(--s5)}}
+.quote{border-radius:var(--r3);background:#16181d;box-shadow:0 0 0 1px #272a31;padding:var(--s6)}
+.quote q{display:block;font:600 clamp(20px,2.4vw,26px)/1.3 var(--display);letter-spacing:-.015em}
+.quote .src{margin-top:var(--s4);font-size:14px;color:#9aa0ab}
+.end{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center}
+@media(max-width:760px){.end{grid-template-columns:1fr}}
+#results[hidden],#exit[hidden]{display:none}
+.exit-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+@media(max-width:860px){.exit-grid{grid-template-columns:1fr;gap:var(--s5)}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <div class="brand"><i></i>Get Off AT&amp;T</div>
-  <h1>What are you paying AT&amp;T?</h1>
-  <p class="mute">Answer five questions. We'll show what you'd pay elsewhere out the door, with taxes and fees, and how your coverage would change. Your answers stay in your browser.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ok" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-  <form id="f" novalidate>
-    <div class="q"><label for="bill">Your monthly AT&amp;T phone bill</label><p class="hint">The total you actually pay, taxes included. Leave out home internet.</p>
-      <div class="in money"><b>$</b><input id="bill" inputmode="decimal" placeholder="185"></div></div>
-    <div class="q"><span class="l" id="ll">Lines on the account</span><p class="hint">Phones only. Watches and tablets aren't compared.</p>
-      <div class="in step" role="group" aria-labelledby="ll"><button type="button" id="lm" aria-label="Fewer lines">−</button><input id="lines" inputmode="numeric" value="2" aria-labelledby="ll"><button type="button" id="lp" aria-label="More lines">+</button></div></div>
-    <div class="q"><label for="owe">Still owed on phones, all lines</label><p class="hint">Remaining installment balance. Find it in the myAT&amp;T app. Enter 0 if paid off.</p>
-      <div class="in money"><b>$</b><input id="owe" inputmode="decimal" placeholder="0"></div></div>
-    <div class="q"><label for="zip">Where you live</label><p class="hint">ZIP or state. Used for taxes and fees.</p>
-      <div class="in"><div class="loc"><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP" autocomplete="postal-code" aria-label="ZIP code"><span>or</span><select id="st" aria-label="State"><option value="">State</option></select></div></div></div>
-    <div class="q"><span class="l" id="cl">AT&amp;T signal where you are</span><p class="hint">At home and where you spend your day.</p>
-      <div class="in seg" role="radiogroup" aria-labelledby="cl">
-        <label><input type="radio" name="cov" value="good"><span>Good</span></label>
-        <label><input type="radio" name="cov" value="ok" checked><span>OK</span></label>
-        <label><input type="radio" name="cov" value="bad"><span>Bad</span></label></div></div>
-    <label class="chk"><input type="checkbox" id="bund"> I have (or would get) Spectrum or Xfinity home internet</label>
-    <p class="err" id="err" role="alert"></p>
-    <button class="red" type="submit">Compare my bill</button>
-  </form>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#how">How it works</a><a href="why.html">Why this exists</a><a href="#rights">Your rights</a><a href="#sources">Sources</a></div>
+  <button class="btn btn-primary btn-sm" data-open>Compare my bill</button>
+</div></nav>
+
+<header class="band" id="top" style="padding-bottom:var(--s6)"><div class="wrap">
+  <div class="hero-top">
+    <div class="stack-m">
+      <h1>Stop paying AT&amp;T more than you have to.</h1>
+      <p class="lead">Enter your bill. See exactly what you'd pay elsewhere, taxes and fees included, and whether your coverage gets better or worse. Then leave in six steps.</p>
+    </div>
+    <div>
+      <div class="hero-cta"><button class="btn btn-red" data-open>Compare my bill <svg><use href="#arrow"/></svg></button><a class="btn btn-quiet" href="#how">How it works</a></div>
+      <ul class="checks"><li><svg><use href="#ok"/></svg>No ads</li><li><svg><use href="#ok"/></svg>No affiliate links</li><li><svg><use href="#ok"/></svg>Nothing leaves your browser</li></ul>
+    </div>
+  </div>
 </div></header>
 
-<section class="band" id="res" hidden style="border-top:1px solid var(--line)"><div class="wrap" id="resIn"></div></section>
+<section class="band" id="results" aria-live="polite" style="padding-top:var(--s5)"><div class="wrap" id="resIn"></div></section>
 
-<section class="band dark" id="exit" hidden><div class="wrap">
-  <h2>Your exit plan</h2>
-  <p class="mute">Do it in this order and you keep your number and dodge surprise fees.</p>
-  <ol class="steps">
-    <li><h3>Test coverage first</h3><p>Check the new carrier's map at home and work. Visible, US Mobile and others offer eSIM trials, so you can test before you port.</p></li>
-    <li><h3>Get your transfer PIN and account number</h3><p>Dial *7678 from your AT&amp;T phone, or use the myAT&amp;T app, to generate a number transfer PIN. Write down your AT&amp;T account number.</p></li>
-    <li><h3>Unlock your phone</h3><p>Request it on AT&amp;T's device unlock page once the phone is paid off. If you still owe, the carrier's switch deal may pay it, or you pay it when you leave.</p></li>
-    <li><h3>Sign up with the new carrier. Don't cancel AT&amp;T.</h3><p>Ask the new carrier to port your number. When the port completes, that AT&amp;T line closes automatically. If you cancel first, you can lose your number.</p></li>
-    <li><h3>Close anything left and save proof</h3><p>Once every line works on the new carrier, close the AT&amp;T account in chat or by phone. Screenshot the confirmation.</p></li>
-    <li><h3>Check the final bill</h3><p>Anything billed after your port date that AT&amp;T won't fix goes to the FCC at consumercomplaints.fcc.gov. It's free, and carriers must respond.</p></li>
-  </ol>
-  <h3 style="margin-top:28px">Polite version for the AT&amp;T chat</h3>
-  <pre id="msg">Hi, I've ported my number(s) to another carrier. Please close account [account number] and confirm there are no further charges beyond my final bill. Please send written confirmation. Thank you.</pre>
-  <button type="button" id="copy">Copy message</button> <span id="copyMsg" class="small mute"></span>
+<section class="band tint" id="exit" hidden><div class="wrap exit-grid">
+  <div class="stack-m">
+    <h2>Your exit plan</h2>
+    <p class="lead">Do it in this order. You keep your number and dodge surprise fees.</p>
+    <ol class="steps">
+      <li><h3>Test coverage first</h3><p>Check the new carrier's map at home and work. Visible, US Mobile and others offer eSIM trials, so you can test before you port.</p></li>
+      <li><h3>Get your transfer PIN and account number</h3><p>Dial *7678 from your AT&amp;T phone, or use the myAT&amp;T app, to generate a number transfer PIN. Write down your account number.</p></li>
+      <li><h3>Unlock your phone</h3><p>Request it on AT&amp;T's device unlock page once the phone is paid off. If you still owe, a switch deal may pay it, or you pay it when you leave.</p></li>
+      <li><h3>Sign up with the new carrier. Don't cancel AT&amp;T.</h3><p>Ask the new carrier to port your number. When the port completes, that AT&amp;T line closes on its own. Cancel first and you can lose your number.</p></li>
+      <li><h3>Close what's left and save proof</h3><p>Once every line works on the new carrier, close the AT&amp;T account in chat or by phone. Screenshot the confirmation.</p></li>
+      <li><h3>Check the final bill</h3><p>Anything billed after your port date that AT&amp;T won't fix goes to the FCC at consumercomplaints.fcc.gov. It's free, and carriers must respond.</p></li>
+    </ol>
+  </div>
+  <div class="card lift stack-s">
+    <h3>Message for the AT&amp;T chat</h3>
+    <p class="meta">Polite, short, on the record.</p>
+    <pre class="msg" id="msg">Hi, I've ported my number(s) to another carrier. Please close my account and confirm in writing that there will be no further charges beyond my final bill. Thank you.</pre>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="copy">Copy message</button><span class="meta" id="copyMsg"></span></div>
+  </div>
 </div></section>
 
-<footer class="band"><div class="wrap">
+<section class="band tint" id="how"><div class="wrap stack-m">
+  <h2>Three minutes, start to finish</h2>
+  <div class="cols" style="--n:3">
+    <div><div class="mini"><div class="meta">Monthly AT&amp;T bill</div><div class="input"><b>$</b><input aria-label="Example bill" value="210.00" readonly tabindex="-1"></div></div><h3>Tell us what you pay</h3><p style="margin-top:8px;color:var(--ink-2)">Your bill, your lines, what you owe on phones and where you live. Five questions.</p></div>
+    <div><div class="mini"><div class="ln"><span>Plan</span><span class="num">$100.00</span></div><div class="ln"><span>Taxes and fees</span><span class="num">$0.00</span></div><div class="ln" style="border:0;font-weight:700"><span>Out the door</span><span class="num">$100.00</span></div></div><h3>See the real price</h3><p style="margin-top:8px;color:var(--ink-2)">Every carrier, itemized with your state's taxes, fees and a coverage verdict.</p></div>
+    <div><div class="mini"><div class="ck on"><i></i><span>Get transfer PIN</span></div><div class="ck on"><i></i><span>Port your number</span></div><div class="ck"><i></i><span>Close the account</span></div></div><h3>Leave the right way</h3><p style="margin-top:8px;color:var(--ink-2)">A checklist that keeps your number and dodges surprise fees.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap stack-m">
+  <h2>Not in it for the money</h2>
+  <div class="cols" style="--n:4">
+    <div class="pr"><b>No ads</b><p style="color:var(--ink-2)">Nothing on this site is for sale.</p></div>
+    <div class="pr"><b>No commissions</b><p style="color:var(--ink-2)">No carrier pays to be listed or ranked.</p></div>
+    <div class="pr"><b>No tracking</b><p style="color:var(--ink-2)">Your answers never leave your browser.</p></div>
+    <div class="pr"><b>Sources on everything</b><p style="color:var(--ink-2)">Every number links to where it came from.</p></div>
+  </div>
+</div></section>
+
+<section class="band night" id="why"><div class="wrap why">
+  <div class="stack-m"><h2>Why this exists</h2><p class="lead">I worked for AT&amp;T and I was an AT&amp;T customer. Here's how both ended, in AT&amp;T's own words and mine.</p><a class="btn btn-white" href="why.html">Read the story <svg><use href="#arrow"/></svg></a></div>
+  <div class="quote"><q>While we are sorry to hear of your personal circumstances, they do not relieve responsibility for charges properly billed to the account, nor is AT&amp;T responsible for notification not being received.</q><div class="src">AT&amp;T Office of the President, in writing, July 31, 2026. The notice was mailed to an address that wasn't mine.</div></div>
+</div></section>
+
+<section class="band" id="rights"><div class="wrap stack-m">
+  <h2>Your rights when you leave</h2>
+  <div class="cols" style="--n:3">
+    <div class="card stack-s"><span class="tag red">Your number</span><h3>Your number is yours</h3><p style="color:var(--ink-2)">Carriers must port it on request, even if you owe them money. Any balance is billed separately.</p></div>
+    <div class="card stack-s"><span class="tag red">Pricing</span><h3>The real price, up front</h3><p style="color:var(--ink-2)">Internet providers must show FCC broadband labels with the monthly price and every fee.</p></div>
+    <div class="card stack-s"><span class="tag red">Complaints</span><h3>A free complaint that works</h3><p style="color:var(--ink-2)">Carriers must answer complaints filed at consumercomplaints.fcc.gov. Keep everything in writing.</p></div>
+  </div>
+</div></section>
+
+<section class="band redfield"><div class="wrap end">
+  <div class="stack-s"><h2>Ready? Tell AT&amp;T to fuck off.</h2><p class="lead">Politely, legally, and with your number intact.</p></div>
+  <button class="btn btn-white btn-xl" data-open>Compare my bill <svg><use href="#arrow"/></svg></button>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap stack-m">
   <h2>Where the numbers come from</h2>
-  <p><b>Plan prices</b> come from each carrier's own published pages, checked <span class="ck"></span>, and are linked on every result. Carriers change prices often, so confirm on the linked page before you buy. Where a carrier's pages disagreed, we used the higher price and flagged it.</p>
-  <p><b>Taxes and fees</b> use the Tax Foundation's <a href="https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/" target="_blank" rel="noopener">2026 wireless tax table</a> for your state where we have it, otherwise their 2026 national average (28.81%). Carrier-added fees, like Verizon's and T-Mobile's per-line charges, are itemized separately.</p>
-  <p><b>Coverage</b> compares FCC National Broadband Map figures for the share of U.S. land area each network covers (June 2025 data, released November 2025). National figures can't tell you about your street, so test before you switch.</p>
-  <p class="small mute">Get Off AT&amp;T is an independent consumer project, not affiliated with or endorsed by AT&amp;T Inc. or any carrier listed. Company names are trademarks of their owners and are used only to identify them. No carrier pays to be listed, and no links here earn commissions. This is not financial or legal advice.</p>
+  <div class="cols" style="--n:3">
+    <div class="stack-s"><h3>Plan prices</h3><p style="color:var(--ink-2)">From each carrier's own published plan pages, checked <span class="ck-date"></span>, linked on every result. Where a carrier's pages disagreed, we used the higher price and flagged it.</p></div>
+    <div class="stack-s"><h3>Taxes and fees</h3><p style="color:var(--ink-2)">The Tax Foundation's <a href="https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/" target="_blank" rel="noopener">2026 wireless tax table</a> for your state where loaded, otherwise its 2026 national average of 28.81%. Carrier fees are itemized separately.</p></div>
+    <div class="stack-s"><h3>Coverage</h3><p style="color:var(--ink-2)">FCC National Broadband Map figures for the share of U.S. land each network covers, June 2025 data. National figures can't see your street, so test before you switch.</p></div>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="#top" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with or endorsed by AT&amp;T Inc. or any carrier. Company names are trademarks of their owners, used only to identify them. Not financial or legal advice.</p></div>
+  <div><h4>Compare</h4><ul><li><a href="#top" data-open>Phone plans</a></li><li><a href="#how">How it works</a></li><li><a href="#sources">Sources</a></li></ul></div>
+  <div><h4>Leave</h4><ul><li><a href="#exit" id="footExit">Exit plan</a></li><li><a href="#rights">Your rights</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
 </div></footer>
+
+<dialog class="wiz" id="wiz" aria-labelledby="wq0">
+  <div class="wiz-hd"><div class="wiz-prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div><button class="wiz-x" id="wx" aria-label="Close">×</button></div>
+  <form id="wf" novalidate>
+    <div class="wiz-bd">
+      <div class="wiz-step"><div class="meta">Question 1 of 5</div><div class="q" id="wq0">What's your monthly AT&amp;T phone bill?</div><p class="meta" style="margin-bottom:var(--s4)">The total you pay, taxes included. Leave out home internet.</p><div class="input"><b>$</b><input id="w-bill" inputmode="decimal" placeholder="0.00" aria-label="Monthly bill"><span class="unit">/mo</span></div></div>
+      <div class="wiz-step"><div class="meta">Question 2 of 5</div><div class="q">How many phone lines?</div><p class="meta" style="margin-bottom:var(--s4)">Leave out watches and tablets. Up to 5.</p><div class="stepper"><button type="button" id="w-lm" aria-label="Fewer lines">−</button><output id="w-lines" aria-live="polite">2</output><button type="button" id="w-lp" aria-label="More lines">+</button></div></div>
+      <div class="wiz-step"><div class="meta">Question 3 of 5</div><div class="q">How much do you still owe on phones?</div><p class="meta" style="margin-bottom:var(--s4)">All lines combined, from the myAT&amp;T app. Enter 0 if they're paid off.</p><div class="input"><b>$</b><input id="w-owe" inputmode="decimal" placeholder="0" aria-label="Amount owed"></div></div>
+      <div class="wiz-step"><div class="meta">Question 4 of 5</div><div class="q">Where do you live?</div><p class="meta" style="margin-bottom:var(--s4)">Sets your state's taxes and fees.</p><div class="loc"><div class="input"><input id="w-zip" inputmode="numeric" maxlength="5" placeholder="ZIP" aria-label="ZIP code" autocomplete="postal-code"></div><span>or</span><div class="input"><select id="w-st" aria-label="State"><option value="">State</option></select></div></div></div>
+      <div class="wiz-step"><div class="meta">Question 5 of 5</div><div class="q">How's your AT&amp;T signal?</div><p class="meta" style="margin-bottom:var(--s4)">At home and where you spend your day.</p><div class="seg" role="radiogroup" aria-label="Signal"><label><input type="radio" name="w-sig" value="good"><span>Good</span></label><label><input type="radio" name="w-sig" value="ok" checked><span>OK</span></label><label><input type="radio" name="w-sig" value="bad"><span>Bad</span></label></div><label class="chk"><input type="checkbox" id="w-bund"> I have Spectrum or Xfinity home internet</label></div>
+      <p class="err" id="werr" role="alert"></p>
+    </div>
+    <div class="wiz-ft"><button type="button" class="btn btn-quiet" id="wb">Back</button><button type="submit" class="btn btn-red" id="wn">Next</button></div>
+  </form>
+</dialog>
 
 <script>
 {
-/* ======== DATA. Re-check against each source link and bump CHECKED when you update. ======== */
+/* ======== DATA. Re-check against each source link and update CHECKED. ======== */
 const CHECKED = "7 Dec 2026";
-// t: monthly plan totals for 1..5 lines (null = not published/confirmed). tax: true if taxes & fees included in price.
-// fee: carrier per-line monthly fee. act: one-time activation per line. net: "V" Verizon, "T" T-Mobile, "VT" choice.
+// t: plan totals for 1..5 lines (null = not published). tax: taxes & fees included. fee: carrier fee per line. act: activation per line.
 const PLANS = [
-  {c:"Visible",p:"Visible",net:"V",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Data can be slowed in busy areas.",mvno:1},
-  {c:"Visible",p:"Visible+",net:"V",t:[35,70,105,140,175],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Includes premium data.",mvno:1},
-  {c:"US Mobile",p:"Unlimited Starter",net:"VT",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.usmobile.com/",cov:"https://www.usmobile.com/coverage-map",n:"Pick the Verizon or T-Mobile network, not its AT&T option. Taxes-included status not confirmed on its plans page.",mvno:1,flag:1},
-  {c:"Mint Mobile",p:"Unlimited",net:"T",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.mintmobile.com/plans/",cov:"https://www.mintmobile.com/coverage-map/",n:"Priced at the ongoing renewal rate (about $30 a line, paid 12 months upfront). New customers pay $15 a line for the first term, so year one is cheaper.",mvno:1,pre:360},
-  {c:"Google Fi",p:"Unlimited Essentials",net:"T",t:[35,60,80,90,113],tax:false,fee:0,act:0,u:"https://fi.google.com/about/plans",cov:"https://fi.google.com/coverage",n:"30 GB of full-speed data a line. Good for international travel.",mvno:1},
-  {c:"Total Wireless",p:"Total MAX 5G",net:"V",t:[50,80,95,105,135],tax:false,fee:0,act:0,u:"https://www.totalwireless.com/m/plans",cov:"https://www.totalwireless.com/coverage-map",n:"Price with $5 autopay discount. Taxes counted on top to be safe.",mvno:1},
+  {c:"Visible",p:"Visible",net:"V",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Data can slow in busy areas."},
+  {c:"Visible",p:"Visible+",net:"V",t:[35,70,105,140,175],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Adds premium data."},
+  {c:"US Mobile",p:"Unlimited Starter",net:"VT",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.usmobile.com/",cov:"https://www.usmobile.com/coverage-map",n:"Pick its Verizon or T-Mobile network, not its AT&T option.",flag:1},
+  {c:"Mint Mobile",p:"Unlimited",net:"T",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.mintmobile.com/plans/",cov:"https://www.mintmobile.com/coverage-map/",n:"Priced at the renewal rate, paid 12 months upfront. New customers pay $15 a line for the first term.",pre:360},
+  {c:"Google Fi",p:"Unlimited Essentials",net:"T",t:[35,60,80,90,113],tax:false,fee:0,act:0,u:"https://fi.google.com/about/plans",cov:"https://fi.google.com/coverage",n:"30 GB of full-speed data a line. Strong for international travel."},
+  {c:"Total Wireless",p:"Total MAX 5G",net:"V",t:[50,80,95,105,135],tax:false,fee:0,act:0,u:"https://www.totalwireless.com/m/plans",cov:"https://www.totalwireless.com/coverage-map",n:"With $5 autopay discount. Taxes counted on top to be safe."},
   {c:"Metro by T-Mobile",p:"Flex Unlimited",net:"T",t:[50,null,null,120,null],tax:false,fee:0,act:0,u:"https://www.metrobyt-mobile.com/",cov:"https://www.metrobyt-mobile.com/coverage/coverage-map",n:"Only 1- and 4-line prices published. Taxes counted on top to be safe.",flag:1},
-  {c:"Spectrum Mobile",p:"Unlimited",net:"V",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.spectrum.com/mobile/plans",cov:"https://www.spectrum.com/mobile/coverage-map",n:"Needs Spectrum Internet. Costs $10 more a line if your internet ends.",bund:1,mvno:1},
-  {c:"Xfinity Mobile",p:"Mobile Select",net:"V",t:[30,60,90,120,null],tax:false,fee:0,act:0,u:"https://www.xfinity.com/mobile/plans",cov:"https://www.xfinity.com/mobile/network-coverage",n:"Needs Xfinity Internet. Plan names vary across its pages.",bund:1,mvno:1,flag:1},
-  {c:"T-Mobile",p:"Experience More",net:"T",t:[85,140,170,200,230],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"Price with $5/line autopay discount. Keep & Switch pays off up to $800 a phone.",kp:800},
+  {c:"Spectrum Mobile",p:"Unlimited",net:"V",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.spectrum.com/mobile/plans",cov:"https://www.spectrum.com/mobile/coverage-map",n:"Needs Spectrum Internet. $10 more a line if internet ends.",bund:1},
+  {c:"Xfinity Mobile",p:"Mobile Select",net:"V",t:[30,60,90,120,null],tax:false,fee:0,act:0,u:"https://www.xfinity.com/mobile/plans",cov:"https://www.xfinity.com/mobile/network-coverage",n:"Needs Xfinity Internet.",bund:1,flag:1},
+  {c:"T-Mobile",p:"Experience More",net:"T",t:[85,140,170,200,230],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"With $5/line autopay discount. Keep & Switch pays off up to $800 a phone.",kp:800},
   {c:"T-Mobile",p:"Essentials Saver",net:"T",t:[50,null,null,null,null],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"Single line only. Not eligible for Keep & Switch."},
-  {c:"Verizon",p:"Unlimited Welcome",net:"V",t:[65,110,120,120,150],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"No phone payoff deal confirmed right now. Activation fee is up to $35 a line.",flag:1},
-  {c:"Verizon",p:"Unlimited Plus",net:"V",t:[80,140,165,180,225],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"Adds hotspot and faster priority data.",flag:1}
+  {c:"Verizon",p:"Unlimited Welcome",net:"V",t:[65,110,120,120,150],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"No phone payoff deal confirmed right now.",flag:1},
+  {c:"Verizon",p:"Unlimited Plus",net:"V",t:[80,140,165,180,225],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"Adds hotspot and priority data.",flag:1}
 ];
-// Tax Foundation 2026 combined federal+state+local rate (%). Others fall back to the national average.
-const TAX = {AL:27.12,AK:29.09,AZ:27.34,AR:36.43,ID:17.78,IL:39.41,OR:23.96,WA:36.24};
+const TAX = {AL:27.12,AK:29.09,AZ:27.34,AR:36.43,ID:17.78,IL:39.41,OR:23.96,WA:36.24}; // Tax Foundation 2026, combined %
 const TAX_AVG = 28.81;
-// FCC BDC, % of US land area covered, outdoor stationary (June 2025 data).
-const FCC = {A:{lte:57,g5:32},V:{lte:60,g5:18},T:{lte:45,g5:38}};
+const FCC = {A:{lte:57,g5:32},V:{lte:60,g5:18},T:{lte:45,g5:38}}; // % US land, June 2025 data
 const NETN = {V:"Verizon",T:"T-Mobile",VT:"Verizon or T-Mobile"};
-
 const NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const R=[[5,5,"NY"],[10,27,"MA"],[28,29,"RI"],[30,38,"NH"],[39,49,"ME"],[50,54,"VT"],[55,55,"MA"],[56,59,"VT"],[60,69,"CT"],[70,89,"NJ"],[100,149,"NY"],[150,196,"PA"],[197,199,"DE"],[200,200,"DC"],[201,201,"VA"],[202,205,"DC"],[206,219,"MD"],[220,246,"VA"],[247,268,"WV"],[270,289,"NC"],[290,299,"SC"],[300,319,"GA"],[320,339,"FL"],[341,349,"FL"],[350,369,"AL"],[370,385,"TN"],[386,397,"MS"],[398,399,"GA"],[400,427,"KY"],[430,458,"OH"],[460,479,"IN"],[480,499,"MI"],[500,528,"IA"],[530,549,"WI"],[550,567,"MN"],[569,569,"DC"],[570,577,"SD"],[580,588,"ND"],[590,599,"MT"],[600,629,"IL"],[630,658,"MO"],[660,679,"KS"],[680,693,"NE"],[700,714,"LA"],[716,729,"AR"],[730,732,"OK"],[733,733,"TX"],[734,749,"OK"],[750,799,"TX"],[800,816,"CO"],[820,831,"WY"],[832,838,"ID"],[840,847,"UT"],[850,865,"AZ"],[870,884,"NM"],[885,885,"TX"],[889,898,"NV"],[900,961,"CA"],[967,968,"HI"],[970,979,"OR"],[980,994,"WA"],[995,999,"AK"]];
 const stateOf = z => {const p=+z.slice(0,3); const r=R.find(([a,b])=>p>=a&&p<=b); return r?r[2]:null;};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const usd = (n, d=0) => (n<0?"−":"") + "$" + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd = (n,d=0) => (n<0?"−":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) ? n : NaN; };
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-
-$("st").insertAdjacentHTML("beforeend", Object.entries(NAMES).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
-document.querySelectorAll(".ck").forEach(e => e.textContent = CHECKED);
-
-const setLines = n => { $("lines").value = Math.max(1, Math.min(5, n || 1)); };
-$("lm").onclick = () => setLines(+$("lines").value - 1);
-$("lp").onclick = () => setLines(+$("lines").value + 1);
-$("lines").addEventListener("change", e => setLines(parseInt(e.target.value)));
-$("zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,5); if (e.target.value.length === 5) { const s = stateOf(e.target.value); if (s) $("st").value = s; } });
+const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
+$("w-st").insertAdjacentHTML("beforeend", Object.entries(NAMES).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
 
 function coverage(net, mine){
-  const a = FCC.A, alts = net === "VT" ? ["V","T"] : [net];
-  const best = alts.map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
-  const d = best.lte - a.lte;
-  let v, cls, why;
-  if (d >= 2) { v = "Better"; cls = "better"; }
-  else if (d > -3) { v = "About the same"; cls = "same"; }
-  else { v = best.g5 > a.g5 ? "Mixed" : "Worse"; cls = best.g5 > a.g5 ? "mixed" : "worse"; }
-  const nm = net === "VT" ? "Verizon (best of its two)" : NETN[net];
-  why = `${nm} 4G covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%; 5G ${best.g5}% vs ${a.g5}%.`;
-  if (cls === "mixed") why += " Stronger 5G in towns, thinner in rural areas.";
-  if (mine === "bad" && cls !== "better") { v = "Worth testing"; cls = "mixed"; why += " Your AT&T signal is bad, so a different network may well be better where you are."; }
-  if (mine === "good" && cls === "mixed") why += " Your AT&T signal is good; test before you port.";
+  const a = FCC.A, best = (net === "VT" ? ["V","T"] : [net]).map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
+  const d = best.lte - a.lte; let v, cls;
+  if (d >= 2) { v = "Better"; cls = "save"; }
+  else if (d > -3) { v = "About the same"; cls = ""; }
+  else { v = best.g5 > a.g5 ? "Mixed" : "Worse"; cls = "warn"; }
+  let why = `${net === "VT" ? "Its Verizon network" : NETN[net]} 4G covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%; 5G ${best.g5}% vs ${a.g5}%.`;
+  if (v === "Mixed") why += " Stronger 5G in towns, thinner in rural areas.";
+  if (mine === "bad" && v !== "Better") { v = "Worth testing"; cls = "warn"; why += " Your AT&T signal is bad, so another network may well be better where you are."; }
   return {v, cls, why};
 }
 
-function run(e){
-  e && e.preventDefault();
-  const bill = num($("bill").value), lines = +$("lines").value, owe = num($("owe").value) || 0;
-  let st = $("st").value; const z = $("zip").value;
-  if (!st && /^\d{5}$/.test(z)) st = stateOf(z) || "";
-  const mine = (document.querySelector("input[name=cov]:checked") || {}).value || "ok";
-  const bund = $("bund").checked;
-  if (!(bill > 0)) { $("err").textContent = "Enter your monthly AT&T bill."; $("bill").focus(); return; }
-  if (!st) { $("err").textContent = "Enter a ZIP code or pick a state."; $("zip").focus(); return; }
-  $("err").textContent = "";
-  store.set("goa", {bill, lines, owe, st, z, mine, bund});
+/* ======== wizard ======== */
+const d = $("wiz"), steps = [...d.querySelectorAll(".wiz-step")], bars = [...d.querySelectorAll("#prog i")];
+let i = 0, lines = 2;
+const show = () => {
+  steps.forEach((s,k) => s.classList.toggle("on", k === i));
+  bars.forEach((b,k) => b.classList.toggle("on", k <= i));
+  $("wb").style.visibility = i ? "visible" : "hidden";
+  $("wn").textContent = i === steps.length - 1 ? "See my savings" : "Next";
+  $("werr").textContent = "";
+  const f = steps[i].querySelector("input:not([type=radio]):not([type=checkbox])"); if (f) setTimeout(() => f.focus(), 30);
+};
+const open = e => { e && e.preventDefault(); i = 0; show(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open",""); };
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
+const check = () => {
+  if (i === 0 && !(num($("w-bill").value) > 0)) return "Enter your monthly bill.";
+  if (i === 3) { const z = $("w-zip").value; if (!$("w-st").value && !(z.length === 5 && stateOf(z))) return "Enter a valid ZIP or pick a state."; }
+  return "";
+};
+$("wf").addEventListener("submit", e => {
+  e.preventDefault();
+  const m = check(); if (m) { $("werr").textContent = m; return; }
+  if (i < steps.length - 1) { i++; show(); } else { d.close(); run(); }
+});
+$("wb").addEventListener("click", () => { if (i > 0) { i--; show(); } });
+$("wx").addEventListener("click", () => d.close());
+d.addEventListener("click", e => { if (e.target === d) d.close(); });
+$("w-lm").onclick = () => { lines = Math.max(1, lines - 1); $("w-lines").textContent = lines; };
+$("w-lp").onclick = () => { lines = Math.min(5, lines + 1); $("w-lines").textContent = lines; };
+$("w-zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,5); if (e.target.value.length === 5) { const s = stateOf(e.target.value); if (s) $("w-st").value = s; } });
 
-  const rate = TAX[st] ?? TAX_AVG, rateSrc = TAX[st] != null ? `${NAMES[st]}'s rate` : "national average (your state's rate not loaded yet)";
-  const perOwe = owe / lines;
+/* ======== results ======== */
+function run(){
+  const bill = num($("w-bill").value), owe = num($("w-owe").value) || 0;
+  const st = $("w-st").value || stateOf($("w-zip").value);
+  const mine = (d.querySelector("input[name=w-sig]:checked") || {}).value || "ok", bund = $("w-bund").checked;
+  store.set("goa", {bill, lines, owe, st, z: $("w-zip").value, mine, bund});
+  const rate = TAX[st] ?? TAX_AVG, rateNote = TAX[st] != null ? `${NAMES[st]}'s 2026 rate` : "the 2026 national average";
   const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
-    const plan = p.t[lines-1], fees = p.fee * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100;
-    const month = plan + fees + tax;
-    const covered = p.kp ? Math.min(perOwe, p.kp) * lines : 0;
+    const plan = p.t[lines-1], fees = p.fee * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax;
+    const covered = p.kp ? Math.min(owe / lines, p.kp) * lines : 0;
     return {...p, plan, fees, tax, month, save: bill - month, year: (bill - month) * 12, covered, cov: coverage(p.net, mine)};
   }).sort((a,b) => b.year - a.year);
-
-  const best = rows[0];
   const missing = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null).map(p => `${p.c} ${p.p}`);
-  const html = [];
-  if (best && best.save > 0) {
-    html.push(`<p class="mute">Best match for ${lines} line${lines>1?"s":""} in ${esc(NAMES[st])}</p><h2>${esc(best.c)} saves you</h2><div class="big pop">${usd(best.year)}<span style="font-size:.35em">/yr</span></div>`);
-    html.push(`<div class="sum"><div><span class="small mute">AT&amp;T now</span><b>${usd(bill,2)}/mo</b></div><div><span class="small mute">${esc(best.c)}, out the door</span><b>${usd(best.month,2)}/mo</b></div><div><span class="small mute">Coverage</span><b class="cv-${best.cov.cls}">${esc(best.cov.v)}</b></div></div>`);
-  } else {
-    html.push(`<h2>You're already paying less than most options</h2><p>Your bill of ${usd(bill,2)} beats every plan we compared for ${lines} line${lines>1?"s":""}. If coverage or service is the problem, the list below shows what switching would cost.</p>`);
-  }
-  if (owe > 0) html.push(`<div class="callout"><b>You owe ${usd(owe)} on phones.</b> Leaving makes that balance due, whichever carrier you pick. Most of the cheap carriers won't pay it. T-Mobile's Keep &amp; Switch pays up to $800 a phone, as a prepaid card. You must port the number, have made 3+ payments, and send in your bill.</div>`);
-  html.push(`<h2 style="margin-top:28px">Every option, out the door</h2><p class="note">Ranked by yearly savings. Taxes use ${esc(rateSrc)}: ${rate.toFixed(2)}% on plans that don't include them. Prices with autopay where offered. Checked ${CHECKED}.</p>`);
-  html.push(rows.map(r => `<div class="rc"><div class="top"><h3>${esc(r.c)} · ${esc(r.p)}</h3><span class="sav ${r.save>0?"":"neg"}">${r.save>0 ? "Save "+usd(r.year)+"/yr" : "Costs "+usd(-r.year)+"/yr more"}</span></div>
-    <div><span class="tag">${esc(NETN[r.net])} network</span><span class="tag cv-${r.cov.cls}">Coverage: ${esc(r.cov.v)}</span>${r.intro?'<span class="tag">Intro price</span>':""}${r.bund?'<span class="tag">Needs home internet</span>':""}</div>
-    <p class="small" style="margin:.6em 0 0"><b>${usd(r.month,2)}/mo</b> out the door. ${esc(r.n)}${r.flag?' <span class="flag">Some figures here not confirmed on the live page.</span>':""}</p>
-    <details><summary>Receipt and coverage detail</summary><table>
-      <tr><td>Plan, ${lines} line${lines>1?"s":""}</td><td>${usd(r.plan,2)}</td></tr>
-      ${r.fees?`<tr><td>Carrier fees (${usd(r.fee,2)}/line)</td><td>${usd(r.fees,2)}</td></tr>`:""}
-      <tr><td>${r.tax?`Taxes &amp; fees (${rate.toFixed(2)}%)`:"Taxes &amp; fees (included in price)"}</td><td>${usd(r.tax,2)}</td></tr>
+  const b = rows[0], L = `${lines} line${lines>1?"s":""}`;
+  const receipt = r => `<div class="stmt-row"><span>${esc(r.p)}, ${L}</span><span class="num">${usd(r.plan,2)}</span></div>
+    <div class="stmt-row"><span>Carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</span><span class="num">${usd(r.fees,2)}</span></div>
+    <div class="stmt-row"><span>Taxes and fees ${r.tax?`<span class="meta">${rate.toFixed(2)}%</span>`:`<span class="meta">included in price</span>`}</span><span class="num">${usd(r.tax,2)}</span></div>
+    <div class="stmt-row"><span><b>Monthly, out the door</b></span><span class="num"><b>${usd(r.month,2)}</b></span></div>`;
+  const h = [];
+  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Your results: ${L} in ${esc(NAMES[st])}, AT&amp;T bill ${usd(bill,2)}</div><h2>${b && b.save > 0 ? `${esc(b.c)} saves you ${usd(b.year)} a year.` : "You're already paying less than every plan we compared."}</h2></div><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div>`);
+  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, best match</h3><span class="tag">${esc(NETN[b.net])} network</span></div>${receipt(b)}
+    <div class="stmt-total"><div><div class="meta">${b.save > 0 ? "You keep" : "Costs you more"}</div><div class="big num" style="${b.save>0?"":"color:var(--ink)"}">${usd(Math.abs(b.year))}<span style="font-size:.4em;letter-spacing:0">/yr</span></div></div><span class="tag ${b.save>0?"save":""}"><i></i>${usd(Math.abs(b.save),2)} ${b.save>0?"less":"more"} a month</span></div></div>
+    <div class="res-side"><div class="vs"><div class="meta">Monthly, out the door</div>
+      <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${Math.min(100, bill / Math.max(bill,b.month) * 100)}%"></i></div><span class="num">${usd(bill,2)}</span></div>
+      <div class="r"><span>${esc(b.c)}</span><div class="bar save"><i style="width:${Math.min(100, b.month / Math.max(bill,b.month) * 100)}%"></i></div><span class="num">${usd(b.month,2)}</span></div></div>
+      <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cov.cls}"><i></i>${esc(b.cov.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cov.why)}</p></div>
+      ${owe > 0 ? `<div class="note"><svg><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due, whichever carrier you pick.${b.kp ? ` ${esc(b.c)}'s Keep &amp; Switch covers up to ${usd(b.covered)} of it.` : ""}</span></div>` : ""}
+      <a class="btn btn-quiet btn-sm" href="${esc(b.u)}" target="_blank" rel="noopener">See ${esc(b.c)} plans</a></div></div>`);
+  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h2 style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h2><p class="meta">Ranked by yearly savings. Taxes use ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${CHECKED}.</p></div><div style="margin-top:var(--s4)">`);
+  h.push(rows.map(r => `<div class="opt"><div class="opt-top"><h3>${esc(r.c)} <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span></h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
+    <div class="tags"><span class="tag">${esc(NETN[r.net])}</span><span class="tag ${r.cov.cls}"><i></i>Coverage: ${esc(r.cov.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
+    <details><summary>Receipt, coverage and source</summary><table>
+      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
+      <tr><td>${r.tax?`Taxes and fees (${rate.toFixed(2)}%)`:"Taxes and fees (included)"}</td><td>${usd(r.tax,2)}</td></tr>
       <tr class="t"><td>Monthly, out the door</td><td>${usd(r.month,2)}</td></tr>
-      <tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>
-      ${owe>0?`<tr><td>Phone balance you'd still pay AT&amp;T</td><td>${usd(owe - r.covered,2)}</td></tr>`:""}
-      ${r.pre?`<tr><td>Paid upfront (12 months, ${usd(r.pre)} a line)</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
-    </table><p class="note">${esc(r.cov.why)} MVNOs (carriers that rent another network) can be slowed when towers are busy.</p>
-    <p class="small"><a href="${esc(r.u)}" target="_blank" rel="noopener">Plan page</a> · <a href="${esc(r.cov)}" target="_blank" rel="noopener">Check coverage at your address</a></p></details></div>`).join(""));
-  if (missing.length) html.push(`<p class="note">Not shown for ${lines} lines because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
-  html.push(`<button class="red fo" type="button" id="foBtn">Tell AT&amp;T to fuck off</button>`);
-  $("resIn").innerHTML = html.join("");
-  $("res").hidden = false;
-  $("foBtn").onclick = () => { $("exit").hidden = false; $("exit").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); };
-  $("res").scrollIntoView({behavior: rm() ? "auto" : "smooth"});
+      ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
+      ${owe>0?`<tr><td>Phone balance you'd still pay AT&amp;T</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
+    </table><p>${esc(r.n)} ${esc(r.cov.why)}</p><p><a href="${esc(r.u)}" target="_blank" rel="noopener">Plan page</a> · <a href="${esc(r.cov)}" target="_blank" rel="noopener">Check coverage at your address</a></p></details></div>`).join(""));
+  h.push(`</div>`);
+  if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
+  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2>Done comparing?</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo">Tell AT&amp;T to fuck off</button></div></div>`);
+  $("resIn").innerHTML = h.join("");
+  $("results").hidden = false;
+  $("edit").onclick = open;
+  $("fo").onclick = () => { $("exit").hidden = false; $("exit").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); };
+  $("results").scrollIntoView({behavior: rm() ? "auto" : "smooth"});
 }
-const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-$("f").addEventListener("submit", run);
 
-$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("msg").textContent); $("copyMsg").textContent = "Copied."; } catch(e) { $("copyMsg").textContent = "Select the text above and copy it."; } };
+$("footExit").addEventListener("click", () => { $("exit").hidden = false; });
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("msg").textContent); $("copyMsg").textContent = "Copied."; } catch(e) { $("copyMsg").textContent = "Select the text and copy it."; } };
 
+/* restore or first visit */
+$("results").hidden = true;
 const s = store.get("goa");
-if (s) { $("bill").value = s.bill; setLines(s.lines); $("owe").value = s.owe || ""; $("st").value = s.st || ""; $("zip").value = s.z || ""; $("bund").checked = !!s.bund; const r = document.querySelector(`input[name=cov][value=${s.mine}]`); if (r) r.checked = true; }
+if (s && s.bill > 0 && s.st) {
+  $("w-bill").value = s.bill; lines = s.lines || 2; $("w-lines").textContent = lines; $("w-owe").value = s.owe || "";
+  $("w-zip").value = s.z || ""; $("w-st").value = s.st; $("w-bund").checked = !!s.bund;
+  const r = d.querySelector(`input[name=w-sig][value=${s.mine}]`); if (r) r.checked = true;
+  run(); scrollTo(0,0);
+} else open();
 }
 </script>
 </body>
