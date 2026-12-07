@@ -1,0 +1,162 @@
+{
+ "updated": "2026-12-07",
+ "note": "Freshness of every dataset the site serves. as_of = when the underlying data describes (FCC filing date, end of measurement period, date prices were read); built = when the file was generated; checked = last verified. Validated by pipeline/validate.py.",
+ "datasets": [
+  {
+   "id": "fixed",
+   "title": "Home internet providers by census block",
+   "path": "data/fixed/{county5}.json",
+   "source": "FCC Broadband Data Collection (National Broadband Map), Location Coverage / Fixed Broadband, all states and technologies, plus Provider Summary by Geography Type (satellite share)",
+   "source_url": "https://broadbandmap.fcc.gov/data-download/nationwide-data",
+   "as_of": "2026-06-30",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "50 states + DC: 3,143 county shards (CT by its 8 former counties, as FCC block GEOIDs are), 6,244,499 blocks, 114,037,794 locations with a residential terrestrial offer. No territories.",
+   "notes": "FCC release of 24 Nov 2026 (files *_J26_24nov2026). Max advertised speeds as filed, not measured; availability is the provider's claim. Built by pipeline/build_fixed.py, decoded by fixed.js; format in pipeline/README_fixed.md. Known issues: docs/audits/data.md."
+  },
+  {
+   "id": "fcc-counties",
+   "title": "Carrier 4G LTE coverage by county (share of land)",
+   "path": "data/fcc/counties.json",
+   "source": "FCC Broadband Data Collection, Provider Summary by Geography Type (mobile rows), AT&T / Verizon / T-Mobile",
+   "source_url": "https://broadbandmap.fcc.gov/data-download/nationwide-data",
+   "as_of": "2026-06-30",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "All 3,144 map counties except 02282 Yakutat (no FCC row); CT planning regions estimated from former counties by land share (flag e). Also territory rows, unused.",
+   "notes": "Outdoor (stationary) and in-vehicle 4G LTE as filed by carriers. File bdc_us_provider_summary_by_geography_J26_24nov2026.csv. Built by pipeline/build_fcc.py."
+  },
+  {
+   "id": "fcc-tiles",
+   "title": "Carrier 4G LTE coverage squares (about 2 km)",
+   "path": "data/fcc/tiles/{ST}.json",
+   "source": "FCC Broadband Data Collection, Provider / Hexagon Coverage (H3 res 9), 4G LTE, AT&T / Verizon / T-Mobile",
+   "source_url": "https://broadbandmap.fcc.gov/data-download/nationwide-data",
+   "as_of": "2026-06-30",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "50 states + DC, 2,267,465 zoom-14 squares.",
+   "notes": "Share of each square covered in 5% steps, outdoors and in car. Built by pipeline/build_fcc_tiles.py."
+  },
+  {
+   "id": "ookla-counties",
+   "title": "Measured mobile and home internet speeds by county",
+   "path": "data/counties.json",
+   "source": "Ookla Speedtest Open Data (Global Performance Tiles), mobile and fixed",
+   "source_url": "https://github.com/teamookla/ookla-open-data",
+   "as_of": "2026-09-30",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "All 3,144 map counties; 16 have no mobile tests and about 180 have fewer than 10 (see audit).",
+   "notes": "Tests from July-September 2026 (Ookla 2026 Q3 tiles); the quarter is stated in the site copy, not recorded by pipeline/build_ookla.py. Test-weighted means, all carriers combined. CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "ookla-tiles",
+   "title": "Measured speeds by map square (about 600 m)",
+   "path": "data/tiles/{ST}.json",
+   "source": "Ookla Speedtest Open Data (Global Performance Tiles), mobile and fixed",
+   "source_url": "https://github.com/teamookla/ookla-open-data",
+   "as_of": "2026-09-30",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "50 states + DC, 2,019,634 zoom-16 tiles (mobile + fixed).",
+   "notes": "Same quarter as ookla-counties. Built by pipeline/build_ookla.py."
+  },
+  {
+   "id": "plans",
+   "title": "Wireless plan prices (alternatives and AT&T)",
+   "path": "data/plans.json",
+   "source": "Carriers' own plan pages, read through search-engine extracts (carrier sites unreachable from the build machine)",
+   "source_url": null,
+   "as_of": "2026-12-07",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "20 alternative plans from 11 brands on Verizon, T-Mobile and Boost networks; 3 AT&T plans.",
+   "notes": "Each plan cites its own src. 10 of 23 plans (all 3 AT&T plans) are flagged for re-check in a browser. Prices with AutoPay discounts."
+  },
+  {
+   "id": "taxes",
+   "title": "Wireless taxes, fees and surcharges by state",
+   "path": "data/taxes.json",
+   "source": "Tax Foundation, Taxes, Fees, and Government Charges on Wireless Service, July 2026",
+   "source_url": "https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/",
+   "as_of": "2026-07-01",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "50 states + DC; national average 28.81%.",
+   "notes": "Combined federal, state and local share of a taxable bill; flat per-line fees converted at $33.14 a line."
+  },
+  {
+   "id": "isp-plans",
+   "title": "Home internet plan prices",
+   "path": "data/isp_plans.json",
+   "source": "Providers' plan pages and broadband labels, some third-party comparison sites (each plan cites src)",
+   "source_url": null,
+   "as_of": "2026-12-07",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "57 providers, 139 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
+   "notes": "18 plans come from third-party sites. Promotional and standard prices are mixed; see docs/audits/data.md."
+  },
+  {
+   "id": "future",
+   "title": "Funded broadband builds (BEAD, RDOF, announcements)",
+   "path": "data/future/index.json",
+   "source": "NTIA BEAD Final Proposal overviews (statewide totals)",
+   "source_url": "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-bead-program/award-recipients",
+   "as_of": "2026-07-17",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "Statewide BEAD totals for 53 of 56 states/territories (data/future/states.json). No county shards: 'coming soon' is empty for every address.",
+   "notes": "NTIA 'updated' dates run 2025-11 to 2026-07. Built by pipeline/build_future.py; see pipeline/README_future.md."
+  },
+  {
+   "id": "zip2county",
+   "title": "ZIP code to county",
+   "path": "data/zip2county.json",
+   "source": "U.S. Census Bureau ZCTAs (2023 Gazetteer internal points), CT re-pointed to planning regions by pipeline/fix_ct_zips.mjs",
+   "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+   "as_of": "2023",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "33,791 ZIPs; 149 territory ZIPs point to counties not on the map; PO-box-only ZIPs without a ZCTA are absent.",
+   "notes": "The base ZIP-to-county build is not in the repo; only the CT fix is."
+  },
+  {
+   "id": "places",
+   "title": "Place names for map search",
+   "path": "data/places.json",
+   "source": "U.S. Census Bureau Gazetteer, places (cities, towns, CDPs)",
+   "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+   "as_of": "2023",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "32,041 places in 50 states + DC.",
+   "notes": "Build script not in the repo; vintage taken from the methodology page (2023 gazetteer)."
+  },
+  {
+   "id": "us-topo",
+   "title": "County and state boundaries",
+   "path": "data/us.topo.json",
+   "source": "U.S. Census Bureau cartographic boundaries (counties with the 2022 Connecticut planning regions)",
+   "source_url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+   "as_of": "2023",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "3,144 counties and equivalents, 51 states; simplified (drops Block Island RI and parts of Hatteras Island NC).",
+   "notes": "Build script not in the repo."
+  },
+  {
+   "id": "donate",
+   "title": "Donation links and costs",
+   "path": "data/donate.json",
+   "source": "Site owner",
+   "source_url": null,
+   "as_of": "2026-12-07",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "No payment links yet.",
+   "notes": "costs_confirmed is false: costs are estimates."
+  }
+ ]
+}
