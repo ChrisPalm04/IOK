@@ -1,0 +1,102 @@
+{
+ "result": {
+  "input": {
+   "address": {
+    "address": "4800 Bradford Dr NW, Huntsville, AL 35805"
+   },
+   "vintage": {
+    "isDefault": true,
+    "id": "4",
+    "vintageName": "Current_Current",
+    "vintageDescription": "Current Vintage - Current Benchmark"
+   },
+   "benchmark": {
+    "isDefault": true,
+    "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+    "id": "4",
+    "benchmarkName": "Public_AR_Current"
+   }
+  },
+  "addressMatches": [
+   {
+    "tigerLine": {
+     "side": "L",
+     "tigerLineId": "58211067"
+    },
+    "geographies": {
+     "Counties": [
+      {
+       "GEOID": "01089",
+       "CENTLAT": "+34.7629393",
+       "AREAWATER": 28603244,
+       "STATE": "01",
+       "BASENAME": "Madison",
+       "OID": "2759065843265",
+       "LSADC": "06",
+       "FUNCSTAT": "A",
+       "INTPTLAT": "+34.7647203",
+       "NAME": "Madison County",
+       "OBJECTID": 1253,
+       "CENTLON": "-086.5501764",
+       "COUNTYCC": "H1",
+       "COUNTYNS": "00161570",
+       "AREALAND": 2076319384,
+       "INTPTLON": "-086.5520863",
+       "MTFCC": "G4020",
+       "COUNTY": "089"
+      }
+     ],
+     "2020 Census Blocks": [
+      {
+       "SUFFIX": "",
+       "GEOID": "010890014043021",
+       "CENTLAT": "+34.7277596",
+       "BLOCK": "3021",
+       "AREAWATER": 0,
+       "STATE": "01",
+       "BASENAME": "3021",
+       "OID": "210701005151740",
+       "LSADC": "BK",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+34.7277596",
+       "NAME": "Block 3021",
+       "OBJECTID": 4286950,
+       "TRACT": "001404",
+       "CENTLON": "-086.6463075",
+       "BLKGRP": "3",
+       "AREALAND": 141789,
+       "INTPTLON": "-086.6463075",
+       "MTFCC": "G5040",
+       "LWBLKTYP": "L",
+       "UR": "U",
+       "COUNTY": "089"
+      }
+     ]
+    },
+    "coordinates": {
+     "x": -86.64452127551,
+     "y": 34.726125465997
+    },
+    "addressComponents": {
+     "zip": "35805",
+     "streetName": "BRADFORD",
+     "preType": "",
+     "city": "HUNTSVILLE",
+     "preDirection": "",
+     "suffixDirection": "NW",
+     "fromAddress": "4806",
+     "state": "AL",
+     "suffixType": "BLVD",
+     "toAddress": "4800",
+     "suffixQualifier": "",
+     "preQualifier": ""
+    },
+    "matchedAddress": "4800 BRADFORD BLVD NW, HUNTSVILLE, AL, 35805"
+   }
+  ]
+ },
+ "_recorded": {
+  "address": "4800 Bradford Dr NW, Huntsville, AL 35805",
+  "at": "2026-12-07"
+ }
+}

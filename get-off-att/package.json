@@ -1,0 +1,15 @@
+{
+  "name": "get-off-att-tests",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Playwright end-to-end tests for the Get Off AT&T static site",
+  "scripts": {
+    "test": "playwright test",
+    "test:record": "node tests/record-fixtures.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "d3": "^7.9.0",
+    "topojson-client": "^3.1.0"
+  }
+}

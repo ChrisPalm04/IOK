@@ -1,0 +1,102 @@
+{
+ "result": {
+  "input": {
+   "address": {
+    "address": "550 Main St, Hartford, CT 06103"
+   },
+   "vintage": {
+    "isDefault": true,
+    "id": "4",
+    "vintageName": "Current_Current",
+    "vintageDescription": "Current Vintage - Current Benchmark"
+   },
+   "benchmark": {
+    "isDefault": true,
+    "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+    "id": "4",
+    "benchmarkName": "Public_AR_Current"
+   }
+  },
+  "addressMatches": [
+   {
+    "tigerLine": {
+     "side": "R",
+     "tigerLineId": "647258036"
+    },
+    "geographies": {
+     "Counties": [
+      {
+       "GEOID": "09110",
+       "CENTLAT": "+41.8184668",
+       "AREAWATER": 48762506,
+       "STATE": "09",
+       "BASENAME": "Capitol",
+       "OID": "2759030115366154",
+       "LSADC": "PL",
+       "FUNCSTAT": "N",
+       "INTPTLAT": "+41.8169700",
+       "NAME": "Capitol Planning Region",
+       "OBJECTID": 1323,
+       "CENTLON": "-072.5721550",
+       "COUNTYCC": "H5",
+       "COUNTYNS": "02830244",
+       "AREALAND": 2660846205,
+       "INTPTLON": "-072.5758861",
+       "MTFCC": "G4020",
+       "COUNTY": "110"
+      }
+     ],
+     "2020 Census Blocks": [
+      {
+       "SUFFIX": "",
+       "GEOID": "090035021001034",
+       "CENTLAT": "+41.7631493",
+       "BLOCK": "1034",
+       "AREAWATER": 0,
+       "STATE": "09",
+       "BASENAME": "1034",
+       "OID": "210701006964638",
+       "LSADC": "BK",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+41.7631493",
+       "NAME": "Block 1034",
+       "OBJECTID": 6543289,
+       "TRACT": "502100",
+       "CENTLON": "-072.6733593",
+       "BLKGRP": "1",
+       "AREALAND": 24859,
+       "INTPTLON": "-072.6733593",
+       "MTFCC": "G5040",
+       "LWBLKTYP": "L",
+       "UR": "U",
+       "COUNTY": "003"
+      }
+     ]
+    },
+    "coordinates": {
+     "x": -72.674159496128,
+     "y": 41.762947289112
+    },
+    "addressComponents": {
+     "zip": "06103",
+     "streetName": "MAIN",
+     "preType": "",
+     "city": "HARTFORD",
+     "preDirection": "",
+     "suffixDirection": "",
+     "fromAddress": "502",
+     "state": "CT",
+     "suffixType": "ST",
+     "toAddress": "698",
+     "suffixQualifier": "",
+     "preQualifier": ""
+    },
+    "matchedAddress": "550 MAIN ST, HARTFORD, CT, 06103"
+   }
+  ]
+ },
+ "_recorded": {
+  "address": "550 Main St, Hartford, CT 06103",
+  "at": "2026-12-07"
+ }
+}

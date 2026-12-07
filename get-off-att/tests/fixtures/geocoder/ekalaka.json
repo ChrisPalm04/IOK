@@ -1,0 +1,102 @@
+{
+ "result": {
+  "input": {
+   "address": {
+    "address": "100 Main St, Ekalaka, MT 59324"
+   },
+   "vintage": {
+    "isDefault": true,
+    "id": "4",
+    "vintageName": "Current_Current",
+    "vintageDescription": "Current Vintage - Current Benchmark"
+   },
+   "benchmark": {
+    "isDefault": true,
+    "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+    "id": "4",
+    "benchmarkName": "Public_AR_Current"
+   }
+  },
+  "addressMatches": [
+   {
+    "tigerLine": {
+     "side": "R",
+     "tigerLineId": "610926835"
+    },
+    "geographies": {
+     "Counties": [
+      {
+       "GEOID": "30011",
+       "CENTLAT": "+45.5154042",
+       "AREAWATER": 19503322,
+       "STATE": "30",
+       "BASENAME": "Carter",
+       "OID": "27590683240998",
+       "LSADC": "06",
+       "FUNCSTAT": "A",
+       "INTPTLAT": "+45.5168247",
+       "NAME": "Carter County",
+       "OBJECTID": 1642,
+       "CENTLON": "-104.5359873",
+       "COUNTYCC": "H1",
+       "COUNTYNS": "01688746",
+       "AREALAND": 8651796269,
+       "INTPTLON": "-104.5153243",
+       "MTFCC": "G4020",
+       "COUNTY": "011"
+      }
+     ],
+     "2020 Census Blocks": [
+      {
+       "SUFFIX": "",
+       "GEOID": "300110003001155",
+       "CENTLAT": "+45.8893295",
+       "BLOCK": "1155",
+       "AREAWATER": 0,
+       "STATE": "30",
+       "BASENAME": "1155",
+       "OID": "210701006974394",
+       "LSADC": "BK",
+       "FUNCSTAT": "S",
+       "INTPTLAT": "+45.8893295",
+       "NAME": "Block 1155",
+       "OBJECTID": 5238955,
+       "TRACT": "000300",
+       "CENTLON": "-104.5483034",
+       "BLKGRP": "1",
+       "AREALAND": 7436,
+       "INTPTLON": "-104.5483034",
+       "MTFCC": "G5040",
+       "LWBLKTYP": "L",
+       "UR": "R",
+       "COUNTY": "011"
+      }
+     ]
+    },
+    "coordinates": {
+     "x": -104.548651744342,
+     "y": 45.889779254281
+    },
+    "addressComponents": {
+     "zip": "59324",
+     "streetName": "S MAIN",
+     "preType": "",
+     "city": "EKALAKA",
+     "preDirection": "",
+     "suffixDirection": "",
+     "fromAddress": "198",
+     "state": "MT",
+     "suffixType": "ST",
+     "toAddress": "100",
+     "suffixQualifier": "",
+     "preQualifier": ""
+    },
+    "matchedAddress": "100 S MAIN ST, EKALAKA, MT, 59324"
+   }
+  ]
+ },
+ "_recorded": {
+  "address": "100 Main St, Ekalaka, MT 59324",
+  "at": "2026-12-07"
+ }
+}
