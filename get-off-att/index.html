@@ -65,16 +65,17 @@
     <div class="cmap-main">
       <div class="cmap-bar">
         <form id="cmapForm" role="search"><input type="search" id="cmapQ" list="cmapList" placeholder="ZIP or city, e.g. 35806 or Huntsville, AL" aria-label="Search ZIP or city" autocomplete="off"><datalist id="cmapList"></datalist><button class="btn btn-primary btn-sm" type="submit">Go</button></form>
-        <div class="seg" role="radiogroup" aria-label="Layer" id="cmapLayer"><label><input type="radio" name="cl" value="m" checked><span>Mobile</span></label><label><input type="radio" name="cl" value="f"><span>Home internet</span></label></div>
+        <div class="seg" role="radiogroup" aria-label="Layer" id="cmapLayer"><label><input type="radio" name="cl" value="m" checked><span>Mobile</span></label><label><input type="radio" name="cl" value="f"><span>Home internet</span></label><label><input type="radio" name="cl" value="c"><span>Carriers</span></label></div>
         <select id="cmapMetric" aria-label="Measure"><option value="d">Download</option><option value="u">Upload</option><option value="l">Latency</option></select>
+        <select id="cmapWhere" aria-label="Where" hidden><option value="0">Outdoors</option><option value="1">In a car</option></select>
         <button class="btn btn-quiet btn-sm" id="cmapReset" type="button">Reset</button>
       </div>
       <div id="cmap"><canvas id="cmapCanvas" aria-label="Map of measured speeds by county"></canvas><div class="cmap-status" id="cmapStatus"></div><i id="cmapNd" hidden style="color:var(--nd)"></i><i id="cmapCl" hidden style="color:var(--cl)"></i><i id="cmapSl" hidden style="color:var(--sl)"></i><div class="cmap-hint" id="cmapHint">Zoom in to see 600 m street-level squares. Click a county for details.</div></div>
       <div class="cmap-legend" id="cmapLegend"></div>
     </div>
-    <aside class="cmap-panel" id="cmapPanel" aria-live="polite" data-empty="&lt;div class=&quot;meta&quot;&gt;Pick a place&lt;/div&gt;&lt;h3&gt;Search a ZIP or click a county&lt;/h3&gt;&lt;p class=&quot;meta&quot;&gt;You'll see measured mobile and home internet speeds there, from real speed tests, and how many tests back each number.&lt;/p&gt;"><div class="meta">Pick a place</div><h3>Search a ZIP or click a county</h3><p class="meta">You'll see measured mobile and home internet speeds there, from real speed tests, and how many tests back each number.</p></aside>
+    <aside class="cmap-panel" id="cmapPanel" aria-live="polite" data-empty="&lt;div class=&quot;meta&quot;&gt;Pick a place&lt;/div&gt;&lt;h3&gt;Search a ZIP or click a county&lt;/h3&gt;&lt;p class=&quot;meta&quot;&gt;You'll see measured mobile and home internet speeds there, from real speed tests, and how much of it AT&amp;amp;T, Verizon and T-Mobile each cover, from their FCC filings.&lt;/p&gt;"><div class="meta">Pick a place</div><h3>Search a ZIP or click a county</h3><p class="meta">You'll see measured mobile and home internet speeds there, from real speed tests, and how much of it AT&amp;T, Verizon and T-Mobile each cover, from their FCC filings.</p></aside>
   </div>
-  <p class="meta" style="margin-top:var(--s3)">Speeds: Ookla Speedtest open data, July–September 2026, test-weighted averages, all carriers combined. Boundaries: U.S. Census Bureau. Carrier-by-carrier layers come from the FCC's mandatory coverage filings.</p>
+  <p class="meta" style="margin-top:var(--s3)">Speeds: Ookla Speedtest open data, July–September 2026, test-weighted averages, all carriers combined. Carriers: FCC National Broadband Map, share of each county's land with 4G LTE or better as AT&amp;T, Verizon and T-Mobile filed it, as of <span id="cmapFccDate">June 30, 2026</span>. Boundaries: U.S. Census Bureau.</p>
 </div></header>
 
 <section class="band" id="results" aria-live="polite" style="padding-top:var(--s5)"><div class="wrap" id="resIn"></div></section>

@@ -1,7 +1,8 @@
 /* Coverage explorer. Real data only:
    - Ookla open speed-test tiles (about 600 m squares), aggregated to counties by pipeline/build_ookla.py
    - Census county boundaries, ZIP-to-county and place points
-   - FCC carrier coverage layers load from data/fcc/ once pipeline/build_fcc.py has run */
+   - FCC carrier coverage by county from pipeline/build_fcc.py: share of land with 4G LTE or better,
+     as each carrier filed it with the FCC's Broadband Data Collection */
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -9,21 +10,41 @@ const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
 const BINS = {
   d: {lim:[25,100,200,400], unit:"Mbps", lab:["Under 25","25–100","100–200","200–400","400+"], hi:true},
   u: {lim:[5,20,50,100], unit:"Mbps", lab:["Under 5","5–20","20–50","50–100","100+"], hi:true},
-  l: {lim:[25,35,50,80], unit:"ms", lab:["Under 25","25–35","35–50","50–80","80+"], hi:false}
+  l: {lim:[25,35,50,80], unit:"ms", lab:["Under 25","25–35","35–50","50–80","80+"], hi:false},
+  cov: {lim:[25,50,75,90], unit:"of county land covered", lab:["Under 25%","25–50%","50–75%","75–90%","90%+"], hi:true},
+  gap: {lim:[-10,-3,3,10], unit:"best rival vs AT&T, % of land", lab:["AT&T 10+ pts ahead","AT&T 3–10 ahead","Within 3 pts","Rival 3–10 ahead","Rival 10+ ahead"], hi:true}
 };
+const CARRIERS = {att:"AT&T", vz:"Verizon", tm:"T-Mobile"};
+const MEASURES = {
+  m: [["d","Download"],["u","Upload"],["l","Latency"]],
+  c: [["gap","Best rival vs AT&T"],["att","AT&T"],["vz","Verizon"],["tm","T-Mobile"]]
+};
+MEASURES.f = MEASURES.m;
 const COL = ["#c20025","#f08a24","#f2c94c","#6cc27a","#0a8f52"];
 const IDX = {d:0,u:1,l:2};
 const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
-let layer = "m", metric = "d", sel = null, raf = 0, fcc = null;
+let layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
 const tileCache = new Map(), loading = new Set();
 
-const binOf = v => { const b = BINS[metric]; let i = b.lim.findIndex(x => v < x); if (i < 0) i = 4; return b.hi ? i : 4 - i; };
+const binKey = () => layer === "c" ? (metric === "gap" ? "gap" : "cov") : metric;
+const binOf = v => { const b = BINS[binKey()]; let i = b.lim.findIndex(x => v < x); if (i < 0) i = 4; return b.hi ? i : 4 - i; };
 const colorFor = v => v == null ? null : COL[binOf(v)];
+// FCC value for a county under the current carrier measure; null when the FCC has nothing for it
+function carrierVal(id){
+  const c = fcc && fcc[id]; if (!c) return null;
+  if (metric !== "gap") return c[metric][where];
+  return Math.max(c.vz[where], c.tm[where]) - c.att[where];
+}
+function countyVal(id){
+  if (layer === "c") return carrierVal(id);
+  const s = stats[id]?.[layer]; return s ? s[IDX[metric]] : null;
+}
 
 function legend(){
-  const b = BINS[metric], order = b.hi ? [0,1,2,3,4] : [4,3,2,1,0];
-  $("cmapLegend").innerHTML = order.map((ci,k) => `<span><i style="background:${COL[ci]}"></i>${b.lab[k]}</span>`).join("") + `<span class="u">${b.unit}</span><span><i class="nd"></i>No tests</span>`;
+  const b = BINS[binKey()], order = b.hi ? [0,1,2,3,4] : [4,3,2,1,0];
+  const unit = layer === "c" ? (metric === "gap" ? b.unit : `${CARRIERS[metric]}, ${b.unit}`) + (where ? ", in a car" : ", outdoors") : b.unit;
+  $("cmapLegend").innerHTML = order.map((ci,k) => `<span><i style="background:${COL[ci]}"></i>${esc(b.lab[k])}</span>`).join("") + `<span class="u">${esc(unit)}</span><span><i class="nd"></i>${layer === "c" ? "No FCC data" : "No tests"}</span>`;
 }
 
 function size(){
@@ -50,13 +71,13 @@ function paint(){
   if (!counties) return;
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   ctx.setTransform(DPR*T.k,0,0,DPR*T.k,DPR*T.x,DPR*T.y);
-  const showTiles = T.k >= 5 && metric !== "l";
+  const showTiles = T.k >= 5 && layer !== "c" && metric !== "l";
   const css = id => getComputedStyle($(id)).color, nd = css("cmapNd"), cl = css("cmapCl"), sl = css("cmapSl");
   for (const f of counties.features) {
-    const s = stats[f.id]?.[layer];
+    const v = countyVal(f.id);
     ctx.beginPath(); path(f);
-    ctx.fillStyle = s ? colorFor(s[IDX[metric]]) : nd;
-    ctx.globalAlpha = showTiles && s ? .22 : 1; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = v != null ? colorFor(v) : nd;
+    ctx.globalAlpha = showTiles && v != null ? .22 : 1; ctx.fill(); ctx.globalAlpha = 1;
   }
   if (showTiles) {
     for (const [st, t] of tileCache) {
@@ -104,27 +125,54 @@ function zoomPoint(lon, lat, k = 60){
 function countyAt(lon, lat){ return counties.features.find(f => d3.geoContains(f, [lon, lat])); }
 
 function row(lbl, s, i, unit){ return `<div class="kv"><span>${lbl}</span><b class="num">${s ? fmt(s[i]) + " " + unit : "–"}</b></div>`; }
+const asOf = () => new Date(fcc._asof + "T12:00:00").toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"});
+function carrierRows(id){
+  if (!fcc) return `<p class="meta">Loading the FCC's carrier coverage filings…</p>`;
+  const c = fcc[id];
+  if (!c) return `<p class="meta">The FCC's summary lists no mobile coverage filings for this county.</p>`;
+  const best = Math.max(c.vz[0], c.tm[0]), gap = Math.round(best - c.att[0]);
+  const rows = Object.keys(CARRIERS).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${esc(CARRIERS[k])}</span><b class="num">${c[k][0]}% <span class="meta">· ${c[k][1]}%</span></b></div>`).join("");
+  const verdict = gap >= 3 ? `${best === c.vz[0] ? "Verizon" : "T-Mobile"} claims ${gap} points more of this county than AT&amp;T.`
+    : gap <= -3 ? `AT&amp;T claims ${-gap} points more of this county than Verizon or T-Mobile.`
+    : "AT&amp;T and the best rival claim about the same share of this county.";
+  return `<div class="kv kv-cols"><span>Share of land, 4G LTE or better</span><b>Outdoors <span class="meta">· In a car</span></b></div>${rows}
+    <p class="meta" style="margin-top:8px">${verdict} These are the carriers' own claims, filed with the FCC, as of ${esc(asOf())}.${c.e ? " Connecticut planning regions are estimated from the FCC's figures for the former counties, weighted by land area." : ""}</p>`;
+}
 function select(f, place){
   sel = f; draw();
+  sel2 = [f, place];
   if (!f) { $("cmapPanel").innerHTML = $("cmapPanel").dataset.empty; return; }
   const s = stats[f.id] || {}, m = s.m, x = s.f;
-  const carriers = fcc && fcc[f.id] ? `<div class="kv-h">Carrier coverage, FCC filings (${esc(fcc._asof)})</div>` + ["att","vz","tm"].map(k => fcc[f.id][k] != null ? `<div class="kv"><span>${{att:"AT&amp;T",vz:"Verizon",tm:"T-Mobile"}[k]}</span><b class="num">${fcc[f.id][k]}% of area</b></div>` : "").join("")
-    : `<div class="kv-h">Carrier by carrier</div><p class="meta">AT&amp;T vs Verizon vs T-Mobile from the FCC's mandatory coverage filings. Connecting now. Nothing is shown until it's the FCC's own data.</p>`;
-  $("cmapPanel").innerHTML = `<div class="meta">${place ? esc(place) + " is in" : "County"}</div><h3>${esc(f.properties.NAME)} County, ${esc(f.properties.ST)}</h3>
+  const carrierBlock = `<div class="kv-h">Carrier coverage, FCC filings</div>` + carrierRows(f.id);
+  $("cmapPanel").innerHTML = `<div class="meta">${place ? esc(place) + " is in" : "County"}</div><h3>${esc(f.properties.NAME)}${{CT:" Planning Region", LA:" Parish", AK:""}[f.properties.ST] ?? " County"}, ${esc(f.properties.ST)}</h3>
+    ${layer === "c" ? carrierBlock : ""}
     <div class="kv-h">Mobile, measured</div>${row("Download", m, 0, "Mbps")}${row("Upload", m, 1, "Mbps")}${row("Latency", m, 2, "ms")}<div class="kv"><span>Speed tests</span><b class="num">${m ? fmt(m[3]) : "0"}</b></div>
     <div class="kv-h">Home internet, measured</div>${row("Download", x, 0, "Mbps")}${row("Upload", x, 1, "Mbps")}<div class="kv"><span>Speed tests</span><b class="num">${x ? fmt(x[3]) : "0"}</b></div>
-    ${carriers}<p class="meta" style="margin-top:12px">Averages weighted by test count. Ookla Speedtest data, July–Sept 2026, all carriers combined.</p>`;
+    ${layer === "c" ? "" : carrierBlock}<p class="meta" style="margin-top:12px">Speeds: averages weighted by test count, Ookla Speedtest data, July–Sept 2026, all carriers combined.</p>`;
   loadTiles(f.properties.ST);
 }
 
-const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = T.k >= 5; });
+const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = layer !== "c" && T.k >= 5; });
 d3.select(cv).call(zoom).on("click", e => {
   const [mx, my] = d3.pointer(e), p = proj.invert(T.invert([mx, my]));
   if (!p) return; const f = countyAt(p[0], p[1]); if (f) select(f);
 });
 
-$("cmapLayer").addEventListener("change", e => { layer = e.target.value; draw(); });
+function setLayer(l){
+  const prev = layer; layer = l;
+  if (MEASURES[l] !== MEASURES[prev]) {
+    $("cmapMetric").innerHTML = MEASURES[l].map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+    metric = MEASURES[l][0][0];
+  }
+  $("cmapWhere").hidden = l !== "c";
+  $("cmapHint").textContent = l === "c" ? "Carrier coverage is shown by county. Click a county for all three carriers." : "Zoom in to see 600 m street-level squares. Click a county for details.";
+  $("cmapHint").hidden = l !== "c" && T.k >= 5;
+  cv.setAttribute("aria-label", l === "c" ? "Map of carrier coverage by county, from FCC filings" : "Map of measured speeds by county");
+  legend(); draw(); if (sel2 && sel2[0]) select(...sel2);
+}
+$("cmapLayer").addEventListener("change", e => setLayer(e.target.value));
 $("cmapMetric").addEventListener("change", e => { metric = e.target.value; legend(); draw(); });
+$("cmapWhere").addEventListener("change", e => { where = +e.target.value; legend(); draw(); });
 $("cmapReset").addEventListener("click", () => { select(null); d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity); });
 
 function search(q){
@@ -147,7 +195,7 @@ $("cmapQ").addEventListener("input", e => {
   $("cmapList").innerHTML = places.filter(p => p[0].toLowerCase().startsWith(q)).slice(0, 8).map(p => `<option value="${esc(p[0])}, ${esc(p[1])}">`).join("");
 });
 
-window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c]} : null; }, ready: () => !!places.length };
+window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c], fcc: fcc && fcc[c] || null} : null; }, ready: () => !!places.length };
 
 (async () => {
   status.textContent = "Loading county data…";
@@ -162,6 +210,8 @@ window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, n
     const [z, p] = await Promise.all([fetch("data/zip2county.json").then(r => r.json()), fetch("data/places.json").then(r => r.json())]);
     zips = z; places = p;
     fcc = await fetch("data/fcc/counties.json").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (fcc) { $("cmapFccDate").textContent = asOf(); draw(); if (sel2 && sel2[0]) select(...sel2); }
+    else if (layer === "c") status.textContent = "FCC coverage data didn't load. Refresh to try again.";
   } catch (e) { status.textContent = "Map data didn't load. Refresh to try again."; }
 })();
 }
