@@ -1,6 +1,6 @@
 {
  "how_to": "For each state, save the NTIA-template Final Proposal files published by the state broadband office (fp_locations.csv, fp_deployment_projects.csv, fp_subgrantees.csv) as RAW_DIR/bead/{ST}/, set source to the URL of the page or file they came from, source_date to its publication or NTIA-approval date, and files_saved to true. status stays 'awarded' unless the state reports construction. state_page is the state's BEAD page as linked from its NTIA award-recipient page.",
- "blocked": "No state broadband office host was reachable from the build container on 2026-12-07 (egress allowlist: ntia.gov, broadbandusa.ntia.gov, fcc.gov, census.gov only), so no state's files are saved yet.",
+ "blocked": "Rechecked 2026-12-07: of the BEAD data hosts, only broadbandusa.ntia.gov and www.ntia.gov answer, and they publish statewide overviews only (no fp_*.csv). State broadband office sites, state open-data portals (data.virginia.gov, services.gis.nc.gov, register.bead.cpuc.ca.gov), broadbandexpanded.com (national compilation of every state's fp_*.csv) and web.archive.org do not resolve from the build container, so no state's files are saved yet.",
  "states": {
   "AL": {
    "state_page": "https://register.broadband.alabama.gov/register/bead",

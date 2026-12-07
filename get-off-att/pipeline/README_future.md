@@ -23,6 +23,8 @@ Needs `pdftotext` (poppler) and, for BEAD location files, numpy plus `loc2block/
 - `data/future/index.json`: `{asof, sources:[{name,url,date}], counties:[...]}`.
 - `data/future/states.json`: statewide BEAD Final Proposal totals from NTIA (allocation, BEAD cost,
   funded locations by technology, NTIA "updated" date, source PDF). Not used by `future.js`; no geography.
+  Entries from `states_manual.json` (DC) also carry `locations_source`, `locations_source_date` and `note`;
+  `bead_cost_usd` may be null.
 - `future.js`: `goaFuture.lookup({block, county})` reads the county shard and sets `here` (the
   household's block, or block group for RDOF, is in `g`) and `locations` (in that block if `here`, else
   in the county). A missing shard means no items. Sorted: here first, then status
@@ -32,7 +34,8 @@ Needs `pdftotext` (poppler) and, for BEAD location files, numpy plus `loc2block/
 
 | Program | Source | Geography | Manifest | Status (2026-12-07) |
 |---|---|---|---|---|
-| BEAD statewide | NTIA award-recipient pages, `BEAD_FP_Overview_{ST}.pdf` (broadbandusa.ntia.gov) | state | built in | 53 of 56 states/territories (no overview posted for DC, PR, VI) |
+| BEAD statewide | NTIA award-recipient pages, `BEAD_FP_Overview_{ST}.pdf` (broadbandusa.ntia.gov) | state | built in | 53 of 56 states/territories from NTIA overviews (none posted for DC, PR, VI) |
+| BEAD statewide, no NTIA overview | NTIA awardee page (allocation, approval) + a cited source for the location count | state | `states_manual.json` | DC (46 fixed-wireless locations); PR, VI not found |
 | BEAD awards | Each state's NTIA-template Final Proposal files `fp_locations.csv` (location_id, project_id, technology), `fp_deployment_projects.csv` (project, UEI, bead_support, estimated_performance_end), `fp_subgrantees.csv` (UEI, name) | location (FCC location_id -> block) | `bead_states.json` (state BEAD page for every state) | **none saved**: no state broadband office host is reachable from the build container |
 | RDOF (Auction 904) | FCC authorized-bids list and defaults | census block group | `rdof.json` | **not built**: www.fcc.gov returns 403 (Akamai) to the container |
 | ReConnect, CPF | no clean area-level download reachable | - | - | skipped |
@@ -48,13 +51,16 @@ Rules the build applies:
 
 ## Coverage today
 
-Only the NTIA statewide totals are built (3.79M funded locations nationally: 2.39M fiber,
+Only statewide totals are built: 53 NTIA overviews plus DC from `states_manual.json` (3.79M funded locations nationally: 2.39M fiber,
 0.83M LEO satellite, 0.50M fixed wireless, 0.07M cable). There are **no county shards**, so
 `lookup` currently resolves `{asof, items: []}` everywhere. The code paths for BEAD location files, RDOF,
 and announcements are tested against a synthetic fixture only, not real files.
 
-To fill in, allow the container to reach the state broadband office hosts (listed in `bead_states.json`) and
-www.fcc.gov, save the files under RAW_DIR as described in each manifest, flip `files_saved`, set
+Source search on 2026-12-07 is in `docs/research/infrastructure.md`. The single most useful host to allow is
+`broadbandexpanded.com` (one zip of every state's NTIA-template `fp_*.csv`); otherwise the state broadband office hosts
+(listed in `bead_states.json`). For RDOF, allow `www.fcc.gov` (Auction 904 page) or `broadbandmap.fcc.gov` (funding map).
+The BroadbandExpanded zip holds national SUBGRANTEE/PROJECT/LOCATION tables with a `state` column: split them into
+`RAW_DIR/bead/{ST}/fp_*.csv` (and cite the zip, as a compilation of the states' files, in `bead_states.json`). Then save the files under RAW_DIR as described in each manifest, flip `files_saved`, set
 `source`/`source_date`, and rerun. RDOF column names are matched against the aliases in `RDOF_COLS`;
 the build stops with the headers it saw if one is missing.
 

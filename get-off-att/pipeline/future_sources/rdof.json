@@ -5,5 +5,5 @@
  "how_to": "Download the Auction 904 authorized-bids list (one row per census block group, with assignee, locations, support and authorization date) and any default list from the FCC Auction 904 page; save as RAW_DIR/rdof/authorized.csv and RAW_DIR/rdof/defaults.csv; set source_date to the file's publication date and files_saved to true. provider_tech maps an assignee name to fiber/fixed_wireless/satellite/cable/other only where the FCC long-form or authorization notice states it.",
  "provider_names": {},
  "provider_tech": {},
- "blocked": "www.fcc.gov answered 403 (Akamai) to every request from the build container on 2026-12-07, so this file was not built."
+ "blocked": "Rechecked 2026-12-07: www.fcc.gov and broadbandmap.fcc.gov answer 403; auctiondata.fcc.gov, docs.fcc.gov, opendata.fcc.gov, opendata.usac.org, catalog.data.gov and web.archive.org do not resolve from the build container. No credible GitHub mirror of the Auction 904 authorized/default lists was found (searched repos for rdof, auction 904, funding map). Not built."
 }

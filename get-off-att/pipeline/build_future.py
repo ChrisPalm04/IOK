@@ -12,7 +12,8 @@ future_sources/ say where each file came from and when it was published.
 Sources (see README_future.md for coverage):
   1. BEAD, NTIA state overviews: broadbandusa.ntia.gov award-recipient pages and the
      BEAD_FP_Overview_{ST}.pdf each links to. Statewide totals only (no geography), written to
-     OUT/states.json. Never put into county shards.
+     OUT/states.json. Never put into county shards. States without an NTIA overview (DC) come from
+     future_sources/states_manual.json (each with its own sources).
   2. BEAD, state Final Proposal data in NTIA's template (fp_locations.csv, fp_deployment_projects.csv,
      fp_subgrantees.csv; NTIA Final Proposal Eligible Entity Guidance v2.1, tables 3-5). Save them as
      RAW_DIR/bead/{ST}/fp_*.csv and describe them in future_sources/bead_states.json. Locations are by
@@ -272,6 +273,12 @@ def main():
             shards.setdefault(c, []).append(it)
 
     states = build_states(raw)
+    # States with no NTIA overview PDF (DC): sourced entries from future_sources/states_manual.json
+    for st, v in load("states_manual.json", {}).get("states", {}).items():
+        if st not in states:
+            check_date(v["ntia_updated"])
+            assert v.get("source", "").startswith("https://") and sum((v.get("tech") or {}).values()) == (v.get("locations") or 0), st
+            states[st] = v
     os.makedirs(out, exist_ok=True)
     json.dump({"asof": max((s["ntia_updated"] or "") for s in states.values()) if states else None,
                "note": "Statewide BEAD Final Proposal totals from NTIA's per-state overviews. No geography below the state.",
@@ -279,7 +286,13 @@ def main():
     if states:
         sources.append({"name": "NTIA BEAD Final Proposal overviews (statewide totals)", "url": AWARDEES,
                         "date": max(s["ntia_updated"] or "" for s in states.values())})
-    print(f"NTIA overviews: {len(states)} states")
+    for st, v in sorted(load("states_manual.json", {}).get("states", {}).items()):
+        if states.get(st) == v:
+            sources.append({"name": f"{st} BEAD statewide figures (no NTIA overview)", "url": v["source"], "date": v["ntia_updated"]})
+            if v.get("locations_source"):
+                sources.append({"name": f"{st} BEAD Final Proposal location count", "url": v["locations_source"],
+                                "date": check_date(v["locations_source_date"])})
+    print(f"statewide BEAD: {len(states)} states/territories ({sum(1 for v in states.values() if 'note' not in v)} from NTIA overviews)")
 
     l2b = Loc2Block(l2b_dir)
     for st, cfg in sorted(load("bead_states.json", {}).get("states", {}).items()):

@@ -2,6 +2,16 @@
  "asof": "2026-07-17",
  "sources": [
   {
+   "name": "DC BEAD Final Proposal location count",
+   "url": "https://www.benton.org/blog/nearly-all-bead-final-proposals-submitted-review",
+   "date": "2025-11-07"
+  },
+  {
+   "name": "DC BEAD statewide figures (no NTIA overview)",
+   "url": "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-program/awardee/district-columbia",
+   "date": "2026-03-11"
+  },
+  {
    "name": "NTIA BEAD Final Proposal overviews (statewide totals)",
    "url": "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-bead-program/award-recipients",
    "date": "2026-07-17"

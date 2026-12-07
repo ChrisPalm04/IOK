@@ -1,0 +1,21 @@
+{
+ "how_to": "Statewide BEAD entries for states/territories that NTIA has not posted a BEAD_FP_Overview PDF for. Used only when the NTIA overview is missing (an NTIA overview always wins). Same fields as states.json, plus locations_source/locations_source_date when the location count is not on the NTIA page, and note. ntia_updated holds the date of the record cited (see note), because no NTIA overview date exists.",
+ "states": {
+  "DC": {
+   "name": "District of Columbia",
+   "allocation_usd": 100694787,
+   "bead_cost_usd": null,
+   "locations": 46,
+   "tech": {
+    "fixed_wireless": 46
+   },
+   "ntia_updated": "2026-03-11",
+   "page": "https://www.techtogetherdc.com/bead",
+   "source": "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-program/awardee/district-columbia",
+   "locations_source": "https://www.benton.org/blog/nearly-all-bead-final-proposals-submitted-review",
+   "locations_source_date": "2025-11-07",
+   "subgrantee": "Constituent Services Worldwide Public Benefit Corporation",
+   "note": "NTIA's DC awardee page (fetched 2026-12-07) shows the $100,694,786.93 allocation and 'Final Proposal: Approved' but no BEAD_FP_Overview PDF. 46 eligible locations, all licensed fixed wireless, one subgrantee (Constituent Services Worldwide PBC), plus 55 community anchor institutions: Benton Institute summary of DC's Final Proposal (2025-11-07); the same 46 locations and subgrantee appear in the BroadbandExpanded BEAD Final Proposal data compilation (via github.com/JustinOros/got-fiber data/bead/projects/DC.json, generated 2026-12-05). DC's own timeline (techtogetherdc.com/bead) gives submission 2025-10-31 and NTIA approval 2026-03-11 (the date used as ntia_updated). page is DC's own BEAD page (District Broadband Office), since NTIA's awardee page is the source. DC's total BEAD deployment cost was not found in a reachable source."
+  }
+ }
+}
