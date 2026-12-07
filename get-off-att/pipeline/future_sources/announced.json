@@ -1,0 +1,5 @@
+{
+ "how_to": "One entry per city or county named in an official, dated announcement that also names a target year. county5 is the 5-digit county FIPS (for a city, the county it lies in; scope 'city' and name the city in the note). kind 'announced', status 'announced', deadline 'YYYY' as announced. Never add an entry without source and source_date.",
+ "example_shape": {"kind": "announced", "provider": "", "tech": "fiber", "scope": "city", "county5": "", "locations": null, "status": "announced", "deadline": "YYYY", "amount_usd": null, "source": "", "source_date": "YYYY-MM-DD", "note": "City name: what was announced."},
+ "items": []
+}

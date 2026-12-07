@@ -1,0 +1,454 @@
+{
+ "how_to": "For each state, save the NTIA-template Final Proposal files published by the state broadband office (fp_locations.csv, fp_deployment_projects.csv, fp_subgrantees.csv) as RAW_DIR/bead/{ST}/, set source to the URL of the page or file they came from, source_date to its publication or NTIA-approval date, and files_saved to true. status stays 'awarded' unless the state reports construction. state_page is the state's BEAD page as linked from its NTIA award-recipient page.",
+ "blocked": "No state broadband office host was reachable from the build container on 2026-12-07 (egress allowlist: ntia.gov, broadbandusa.ntia.gov, fcc.gov, census.gov only), so no state's files are saved yet.",
+ "states": {
+  "AL": {
+   "state_page": "https://register.broadband.alabama.gov/register/bead",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "AK": {
+   "state_page": "https://www.commerce.alaska.gov/web/abo/ProgramOverviewsandTimelines#BroadbandEquityAccessandDeployment(BEAD)Program",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "AS": {
+   "state_page": "https://www.doc.as.gov/broadband",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "AZ": {
+   "state_page": "https://www.azcommerce.com/broadband/initiatives/bead/#challengeProcess",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "AR": {
+   "state_page": "https://broadband.arkansas.gov/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "CA": {
+   "state_page": "https://www.cpuc.ca.gov/BEADfinalproposal",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "CO": {
+   "state_page": "https://broadband.colorado.gov/funding/benefit_of_the_bargain",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MP": {
+   "state_page": "https://bpd.cnmi.gov/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "CT": {
+   "state_page": "https://portal.ct.gov/-/media/deep/energy/broadband/ct-deep_bead-ip-volume-1.pdf?rev=81dce95561dd44b98d8d7898d936655d&amp;hash=89EBAECE038827914C0954674FCAF5FA",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "DE": {
+   "state_page": "https://broadband.delaware.gov/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "DC": {
+   "state_page": "https://register.broadband.dc.gov/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "FL": {
+   "state_page": "https://broadband.commerce.fl.gov/pages/bead-program",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "GA": {
+   "state_page": "https://drive.google.com/file/d/1HjCm23x62Ig1CuSWf83Dbh7R13kzTZJU/view",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "GU": {
+   "state_page": "https://broadband.guam.gov/resources/forms-documents",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "HI": {
+   "state_page": "https://www.hawaii.edu/broadband/five-year-action-plan/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "ID": {
+   "state_page": "https://linkup.idaho.gov/broadband-equity-access-and-deployment-bead-program/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "IL": {
+   "state_page": "https://dceo.illinois.gov/broadband/beadchallenge.html",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "IN": {
+   "state_page": "https://www.in.gov/indianabroadband/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "IA": {
+   "state_page": "https://drive.google.com/file/d/1-f2ebcrEBVEl8NdjvLyqXfDGGtMo3UdN/view",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "KS": {
+   "state_page": "https://www.kansascommerce.gov/officeofbroadbanddevelopment/broadband-equity-access-and-deployment/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "KY": {
+   "state_page": "https://beadchallenge.ky.gov/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "LA": {
+   "state_page": "https://connectla-backend.files.svdcdn.com/production/Resources/Plans-and-Proposals/ConnectLA-Five-Year-Action-Plan.pdf?dm=1742390356",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "ME": {
+   "state_page": "https://www.maineconnectivity.org/bead",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MD": {
+   "state_page": "https://dhcd.maryland.gov/Broadband/Pages/StatePlans.aspx",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MA": {
+   "state_page": "https://broadband.masstech.org/bead-program#results",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MI": {
+   "state_page": "https://www.michigan.gov/leo/bureaus-agencies/mihi/funding-opportunities/bead/bead-grant-application-website",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MN": {
+   "state_page": "https://mn.gov/deed/programs-services/broadband/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MS": {
+   "state_page": "https://www.beam.ms.gov/ipv1",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MO": {
+   "state_page": "https://ded.mo.gov/programs/community/broadband-equity-access-and-deployment-bead-program",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "MT": {
+   "state_page": "https://doa.mt.gov/ConnectMT/iija/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NE": {
+   "state_page": "https://broadband.nebraska.gov/archives/challenge-process/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NV": {
+   "state_page": "https://www.osit.nv.gov/Broadband/BEAD/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NH": {
+   "state_page": "https://www.nheconomy.com/office-of-broadband-initiatives/bead/bead-challenge-process",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NJ": {
+   "state_page": "https://www.nj.gov/connect/grants/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NM": {
+   "state_page": "https://connect.nm.gov/bead-archive.html",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NY": {
+   "state_page": "https://broadband.ny.gov/new-york-state-broadband-challenge-process",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "NC": {
+   "state_page": "https://www.ncbroadband.gov/documents/bead-5-year-plan-final/download?attachment",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "ND": {
+   "state_page": "https://www.ndit.nd.gov/broadband",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "OH": {
+   "state_page": "https://broadband.ohio.gov/grant-opportunities/bead-challenge-process",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "OK": {
+   "state_page": "https://oklahoma.gov/broadband/grant-programs/broadband-equity-access-and-deployment-program-.html",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "OR": {
+   "state_page": "https://www.oregon.gov/biz/programs/BEAD/Pages/default.aspx",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "PA": {
+   "state_page": "https://broadband.pa.gov/broadband-equity-access-and-deployment-bead-program/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "PR": {
+   "state_page": "https://www.smartisland.pr.gov/en-us/bead-challenge",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "RI": {
+   "state_page": "https://storymaps.arcgis.com/stories/0aad75971d61447ea9dbf06409f56b88",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "SC": {
+   "state_page": "https://ors.sc.gov/broadband/office/investments/state/bead",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "SD": {
+   "state_page": "https://sdgoed.com/partners/connectsd/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "TN": {
+   "state_page": "https://www.tn.gov/ecd/rural-development/broadband-office/redirect-provider-resources/bead-program.html",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "TX": {
+   "state_page": "https://register.broadband.texas.gov/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "VI": {
+   "state_page": "https://omb.vi.gov/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "UT": {
+   "state_page": "https://connecting.utah.gov/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "VT": {
+   "state_page": "https://explore-vcbb.hub.arcgis.com/pages/broadband-equity-access-and-deployment",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "VA": {
+   "state_page": "https://www.dhcd.virginia.gov/bead",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "WA": {
+   "state_page": "https://deptofcommerce.app.box.com/s/yr03ll1kw1rpd7x4w4wk0z5g6gdah90n",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "WV": {
+   "state_page": "https://broadband.wv.gov/west-virginia-department-of-economic-development-updates-west-virginia-bead-challenge-process/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "WI": {
+   "state_page": "https://psc.wi.gov/Pages/ServiceType/Broadband/GrantBEAD.aspx",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  },
+  "WY": {
+   "state_page": "https://broadband.wyomingbusiness.org/bead/bead/",
+   "files_saved": false,
+   "source": null,
+   "source_date": null,
+   "status": "awarded",
+   "provider_names": {}
+  }
+ }
+}
