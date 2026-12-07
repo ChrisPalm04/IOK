@@ -1,0 +1,67 @@
+--- site/map.js	2026-12-07 03:25:20.488301747 +0000
++++ proto/map.js	2026-12-07 03:36:05.997728961 +0000
+@@ -24,7 +24,7 @@
+ const IDX = {d:0,u:1,l:2};
+ const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
+ let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
+-let pin = null, pending = null;
++let pin = null, pending = null, topoRef = null, P2 = null;
+ let fccTried = false, layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
+ const tileCache = new Map(), cTileCache = new Map(), loading = new Set();
+ 
+@@ -51,10 +51,18 @@
+ function size(){
+   const r = box.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
+   cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px";
+-  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); cTileCache.forEach(t => t.proj = null); }
++  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); cTileCache.forEach(t => t.proj = null); buildP2(); }
+   draw();
+ }
+ 
++function buildP2(){
++  const t = {type: topoRef.type, objects: topoRef.objects}, [sx, sy] = topoRef.transform.scale, [tx, ty] = topoRef.transform.translate;
++  t.arcs = topoRef.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return proj([x*sx+tx, y*sy+ty]) || [NaN, NaN]; }); });
++  const mk = g => { const p = new Path2D(); d3.geoPath(null, p)(g); return p; };
++  const fs = topojson.feature(t, t.objects.counties).features;
++  P2 = {c: new Map(fs.map(f => [f.properties.GEOID, mk(f)])), borders: mk(topojson.mesh(t, t.objects.counties)), states: mk(topojson.feature(t, t.objects.states))};
++}
++let CSS = null;
+ function tilePoly(x, y, n = 65536){
+   const lon0 = x / n * 360 - 180, lon1 = (x + 1) / n * 360 - 180;
+   const lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
+@@ -93,12 +101,11 @@
+   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+   ctx.setTransform(DPR*T.k,0,0,DPR*T.k,DPR*T.x,DPR*T.y);
+   const showTiles = T.k >= 5 && (layer === "c" ? cTileCache.size > 0 : metric !== "l");
+-  const css = id => getComputedStyle($(id)).color, nd = css("cmapNd"), cl = css("cmapCl"), sl = css("cmapSl");
++  if (!CSS) { const css = id => getComputedStyle($(id)).color; CSS = [css("cmapNd"), css("cmapCl"), css("cmapSl")]; } const [nd, cl, sl] = CSS;
+   for (const f of counties.features) {
+     const v = countyVal(f.id);
+-    ctx.beginPath(); path(f);
+     ctx.fillStyle = v != null ? colorFor(v) : nd;
+-    ctx.globalAlpha = showTiles && v != null ? .22 : 1; ctx.fill(); ctx.globalAlpha = 1;
++    ctx.globalAlpha = showTiles && v != null ? .22 : 1; ctx.fill(P2.c.get(f.id)); ctx.globalAlpha = 1;
+   }
+   if (showTiles && layer === "c") {
+     // one path per color bin; a same-color hairline stroke closes the seams between squares
+@@ -123,9 +130,9 @@
+     }
+   }
+   ctx.lineWidth = .5 / T.k; ctx.strokeStyle = cl;
+-  if (T.k > 2.2 || !showTiles) { ctx.beginPath(); for (const f of counties.features) path(f); ctx.stroke(); }
++  if (T.k > 2.2 || !showTiles) ctx.stroke(P2.borders);
+   ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = sl;
+-  ctx.beginPath(); path(states); ctx.stroke();
++  ctx.stroke(P2.states);
+   if (sel) { ctx.lineWidth = 2.5 / T.k; ctx.strokeStyle = "#0c0d10"; ctx.beginPath(); path(sel); ctx.stroke(); ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+   // the looked-up address: a red dot with a white ring, constant size on screen
+   const pp = pin && proj([pin[1], pin[0]]);
+@@ -262,7 +269,7 @@
+   try {
+     const [topo, c] = await Promise.all([fetch("data/us.topo.json").then(r => r.json()), fetch("data/counties.json").then(r => r.json())]);
+     const FIPS = {"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"};
+-    counties = topojson.feature(topo, topo.objects.counties);
++    topoRef = topo; counties = topojson.feature(topo, topo.objects.counties);
+     counties.features.forEach(f => { f.id = f.properties.GEOID; f.properties.ST = FIPS[f.properties.STATEFP]; byId.set(f.id, f); });
+     states = topojson.feature(topo, topo.objects.states); states.features.forEach(f => f.properties.ST = FIPS[f.properties.STATEFP]);
+     stats = c; legend(); size(); status.textContent = "";
