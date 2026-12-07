@@ -362,7 +362,10 @@ def check_fixed_shard(R, c5, raw, acc, full):
         if d < 0.2: R.agg("warn", "fixed-zero", "offer with < 0.2 Mbps advertised download (site shows 'up to 0 Mbps')", f"{c5}:{P[o[0]][1]} {TECH[o[1]]} {d}/{u}")
         if d > TECH_WARN_DOWN[o[1]]:
             acc["outlier"][(P[o[0]][1] or pid, TECH[o[1]])] = max(acc["outlier"].get((P[o[0]][1] or pid, TECH[o[1]]), 0), d)
-        if d > 100000 or u > 100000: R.agg("error", "fixed-speed", "speed over 100 Gbps", f"{c5}:{o}")
+        if d > 100000 or u > 100000:
+            # flagged outliers are FCC values kept as filed; the site labels them as likely filing errors
+            flagged = any(f[0] == oi for f in raw.get("flags", []))
+            R.agg("warn" if flagged else "error", "fixed-speed", "speed over 100 Gbps" + (" (flagged as filed)" if flagged else ""), f"{c5}:{o}")
         if u > d * 1.0001 and o[1] in (40, 10): R.agg("warn", "fixed-upgtdown", "cable/DSL offer with upload faster than download", f"{c5}:{P[o[0]][1]} {TECH[o[1]]} {d}/{u}")
     # combos: strictly ascending offer indices, each provider+tech once
     dec = []

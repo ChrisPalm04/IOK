@@ -17,6 +17,7 @@ Output: OUT_DIR/tiles/{ST}.json  {"z": 14, "asof": "2026-06-30", "t": [dx, dy, v
   outside the U.S. read lower. A square on a state line goes to the state with the most hexagons.
 """
 import io, json, math, os, sys, time, urllib.request, zipfile
+from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
 import numpy as np, h3
 
 API = "https://broadbandmap.fcc.gov/api/public/map"
@@ -27,10 +28,9 @@ N = 1 << Z
 
 
 def get(path, dest=None):
-    req = urllib.request.Request(API + path, headers={"username": os.environ["FCC_USERNAME"], "hash_value": os.environ["FCC_HASH_VALUE"]})
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=900) as r:
+            with fcc_open(API + path, timeout=900) as r:
                 if dest is None:
                     return r.read()
                 with open(dest + ".part", "wb") as f:

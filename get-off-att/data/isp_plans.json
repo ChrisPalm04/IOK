@@ -17,7 +17,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 55,
-     "price_note": "hardware sold separately or included in select areas; promos vary by area",
+     "price_note": "standard monthly price; hardware sold separately or included in select areas (hardware offers vary by area)",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -35,7 +35,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 85,
-     "price_note": "hardware cost varies by area/promo",
+     "price_note": "standard monthly price; hardware cost varies by area (hardware offers)",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -53,7 +53,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 130,
-     "price_note": "up to 400+ Mbps; hardware cost varies by area/promo",
+     "price_note": "standard monthly price; up to 400+ Mbps; hardware cost varies by area (hardware offers)",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -507,14 +507,14 @@
      "typical_down": null,
      "typical_up": null,
      "price": 30,
-     "price_note": "first-year price; varies by area",
+     "price_note": "first-year price; then $50/mo per Spectrum's broadband label (rate subject to change); varies by area",
      "intro_months": 12,
-     "price_after": null,
+     "price_after": 50,
      "equipment": 0,
      "one_time": null,
      "data_cap_gb": null,
      "contract_months": 0,
-     "src": "https://official.spectrum.com/internet/plans",
+     "src": "https://labels.bcl.spectrum.com/RESI-SAD4-S-NAT1Y-EN.html",
      "checked": "2026-12-07"
     },
     {
@@ -636,7 +636,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 30,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area",
+     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 10,
@@ -644,7 +644,8 @@
      "data_cap_gb": 1024,
      "contract_months": 0,
      "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Internet 500",
@@ -654,7 +655,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 40,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area",
+     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 10,
@@ -662,7 +663,8 @@
      "data_cap_gb": 1024,
      "contract_months": 0,
      "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Internet 1 Gig",
@@ -672,7 +674,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 60,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area",
+     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 10,
@@ -680,7 +682,8 @@
      "data_cap_gb": 1024,
      "contract_months": 0,
      "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Internet 2 Gig",
@@ -690,7 +693,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 80,
-     "price_note": "12-mo promo; varies by area",
+     "price_note": "12-mo promo; varies by area; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 10,
@@ -698,7 +701,8 @@
      "data_cap_gb": 1024,
      "contract_months": 0,
      "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -719,7 +723,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 44.99,
-     "price_note": "autopay (bank) & paperless; 12-mo price",
+     "price_note": "autopay (bank) & paperless; 12-mo price; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 0,
@@ -727,7 +731,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://go.frontier.com/fiber/internet/fiber-500",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Fiber 1 Gig",
@@ -773,7 +778,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 129.99,
-     "price_note": "autopay; 12-mo price; pages conflict",
+     "price_note": "autopay; 12-mo price; pages conflict; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": 0,
@@ -781,7 +786,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://go.frontier.com/fiber/internet",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -802,7 +808,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 35,
-     "price_note": "autopay & paperless; promo; varies by area",
+     "price_note": "autopay & paperless; promo; varies by area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -810,7 +816,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.optimum.com/internet",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "500 Mbps",
@@ -820,7 +827,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 45,
-     "price_note": "autopay & paperless; promo; varies by area",
+     "price_note": "autopay & paperless; promo; varies by area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -828,7 +835,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.optimum.com/internet",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "1 Gig",
@@ -866,7 +874,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 39.99,
-     "price_note": "autopay (bank/debit) & paperless; limited-time; select areas",
+     "price_note": "autopay (bank/debit) & paperless; limited-time; select areas; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -874,7 +882,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://internet.brightspeed.com/plans/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Fiber 1 Gig",
@@ -884,7 +893,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 49.99,
-     "price_note": "autopay & paperless; limited-time; select areas",
+     "price_note": "autopay & paperless; limited-time; select areas; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -892,7 +901,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://internet.brightspeed.com/plans/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Fiber 2 Gig",
@@ -902,7 +912,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 59.99,
-     "price_note": "autopay & paperless; limited-time; select areas",
+     "price_note": "autopay & paperless; limited-time; select areas; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -910,7 +920,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://internet.brightspeed.com/plans/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -934,7 +945,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 30,
-     "price_note": "promo, 12-mo price lock; varies by area; standard rates much higher",
+     "price_note": "promo, 12-mo price lock; varies by area; standard rates much higher; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": null,
@@ -942,7 +953,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.astound.com/washington/internet/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "1 Gig",
@@ -952,7 +964,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 40,
-     "price_note": "promo; $40-60 depending on area",
+     "price_note": "promo; $40-60 depending on area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -960,7 +972,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.astound.com/internet/gig/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -1026,7 +1039,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 50,
-     "price_note": "label; not introductory",
+     "price_note": "broadband label price (standard rate)",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -1062,7 +1075,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 70,
-     "price_note": "label; promos as low as $40 for 12 mo in some areas",
+     "price_note": "broadband label price (standard rate); a lower $40 offer in some areas",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -1108,7 +1121,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 30,
-     "price_note": "autopay & paperless; price for 2 years; $75 install + $25 activation",
+     "price_note": "autopay & paperless; price for 2 years; $75 install + $25 activation; promo price: regular price not published here",
      "intro_months": 24,
      "price_after": null,
      "equipment": null,
@@ -1116,7 +1129,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://mediacomcable.com/mediacom",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Internet 1 Gig",
@@ -1126,7 +1140,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 50,
-     "price_note": "autopay & paperless; price for 3 years; $75 install + $25 activation",
+     "price_note": "autopay & paperless; price for 3 years; $75 install + $25 activation; promo price: regular price not published here",
      "intro_months": 36,
      "price_after": null,
      "equipment": null,
@@ -1134,7 +1148,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://mediacomcable.com/landing/gig-hsd",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -1417,7 +1432,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 50,
-     "price_note": "autopay; label lists $70 intro rate in some markets; $99 pro install",
+     "price_note": "autopay; label lists $70 intro rate in some markets; $99 pro install; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -1425,7 +1440,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.wowway.com/wowinternetcompare",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -1613,7 +1629,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 49.99,
-     "price_note": "2-yr price lock; all-in (taxes/fees incl.); or $74.99 price-for-life w/ ACH autopay; $49.95 install may apply; varies by area",
+     "price_note": "2-yr price lock; all-in (taxes/fees incl.); or $74.99 price-for-life w/ ACH autopay; $49.95 install may apply; varies by area; promo price: regular price not published here",
      "intro_months": 24,
      "price_after": null,
      "equipment": 0,
@@ -1621,7 +1637,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://tdstelecom.com/shop/internet-services/fiber.html",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -1772,7 +1789,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 49.99,
-     "price_note": "eBill; 2-yr price lock; first month free; modem lease $11.99 if leased",
+     "price_note": "eBill; 2-yr price lock; first month free; modem lease $11.99 if leased; promo price: regular price not published here",
      "intro_months": 24,
      "price_after": null,
      "equipment": 11.99,
@@ -1780,7 +1797,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://altafiber.com/internet",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Fioptics 1 Gig",
@@ -2038,7 +2056,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 84.95,
-     "price_note": "from Midco label data (Community Internet 500); +$11 Wi-Fi lease; promos vary by area",
+     "price_note": "standard rate from Midco label data (Community Internet 500); +$11 Wi-Fi lease; lower offers vary by area",
      "intro_months": null,
      "price_after": null,
      "equipment": 11,
@@ -2056,7 +2074,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 99.95,
-     "price_note": "from Midco label data (Community Internet 1 Gig); +$11 Wi-Fi lease; promos vary by area",
+     "price_note": "standard rate from Midco label data (Community Internet 1 Gig); +$11 Wi-Fi lease; lower offers vary by area",
      "intro_months": null,
      "price_after": null,
      "equipment": 11,
@@ -2195,7 +2213,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 80,
-     "price_note": "standard price; promos as low as $45 in some areas",
+     "price_note": "standard price (tariff); lower offers from $45 in some areas",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -2213,7 +2231,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 60,
-     "price_note": "autopay & paperless; promo; varies by area",
+     "price_note": "autopay & paperless; promo; varies by area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -2221,7 +2239,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://ziplyfiber.com/internet/multigig",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -2379,7 +2398,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 39.99,
-     "price_note": "starting price for 12 months, new customers; up to 500 Mbps fiber or 400 Mbps wireless where available; varies by location",
+     "price_note": "starting price for 12 months, new customers; up to 500 Mbps fiber or 400 Mbps wireless where available; varies by location; promo price: regular price not published here",
      "intro_months": 12,
      "price_after": null,
      "equipment": null,
@@ -2387,7 +2406,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.vtx1.net/",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     }
    ]
   },
@@ -2415,71 +2435,6 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.point-broadband.com/holiday",
-     "checked": "2026-12-07"
-    }
-   ]
-  },
-  "300025": {
-   "name": "Cellcom",
-   "brands": [
-    "Cellcom",
-    "Nsight"
-   ],
-   "labels_url": "https://www.cellcom.com/internet/fiber",
-   "plans_url": "https://www.cellcom.com/internet",
-   "plans": [
-    {
-     "name": "Fiber 300",
-     "tech": "fiber",
-     "down": 300,
-     "up": 300,
-     "typical_down": null,
-     "typical_up": null,
-     "price": 47.95,
-     "price_note": "intro; label price after intro $64.95; +$7.95/mo gateway; $40 with Cellcom wireless bundle",
-     "intro_months": 12,
-     "price_after": 64.95,
-     "equipment": 7.95,
-     "one_time": null,
-     "data_cap_gb": null,
-     "contract_months": 12,
-     "src": "https://www.cellcom.com/internet/fiber",
-     "checked": "2026-12-07"
-    },
-    {
-     "name": "Fiber 500",
-     "tech": "fiber",
-     "down": 500,
-     "up": 500,
-     "typical_down": null,
-     "typical_up": null,
-     "price": 67.95,
-     "price_note": "intro; $79.95 from month 13; +$7.95/mo gateway",
-     "intro_months": 12,
-     "price_after": 79.95,
-     "equipment": 7.95,
-     "one_time": null,
-     "data_cap_gb": null,
-     "contract_months": 12,
-     "src": "https://www.cellcom.com/internet/fiber",
-     "checked": "2026-12-07"
-    },
-    {
-     "name": "Fixed Wireless Unlimited",
-     "tech": "fixed_wireless",
-     "down": null,
-     "up": null,
-     "typical_down": null,
-     "typical_up": null,
-     "price": 50.95,
-     "price_note": "as low as $40 with bundle; varies by town",
-     "intro_months": null,
-     "price_after": null,
-     "equipment": null,
-     "one_time": null,
-     "data_cap_gb": null,
-     "contract_months": 12,
-     "src": "https://www.cellcom.com/internet",
      "checked": "2026-12-07"
     }
    ]
@@ -2547,7 +2502,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 55,
-     "price_note": "standard rate; promos from $50; $5 off autopay & paperless; varies by county",
+     "price_note": "standard rate; lower offers from $50; $5 off autopay & paperless; varies by county",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -2658,7 +2613,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 47.99,
-     "price_note": "from third-party; range $47.99-149.95; $30 promo with voice & autopay in some areas; install fees apply",
+     "price_note": "standard starting rate from third-party; range $47.99-149.95; $30 with voice bundle & autopay in some areas; install fees apply",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -2946,7 +2901,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 67.49,
-     "price_note": "standard rate (Jan 2026 disclosure); promos available; $15 per extra 50 GB",
+     "price_note": "standard rate (Jan 2026 disclosure); lower offers available; $15 per extra 50 GB",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
@@ -3075,7 +3030,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 35,
-     "price_note": "promo; WiFi free 24 mo then $12/mo; varies by area",
+     "price_note": "promo; WiFi free 24 mo then $12/mo; varies by area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -3083,7 +3038,8 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.glofiber.com/en/200for35",
-     "checked": "2026-12-07"
+     "checked": "2026-12-07",
+     "price_after_unknown": true
     },
     {
      "name": "Glo Fiber 1.5 Gig",
@@ -3093,7 +3049,7 @@
      "typical_down": null,
      "typical_up": null,
      "price": 65,
-     "price_note": "promo; WiFi free 24 mo then $12/mo; varies by area",
+     "price_note": "promo; WiFi free 24 mo then $12/mo; varies by area; promo price: regular price not published here",
      "intro_months": null,
      "price_after": null,
      "equipment": 0,
@@ -3101,6 +3057,155 @@
      "data_cap_gb": null,
      "contract_months": 0,
      "src": "https://www.glofiber.com/en/200for35",
+     "checked": "2026-12-07",
+     "price_after_unknown": true
+    }
+   ]
+  },
+  "130937": {
+   "name": "Cellcom",
+   "brands": [
+    "Cellcom",
+    "Nsight",
+    "Nsight Telservices"
+   ],
+   "labels_url": "https://www.cellcom.com/internet/fiber",
+   "plans_url": "https://www.cellcom.com/internet",
+   "plans": [
+    {
+     "name": "Fiber 300",
+     "tech": "fiber",
+     "down": 300,
+     "up": 300,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 47.95,
+     "price_note": "intro; label price after intro $64.95; +$7.95/mo gateway; $40 with Cellcom wireless bundle",
+     "intro_months": 12,
+     "price_after": 64.95,
+     "equipment": 7.95,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 12,
+     "src": "https://www.cellcom.com/internet/fiber",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fiber 500",
+     "tech": "fiber",
+     "down": 500,
+     "up": 500,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 67.95,
+     "price_note": "intro; $79.95 from month 13; +$7.95/mo gateway",
+     "intro_months": 12,
+     "price_after": 79.95,
+     "equipment": 7.95,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 12,
+     "src": "https://www.cellcom.com/internet/fiber",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fixed Wireless Unlimited",
+     "tech": "fixed_wireless",
+     "down": null,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 50.95,
+     "price_note": "as low as $40 with bundle; varies by town",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 12,
+     "src": "https://www.cellcom.com/internet",
+     "checked": "2026-12-07"
+    }
+   ]
+  },
+  "131016": {
+   "name": "TWN Communications",
+   "brands": [
+    "TWN Communications"
+   ],
+   "labels_url": null,
+   "plans_url": "https://twncomm.com/residential/",
+   "plans": [
+    {
+     "name": "Wireless 5 Mbps (sustained)",
+     "tech": "fixed_wireless",
+     "down": 5,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 49.95,
+     "price_note": "SSVEC-area price list; sustained-speed plan; varies by area",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://twncomm.com/ssvec-high-speed-internet/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Wireless 10 Mbps (sustained)",
+     "tech": "fixed_wireless",
+     "down": 10,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 79.95,
+     "price_note": "SSVEC-area price list; sustained-speed plan; varies by area",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://twncomm.com/ssvec-high-speed-internet/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Wireless 15 Mbps (sustained)",
+     "tech": "fixed_wireless",
+     "down": 15,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 99.95,
+     "price_note": "SSVEC-area price list; sustained-speed plan; varies by area",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": null,
+     "src": "https://twncomm.com/ssvec-high-speed-internet/",
+     "checked": "2026-12-07"
+    },
+    {
+     "name": "Fiber 1 Gig",
+     "tech": "fiber",
+     "down": 1000,
+     "up": null,
+     "typical_down": null,
+     "typical_up": null,
+     "price": 79.95,
+     "price_note": "Mohave-area fiber; unlimited data; no term commitment",
+     "intro_months": null,
+     "price_after": null,
+     "equipment": null,
+     "one_time": null,
+     "data_cap_gb": null,
+     "contract_months": 0,
+     "src": "https://twncomm.com/mohave/",
      "checked": "2026-12-07"
     }
    ]
@@ -3165,7 +3270,8 @@
   "290004": 0.0042,
   "131181": 0.004,
   "370141": 0.0093,
-  "131016": 0.008
+  "131016": 0.008,
+  "130937": 0.0009
  },
  "missing": [
   {
@@ -3174,9 +3280,9 @@
    "reason": "No published residential prices found on provider or third-party pages; provider sites not reachable from this environment"
   },
   {
-   "provider_id": "131016",
-   "name": "PCC Holdings, Inc. (AZ/NM fiber + fixed wireless)",
-   "reason": "Could not identify consumer brand or any published prices"
+   "provider_id": "300025",
+   "name": "Bug Tussel Wireless (Hilbert Communications; WI/MI/IL fixed wireless + fiber)",
+   "reason": "No price list on the provider's own pages found by search (bugtussel.net not reachable from this environment); only third-party comparison sites. Previously mis-mapped as Cellcom, whose plans are now under 130937 Nsight Telservices. Checked 2026-12-07"
   }
  ]
 }

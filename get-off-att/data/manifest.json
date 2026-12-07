@@ -12,7 +12,7 @@
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "50 states + DC: 3,143 county shards (CT by its 8 former counties, as FCC block GEOIDs are), 6,244,499 blocks, 114,037,794 locations with a residential terrestrial offer. No territories.",
-   "notes": "FCC release of 24 Nov 2026 (files *_J26_24nov2026). Max advertised speeds as filed, not measured; availability is the provider's claim. Built by pipeline/build_fixed.py, decoded by fixed.js; format in pipeline/README_fixed.md. Known issues: docs/audits/data.md."
+   "notes": "FCC release of 24 Nov 2026 (files *_J26_24nov2026). Max advertised speeds as filed, not measured; availability is the provider's claim. Built by pipeline/build_fixed.py, decoded by fixed.js; format in pipeline/README_fixed.md. Known issues: docs/audits/data.md. Offers above a technology-plausible maximum (pipeline/build_fixed.py PLAUSIBLE_MAX) are listed, unchanged, in a per-shard \"flags\" table (915 offers in 520 shards; post-processed 2026-12-07 by pipeline/flag_fixed_outliers.py, no re-download). See docs/audits/data-fixes.md."
   },
   {
    "id": "fcc-counties",
@@ -72,7 +72,7 @@
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "20 alternative plans from 11 brands on Verizon, T-Mobile and Boost networks; 3 AT&T plans.",
-   "notes": "Each plan cites its own src. 10 of 23 plans (all 3 AT&T plans) are flagged for re-check in a browser. Prices with AutoPay discounts."
+   "notes": "Each plan cites its own src. 7 of 23 plans are flagged for re-check in a browser (AT&T Value 2.0 and Premium 2.0 among them); AT&T Extra 2.0, Total MAX 5G and Boost Unlimited verified 2026-12-07 (docs/audits/data-fixes.md). Prices with AutoPay discounts."
   },
   {
    "id": "taxes",
@@ -95,8 +95,8 @@
    "as_of": "2026-12-07",
    "built": "2026-12-07",
    "checked": "2026-12-07",
-   "coverage": "57 providers, 139 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
-   "notes": "18 plans come from third-party sites. Promotional and standard prices are mixed; see docs/audits/data.md."
+   "coverage": "58 providers, 143 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
+   "notes": "18 plans come from third-party sites. Promotional prices whose regular price was not found carry price_after_unknown: true (price_after null); see docs/audits/data-fixes.md."
   },
   {
    "id": "future",
@@ -120,7 +120,7 @@
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "33,791 ZIPs; 149 territory ZIPs point to counties not on the map; PO-box-only ZIPs without a ZCTA are absent.",
-   "notes": "The base ZIP-to-county build is not in the repo; only the CT fix is."
+   "notes": "The base ZIP-to-county build is not in the repo; the CT fix (fix_ct_zips.mjs) and the cross-state fix (fix_zip_states.py, Census 2010 ZCTA-county population, 12 ZIPs moved 2026-12-07) are."
   },
   {
    "id": "places",

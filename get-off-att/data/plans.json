@@ -179,9 +179,8 @@
    "act": 0,
    "u": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "With $5 Auto Pay discount. Taxes counted on top to be safe.",
+   "n": "With $5 Auto Pay discount. Taxes counted on top to be safe. Verified 2026-12-07: totalwireless.com plan comparison table lists $50/$80/$95/$105/$135 for 1-5 lines with Auto Pay; plan page confirms $50 for 1 line.",
    "src": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
-   "flag": 1,
    "checked": "2026-12-07"
   },
   {
@@ -221,9 +220,8 @@
    "act": 0,
    "u": "https://www.boostmobile.com/plans",
    "cov": "https://www.boostmobile.com/coverage-map",
-   "n": "Boost's own 5G core; phones also ride other carriers' towers, which can include AT&T. $25 a line with Auto Pay ($30 without), 30 GB premium data, taxes extra.",
+   "n": "Boost's own 5G core; phones also ride other carriers' towers, which can include AT&T. $25 a line with Auto Pay ($30 without), 30 GB premium data, taxes extra. Verified 2026-12-07: boostmobile.com plans page and help center both give $25 a line with Auto Pay (price for life).",
    "src": "https://www.boostmobile.com/plans",
-   "flag": 1,
    "checked": "2026-12-07"
   },
   {
@@ -434,7 +432,7 @@
     120,
     150
    ],
-   "n": "With $10/line Auto Pay + paperless discount.",
+   "n": "With $10/line Auto Pay + paperless discount. Re-checked 2026-12-07: only the 4-line price ($30 a line, att.com) is confirmed; 2-3 line prices not found.",
    "checked": "2026-12-07"
   },
   {
@@ -446,8 +444,7 @@
    "act": 35,
    "u": "https://www.att.com/plans/unlimited-data-plans/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://www.att.com/plans/unlimited-data-plans/",
-   "flag": 1,
+   "src": "https://about.att.com/ecms/dam/snrdocs/pdf/2026/get-more-with-unlimited-your-way.pdf",
    "t": [
     70,
     120,
@@ -455,7 +452,7 @@
     160,
     200
    ],
-   "n": "With $10/line Auto Pay + paperless discount.",
+   "n": "With $10/line Auto Pay + paperless discount. Verified 2026-12-07: AT&T's 2026 Unlimited Your Way brochure lists $70/$60/$50/$40 a line for 1-4 lines, and AT&T's plan-change support page gives $160 for 4 lines; 5 lines at the 4+ line rate. The full $10 needs bank/ACH autopay ($5 with debit card).",
    "checked": "2026-12-07"
   },
   {

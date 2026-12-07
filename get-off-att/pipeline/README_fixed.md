@@ -47,7 +47,13 @@ indices, most used first), `b` block suffixes (GEOID digits 6-15 as integers, so
 delta-encoded), `n` locations per block, `k` offer-list index per block, `s` partial service
 (per block with partially served offers: block-index delta, bitmask of combo positions, served
 counts; a negative mask means -mask (position, served) pairs follow), `cp` county totals
-`[p_idx, tech, locations served]`, `sat` `[provider_id, brand, tech, down, up, low_latency, share]`.
+`[p_idx, tech, locations served]`, `sat` `[provider_id, brand, tech, down, up, low_latency, share]`,
+and, only in shards that need it, `flags` `[o_idx, provider_id, tech, down, up, code]`: offers whose
+filed max speed (down or up) is above the plausible maximum for the technology (`PLAUSIBLE_MAX` in
+build_fixed.py: copper 140, cable 2000, fiber 10000, licensed FW 2000, unlicensed/LBR FW 1000, other
+10000 Mbps; code `speed_implausible`). The offer in `o` keeps the FCC value. A block's provider+tech is
+flagged when its combo holds a listed `o_idx`. Existing shards get the table from
+`python3 pipeline/flag_fixed_outliers.py` (no download; idempotent).
 Exact details are in the build script docstring.
 
 **API** (`fixed.js`, plain script): `goaFixed.lookup(block15)` resolves to `null` when the county

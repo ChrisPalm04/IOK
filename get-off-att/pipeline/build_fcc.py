@@ -27,14 +27,14 @@ region's land by former county. A region's value is the land-weighted mean of it
 values; regions drawing on more than one former county are flagged "e": 1 (estimate).
 """
 import csv, io, json, os, sys, urllib.request, zipfile
+from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
 
 API = "https://broadbandmap.fcc.gov/api/public/map"
 CARRIERS = {"130077": "att", "131425": "vz", "130403": "tm"}  # AT&T Inc., Verizon Communications Inc., T-Mobile USA, Inc.
 
 
 def get(path):
-    req = urllib.request.Request(API + path, headers={"username": os.environ["FCC_USERNAME"], "hash_value": os.environ["FCC_HASH_VALUE"]})
-    with urllib.request.urlopen(req, timeout=600) as r:
+    with fcc_open(API + path, timeout=600) as r:
         return r.read()
 
 

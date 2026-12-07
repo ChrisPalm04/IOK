@@ -31,8 +31,12 @@ Shard format (all arrays plain JSON; see README_fixed.md):
       (position, served) pairs follow instead. Offers not listed serve all n locations.
   cp  [[p_idx, tech_code, locations_served_in_county], ...]
   sat [[provider_id, brand, tech_code(60|61), down, up, low_latency, res_share], ...]
+  flags (only when non-empty) [[o_idx, provider_id, tech_code, down, up, code], ...]: offers whose filed
+      speed is outside PLAUSIBLE_MAX for the technology (code "speed_implausible"). The offer in o keeps
+      the FCC value; a block's provider+tech is flagged when its combo contains a listed o_idx.
 """
 import argparse, collections, json, os, sys, time, urllib.request, zipfile
+from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
 from multiprocessing import Pool
 
 import numpy as np
@@ -53,6 +57,25 @@ DT = {"provider_id": np.int32, "brand_name": "category", "location_id": np.int64
       "block_geoid": np.int64}
 A = None  # args, set in main / worker init
 
+# Outlier rule (docs/audits/data-fixes.md): highest max advertised speed, down or up, that is plausible for a
+# residential offer of each terrestrial technology, in Mbps. Same limits as validate.py TECH_WARN_DOWN. The
+# FCC value is never changed; an offer above its technology's limit is listed in the shard's "flags" table so
+# the page can mark it instead of presenting it as the speed the user will get.
+PLAUSIBLE_MAX = {10: 140, 40: 2000, 50: 10000, 71: 2000, 70: 1000, 72: 1000, 0: 10000}
+FLAG_SPEED = "speed_implausible"  # filed down or up above PLAUSIBLE_MAX[tech] (e.g. 800 Gbps fiber, 1 Gbps DSL)
+
+
+def outlier_flags(p, o):
+    """Shard "flags" rows [o_idx, provider_id, tech_code, down, up, code] for offers outside PLAUSIBLE_MAX.
+    o_idx is the offer's index in o; provider_id/tech/down/up repeat the offer so a reader of goaFixed.lookup()
+    results (which carry pid, tech, down, up but not o_idx) can match without decoding."""
+    rows = []
+    for i, (pi, tech, down, up, _ll) in enumerate(o):
+        lim = PLAUSIBLE_MAX.get(tech)
+        if lim is not None and ((down or 0) > lim or (up or 0) > lim):
+            rows.append([i, p[pi][0], tech, down, up, FLAG_SPEED])
+    return rows
+
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
@@ -61,9 +84,7 @@ def log(*a):
 def download(fid, dest):
     for attempt in range(5):
         try:
-            req = urllib.request.Request(API + str(fid), headers={
-                "username": os.environ["FCC_USERNAME"], "hash_value": os.environ["FCC_HASH_VALUE"]})
-            with urllib.request.urlopen(req, timeout=900) as r, open(dest, "wb") as f:
+            with fcc_open(API + str(fid), timeout=900) as r, open(dest, "wb") as f:
                 while True:
                     b = r.read(1 << 20)
                     if not b:
@@ -297,6 +318,10 @@ def encode_county(c5, g, blocks_full, nloc, brand, satmax, satshare, files):
         techs = sm.get(pid) or [(A.sat_tech.get(pid, 60), None, None, None)]
         for tech, d, u, ll in sorted(techs):
             out["sat"].append([str(pid), brand.get(pid) or A.sat_names.get(pid, ""), tech, d, u, ll, share])
+    flags = outlier_flags(out["p"], out["o"])
+    if flags:  # only in shards that have flagged offers; readers use (raw.flags || [])
+        out["flags"] = flags
+        log("flagged", c5, len(flags), "offers above the plausible speed for their technology")
     return out
 
 
