@@ -1,0 +1,33 @@
+{
+  "_readme": "Config for donate.html. Paste payment links into the empty url fields. Any option with an empty url is hidden; if every url is empty the page shows 'Donations open soon'. Only https links are shown. See docs/donate-plan.md.",
+  "updated": "2026-12-07",
+  "recipient": "Christian Palmquist",
+  "tax_deductible": false,
+  "fiscal_sponsor": null,
+  "one_time": {
+    "custom_url": "",
+    "presets": [
+      { "amount_usd": 5, "url": "" },
+      { "amount_usd": 15, "url": "" },
+      { "amount_usd": 40, "url": "" }
+    ]
+  },
+  "monthly": [
+    { "amount_usd": 3, "url": "" },
+    { "amount_usd": 5, "url": "" },
+    { "amount_usd": 10, "url": "" }
+  ],
+  "alternates": [
+    { "name": "Liberapay", "url": "", "note": "Recurring, donation-only, no platform fee." },
+    { "name": "GitHub Sponsors", "url": "", "note": "If you already have a GitHub account." }
+  ],
+  "costs_confirmed": false,
+  "costs": [
+    { "item": "Hosting and bandwidth", "monthly_usd": 10, "note": "Static site plus about 70 MB of map and coverage data. Free tiers may cover it until traffic grows." },
+    { "item": "Domain name", "monthly_usd": 1.5, "note": "About $18 a year, renewed annually." },
+    { "item": "Data", "monthly_usd": 0, "note": "FCC coverage filings and speed-test data are free. Paying for anything here would be listed." },
+    { "item": "Payment processing", "monthly_usd": 1, "note": "About 3% of what comes in, taken by the processor before it reaches me." },
+    { "item": "Time", "monthly_usd": null, "note": "Re-checking carrier prices and rebuilding data after each FCC filing. Unpaid." }
+  ],
+  "reports": []
+}

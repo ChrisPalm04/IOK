@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Get Off AT&amp;T</title>
+<meta name="description" content="What this site costs to run, what donations pay for, and what they never buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s7);align-items:end}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:var(--s5)}}
+.chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
+.body>*+*{margin-top:var(--s4)}
+.body p{font-size:17px;max-width:66ch}
+.stmt-row .why{display:block;font-size:14px;color:var(--ink-3);margin-top:2px}
+.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media(max-width:860px){.give{grid-template-columns:1fr}}
+.give .card>*+*{margin-top:var(--s4)}
+.amts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.amts .btn{min-width:88px;font-variant-numeric:tabular-nums}
+.alts{display:grid;gap:var(--s3)}
+.alts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s3);align-items:center;padding:14px 16px;border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--line-2);text-decoration:none}
+.alts a:hover{box-shadow:inset 0 0 0 2px var(--ink);color:inherit}
+.alts b{font-size:17px}.alts span{font-size:14px;color:var(--ink-3);grid-column:1}
+.alts svg{width:18px;height:18px;grid-row:span 2;grid-column:2}
+.soon{display:grid;justify-items:start;gap:var(--s3);padding:var(--s5);border-radius:var(--r3);box-shadow:var(--edge);max-width:640px}
+.pledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:600px){.pledge{grid-template-columns:1fr}}
+.pledge div{border-radius:var(--r2);box-shadow:var(--edge);padding:var(--s4);font-size:15px;color:var(--ink-2)}
+.pledge b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.rep{width:100%;max-width:640px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.rep th{text-align:left;font-size:13px;color:var(--ink-3);font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}
+.rep td{padding:8px 0;border-bottom:1px dashed var(--line)}
+.rep th+th,.rep td+td{text-align:right}
+#costs .stmt-hd{flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#give">Give</a><a href="#costs">Where it goes</a><a href="#pledge">The pledge</a><a href="#taxes">Taxes</a></div>
+  <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="stack-m">
+    <h1>No carrier pays for this site. That's the point.</h1>
+    <p class="lead">No ads, no affiliate links, no commissions, no data sold. That keeps the numbers honest, and it means the bills land on me. If this site saved you money, you can chip in. If it didn't, use it anyway. It stays free either way.</p>
+  </div>
+  <div class="stmt" id="costs">
+    <div class="stmt-hd"><h3>What this site costs a month</h3><span class="tag warn" id="estTag"><i></i>Estimates to confirm</span></div>
+    <div id="costRows"><div class="stmt-row"><span>Loading costs</span><span class="num">–</span></div></div>
+    <div class="stmt-total"><div><div class="meta">Total, before my time</div><div class="big num" id="costTotal" style="color:var(--ink)">–</div></div><span class="tag">per month</span></div>
+  </div>
+</div></header>
+
+<section class="band tint" id="give"><div class="wrap stack-m">
+  <div class="stack-s"><h2>Give</h2><p class="lead">Plain links to the payment page. Nothing loads from a payment company until you click.</p></div>
+
+  <div class="soon" id="soon" hidden>
+    <span class="tag"><i></i>Not open yet</span>
+    <h3>Donations open soon.</h3>
+    <p class="meta">There's nothing to pay yet. The site is free and will stay free. When this opens, the costs and every dollar in and out will be published here first.</p>
+  </div>
+
+  <div class="give" id="giveGrid" hidden>
+    <div class="card" id="onceCard" hidden>
+      <div class="stack-s"><h3>Once</h3><p class="meta">Card, Apple Pay or Google Pay, on Stripe's checkout page.</p></div>
+      <div class="amts" id="onceAmts"></div>
+    </div>
+    <div class="card" id="monthCard" hidden>
+      <div class="stack-s"><h3>Monthly</h3><p class="meta">Cancel any time from the link in your receipt. A few dollars a month covers hosting more reliably than one big gift.</p></div>
+      <div class="amts" id="monthAmts"></div>
+    </div>
+  </div>
+
+  <div class="stack-s" id="altBlock" hidden>
+    <h3>Or through</h3>
+    <div class="alts" id="alts" style="max-width:640px"></div>
+  </div>
+
+  <noscript><p class="meta">Donation links need JavaScript to load from this site's config file. The site itself is free to use without giving anything.</p></noscript>
+</div></section>
+
+<section class="band night" id="pledge"><div class="wrap chapter">
+  <div class="stack-s"><span class="tag red">The pledge</span><h2>Donors aren't customers</h2></div>
+  <div class="body">
+    <p>Giving gets you nothing: no perks, no account, no say in the results. That's deliberate. The moment money can buy an outcome here, this site is just another ad.</p>
+    <div class="pledge">
+      <div><b>No ads.</b>Not now, not "just a small one" later.</div>
+      <div><b>No affiliate links.</b>No carrier, MVNO or reseller pays me when you switch.</div>
+      <div><b>No selling data.</b>The calculator runs in your browser. There's nothing to sell.</div>
+      <div><b>Money never changes the data.</b>A donation, from anyone, can't move a price, a coverage number or a ranking.</div>
+    </div>
+    <p>If I ever break one of these, say so loudly. I'd deserve it.</p>
+  </div>
+</div></section>
+
+<section class="band" id="taxes"><div class="wrap chapter">
+  <div class="stack-s"><span class="tag">The fine print</span><h2>Taxes, plainly</h2></div>
+  <div class="body">
+    <p id="taxLine"><b>Donations are not tax-deductible.</b> This isn't a 501(c)(3) charity. It's one person. Money you give goes to <span id="recip">me</span> personally, and I report it as income.</p>
+    <p>If that changes, through a nonprofit fiscal sponsor, this page will say so and name the sponsor. Until then, don't deduct it.</p>
+    <p>Gave the wrong amount or by mistake? Reply to your receipt within 30 days and I'll refund it.</p>
+    <p class="meta" id="upd"></p>
+  </div>
+</div></section>
+
+<section class="band tint" id="reports"><div class="wrap chapter">
+  <div class="stack-s"><span class="tag save">Open books</span><h2>Every month, in and out</h2></div>
+  <div class="body">
+    <p>Each month I publish what came in, what went out, and what's left over. Fees included. Leftovers carry to the next month; they don't quietly become salary.</p>
+    <p class="meta" id="noRep">No reports yet. The first one goes up the month after the first donation.</p>
+    <table class="rep" id="repTable" hidden><thead><tr><th>Month</th><th>In</th><th>Out</th><th>Report</th></tr></thead><tbody id="repBody"></tbody></table>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with or endorsed by AT&amp;T Inc. or any carrier. Donations are not tax-deductible.</p></div>
+  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li></ul></div>
+  <div><h4>Support</h4><ul><li><a href="#give">Give</a></li><li><a href="#costs">Where it goes</a></li><li><a href="#reports">Monthly reports</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+</div></footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const ok = u => typeof u === "string" && /^https:\/\/[^\s"<>]+$/i.test(u.trim());
+  const usd = (n, d) => "$" + Number(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+  const whole = n => usd(n, Number(n) % 1 ? 2 : 0);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const arrow = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#arrow"); s.appendChild(u); s.setAttribute("aria-hidden", "true"); return s; };
+  const link = (href, cls, text) => { const a = el("a", cls, text); a.href = href.trim(); a.rel = "noopener"; return a; };
+
+  function render(c){
+    c = c || {};
+    // costs
+    const rows = $("costRows"); rows.textContent = "";
+    let total = 0;
+    (c.costs || []).forEach(x => {
+      const r = el("div", "stmt-row"), l = el("span", null, x.item || "");
+      if (x.note) l.appendChild(el("span", "why", x.note));
+      const has = typeof x.monthly_usd === "number";
+      if (has) total += x.monthly_usd;
+      r.append(l, el("span", "num", has ? usd(x.monthly_usd, 2) : "unpaid"));
+      rows.appendChild(r);
+    });
+    if (!rows.children.length) rows.appendChild(el("div", "stmt-row", "Costs not published yet."));
+    $("costTotal").textContent = c.costs && c.costs.length ? usd(total, 2) : "–";
+    if (c.costs_confirmed) { const t = $("estTag"); t.className = "tag save"; t.innerHTML = "<i></i>Confirmed"; }
+
+    // one-time
+    const once = c.one_time || {}, oa = $("onceAmts");
+    (once.presets || []).filter(p => ok(p.url)).forEach(p => oa.appendChild(link(p.url, "btn btn-primary", whole(p.amount_usd))));
+    if (ok(once.custom_url)) { const a = link(once.custom_url, oa.children.length ? "btn btn-quiet" : "btn btn-primary", "Choose your amount"); a.appendChild(arrow()); oa.appendChild(a); }
+    $("onceCard").hidden = !oa.children.length;
+
+    // monthly
+    const ma = $("monthAmts");
+    (c.monthly || []).filter(p => ok(p.url)).forEach(p => ma.appendChild(link(p.url, "btn btn-quiet", whole(p.amount_usd) + "/mo")));
+    $("monthCard").hidden = !ma.children.length;
+    $("giveGrid").hidden = $("onceCard").hidden && $("monthCard").hidden;
+
+    // alternates
+    const al = $("alts");
+    (c.alternates || []).filter(a => ok(a.url)).forEach(a => {
+      const x = link(a.url, null, null); x.append(el("b", null, a.name || "Donate"), arrow());
+      if (a.note) x.appendChild(el("span", null, a.note));
+      al.appendChild(x);
+    });
+    $("altBlock").hidden = !al.children.length;
+    $("soon").hidden = !($("giveGrid").hidden && $("altBlock").hidden);
+
+    // taxes
+    if (c.recipient) $("recip").textContent = c.recipient;
+    if (c.tax_deductible && c.fiscal_sponsor && c.fiscal_sponsor.name) {
+      $("taxLine").textContent = "Donations are tax-deductible to the extent the law allows, through our fiscal sponsor, " + c.fiscal_sponsor.name + ", a 501(c)(3) nonprofit. Your receipt comes from them.";
+    }
+    if (c.updated) $("upd").textContent = "Page config last updated " + c.updated + ".";
+
+    // reports
+    const rb = $("repBody");
+    (c.reports || []).forEach(r => {
+      const tr = el("tr"); tr.append(el("td", null, r.month || ""), el("td", "num", usd(r.in_usd || 0, 2)), el("td", "num", usd(r.out_usd || 0, 2)));
+      const td = el("td"); if (ok(r.url) || /^[\w./-]+$/.test(r.url || "")) td.appendChild(link(r.url, null, "Read")); tr.appendChild(td);
+      rb.appendChild(tr);
+    });
+    $("repTable").hidden = !rb.children.length;
+    $("noRep").hidden = !!rb.children.length;
+  }
+
+  fetch("data/donate.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(render);
+})();
+</script>
+</body>
+</html>
