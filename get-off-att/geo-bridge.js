@@ -4,6 +4,11 @@
    See docs/audits/security.md SEC-03. */
 "use strict";
 (function () {
+  // Only ever run as the sandboxed child of one of our own pages (SR-01). Anyone can frame geo.html
+  // on GitHub Pages (no frame-ancestors header there); unsandboxed it would run with our origin.
+  // location.ancestorOrigins (Chromium, Safari) names the framing page's origin even from inside the sandbox.
+  var ao = location.ancestorOrigins;
+  if (self.origin !== "null" || window.parent === window || (ao && ao[0] !== location.origin)) return;
   var GEO = "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?benchmark=Public_AR_Current&vintage=Current_Current&layers=2020%20Census%20Blocks,Counties&format=jsonp";
   var n = 0;
   addEventListener("message", function (e) {

@@ -60,9 +60,14 @@ for (const k of ["huntsville", "dc", "ekalaka", "hartford"]) {
     // 3. Phone coverage: the FCC 2 km square from data/fcc/tiles/{ST}.json + measured speeds from data/tiles
     const cov = await expectFilled(page, "r-cov");
     expect(x.sq && x.sq.found).toBeTruthy();
-    await expect(cov.locator("h2")).toHaveText(`AT&T claims 4G LTE on ${x.sq.att[0]}% of the 2 km square around you, outdoors`);
-    for (const [name, key] of [["AT&T", "att"], ["Verizon", "vz"], ["T-Mobile", "tm"]])
-      await expect(cov.locator(".cov-grid > div").first().locator(".kv", { hasText: name })).toContainText(`${x.sq[key][0]}% · ${x.sq[key][1]}%`);
+    // The heading gives the verdict; the lead and a real table give each carrier's figures (UX-07, UX-20)
+    await expect(cov.locator("h2")).toHaveText(/claims? (more|about the same) coverage/);
+    await expect(cov.locator(".lead")).toContainText(`AT&T claims 4G or 5G signal outdoors on ${x.sq.att[0]}% of it`);
+    for (const [name, key] of [["AT&T", "att"], ["Verizon", "vz"], ["T-Mobile", "tm"]]) {
+      const row = cov.locator(".cov-grid table").first().getByRole("row", { name: new RegExp(`^${name}`) });
+      await expect(row.getByRole("cell").nth(0)).toHaveText(`${x.sq[key][0]}%`);
+      await expect(row.getByRole("cell").nth(1)).toHaveText(`${x.sq[key][1]}%`);
+    }
     if (x.mTests) await expect(cov).toContainText(`Average of ${int(x.mTests)} test`);
     else await expect(cov).toContainText("No mobile speed tests recorded within 3 km");
 
@@ -80,6 +85,7 @@ test("Ekalaka: coverage copy does not call T-Mobile 'about the same' when it cla
   await heroSearch(page, ADDR.ekalaka.q);
   const cov = await expectFilled(page, "r-cov");
   await expect(cov.locator(".lead")).not.toContainText("Verizon and T-Mobile claim about the same");
+  await expect(cov.locator("h2")).not.toContainText("All three networks claim about the same");
 });
 
 test("DC gets statewide BEAD info like every state", async ({ page }) => {
