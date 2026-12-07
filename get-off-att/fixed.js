@@ -42,6 +42,9 @@
       return out;
     });
     raw._blocks = blocks;
+    // optional side table of implausible filed speeds: [offerIndex, pid, techCode, down, up, reason]
+    raw._flag = new Map((Array.isArray(raw.flags) ? raw.flags : []).filter(function (r) { return Array.isArray(r) && typeof r[0] === "number"; })
+      .map(function (r) { return [r[0], String(r[5] || "flagged")]; }));
     // county summary: locations served per provider+technology (raw.tot = all locations with a terrestrial offer)
     raw.providers = (raw.cp || []).map(function (r) {
       var p = raw.p[r[0]];
@@ -87,7 +90,7 @@
         var o = d.o[combo[j]], p = d.p[o[0]];
         var served = rec.s && rec.s[j] != null ? rec.s[j] : rec.n;
         res.offers.push({ pid: p[0], brand: p[1], tech: TECH[o[1]] || "other", down: o[2], up: o[3], lowLat: o[4] === 1,
-          served: served, share: rec.n ? served / rec.n : 0 });
+          served: served, share: rec.n ? served / rec.n : 0, flagged: d._flag.has(combo[j]), flag: d._flag.get(combo[j]) || null });
       }
       res.offers.sort(function (a, b) {
         return (RANK[a.tech] - RANK[b.tech]) || (b.down - a.down) || (b.up - a.up) || (b.served - a.served);

@@ -75,7 +75,10 @@ const test = base.test.extend({
     await routeCdn(page, external);
     await routeGeocoder(page, geo);
     await use(page);
-    const bad = errors.filter(e => !allowErrors.some(re => re.test(e)) && !/net::ERR_BLOCKED_BY_CLIENT/.test(e));
+    // playwright.config's serviceWorkers:"block" touches navigator.serviceWorker in every frame; in the
+    // sandboxed geocoder bridge (geo.html, opaque origin) that access throws. Harness artifact, not a site error.
+    const harness = /Failed to read the 'serviceWorker' property from 'Navigator'.*sandboxed/;
+    const bad = errors.filter(e => !allowErrors.some(re => re.test(e)) && !/net::ERR_BLOCKED_BY_CLIENT/.test(e) && !harness.test(e));
     if (external.length) testInfo.annotations.push({ type: "external-requests", description: external.join("\n") });
     base.expect(external, "unexpected off-site requests").toEqual([]);
     base.expect(bad, "console errors / page errors").toEqual([]);
@@ -88,11 +91,13 @@ function knownBug(id, why) {
 }
 
 /* ---------- page helpers ---------- */
-// First visit opens the wizard over the page; close it to use the hero.
+// The wizard no longer opens by itself on first visit (QA-09, a11y M7); keepWizard opens it from the nav.
 async function gotoHome(page, { keepWizard = false } = {}) {
   await page.goto("index.html");
   await page.waitForFunction(() => window.goaMap && window.goaMap.ready(), null, { timeout: 15_000 });
-  if (!keepWizard && await page.locator("#wiz[open]").count()) await page.locator("#wx").click();
+  const open = await page.locator("#wiz[open]").count();
+  if (keepWizard && !open) await page.locator("nav [data-open]").click();
+  if (!keepWizard && open) await page.locator("#wx").click();
 }
 async function heroSearch(page, q) {
   await page.locator("#h-addr").fill(q);

@@ -1,0 +1,577 @@
+/* Get Off AT&T: the home page app (wizard, address lookup, results). Moved out of index.html so the
+   page can run under a strict Content-Security-Policy (docs/audits/security.md SEC-04).
+   Rule for every HTML template here: each ${...} is esc(...), or a number formatter (usd, int, mbps, nf)
+   that always returns a number string. Data URLs go through link()/safeUrl() (https only). */
+{
+/* ======== DATA. Fallbacks only: live values come from data/plans.json and data/taxes.json ======== */
+let CHECKED = "7 Dec 2026";
+// t: plan totals for 1..5 lines (null = not published). tax: taxes & fees included. fee: carrier fee per line. act: activation per line.
+let PLANS = [
+  {c:"Visible",p:"Visible",net:"V",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Data can slow in busy areas."},
+  {c:"Visible",p:"Visible+",net:"V",t:[35,70,105,140,175],tax:true,fee:0,act:0,u:"https://www.visible.com/plans",cov:"https://www.visible.com/coverage-map",n:"Taxes and fees included. Adds premium data."},
+  {c:"US Mobile",p:"Unlimited Starter",net:"VT",t:[25,50,75,100,125],tax:true,fee:0,act:0,u:"https://www.usmobile.com/",cov:"https://www.usmobile.com/coverage-map",n:"Pick its Verizon or T-Mobile network, not its AT&T option.",flag:1},
+  {c:"Mint Mobile",p:"Unlimited",net:"T",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.mintmobile.com/plans/",cov:"https://www.mintmobile.com/coverage-map/",n:"Priced at the renewal rate, paid 12 months upfront. New customers pay $15 a line for the first term.",pre:360},
+  {c:"Google Fi",p:"Unlimited Essentials",net:"T",t:[35,60,80,90,113],tax:false,fee:0,act:0,u:"https://fi.google.com/about/plans",cov:"https://fi.google.com/coverage",n:"30 GB of full-speed data a line. Strong for international travel."},
+  {c:"Total Wireless",p:"Total MAX 5G",net:"V",t:[50,80,95,105,135],tax:false,fee:0,act:0,u:"https://www.totalwireless.com/m/plans",cov:"https://www.totalwireless.com/coverage-map",n:"With $5 autopay discount. Taxes counted on top to be safe."},
+  {c:"Metro by T-Mobile",p:"Flex Unlimited",net:"T",t:[50,null,null,120,null],tax:false,fee:0,act:0,u:"https://www.metrobyt-mobile.com/",cov:"https://www.metrobyt-mobile.com/coverage/coverage-map",n:"Only 1- and 4-line prices published. Taxes counted on top to be safe.",flag:1},
+  {c:"Spectrum Mobile",p:"Unlimited",net:"V",t:[30,60,90,120,150],tax:false,fee:0,act:0,u:"https://www.spectrum.com/mobile/plans",cov:"https://www.spectrum.com/mobile/coverage-map",n:"Needs Spectrum Internet. $10 more a line if internet ends.",bund:1},
+  {c:"Xfinity Mobile",p:"Mobile Select",net:"V",t:[30,60,90,120,null],tax:false,fee:0,act:0,u:"https://www.xfinity.com/mobile/plans",cov:"https://www.xfinity.com/mobile/network-coverage",n:"Needs Xfinity Internet.",bund:1,flag:1},
+  {c:"T-Mobile",p:"Experience More",net:"T",t:[85,140,170,200,230],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"With $5/line autopay discount. Keep & Switch pays off up to $800 a phone.",kp:800},
+  {c:"T-Mobile",p:"Essentials Saver",net:"T",t:[50,null,null,null,null],tax:false,fee:5.49,act:35,u:"https://www.t-mobile.com/cell-phone-plans",cov:"https://www.t-mobile.com/coverage/coverage-map",n:"Single line only. Not eligible for Keep & Switch."},
+  {c:"Verizon",p:"Unlimited Welcome",net:"V",t:[65,110,120,120,150],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"No phone payoff deal confirmed right now.",flag:1},
+  {c:"Verizon",p:"Unlimited Plus",net:"V",t:[80,140,165,180,225],tax:false,fee:4.69,act:35,u:"https://www.verizon.com/plans/unlimited/myplan/",cov:"https://www.verizon.com/coverage-map/",n:"Adds hotspot and priority data.",flag:1}
+];
+let TAX = {AL:27.12,AK:29.09,AZ:27.34,AR:36.43,ID:17.78,IL:39.41,OR:23.96,WA:36.24}; // Tax Foundation 2026, combined %
+let TAX_AVG = 28.81;
+// Live values replace these fallbacks once data/plans.json and data/taxes.json load
+let ATT = [], TAX_YEAR = 2026;
+const fmtDate = s => /^\d{4}-\d{2}-\d{2}/.test(String(s || "")) ? new Date(String(s).slice(0,10) + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}) : String(s || "");
+const longDate = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")) ? new Date(s + "T12:00:00").toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"}) : "";
+// Wireless plans from data/plans.json: numbers coerced, the rest left as strings for esc() (SEC-01)
+const cleanPlan = p => {
+  if (!p || typeof p !== "object" || !Array.isArray(p.t)) return null;
+  const n = v => v == null || !isFinite(+v) ? null : +v;
+  return {...p, t: p.t.slice(0, 5).map(n), fee: n(p.fee) || 0, act: n(p.act) || 0, pre: n(p.pre) || 0, kp: n(p.kp) || 0, tax: p.tax === true};
+};
+const getJSON = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+const dataReady = Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.json")]).then(([p, t]) => {
+  if (p && Array.isArray(p.plans) && p.plans.length) { PLANS = p.plans.map(cleanPlan).filter(Boolean); ATT = Array.isArray(p.att) ? p.att.map(cleanPlan).filter(Boolean) : []; if (p.checked) CHECKED = fmtDate(p.checked); }
+  if (t && t.rates) {
+    const rates = {}; for (const [k, v] of Object.entries(t.rates)) if (NAMES[k] && isFinite(+v)) rates[k] = +v;
+    TAX = rates; if (isFinite(+t.avg) && t.avg != null) TAX_AVG = +t.avg; if (/^\d{4}$/.test(String(t.year))) TAX_YEAR = +t.year;
+    if (safeUrl(t.source)) $("taxSrc").href = safeUrl(t.source);
+  }
+  document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
+  document.querySelectorAll(".tax-yr").forEach(e => e.textContent = TAX_YEAR);
+  $("taxAvg").textContent = TAX_AVG.toFixed(2) + "%";
+});
+// "Data as of" dates come from data/manifest.json, so a data refresh updates the page copy too
+const manifestReady = getJSON("data/manifest.json").then(m => {
+  const by = {}; for (const d of (m && Array.isArray(m.datasets) ? m.datasets : [])) if (d && typeof d.id === "string") by[d.id] = d;
+  document.querySelectorAll("[data-asof]").forEach(e => { const d = by[e.dataset.asof], t = d && longDate(d.as_of); if (t) e.textContent = t; });
+  return by;
+});
+// The results page links to donate.html only once a real payment link exists
+const hasHttps = o => o && typeof o === "object" && Object.entries(o).some(([k, v]) => typeof v === "string" ? /url$/.test(k) && /^https:\/\/\S+$/.test(v.trim()) : hasHttps(v));
+const donateReady = getJSON("data/donate.json").then(hasHttps);
+
+// % of U.S. land covered outdoors: 4G LTE and 5G-NR 7/1 Mbps, from the FCC's Mobile Broadband Provider
+// Summary for the June 30, 2026 filings (national rows). LTE matches data/fcc/counties.json _nat after rounding.
+const FCC = {A:{lte:59,g5:37},V:{lte:62,g5:32},T:{lte:50,g5:43}};
+const FCCSRC = () => `FCC Mobile Broadband Provider Summary, ${$("covAsof") ? $("covAsof").textContent : "June 30, 2026"} filings`;
+const FCCK = {A:"att",V:"vz",T:"tm"};
+const NETN = {A:"AT&T",V:"Verizon",T:"T-Mobile",VT:"Verizon or T-Mobile",B:"Boost Mobile"};
+const CARR = {att:"AT&T", vz:"Verizon", tm:"T-Mobile"};
+const NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const R=[[5,5,"NY"],[10,27,"MA"],[28,29,"RI"],[30,38,"NH"],[39,49,"ME"],[50,54,"VT"],[55,55,"MA"],[56,59,"VT"],[60,69,"CT"],[70,89,"NJ"],[100,149,"NY"],[150,196,"PA"],[197,199,"DE"],[200,200,"DC"],[201,201,"VA"],[202,205,"DC"],[206,219,"MD"],[220,246,"VA"],[247,268,"WV"],[270,289,"NC"],[290,299,"SC"],[300,319,"GA"],[320,339,"FL"],[341,349,"FL"],[350,369,"AL"],[370,385,"TN"],[386,397,"MS"],[398,399,"GA"],[400,427,"KY"],[430,458,"OH"],[460,479,"IN"],[480,499,"MI"],[500,528,"IA"],[530,549,"WI"],[550,567,"MN"],[569,569,"DC"],[570,577,"SD"],[580,588,"ND"],[590,599,"MT"],[600,629,"IL"],[630,658,"MO"],[660,679,"KS"],[680,693,"NE"],[700,714,"LA"],[716,729,"AR"],[730,732,"OK"],[733,733,"TX"],[734,749,"OK"],[750,799,"TX"],[800,816,"CO"],[820,831,"WY"],[832,838,"ID"],[840,847,"UT"],[850,865,"AZ"],[870,884,"NM"],[885,885,"TX"],[889,898,"NV"],[900,961,"CA"],[967,968,"HI"],[970,979,"OR"],[980,994,"WA"],[995,999,"AK"]];
+const stateOf = z => {const p=+z.slice(0,3); const r=R.find(([a,b])=>p>=a&&p<=b); return r?r[2]:null;};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = (n,d=0) => (n<0?"−":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const num = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) ? n : NaN; };
+const int = n => Math.round(n).toLocaleString("en-US");
+const mbps = n => n == null || !isFinite(+n) ? "–" : (n = +n, n >= 1000 && n % 1000 === 0 ? (n/1000) + " Gbps" : int(n) + " Mbps");
+const nf = v => v != null && v !== "" && isFinite(+v) ? (+v).toLocaleString("en-US") : "–";
+// https only, parsed; "" for anything else (SEC-02, SEC-08)
+const safeUrl = u => { try { const x = new URL(String(u == null ? "" : u).trim()); return x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; } };
+// "opens in a new tab" is announced through a shared description (#newtab), so link text stays clean (a11y N14)
+const NEWTAB = "";
+// t is HTML: callers escape it
+const link = (u, t, cls) => { const h = safeUrl(u); return h ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(h)}" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">${t}${NEWTAB}</a>` : ""; };
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cName = c => c ? `${c.name}${{CT:" Planning Region", LA:" Parish", AK:"", DC:""}[c.st] ?? " County"}` : "";
+const say = t => { $("resStatus").textContent = ""; setTimeout(() => { $("resStatus").textContent = t; }, 50); };
+const busyBtn = (b, on, label) => { if (on) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); if (label) b.textContent = label; };
+const isBusy = b => b.getAttribute("aria-disabled") === "true";
+document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
+$("w-st").insertAdjacentHTML("beforeend", Object.entries(NAMES).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
+
+/* Coverage verdict for a plan's network vs AT&T. cx.sq: the FCC 2 km square at the address; cx.cty: the county */
+function coverage(net, mine, cx){
+  if (net !== "VT" && !FCC[net]) return {v: "Not compared", cls: "", why: `We have no FCC coverage figures for ${NETN[net] ? NETN[net] + "'s" : "this"} network to compare with AT&T. Check its own map at your address.`};
+  const keys = net === "VT" ? ["V","T"] : [net], a = FCC.A, best = keys.map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
+  const nat = `Nationally, ${net === "VT" ? "its Verizon network's" : NETN[net] + "'s"} 4G LTE covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%, and 5G (7/1 Mbps) ${best.g5}% vs ${a.g5}%, outdoors, per the ${FCCSRC()}.`;
+  const sq = cx && cx.sq && cx.sq.found !== undefined ? cx.sq : null, c = cx && cx.cty, cf = c && c.fcc;
+  let d, v, cls, why, local = false;
+  if (sq) {
+    const k = keys.slice().sort((x,y) => sq[FCCK[y]][0] - sq[FCCK[x]][0])[0], them = sq[FCCK[k]][0], us = sq.att[0];
+    d = them - us; local = true;
+    why = `In the 2 km square around your address, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings.`;
+    if (cf) { const k2 = keys.slice().sort((x,y) => cf[FCCK[y]][0] - cf[FCCK[x]][0])[0]; why += ` Across ${cName(c)}: ${nf(cf[FCCK[k2]][0])}% vs ${nf(cf.att[0])}%.`; }
+  } else if (cf) {
+    const k = keys.slice().sort((x,y) => cf[FCCK[y]][0] - cf[FCCK[x]][0])[0], them = cf[FCCK[k]][0], us = cf.att[0];
+    d = them - us; local = true;
+    why = `In ${cName(c)}, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings. ${nat}`;
+  } else { d = best.lte - a.lte; why = nat; }
+  if (d >= 2) { v = "Better"; cls = "save"; }
+  else if (d > -3) { v = "About the same"; cls = ""; }
+  else { v = !local && best.g5 > a.g5 ? "Mixed" : "Worse"; cls = "warn"; }
+  if (v === "Mixed") why += " Stronger 5G in towns, thinner in rural areas.";
+  if (mine === "bad" && v !== "Better") { v = "Worth testing"; cls = "warn"; why += " Your AT&T signal is bad, so another network may well be better where you are."; }
+  return {v, cls, why};
+}
+
+/* ======== address lookup, shared by the hero and the wizard ======== */
+let geo = null;
+const ZIPRE = /\b(\d{5})(?:-\d{4})?\s*$/;
+// Picker for several matches; onPick gets the chosen match
+function picker(box, ms, onPick){
+  box.innerHTML = `<div class="picks" role="group" aria-label="Matching addresses"><p class="meta">That matches ${ms.length} addresses. Pick yours:</p>${ms.map((m,k) => `<button type="button" class="pick" data-i="${k}">${esc(m.address)}</button>`).join("")}</div>`;
+  box.querySelectorAll(".pick").forEach(b => b.onclick = () => { box.innerHTML = ""; onPick(ms[+b.dataset.i]); });
+  box.querySelector(".pick").focus();
+}
+function setGeo(m){
+  geo = m; $("w-addr").value = $("h-addr").value = m.address;
+  $("w-zip").value = m.zip; if (NAMES[m.st]) $("w-st").value = m.st;
+}
+const remember = () => $("w-rem").checked || $("h-rem").checked;
+// Unticking Remember erases the saved address, ZIP and state at once (SEC-07, QA-03)
+const forgetAddr = () => { const v = store.get("goa"); if (v && typeof v === "object") { v.geo = null; v.z = ""; v.st = ""; v.rem = false; store.set("goa", v); } };
+const remSync = e => { $("h-rem").checked = $("w-rem").checked = e.target.checked; if (!e.target.checked) forgetAddr(); else if (geo && !$("results").hidden) save(readForm()); };
+$("w-rem").onchange = remSync; $("h-rem").onchange = remSync;
+$("h-addr").addEventListener("focus", () => goaAddr.warm(), {once: true});
+$("h-addr").addEventListener("input", () => $("h-addr").removeAttribute("aria-invalid"));
+
+$("hAddr").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = $("h-addr").value.trim(), msg = $("h-msg"), go = $("h-go"), inp = $("h-addr");
+  if (isBusy(go)) return;
+  const bad = html => { msg.innerHTML = html; inp.setAttribute("aria-invalid", "true"); };
+  if (!q) { bad(`<p class="err">Enter your street address, city and state.</p>`); inp.focus(); return; }
+  inp.removeAttribute("aria-invalid");
+  if (geo && q === geo.address) { showAddr(); return; }
+  if (/^\d{5}$/.test(q)) {
+    $("w-zip").value = q; const s = stateOf(q); if (s) $("w-st").value = s;
+    const found = window.goaMap ? await goaMap.search(q) : false;
+    msg.innerHTML = `<p class="meta">That's a ZIP. To find the providers on your block we need a street address.${found ? " Showing your county on the map for now." : window.goaMap ? " We couldn't find that ZIP on the map either." : ""}</p>`;
+    return;
+  }
+  busyBtn(go, true, "Looking up…"); msg.innerHTML = `<p class="meta">Asking the U.S. Census geocoder…</p>`;
+  let ms;
+  try { ms = await goaAddr.geocode(q); }
+  catch (err) { bad(`<p class="err">The Census address service didn't answer. Try again in a moment, or search your ZIP on the map below.</p>`); return; }
+  finally { busyBtn(go, false, "Check my address"); }
+  if (!ms.length) {
+    const z = (q.match(ZIPRE) || [])[1];
+    bad(`<p class="err">The Census Bureau couldn't match that address. Check the street number and spelling, and include the city and state.</p>${z && stateOf(z) ? `<p class="meta" style="margin-top:6px"><button type="button" class="btn btn-quiet btn-sm" id="h-zip">Use ZIP ${esc(z)} only</button> County figures and prices, without your block's providers.</p>` : ""}`);
+    if ($("h-zip")) $("h-zip").onclick = () => { geo = null; $("h-addr").value = ""; $("w-addr").value = ""; inp.removeAttribute("aria-invalid"); $("w-zip").value = z; $("w-st").value = stateOf(z); msg.innerHTML = ""; if (window.goaMap) goaMap.search(z); open(null, firstMissing()); };
+    return;
+  }
+  msg.innerHTML = "";
+  if (ms.length > 1) { picker(msg, ms, m => { setGeo(m); showAddr(); }); return; }
+  setGeo(ms[0]); showAddr();
+});
+function showAddr(){ const S = readForm(); save(S); render(S); }
+
+/* ======== wizard ======== */
+const d = $("wiz"), all = [...d.querySelectorAll(".wiz-step")], byK = k => all.find(x => x.dataset.k === k);
+const FLOW = {w:["svc","bill","lines","owe","loc","sig"], i:["svc","ibill","loc"], b:["svc","bill","lines","owe","ibill","loc","sig"]};
+const svc = () => (d.querySelector("input[name=w-svc]:checked") || {}).value || "w";
+let i = 0, lines = 2, busy = false;
+const flow = () => FLOW[svc()];
+const show = () => {
+  const f = flow(), cur = f[i];
+  all.forEach(s => s.classList.toggle("on", s.dataset.k === cur));
+  $("prog").style.gridTemplateColumns = `repeat(${f.length},minmax(0,1fr))`;
+  $("prog").innerHTML = f.map((_,k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
+  byK(cur).querySelector(".qn").textContent = `Question ${i+1} of ${f.length}`;
+  $("locHelp").textContent = svc() === "w" ? "Your address finds each carrier's coverage on your street and sets your state's taxes." : "Your address finds the internet providers that serve your block, what they charge, and what's being built.";
+  $("wb").style.visibility = i ? "visible" : "hidden";
+  $("wn").textContent = i === f.length - 1 ? "See my results" : "Next";
+  $("werr").textContent = ""; $("wstat").textContent = ""; $("w-pick").innerHTML = "";
+  d.querySelectorAll("[aria-invalid]").forEach(x => x.removeAttribute("aria-invalid"));
+  // Focus follows the step, so it never drops to <body> when a step has no text field (a11y B2)
+  d.setAttribute("aria-labelledby", byK(cur).querySelector(".q").id);
+  if (d.open) focusStep();
+};
+// Synchronous, so focus can't land late on a field the user has already left
+const focusStep = () => {
+  const st = byK(flow()[i]);
+  (st.querySelector("input:not([type=radio]):not([type=checkbox])") || st.querySelector("input[type=radio]:checked") || st.querySelector(".q")).focus();
+};
+// The first step the current flow still needs an answer for (after "what do you have")
+const firstMissing = () => {
+  const f = flow();
+  if (f.includes("bill") && !(num($("w-bill").value) > 0)) return "bill";
+  if (f.includes("ibill") && !(num($("w-ibill").value) > 0)) return "ibill";
+  return "loc";
+};
+const open = (e, step) => { e && e.preventDefault && e.preventDefault(); const k = step ? flow().indexOf(step) : -1; i = k > 0 ? k : 0; show(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open",""); focusStep(); };
+document.querySelectorAll("[data-open]").forEach(b => { b.setAttribute("aria-haspopup", "dialog"); b.addEventListener("click", open); });
+const zipOk = () => { const z = $("w-zip").value; return z.length === 5 && !!stateOf(z); };
+const check = () => {
+  const k = flow()[i];
+  const bad = (id, m) => { const f = $(id); if (f) f.setAttribute("aria-invalid", "true"); return m; };
+  if (k === "bill" && !(num($("w-bill").value) > 0)) return bad("w-bill", "Enter your monthly phone bill.");
+  if (k === "ibill" && !(num($("w-ibill").value) > 0)) return bad("w-ibill", "Enter your monthly internet bill.");
+  if (k === "loc" && !$("w-addr").value.trim()) {
+    if (svc() !== "w" && !zipOk()) return bad("w-zip", "Enter your street address, or at least your 5-digit ZIP.");
+    if (!$("w-st").value && !zipOk()) return bad("w-zip", "Enter your address, a valid ZIP or pick a state."); }
+  return "";
+};
+// Geocode the wizard's address; true when we can move on
+async function locate(){
+  const a = $("w-addr").value.trim();
+  if (!a) { geo = null; return true; }
+  if (geo && a === geo.address) return true;
+  busy = true; const wn = $("wn"), txt = wn.textContent; busyBtn(wn, true, "Finding your address…"); $("wstat").textContent = "Finding your address…";
+  let ms;
+  try { ms = await goaAddr.geocode(a); }
+  catch (e) { $("w-addr").setAttribute("aria-invalid", "true"); $("werr").textContent = "The Census address service didn't answer. Try again, or clear the address and use your ZIP."; return false; }
+  finally { busy = false; busyBtn(wn, false, txt); $("wstat").textContent = ""; }
+  if (!ms.length) {
+    const z = (a.match(ZIPRE) || [])[1] || ($("w-zip").value.length === 5 ? $("w-zip").value : "");
+    $("w-addr").setAttribute("aria-invalid", "true");
+    $("werr").innerHTML = `The Census Bureau couldn't match that address. Check the street number and spelling, and include the city and state.${z && stateOf(z) ? ` <button type="button" class="btn btn-quiet btn-sm" id="w-zonly" style="margin-top:8px">Continue with ZIP ${esc(z)} only</button>` : " Or clear it and use your ZIP."}`;
+    if ($("w-zonly")) $("w-zonly").onclick = () => { geo = null; $("w-addr").value = ""; $("h-addr").value = ""; $("w-zip").value = z; $("w-st").value = stateOf(z); next(); };
+    return false;
+  }
+  if (ms.length > 1) { $("werr").textContent = ""; picker($("w-pick"), ms, m => { setGeo(m); next(); }); return false; }
+  setGeo(ms[0]); return true;
+}
+const next = () => { if (i < flow().length - 1) { i++; show(); } else { closing = true; d.close(); run(); } };
+let closing = false;
+$("wf").addEventListener("submit", async e => {
+  e.preventDefault(); if (busy) return;
+  const m = check(); if (m) { $("werr").textContent = m; const f = d.querySelector(".wiz-step.on [aria-invalid]"); if (f) f.focus(); return; }
+  if (flow()[i] === "loc" && !(await locate())) return;
+  next();
+});
+d.addEventListener("change", e => { if (e.target.name === "w-svc") show(); });
+$("w-addr").addEventListener("input", () => { $("w-pick").innerHTML = ""; });
+d.addEventListener("input", e => e.target.removeAttribute && e.target.removeAttribute("aria-invalid"));
+$("w-addr").addEventListener("focus", () => goaAddr.warm(), {once: true});
+// Closing the wizard without finishing: put focus back somewhere useful (a11y M7)
+d.addEventListener("close", () => { if (closing) { closing = false; return; } if (!document.activeElement || document.activeElement === document.body) $("h-addr").focus(); });
+$("wb").addEventListener("click", () => { if (i > 0) { i--; show(); } });
+$("wx").addEventListener("click", () => d.close());
+d.addEventListener("click", e => { if (e.target === d) d.close(); });
+$("w-lm").onclick = () => { lines = Math.max(1, lines - 1); $("w-lines").textContent = lines; };
+$("w-lp").onclick = () => { lines = Math.min(5, lines + 1); $("w-lines").textContent = lines; };
+$("w-zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,"").slice(0,5); if (e.target.value.length === 5) { const s = stateOf(e.target.value); if (s) $("w-st").value = s; } });
+
+/* ======== results ======== */
+function readForm(){
+  const a = $("w-addr").value.trim(), g = geo && a === geo.address ? geo : null;
+  return {sv: svc(), zip: g ? g.zip : $("w-zip").value, bill: num($("w-bill").value), owe: num($("w-owe").value) || 0, ibill: num($("w-ibill").value), ispd: num($("w-ispd").value),
+    st: (g && NAMES[g.st] ? g.st : "") || $("w-st").value || stateOf($("w-zip").value), lines,
+    mine: (d.querySelector("input[name=w-sig]:checked") || {}).value || "ok", bund: $("w-bund").checked, geo: g};
+}
+/* What's saved (privacy.html "Your answers" must match): the answers themselves (service, bills, speed,
+   lines, owed, signal, bundle) always; where you live (address, block, coordinates, ZIP and state) only
+   with Remember ticked. Without a place there is nothing to show on return, so no results are restored. */
+function save(S){
+  const rem = remember();
+  store.set("goa", {sv: S.sv, bill: S.bill, ibill: S.ibill, ispd: S.ispd, lines: S.lines, owe: S.owe, mine: S.mine, bund: S.bund, rem,
+    st: rem ? S.st : "", z: rem ? S.zip : "", geo: rem ? S.geo : null});
+}
+function run(){ const S = readForm(); save(S); render(S); }
+
+let tok = 0;
+// Fill a section, and announce only its heading (a11y B1)
+const fill = (my, id, html) => { if (my === tok && $(id)) { $(id).innerHTML = html; $(id).removeAttribute("aria-busy");
+  const t = $(id).querySelector("h2"), l = $(id).querySelector(".meta"); if (t) say(`${l ? l.textContent + ": " : ""}${t.textContent}`); } };
+const loadingSec = (id, label, what) => `<section class="res-sec" id="${id}" aria-busy="true"><div class="meta">${label}</div><p class="meta">${what}</p></section>`;
+const secHd = (label, title, id) => `<div class="meta">${label}</div><h2 id="${id}-h">${title}</h2>`;
+
+async function render(S){
+  const my = ++tok; await dataReady; if (my !== tok) return;
+  const A = !!S.geo, g = S.geo, h = [], phoneOn = S.sv !== "i" && S.bill > 0;
+  if (!A && S.zip && window.goaMap) { try { await goaMap.lookups(); } catch (e) { /* ZIP lookups unavailable: state-level results */ } if (my !== tok) return; }
+  const cty = () => window.goaMap ? (A ? goaMap.countyById(g.county) || goaMap.county(g.zip) : goaMap.county(S.zip)) : null;
+  if (A) {
+    h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Your results for</div><h2 id="res-h" tabindex="-1">${esc(g.address)}</h2><p class="meta">Census block ${esc(g.block)}${g.countyName ? `, ${esc(g.countyName)}` : ""}. Matched by the U.S. Census geocoder.</p></div><div class="res-btns"><button class="btn btn-quiet btn-sm" id="newAddr">Another address</button><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div></div>
+      <nav class="res-toc" aria-label="Your results"><a href="#r-net">Home internet</a><a href="#r-fut">Coming to your area</a><a href="#r-cov">Phone coverage</a><a href="#r-plans">Phone plans</a></nav>`);
+    h.push(loadingSec("r-net", "Home internet", "Looking up the providers on your block…"));
+    h.push(loadingSec("r-fut", "Coming to your area", "Looking up planned builds…"));
+    h.push(loadingSec("r-cov", "Phone coverage at your address", "Loading carrier filings and speed tests…"));
+    h.push(phoneOn ? loadingSec("r-plans", "Phone plans", "Comparing plans…") : `<section class="res-sec" id="r-plans">${secHd("Phone plans", "Compare phone plans, out the door", "r-plans")}<p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your address.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button></section>`);
+    h.push(`<div class="note" style="margin-top:var(--s7)"><svg aria-hidden="true"><use href="#info"/></svg><span>Something wrong for your address? Providers and carriers file this data themselves. ${link("https://broadbandmap.fcc.gov/home", "Check the FCC map for your exact address and challenge wrong data")}. It's free, and providers must respond. <a href="methodology.html">How we get the numbers</a>.</span></div>`);
+  } else {
+    if (S.sv !== "w") h.push(internet(S, cty(), S.sv === "i"));
+    if (S.sv !== "w" && cty()) h.push(loadingSec("r-fut", "Coming to your area", "Looking up planned builds…"));
+    if (phoneOn) h.push(`<div style="${S.sv === "b" ? "margin-top:var(--s7)" : ""}">${phone(S, {cty: cty()}, true)}</div>`);
+    // Wireless without a bill (e.g. a ZIP-only start): never an empty page (QA-01)
+    if (S.sv === "w" && !phoneOn) h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans${S.st && NAMES[S.st] ? ` in ${esc(NAMES[S.st])}` : ""}</div><h2 id="res-h" tabindex="-1">Compare phone plans, out the door</h2></div></div><p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your area.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button>`);
+  }
+  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2 id="fo-h">${phoneOn ? "Done comparing?" : "Ready to leave?"}</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo" aria-controls="exit">Tell AT&amp;T to fuck off</button></div></div><p class="meta" id="donateLine" hidden style="margin-top:var(--s4)">This site has no ads and takes no commissions. If it helped, you can <a href="donate.html">chip in toward hosting</a>.</p>`);
+  $("resIn").innerHTML = h.join("");
+  $("results").hidden = false;
+  // The first heading of the results takes focus; the page doesn't read out the whole block (a11y B1)
+  const rh = $("resIn").querySelector("h2");
+  if (rh) { rh.id = "res-h"; rh.tabIndex = -1; }
+  $("edit") && ($("edit").onclick = open);
+  $("addBill") && ($("addBill").onclick = () => { const r = d.querySelector("input[name=w-svc][value=b]"); if (S.sv === "i" && r) r.checked = true; open(); });
+  $("newAddr") && ($("newAddr").onclick = () => { $("top").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); $("h-addr").select(); $("h-addr").focus({preventScroll: true}); });
+  $("fo").onclick = showExit;
+  donateReady.then(ok => { if (ok && my === tok && $("donateLine")) $("donateLine").hidden = false; });
+  $("results").scrollIntoView({behavior: rm() ? "auto" : "smooth"});
+  if (rh && !S.quiet) rh.focus({preventScroll: true});
+  say(`Results ready for ${A ? g.address : S.zip ? "ZIP " + S.zip : NAMES[S.st] || "your area"}.${A ? " Sections fill in as they load; links below the heading jump to each one." : ""}`);
+  if (window.goaMap) { if (A) goaMap.mark(g.lat, g.lng, "Your address", g.county); else if (S.zip) goaMap.search(S.zip); }
+  if (!A) {
+    const c = cty();
+    if ($("r-fut") && c) futureSec(my, {block: null, county: c.id}, false, S.st).then(x => fill(my, "r-fut", x));
+    return;
+  }
+  // Address mode: everything below loads in parallel and fills in as it arrives
+  const sqP = goaAddr.carriers(g.st, g.lat, g.lng).catch(() => null);
+  const msP = goaAddr.measured(g.st, g.lat, g.lng, 1).catch(() => null);
+  fixedSec(S, msP).then(x => fill(my, "r-net", x)).catch(() => fill(my, "r-net", secHd("Home internet", "Home internet providers didn't load", "r-net") + `<p class="meta">Refresh to try again.</p>`));
+  futureSec(my, {block: g.block, county: g.block.slice(0, 5)}, true, g.st).then(x => fill(my, "r-fut", x));
+  Promise.all([sqP, msP]).then(([sq, ms]) => fill(my, "r-cov", coverageSec(S, sq, ms, cty())));
+  if (phoneOn) sqP.then(sq => fill(my, "r-plans", phone(S, {sq, cty: cty()}, false)));
+}
+
+// Show the exit plan and move focus to it (a11y M5)
+function showExit(e){
+  if (e && e.preventDefault) e.preventDefault();
+  const x = $("exit"), hd = x.querySelector("h2"); x.hidden = false; hd.tabIndex = -1;
+  x.scrollIntoView({behavior: rm() ? "auto" : "smooth"}); hd.focus({preventScroll: true});
+}
+
+/* ---- 1. Home internet at the address ---- */
+const TECH = {fiber:["Fiber",1,"Fiber to the home"], cable:["Cable",2,"Cable (coax)"], fw_licensed:["5G/4G home internet",3,"Fixed wireless on licensed spectrum, like 5G home internet"], fw_lbr:["Fixed wireless",4,"Fixed wireless on shared licensed spectrum (CBRS)"], copper:["DSL",5,"DSL over copper phone lines"], fw_unlicensed:["Fixed wireless",6,"Fixed wireless on unlicensed spectrum"], other:["Other",7,"Other technology"]};
+const WIRED = new Set(["fiber","cable","copper"]);
+const tl = t => TECH[t] || TECH.other;
+const isAtt = (pid, name) => String(pid) === "130077" || /^at&t\b/i.test(name || "");
+const pct = s => s == null ? null : s > 1 ? s / 100 : s;
+function reach(o, n){
+  if (o.served != null && n) return o.served >= n ? (n === 1 ? "Serves the one home or business the FCC counts on your block" : `Serves all ${int(n)} homes and businesses the FCC counts on your block`) : `Serves ${int(o.served)} of the ${int(n)} homes and businesses the FCC counts on your block`;
+  const s = pct(o.share); return s != null ? `Serves ${Math.round(s * 100)}% of the locations on your block` : "";
+}
+const monthly = p => (+p.price || 0) + (+p.equipment || 0);
+/* Regular (post-promo) price. null when only a promo price is published: "price_after_unknown": true, or an
+   intro period with no after-price. Such a price is never used as the long-run price in savings or ranking. */
+const regUnknown = p => p.price_after_unknown === true || p.price_after === "unknown" || (+p.intro_months > 0 && (p.price_after == null || !isFinite(+p.price_after)));
+const later = p => regUnknown(p) ? null : p.price_after != null && isFinite(+p.price_after) ? +p.price_after + (+p.equipment || 0) : monthly(p);
+const laterSort = p => { const v = later(p); return v == null ? Infinity : v; };
+const PROMO_ONLY = "promo price; regular price not published";
+// An FCC speed of 0 means none was reported
+const fccSpd = n => +n > 0 ? mbps(+n) : "";
+const spdPair = (dn, up) => +dn > 0 ? `up to ${mbps(+dn)} down${+up > 0 ? ` / ${mbps(+up)} up` : ""} advertised` : "speed not reported";
+// Cheapest plan at about the user's current speed (or the cheapest at all), among plans this block can get
+function pickPlan(prov, offers, need){
+  // plan techs are families: fiber, cable, fixed_wireless, satellite
+  const fam = t => /^fw_/.test(t) ? "fixed_wireless" : t === "gso" || t === "ngso" ? "satellite" : t;
+  const top = {}; offers.forEach(o => { const f = fam(o.tech); top[f] = Math.max(top[f] || 0, o.down || 0); });
+  const maxAll = Math.max(0, ...Object.values(top));
+  const ok = ((prov && prov.plans) || []).filter(p => p.price != null && (!p.tech || top[fam(p.tech)] != null) && (/^(fixed_wireless|satellite)$/.test(fam(p.tech)) || !(p.down > (p.tech ? top[fam(p.tech)] : maxAll) * 1.1)));
+  // 5G home internet and satellite are sold as one product everywhere; the FCC figure is the local signal, not a plan tier
+  if (!ok.length) return {ok, best: null};
+  const meets = ok.filter(p => !(need > 0) || (p.down || 0) >= need * .9);
+  const best = meets.length ? meets.sort((a,b) => laterSort(a) - laterSort(b) || monthly(a) - monthly(b))[0] : ok.sort((a,b) => (b.down||0) - (a.down||0))[0];
+  return {ok: ok.sort((a,b) => (a.down||0) - (b.down||0) || monthly(a) - monthly(b)), best, short: !meets.length};
+}
+function planRows(ps){
+  const spd = p => [+p.down > 0 ? `${mbps(p.down)} down` : "", +p.up > 0 ? `${mbps(p.up)} up` : ""].filter(Boolean).join(" / ") || "Speed not published";
+  return ps.map(p => `<tr><td>${esc(p.name || "Plan")}<br><span class="meta">${spd(p)}${+p.typical_down > 0 ? `, typically ${mbps(p.typical_down)}` : ""}${+p.data_cap_gb > 0 ? `, ${int(+p.data_cap_gb)} GB data cap` : ""}${+p.contract_months > 0 ? `, ${int(+p.contract_months)}-month contract` : ""}${+p.equipment ? `, includes ${usd(+p.equipment,2)}/mo equipment` : ""}${+p.one_time ? `, ${usd(+p.one_time,2)} one-time` : ""}${p.price_note ? `. ${esc(p.price_note)}` : ""}${p.src ? ` · ${link(p.src, "source")}${p.checked ? `, checked ${esc(fmtDate(p.checked))}` : ""}` : ""}</span></td><td>${usd(monthly(p),2)}/mo${regUnknown(p) ? `<br><span class="meta">${PROMO_ONLY}</span>` : later(p) != null && Math.abs(later(p) - monthly(p)) > .005 ? `<br><span class="meta">then ${usd(later(p),2)}</span>` : ""}</td></tr>`).join("");
+}
+async function fixedSec(S, msP){
+  const g = S.geo, L = "Home internet";
+  const ms = await msP, f = ms && ms.f;
+  const meas = f && f.tests ? `<div class="kv"><span>Measured home internet within ${nf(f.within)} km, all providers</span><b class="num">${mbps(f.down)} down / ${mbps(f.up)} up</b></div><p class="meta" style="margin-top:6px">${int(f.tests)} speed test${f.tests === 1 ? "" : "s"} in ${f.near.length} square${f.near.length === 1 ? "" : "s"} of about 600 m, Ookla Speedtest open data, July–Sept 2026.</p>` : "";
+  const notYet = () => secHd(L, "Providers by address aren't available yet", "r-net") + `<p class="lead" style="margin-top:var(--s3)">We're still loading the FCC's provider-by-address data into this site. Until then, the FCC's own map lists every provider at your address.</p><div style="margin-top:var(--s4)">${meas}</div><div style="margin-top:var(--s4)">${link("https://broadbandmap.fcc.gov/home", "Check my address on the FCC map", "btn btn-primary btn-sm")}</div>`;
+  if (!window.goaFixed) return notYet();
+  const [r, isp] = await Promise.all([goaFixed.lookup(g.block).catch(() => undefined), goaAddr.json("data/isp_plans.json")]);
+  if (r === null) return notYet(); // no FCC file for this county on the site yet
+  if (r === undefined) return secHd(L, "The FCC provider data didn't load", "r-net") + `<p class="meta" style="margin-top:var(--s3)">Refresh to try again, or check the ${link("https://broadbandmap.fcc.gov/home", "FCC map")}.</p>${meas}`;
+  const offers = (r && r.offers) || [], sats = (r && r.satellite) || [], n = r && r.locations;
+  const P = (isp && isp.providers) || {}, need = S.ispd > 0 ? S.ispd : 0, ib = S.ibill > 0 ? S.ibill : 0;
+  const groups = new Map();
+  for (const o of offers) { const k = String(o.pid); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(o); }
+  const G = [...groups].map(([pid, os]) => {
+    os.sort((a,b) => tl(a.tech)[1] - tl(b.tech)[1] || (b.down||0) - (a.down||0));
+    const prov = P[pid], name = (prov && prov.name) || os[0].brand || "Unknown provider";
+    return {pid, os, prov, name, att: isAtt(pid, name), wired: os.some(o => WIRED.has(o.tech)), pk: pickPlan(prov, os, need)};
+  }).sort((a,b) => tl(a.os[0].tech)[1] - tl(b.os[0].tech)[1] || (b.os[0].down||0) - (a.os[0].down||0));
+  const wired = G.filter(x => x.wired), rivals = wired.filter(x => !x.att);
+  let title;
+  if (!G.length) title = n ? "No home internet provider files service on your block" : "The FCC counts no homes on your census block";
+  else if (wired.length && !rivals.length && wired.every(x => x.att)) title = "AT&amp;T is the only wired internet provider on your block";
+  else if (!wired.length) title = "No wired internet reaches your block";
+  else title = `${wired.length} wired provider${wired.length === 1 ? "" : "s"} on your block${G.length > wired.length ? `, plus ${G.length - wired.length} wireless` : ""}`;
+  const lead = [];
+  if (n) lead.push(`The FCC records home internet location by location. ${n === 1 ? "The FCC counts one home or business on your census block" : `Your census block has ${int(n)} homes and businesses`}; a provider listed here serves at least one of them, so check that it serves yours.`);
+  if (wired.length && !rivals.length) lead.push(`Your only other choices are ${G.length > wired.length ? "wireless home internet and " : ""}satellite.`);
+  // Cheapest real alternative to the AT&T internet bill
+  let cmp = "";
+  if (ib) {
+    // Only plans with a published regular price can be compared over the long run
+    const alts = G.filter(x => !x.att && x.pk.best && later(x.pk.best) != null).map(x => ({x, p: x.pk.best, m: later(x.pk.best)})).sort((a,b) => a.m - b.m);
+    const b = alts[0], promoOnly = G.filter(x => !x.att && x.pk.best && later(x.pk.best) == null).length;
+    cmp = b ? `<div class="vs" style="margin-top:var(--s5)"><div class="meta">Monthly, regular price${need ? `, about ${mbps(need)} or the closest` : ""}</div>
+      <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${Math.min(100, ib / Math.max(ib, b.m) * 100)}%"></i></div><span class="num">${usd(ib,2)}</span></div>
+      <div class="r"><span>${esc(b.x.name)}</span><div class="bar save"><i style="width:${Math.min(100, b.m / Math.max(ib, b.m) * 100)}%"></i></div><span class="num">${usd(b.m,2)}</span></div></div>
+      <p style="margin-top:var(--s3)">${b.m < ib ? `<b>${esc(b.x.name)} ${esc(b.p.name || "")}</b> costs ${usd(ib - b.m,2)} a month less than you pay AT&amp;T, ${usd((ib - b.m) * 12)} a year, at its regular price.` : `No provider on your block beats your ${usd(ib,2)} AT&amp;T bill at its regular price${need ? " for that speed" : ""}.`}${promoOnly ? ` ${promoOnly === 1 ? "One provider publishes" : `${int(promoOnly)} providers publish`} only a promo price, so ${promoOnly === 1 ? "it isn't" : "they aren't"} in this comparison.` : ""}</p>`
+      : promoOnly ? `<p class="meta" style="margin-top:var(--s4)">The providers we have prices for on your block publish only a promo price, so we can't say what you'd pay after it ends or compare it to your ${usd(ib,2)} AT&amp;T bill. Their FCC broadband labels show the regular price.</p>`
+      : (rivals.length ? `<p class="meta" style="margin-top:var(--s4)">We don't have prices yet for the other providers on your block, so we can't compare them to your ${usd(ib,2)} AT&amp;T bill. Their FCC broadband labels show the full monthly price.</p>` : "");
+  }
+  const card = x => {
+    const p = x.pk.best, lbl = x.prov && x.prov.labels_url;
+    const reg = p ? later(p) : null, save = ib && p && !x.att && reg != null ? ib - reg : null;
+    return `<div class="opt prov"><div class="opt-top"><h3>${esc(x.name)}${x.att && !/^AT&T/i.test(x.name) ? ' <span class="tag red">AT&amp;T</span>' : ""}</h3>${p ? `<span class="num">${usd(monthly(p),2)}/mo</span>${save != null ? `<span class="num sv ${save > 0 ? "" : "neg"}">${save > 0 ? "Save " + usd(save * 12) + "/yr" : usd(-save * 12) + "/yr more"}</span>` : reg == null ? `<span class="meta">Promo price</span>` : "<span></span>"}` : `<span class="meta">Price not collected yet</span><span></span>`}</div>
+      <div class="tags">${x.os.map(o => `<span class="tag ${o.tech === "fiber" ? "save" : ""}">${esc(tl(o.tech)[0])}</span>`).join("")}${x.os.some(o => pct(o.share) != null && pct(o.share) < .5) ? '<span class="tag warn">Serves part of your block</span>' : ""}</div>
+      <ul class="facts">${x.os.map(o => `<li><b>${o.tech === "copper" && +o.down > 140 ? "Copper (DSL/G.fast)" : esc(tl(o.tech)[2])}:</b> ${spdPair(o.down, o.up)}${o.flagged ? " (as filed with the FCC; likely a filing error)" : ""}${o.lowLat === false ? ", high latency" : ""}. ${esc(reach(o, n))}.</li>`).join("")}
+        ${p ? `<li><b>${esc(p.name || "Cheapest plan")}</b>${x.pk.short ? " (the fastest they sell here; slower than your plan)" : reg == null ? ` (${PROMO_ONLY})` : need ? " (cheapest at about your speed, regular price)" : " (cheapest at regular price)"}: ${+p.down > 0 ? `${mbps(p.down)}, ` : ""}${usd(monthly(p),2)}/mo${+p.equipment ? ` including ${usd(+p.equipment,2)} equipment` : ""}${reg != null && Math.abs(reg - monthly(p)) > .005 ? (+p.intro_months > 0 ? `, ${usd(reg,2)}/mo after ${int(+p.intro_months)} months` : `, then ${usd(reg,2)}/mo`) : ""}${+p.one_time ? `, plus ${usd(+p.one_time,2)} up front` : ""}.</li>` : ""}</ul>
+      <details><summary>${x.pk.ok.length ? `All ${x.pk.ok.length} plan${x.pk.ok.length === 1 ? "" : "s"} available here, fees and sources` : "Where to find prices"}</summary>${x.pk.ok.length ? `<table>${planRows(x.pk.ok)}</table>` : ""}
+        <p>${lbl ? link(lbl, "FCC broadband labels") + " (every fee, by law)" : "Ask for the FCC broadband label: providers must show the full monthly price and every fee."}${x.prov && x.prov.plans_url ? ` · ${link(x.prov.plans_url, "Plan page")}` : ""}${isp && isp.checked ? ` · Prices checked ${esc(fmtDate(isp.checked))}` : ""}</p></details></div>`;
+  };
+  const sat = sats.length ? `<details class="sat"><summary>Satellite, available almost anywhere with a clear view of the sky (${sats.length})</summary>${sats.map(s => { const pr = P[String(s.pid)], pk = pickPlan(pr, [{tech: s.tech, down: s.down}], 0), p = pk.ok.slice().sort((a,b) => monthly(a) - monthly(b))[0];
+      return `<div class="kv"><span><b>${esc((pr && pr.name) || s.brand)}</b> · ${s.tech === "ngso" ? "low-orbit" : "geostationary, high latency"} · ${+s.down > 0 ? `up to ${mbps(s.down)}${+s.up > 0 ? ` / ${mbps(s.up)}` : ""}` : "speed not reported"}${pct(s.countyShare) != null ? ` · offered at ${Math.round(pct(s.countyShare) * 100)}% of your county's locations` : ""}</span><b class="num">${p ? `from ${usd(monthly(p),2)}/mo` : ""}</b></div>`; }).join("")}</details>` : "";
+  return secHd(L, title, "r-net") + (lead.length ? `<p class="lead" style="margin-top:var(--s3)">${lead.join(" ")}</p>` : "") + cmp
+    + (G.length ? `<div style="margin-top:var(--s5)">${G.map(card).join("")}</div>` : `<p class="meta" style="margin-top:var(--s3)">${n ? "" : "The FCC's location list has no residential location on your block, so no wired provider is listed for it. "}Check the FCC map for your exact address: filings change every six months, and you can add a missing location.</p>`)
+    + sat + (meas ? `<div style="margin-top:var(--s5)">${meas}</div>` : "")
+    + `<p class="src">Providers, technologies and speeds: FCC National Broadband Map, provider filings${r && r.asof ? ` as of ${esc(fmtDate(r.asof))}` : ""}, top advertised speeds by location. Prices: each provider's plan pages and broadband labels${isp && isp.checked ? `, checked ${esc(fmtDate(isp.checked))}` : ""}.${isp ? "" : " Prices aren't loaded yet."}</p>`;
+}
+const DISCLAIM = `Carriers and providers file coverage and availability with the FCC themselves. Prices change. Check with the provider at your address before you switch. <a href="methodology.html">How we get the numbers</a>.`;
+// ZIP mode: county measured speeds only
+function internet(S, c, solo){
+  const {zip, ibill, ispd} = S, f = c && c.s && c.s.f, m = c && c.s && c.s.m;
+  const where = c ? `${esc(cName(c))}, ${esc(c.st)}` : `ZIP ${esc(zip)}`;
+  const perMbps = ispd > 0 ? `<div class="kv"><span>You pay per Mbps of plan speed</span><b class="num">${usd(ibill/ispd,3)}</b></div>` : "";
+  return `<div class="res-hd"><div class="stack-s"><div class="meta">Home internet: ${where}, AT&amp;T bill ${usd(ibill,2)}</div><h2>${f ? `Homes near you measure ${nf(f[0])} Mbps on average.` : "No home internet speed tests recorded in your county."}</h2></div>${solo ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>
+    <div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>Measured in ${where}</h3><span class="tag">Real speed tests</span></div>
+      <div class="stmt-row"><span>Home internet download</span><span class="num">${f ? nf(f[0]) + " Mbps" : "–"}</span></div>
+      <div class="stmt-row"><span>Home internet upload</span><span class="num">${f ? nf(f[1]) + " Mbps" : "–"}</span></div>
+      <div class="stmt-row"><span>Latency</span><span class="num">${f ? nf(f[2]) + " ms" : "–"}</span></div>
+      <div class="stmt-row"><span>Speed tests behind these numbers</span><span class="num">${f ? nf(f[3]) : "0"}</span></div>
+      <div class="stmt-row"><span>Mobile download, same county</span><span class="num">${m ? nf(m[0]) + " Mbps" : "–"}</span></div>
+      <div class="stmt-total"><div><div class="meta">Your AT&amp;T internet</div><div class="big num" style="color:var(--ink)">${usd(ibill,2)}<span style="font-size:.4em;letter-spacing:0">/mo</span></div></div>${ispd>0?`<span class="tag">${nf(ispd)} Mbps plan</span>`:""}</div></div>
+    <div class="res-side"><div class="stack-s"><div class="meta">Who can serve your address</div><p style="font-size:15px;color:var(--ink-2)">Wired internet depends on your exact street address. Enter it at the top of the page and we'll list every provider the FCC has on your block, with prices.</p></div>
+      ${perMbps}<a class="btn btn-primary btn-sm" href="#hAddr" id="toAddr">Look up my address</a>
+      <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>Averages are Ookla Speedtest data, July–Sept 2026, all providers combined.</span></div></div></div>
+    <p class="meta" style="margin-top:var(--s4)">${DISCLAIM}</p>`;
+}
+document.addEventListener("click", e => { if (e.target.closest("#toAddr, #footAddr")) { e.preventDefault(); $("top").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); $("h-addr").focus({preventScroll: true}); } });
+
+/* ---- 2. Coming to your area ---- */
+const KIND = {bead:"BEAD grant", rdof:"FCC RDOF award", cpf:"Capital Projects Fund", reconnect:"USDA ReConnect", state:"State grant", grant:"Grant", announced:"Announced build", private:"Announced build", award:"Award"};
+const STATUS = {under_construction:"Under construction", awarded:"Awarded", announced:"Announced", completed:"Completed", defaulted:"Defaulted"};
+// Statewide BEAD totals, shown when we have nothing finer for the address
+async function beadState(st){
+  const d = await goaAddr.json("data/future/states.json"), x = d && d.states && d.states[st];
+  if (!x || !x.locations) return "";
+  const t = x.tech || {}, parts = [["fiber","with fiber"],["fixed_wireless","with fixed wireless"],["cable","with cable"],["satellite","by satellite"]].filter(([k]) => t[k] > 0).map(([k, w]) => `${int(t[k])} ${w}`);
+  return `<div class="note" style="margin-top:var(--s4)"><svg><use href="#info"/></svg><span><b>Statewide, not your address:</b> ${esc(x.name)}'s federal BEAD grants will pay to connect ${int(x.locations)} homes and businesses that lack good internet${parts.length ? `, ${parts.join(", ")}` : ""}${x.bead_cost_usd ? `, for ${usd(+x.bead_cost_usd)}` : ""} (${link(x.source || x.page, "NTIA")}${x.ntia_updated ? `, updated ${esc(fmtDate(x.ntia_updated))}` : ""}). Address-level award lists are published by your state's broadband office; ${link(x.page, `see ${esc(x.name)}'s BEAD page`)}.</span></div>`;
+}
+async function futureSec(my, q, addr, st){
+  const L = "Coming to your area";
+  const bead = beadState(st);
+  if (!window.goaFuture) return secHd(L, "Address-level records aren't available yet", "r-fut") + (await bead || `<p class="meta" style="margin-top:var(--s3)">We're still collecting grant and build records. Check back soon.</p>`);
+  // Skip the per-county request when the index says there's no file for it (saves a 404)
+  const ix = await goaAddr.json("data/future/index.json"), cs = ix && Array.isArray(ix.counties) ? ix.counties.map(c => typeof c === "object" && c ? String(c.county || c.id || c.geoid || "") : String(c)) : null;
+  const r = cs && !cs.includes(String(q.county)) ? {asof: ix.asof, items: []} : await goaFuture.lookup(q).catch(() => null);
+  if (!r) return secHd(L, "Planned builds didn't load", "r-fut") + `<p class="meta" style="margin-top:var(--s3)">Refresh to try again.</p>`;
+  const items = (r.items || []).slice().sort((a,b) => (b.here ? 1 : 0) - (a.here ? 1 : 0));
+  const here = items.filter(x => x.here).length;
+  const sb = items.length ? "" : await bead;
+  const title = here ? `${here} funded or announced build${here === 1 ? " includes" : "s include"} your ${addr ? "block" : "area"}` : items.length ? `Builds are planned in your county, not ${addr ? "on your block" : "confirmed for your street"}` : sb ? "No address-level build records here yet" : "Nothing funded or announced here yet";
+  const row = x => `<div class="opt"><div class="opt-top"><h3>${esc(x.provider || "Provider not named")} <span style="font-weight:500;color:var(--ink-2)">${esc(KIND[x.kind] || x.kind || "")}</span></h3>${x.amount_usd ? `<span class="num">${usd(+x.amount_usd)}</span>` : "<span></span>"}<span></span></div>
+    <div class="tags">${x.here ? '<span class="tag save"><i></i>Includes your block</span>' : x.scope ? `<span class="tag">${esc(x.scope)}</span>` : ""}${x.tech ? `<span class="tag">${esc(TECH[x.tech] ? tl(x.tech)[0] : x.tech)}</span>` : ""}${x.status ? `<span class="tag ${/default|cancel|withdraw|revok/i.test(x.status) ? "warn" : ""}">${esc(STATUS[x.status] || x.status)}</span>` : ""}</div>
+    <p class="sub">${[x.locations ? `${int(x.locations)} locations` : "", x.deadline ? `deadline ${esc(fmtDate(x.deadline))}` : "", x.note ? esc(x.note) : ""].filter(Boolean).join(" · ")}${x.source ? ` · ${link(x.source, "Source")}${x.source_date ? `, ${esc(fmtDate(x.source_date))}` : ""}` : ""}</p></div>`;
+  return secHd(L, title, "r-fut") + (items.length ? `<p class="meta" style="margin-top:var(--s3)">Grants and announced builds that cover your ${addr ? "block" : "county"} come first. Money awarded isn't service installed: deadlines run years out and some awards fall through.</p><div style="margin-top:var(--s4)">${items.map(row).join("")}</div>` : `<p class="meta" style="margin-top:var(--s3)">No grants or announced builds in our records for your ${addr ? "block or county" : "county"} yet.</p>${sb}`)
+    + `<p class="src">${items.length ? "Public grant and award records, linked on each item" : sb ? "NTIA BEAD Final Proposal overviews, statewide" : "Public grant and award records"}${r.asof ? `, compiled ${esc(fmtDate(r.asof))}` : ""}.</p>`;
+}
+
+/* ---- 3. Phone coverage at the address ---- */
+function coverageSec(S, sq, ms, c){
+  const L = "Phone coverage at your address", m = ms && ms.m, cf = c && c.fcc;
+  let title = "Carrier filings for your spot didn't load", body = "";
+  if (sq) {
+    const a = +sq.att[0] || 0, best = ["vz","tm"].sort((x,y) => sq[y][0] - sq[x][0])[0], other = best === "vz" ? "tm" : "vz", gap = (+sq[best][0] || 0) - a;
+    title = !sq.found ? "No carrier files 4G LTE coverage around you" : `AT&amp;T claims 4G LTE on ${nf(a)}% of the 2 km square around you, outdoors`;
+    // Compare the best rival with AT&T, and only say "both" when the other rival is also close (QA-04)
+    const near = gap > -5 && gap < 5, bothNear = near && Math.abs((+sq[other][0] || 0) - a) < 5;
+    body = `<p class="lead" style="margin-top:var(--s3)">${!sq.found ? "None of AT&amp;T, Verizon or T-Mobile filed 4G LTE coverage in the 2 km square around your address with the FCC." : gap >= 5 ? `${CARR[best]} claims ${nf(sq[best][0])}%, ${nf(gap)} points more.` : gap <= -5 ? "That's more than Verizon or T-Mobile claim here." : bothNear ? "Verizon and T-Mobile claim about the same." : `${CARR[best]} claims about the same; ${CARR[other]} claims ${nf(sq[other][0])}%.`} These are the carriers' own claims. Indoors is usually weaker.</p>
+      <div class="cov-grid"><div><div class="kv kv-cols"><span>2 km square around you, 4G LTE or better</span><b>Outdoors <span class="meta">· In a car</span></b></div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(sq[k][0])}% <span class="meta">· ${nf(sq[k][1])}%</span></b></div>`).join("")}</div>
+      ${cf ? `<div><div class="kv kv-cols"><span>All of ${esc(cName(c))}</span><b>Outdoors <span class="meta">· In a car</span></b></div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(cf[k][0])}% <span class="meta">· ${nf(cf[k][1])}%</span></b></div>`).join("")}</div>` : ""}</div>`;
+  } else if (cf) {
+    title = `AT&amp;T claims 4G LTE on ${nf(cf.att[0])}% of ${esc(cName(c))}`;
+    body = `<div class="cov-grid"><div>${Object.keys(CARR).map(k => `<div class="kv${k === "att" ? " kv-att" : ""}"><span>${CARR[k]}</span><b class="num">${nf(cf[k][0])}% <span class="meta">· ${nf(cf[k][1])}% in a car</span></b></div>`).join("")}</div></div>`;
+  }
+  const near = m && m.near.length ? `<div class="kv-h" style="margin-top:var(--s5)">Measured mobile speeds within ${nf(m.within)} km, all carriers</div>
+    <div class="kv"><span>Average of ${int(m.tests)} test${m.tests === 1 ? "" : "s"}</span><b class="num">${mbps(m.down)} down / ${mbps(m.up)} up</b></div>
+    ${m.near.slice(0, 5).map(s => `<div class="kv"><span>${s.here ? "Your square" : `${s.d < .1 ? "Next door" : s.d.toFixed(1) + " km away"}`} <span class="meta">· ${int(s.tests)} test${s.tests === 1 ? "" : "s"}</span></span><b class="num">${mbps(s.down)} / ${mbps(s.up)}</b></div>`).join("")}
+    ${m.tests < 10 ? `<p class="meta" style="margin-top:6px">Few tests here, so treat these as a hint, not a verdict.</p>` : ""}`
+    : `<p class="meta" style="margin-top:var(--s4)">No mobile speed tests recorded within 3 km of your address.</p>`;
+  return secHd(L, title, "r-cov") + body + near
+    + `<p class="src">Coverage: FCC National Broadband Map, carriers' own 4G LTE filings${sq && sq.asof ? ` as of ${esc(fmtDate(sq.asof))}` : ""}, share of land in the zoom-14 map square (about 2 km) holding your address. Speeds: Ookla Speedtest open data, July–Sept 2026, about 600 m squares, test-weighted.</p>`;
+}
+
+/* ---- 4. Phone plans ---- */
+function phone(S, cx, zipMode){
+  const {bill, owe, lines, st, mine, bund} = S;
+  const rate = TAX[st] ?? TAX_AVG, rateNote = TAX[st] != null ? `${esc(NAMES[st])}'s ${+TAX_YEAR} rate` : `the ${+TAX_YEAR} national average`;
+  const otd = p => { const plan = p.t[lines-1], fees = (p.fee || 0) * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax; return {...p, plan, fees, tax, month}; };
+  const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
+    const r = otd(p), covered = p.kp ? Math.min(owe / lines, p.kp) * lines : 0;
+    return {...r, save: bill - r.month, year: (bill - r.month) * 12, covered, cv: coverage(p.net, mine, cx)};
+  }).sort((a,b) => b.year - a.year);
+  const att = ATT.filter(p => p.t && p.t[lines-1] != null).map(otd).sort((a,b) => a.month - b.month), a0 = att[0];
+  const missing = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null).map(p => `${p.c} ${p.p}`);
+  const b = rows[0], L = `${lines} line${lines>1?"s":""}`, h = [];
+  const max = Math.max(bill, b ? b.month : 0, a0 ? a0.month : 0);
+  const receipt = r => `<div class="stmt-row"><span>${esc(r.p)}, ${L}</span><span class="num">${usd(r.plan,2)}</span></div>
+    <div class="stmt-row"><span>Carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</span><span class="num">${usd(r.fees,2)}</span></div>
+    <div class="stmt-row"><span>Taxes and fees ${r.tax?`<span class="meta">${rate.toFixed(2)}%</span>`:`<span class="meta">included in price</span>`}</span><span class="num">${usd(r.tax,2)}</span></div>
+    <div class="stmt-row"><span><b>Monthly, out the door</b></span><span class="num"><b>${usd(r.month,2)}</b></span></div>`;
+  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans: ${L} in ${esc(NAMES[st] || "your state")}, AT&amp;T bill ${usd(bill,2)}</div><h2 id="r-plans-h">${b && b.save > 0 ? `${esc(b.c)} saves you ${usd(b.year)} a year.` : "You're already paying less than every plan we compared."}</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>`);
+  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, best match</h3><span class="tag">${esc(NETN[b.net] || b.net)} network</span></div>${receipt(b)}
+    <div class="stmt-total"><div><div class="meta">${b.save > 0 ? "You keep" : "Costs you more"}</div><div class="big num" style="${b.save>0?"":"color:var(--ink)"}">${usd(Math.abs(b.year))}<span style="font-size:.4em;letter-spacing:0">/yr</span></div></div><span class="tag ${b.save>0?"save":""}"><i></i>${usd(Math.abs(b.save),2)} ${b.save>0?"less":"more"} a month</span></div></div>
+    <div class="res-side"><div class="vs"><div class="meta">Monthly, out the door</div>
+      <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${bill / max * 100}%"></i></div><span class="num">${usd(bill,2)}</span></div>
+      ${a0 ? `<div class="r"><span>AT&amp;T's own price</span><div class="bar"><i style="width:${a0.month / max * 100}%"></i></div><span class="num">${usd(a0.month,2)}</span></div>` : ""}
+      <div class="r"><span>${esc(b.c)}</span><div class="bar save"><i style="width:${b.month / max * 100}%"></i></div><span class="num">${usd(b.month,2)}</span></div></div>
+      ${a0 ? `<p style="font-size:15px;color:var(--ink-2)">AT&amp;T's own ${esc(a0.p)} for ${L} costs ${usd(a0.month,2)} a month out the door today${bill - a0.month >= 5 ? `, ${usd(bill - a0.month,2)} less than you pay. Older plans and add-ons explain some of the gap` : ""}.${a0.flag ? ' <span class="flag">Price needs re-checking.</span>' : ""}</p>` : ""}
+      <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cv.cls}"><i></i>${esc(b.cv.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cv.why)}</p></div>
+      ${owe > 0 ? `<div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due on your last AT&amp;T bill, whichever carrier you pick.${b.kp ? ` ${esc(b.c)}'s Keep &amp; Switch covers up to ${usd(b.covered)} of it.` : ""}</span></div>` : ""}
+      ${link(b.u, `See ${esc(b.c)} plans`, "btn btn-quiet btn-sm")}</div></div>`);
+  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h3 class="d2" style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h3><p class="meta">Ranked by yearly savings. Taxes use ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${esc(CHECKED)}.</p><p class="meta">${DISCLAIM}</p></div><div style="margin-top:var(--s4)">`);
+  h.push(rows.map(r => `<div class="opt"><div class="opt-top"><h3>${esc(r.c)} <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span></h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
+    <div class="tags"><span class="tag">${esc(NETN[r.net] || r.net)}</span><span class="tag ${r.cv.cls}"><i></i>Coverage: ${esc(r.cv.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
+    <details><summary>Receipt, coverage and source</summary><table>
+      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
+      <tr><td>${r.tax?`Taxes and fees (${rate.toFixed(2)}%)`:"Taxes and fees (included)"}</td><td>${usd(r.tax,2)}</td></tr>
+      <tr class="t"><td>Monthly, out the door</td><td>${usd(r.month,2)}</td></tr>
+      ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
+      ${owe>0?`<tr><td>Phone balance you'd still pay AT&amp;T</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
+    </table><p>${esc(r.n || "")} ${esc(r.cv.why)}</p><p>${link(r.src || r.u, "Plan page")}${r.checked ? `, checked ${esc(fmtDate(r.checked))}` : ""} · ${link(r.cov, "Check coverage at your address")}</p></details></div>`).join(""));
+  h.push(`</div>`);
+  if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
+  if (att.length) h.push(`<details class="sat"><summary>AT&amp;T's own current plans for ${L}</summary>${att.map(a => `<div class="kv"><span>${esc(a.p)}${a.flag ? ' <span class="flag">· needs re-checking</span>' : ""}<br><span class="meta">${esc(a.n || "")} ${usd(a.fees,2)} fees, ${usd(a.tax,2)} taxes. ${link(a.src || a.u, "Source")}</span></span><b class="num">${usd(a.month,2)}/mo</b></div>`).join("")}</details>`);
+  return h.join("");
+}
+
+$("footExit").addEventListener("click", showExit);
+$("forget").addEventListener("click", () => { try { localStorage.removeItem("goa"); } catch (e) { /* storage blocked */ } $("h-rem").checked = $("w-rem").checked = false; $("forgetMsg").textContent = "Your saved answers and address are erased from this browser."; });
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("msg").textContent); $("copyMsg").textContent = "Copied."; } catch(e) { $("copyMsg").textContent = "Select the text and copy it."; } };
+
+/* restore or first visit */
+$("results").hidden = true;
+// Restore: every stored value is validated before use (SEC-07). No wizard on first visit (a11y M7, QA-09).
+const s0 = store.get("goa"), s = s0 && typeof s0 === "object" ? s0 : null;
+if (s) {
+  const pick = (v, ok, dflt) => ok.includes(v) ? v : dflt;
+  const pos = v => isFinite(+v) && +v > 0 ? String(+v) : "";
+  const validGeo = g => g && typeof g === "object" && /^\d{15}$/.test(g.block) && /^\d{5}$/.test(g.county) && /^[A-Z]{2}$/.test(g.st)
+    && /^(\d{5})?$/.test(g.zip || "") && isFinite(+g.lat) && isFinite(+g.lng) && typeof g.address === "string" && g.address.length < 200
+    ? {address: g.address, block: g.block, county: g.county, st: g.st, zip: g.zip || "", lat: +g.lat, lng: +g.lng, countyName: typeof g.countyName === "string" ? g.countyName.slice(0, 100) : ""} : null;
+  const sv = pick(s.sv, ["w","i","b"], "w"), mine = pick(s.mine, ["good","ok","bad"], "ok"), rem = s.rem === true, g = rem ? validGeo(s.geo) : null;
+  d.querySelector(`input[name=w-svc][value=${sv}]`).checked = true;
+  d.querySelector(`input[name=w-sig][value=${mine}]`).checked = true;
+  $("w-ibill").value = pos(s.ibill); $("w-ispd").value = pos(s.ispd); $("w-bill").value = pos(s.bill); $("w-owe").value = pos(s.owe);
+  lines = Math.min(5, Math.max(1, parseInt(s.lines, 10) || 2)); $("w-lines").textContent = lines;
+  $("w-bund").checked = s.bund === true;
+  if (rem) { $("w-zip").value = /^\d{5}$/.test(s.z) ? s.z : ""; $("w-st").value = NAMES[s.st] ? s.st : ""; $("w-rem").checked = $("h-rem").checked = true; }
+  if (g) setGeo(g);
+  if (g || (rem && $("w-st").value && (+$("w-bill").value > 0 || +$("w-ibill").value > 0))) {
+    // Wait for the map (it supplies county names), but not forever: results don't need it (QA-02)
+    const t0 = Date.now();
+    const go = () => (window.goaMap && goaMap.ready()) || !window.goaMap || Date.now() - t0 > 5000 ? (render({...readForm(), quiet: true}), scrollTo(0,0)) : setTimeout(go, 150);
+    go();
+  }
+}
+}

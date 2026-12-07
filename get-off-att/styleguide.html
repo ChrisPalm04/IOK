@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#e4002b">
+<meta name="robots" content="noindex">
 <title>Get Off AT&amp;T Design System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <style>
 .sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6);padding-block:var(--s7);border-top:1px solid var(--line)}
@@ -28,34 +34,37 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
-<nav class="nav"><div class="wrap"><a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><div class="links"><a href="#color">Color</a><a href="#type">Type</a><a href="#comp">Components</a><a href="#voice">Voice</a><a href="donate.html">Support</a></div><a class="btn btn-quiet btn-sm" href="index.html">View homepage</a></div></nav>
+<nav class="nav"><div class="wrap"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><div class="links"><a href="#color">Color</a><a href="#type">Type</a><a href="#comp">Components</a><a href="#voice">Voice</a><a href="donate.html">Support</a></div><a class="btn btn-quiet btn-sm" href="index.html">View homepage</a></div></nav>
 
-<main class="band" style="padding-top:var(--s7)"><div class="wrap">
+<main id="main" class="band" style="padding-top:var(--s7)"><div class="wrap">
   <h1>Design system</h1>
   <p class="lead" style="margin-top:var(--s4)">One theme for every page. Calm and exact like a bank statement, with one loud moment: the exit.</p>
 
-  <section class="sec" id="brand"><div><h3>Mark</h3><p>An exit: a doorway with an arrow walking out. Always red on its own square. Never recolor it, and never pair it with AT&amp;T's logo or colors.</p></div>
+  <section class="sec" id="brand"><div><h2 class="d3">Mark</h2><p>An exit: a doorway with an arrow walking out. Always red on its own square. Never recolor it, and never pair it with AT&amp;T's logo or colors.</p></div>
     <div class="row" style="gap:var(--s6)">
       <span class="logo" style="font-size:28px"><svg style="width:48px;height:48px"><use href="#mark"/></svg>Get Off AT&amp;T</span>
-      <span class="logo night" style="padding:16px 20px;border-radius:var(--r2)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</span>
+      <span class="logo night" style="padding:16px 20px;border-radius:var(--r2)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</span>
       <svg style="width:64px;height:64px"><use href="#mark"/></svg>
     </div></section>
 
-  <section class="sec" id="color"><div><h3>Color</h3><p>White and ink do the work. Red is for the brand and the act of leaving. Green only ever means money you keep.</p></div>
+  <section class="sec" id="color"><div><h2 class="d3">Color</h2><p>White and ink do the work. Red is for the brand and the act of leaving. Green only ever means money you keep.</p></div>
     <div class="sw">
       <div><i style="background:var(--bg)"></i><span><b>Ground</b>#FFFFFF / #0B0C0F</span></div>
       <div><i style="background:var(--bg-2)"></i><span><b>Ground 2</b>#F5F5F6 / #14161A</span></div>
       <div><i style="background:var(--ink)"></i><span><b>Ink</b>#0C0D10 / #F3F4F6</span></div>
       <div><i style="background:var(--ink-2)"></i><span><b>Ink 2</b>Body copy</span></div>
+      <div><i style="background:var(--ink-3)"></i><span><b>Ink 3</b>#646872 / #868B96, small print (4.5:1 or better)</span></div>
+      <div><i style="background:var(--field-edge)"></i><span><b>Field edge</b>#8A8E97 / #666B77, input borders (3:1)</span></div>
       <div><i style="background:var(--red)"></i><span><b>Exit red</b>#E4002B</span></div>
-      <div><i style="background:var(--save)"></i><span><b>Kept</b>#0A8F52 / #34D399</span></div>
+      <div><i style="background:var(--save)"></i><span><b>Kept</b>#087A46 / #34D399</span></div>
       <div><i style="background:var(--warn)"></i><span><b>Caution</b>Worse coverage, unconfirmed</span></div>
       <div><i style="background:var(--night)"></i><span><b>Night band</b>#0C0D10</span></div>
     </div></section>
 
-  <section class="sec" id="type"><div><h3>Type</h3><p>Inter Tight for headlines, tight and confident. Inter for everything else. Prices always use tabular figures.</p></div>
+  <section class="sec" id="type"><div><h2 class="d3">Type</h2><p>Inter Tight for headlines, tight and confident. Inter for everything else. Prices always use tabular figures.</p></div>
     <div class="ty">
       <div><div class="m">Display, 40–76px, Inter Tight 700</div><div class="d1">Keep your number.</div></div>
       <div><div class="m">Heading, 28–44px</div><div class="d2">Every option, out the door</div></div>
@@ -64,29 +73,29 @@
       <div><div class="m">Meta, 14px</div><p class="meta">Checked 7 Dec 2026. Confirm on the carrier's site.</p></div>
     </div></section>
 
-  <section class="sec"><div><h3>Space and shape</h3><p>A 4px base. Corners: 8 for controls, 12 for panels, 20 for cards. Edges are hairlines, not heavy shadows.</p></div>
+  <section class="sec"><div><h2 class="d3">Space and shape</h2><p>A 4px base. Corners: 8 for controls, 12 for panels, 20 for cards. Edges are hairlines, not heavy shadows.</p></div>
     <div class="sp"><div>4<i style="width:4px"></i></div><div>8<i style="width:8px"></i></div><div>12<i style="width:12px"></i></div><div>16<i style="width:16px"></i></div><div>24<i style="width:24px"></i></div><div>32<i style="width:32px"></i></div><div>48<i style="width:48px"></i></div><div>72<i style="width:72px"></i></div></div></section>
 
-  <section class="sec" id="comp"><div><h3>Buttons</h3><p>Red starts the comparison or the exit. Ink for the main action elsewhere. One red button per view.</p></div>
+  <section class="sec" id="comp"><div><h2 class="d3">Buttons</h2><p>Red starts the comparison or the exit. Ink for the main action elsewhere. One red button per view.</p></div>
     <div class="stack-m">
       <div class="row"><button class="btn btn-red">Compare my bill <svg><use href="#arrow"/></svg></button><button class="btn btn-primary">See my savings</button><button class="btn btn-quiet">Back</button><button class="btn btn-quiet btn-sm">Small</button></div>
       <div class="redfield" style="padding:var(--s5);border-radius:var(--r3)"><button class="btn btn-white btn-xl">Tell AT&amp;T to fuck off</button></div>
     </div></section>
 
-  <section class="sec"><div><h3>Inputs</h3><p>56px tall, 20px figures, a unit or symbol inside the field. The focus ring is ink, never a glow.</p></div>
+  <section class="sec"><div><h2 class="d3">Inputs</h2><p>56px tall, 20px figures, a unit or symbol inside the field. The focus ring is ink, never a glow.</p></div>
     <div class="demo">
       <div class="field"><label for="a">Monthly AT&amp;T bill</label><div class="input"><b>$</b><input id="a" value="210.00"><span class="unit">/mo</span></div><span class="help">The total you pay, taxes included.</span></div>
       <div class="field"><span class="label">Lines</span><div class="stepper"><button type="button" aria-label="Fewer">−</button><output>4</output><button type="button" aria-label="More">+</button></div></div>
       <div class="field"><span class="label">AT&amp;T signal</span><div class="seg"><label><input type="radio" name="s"><span>Good</span></label><label><input type="radio" name="s" checked><span>OK</span></label><label><input type="radio" name="s"><span>Bad</span></label></div></div>
     </div></section>
 
-  <section class="sec"><div><h3>Tags and notes</h3><p>Coverage verdicts and flags. Green, neutral and amber only.</p></div>
+  <section class="sec"><div><h2 class="d3">Tags and notes</h2><p>Coverage verdicts and flags. Green, neutral and amber only.</p></div>
     <div class="stack-m">
       <div class="row"><span class="tag save"><i></i>Better coverage</span><span class="tag"><i></i>About the same</span><span class="tag warn"><i></i>Worse in rural areas</span><span class="tag">Verizon network</span><span class="tag red">Needs home internet</span><span class="tag warn">Not confirmed on live page</span></div>
       <div class="note"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>You owe $900 on phones. Leaving makes it due, whichever carrier you pick.</span></div>
     </div></section>
 
-  <section class="sec"><div><h3>Statement</h3><p>The signature component. Every result is an itemized receipt ending in what you keep.</p></div>
+  <section class="sec"><div><h2 class="d3">Statement</h2><p>The signature component. Every result is an itemized receipt ending in what you keep.</p></div>
     <div class="stmt" style="max-width:560px">
       <div class="stmt-hd"><h3>T-Mobile, Experience More</h3><span class="tag warn"><i></i>Mixed coverage</span></div>
       <div class="stmt-row"><span>Plan, 4 lines</span><span class="num">$200.00</span></div>
@@ -95,14 +104,14 @@
       <div class="stmt-total"><div><div class="meta">Costs more than AT&amp;T</div><div class="big num" style="color:var(--ink)">$309.43</div></div><span class="tag">per month</span></div>
     </div></section>
 
-  <section class="sec"><div><h3>Wizard</h3><p>One question per screen, five screens, a red progress line. Opens over the page on a first visit and from every Compare button.</p></div>
+  <section class="sec"><div><h2 class="d3">Wizard</h2><p>One question per screen, five screens, a red progress line. Opens from every Compare button, never by itself.</p></div>
     <div class="wizprev">
       <div class="wiz-hd"><div class="wiz-prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span class="wiz-x" style="display:grid;place-items:center">×</span></div>
       <div class="wiz-bd"><div class="meta">Question 2 of 5</div><div class="q">How many phone lines?</div><p class="meta" style="margin-bottom:var(--s4)">Leave out watches and tablets.</p><div class="stepper"><button type="button">−</button><output>2</output><button type="button">+</button></div></div>
       <div class="wiz-ft"><button class="btn btn-quiet">Back</button><button class="btn btn-red">Next</button></div>
     </div></section>
 
-  <section class="sec" id="voice"><div><h3>Voice</h3><p>Plain, specific, a little dry. The anger is in the mission, not in every line.</p></div>
+  <section class="sec" id="voice"><div><h2 class="d3">Voice</h2><p>Plain, specific, a little dry. The anger is in the mission, not in every line.</p></div>
     <ul class="rules">
       <li><b>Say it with numbers.</b> "You keep $1,320 a year," not "huge savings."</li>
       <li><b>Facts about AT&amp;T are sourced. Feelings are labeled.</b> "I feel AT&amp;T ignored me," not "AT&amp;T is a scam."</li>
@@ -111,5 +120,13 @@
       <li><b>Show the date and source</b> next to every price.</li>
     </ul></section>
 </div></main>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
+</div></footer>
 </body>
 </html>

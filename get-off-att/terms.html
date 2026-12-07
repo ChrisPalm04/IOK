@@ -2,11 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#e4002b">
+<link rel="canonical" href="https://getoffatt.example/terms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Get Off AT&amp;T">
+<meta property="og:title" content="Terms | Get Off AT&amp;T">
+<meta property="og:description" content="The terms for using Get Off AT&amp;T: free information, no warranty, not legal or financial advice.">
+<meta property="og:url" content="https://getoffatt.example/terms.html">
+<meta property="og:image" content="https://getoffatt.example/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get Off AT&amp;T: see who else can wire your home. Compare home internet and phone plans by address.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getoffatt.example/icons/og-image.png">
 <title>Terms | Get Off AT&amp;T</title>
 <meta name="description" content="The terms for using Get Off AT&amp;T: free information, no warranty, not legal or financial advice.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <style>
 .chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
@@ -25,16 +42,18 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <!-- TODO(owner): remove this banner after review. Have a lawyer read this page before launch. -->
-<div class="draft">Draft for the owner's review. Not reviewed by a lawyer. Contact email is a placeholder.</div>
+<aside class="draft" aria-label="Draft notice">Draft for the owner's review. Not reviewed by a lawyer. Contact email is a placeholder.</aside>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
   <div class="links"><a href="#what">What this is</a><a href="#check">Check first</a><a href="#links">Other sites</a><a href="#contact">Contact</a><a href="donate.html">Support</a></div>
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<main id="main">
 <header class="band"><div class="wrap stack-m">
   <h1>Terms of use</h1>
   <p class="lead">This is a free information site. Use it to compare, then check with the provider before you sign up or cancel anything.</p>
@@ -67,7 +86,7 @@
   <div class="body">
     <p><b>Links.</b> We link to carriers, internet providers, the FCC, the Census Bureau and other sites so you can check our sources. We don't control those sites and aren't responsible for them. None of our links are affiliate links.</p>
     <p><b>Trademarks.</b> AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Verizon, T-Mobile and the other company names on this site are trademarks of their owners. We use them only to identify the companies we compare. This site isn't affiliated with, endorsed by or sponsored by any of them.</p>
-    <p><b>Data.</b> Coverage and availability come from the FCC National Broadband Map; addresses, blocks and boundaries from the U.S. Census Bureau. Speed data is based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Ookla trademarks used under license and reprinted with permission. Details on the <a href="methodology.html">methodology page</a>.</p>
+    <p><b>Data.</b> Coverage and availability come from the FCC National Broadband Map; addresses, blocks and boundaries from the U.S. Census Bureau. Speed data is based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Ookla trademarks used under license and reprinted with permission. Details on the <a href="methodology.html">methodology page</a>.</p>
   </div>
 </div></section>
 
@@ -88,11 +107,14 @@
   </div>
 </div></section>
 
+</main>
+
 <footer class="band foot"><div class="wrap">
-  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
-  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support the site</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
-  <div><h4>Policies</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>

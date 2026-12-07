@@ -100,7 +100,7 @@ test("ZIP search selects the county; unknown ZIP says so", async ({ page }) => {
 test("place search and datalist suggestions", async ({ page }) => {
   await gotoHome(page);
   await page.locator("#cmapQ").pressSequentially("Huntsv");
-  await expect(page.locator("#cmapList option").first()).toHaveAttribute("value", /^Huntsville .*, (AL|AR|MO|TX|UT|TN)$/);
+  await expect(page.locator("#cmapList option").first()).toHaveAttribute("value", /^Huntsville, (AL|AR|MO|TX|UT|TN)$/); // QA-11: Census suffix ("city") dropped for display
   await search(page, "Huntsville, AL");
   await expect(page.locator("#cmapPanel h3")).toHaveText("Madison County, AL");
   await expect(page.locator("#cmapPanel .meta").first()).toContainText("Huntsville");

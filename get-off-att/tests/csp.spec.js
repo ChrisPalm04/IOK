@@ -2,7 +2,7 @@
 // The local python server sends no headers, so the suite adds them to every same-site response here.
 const fs = require("fs");
 const path = require("path");
-const { knownBug, test, expect, ADDR, ROOT, heroSearch, expectFilled } = require("./helpers");
+const { test, expect, ADDR, ROOT, heroSearch, expectFilled } = require("./helpers");
 
 const FILE = path.join(ROOT, "_headers");
 function headersFor(p) {
@@ -32,14 +32,12 @@ test.describe("under the _headers CSP", () => {
 
   for (const pg of ["index.html", "donate.html", "why.html"]) {
     test(`${pg} runs with no CSP violations`, async ({ page }) => {
-      knownBug("QA-08", "_headers CSP (script-src 'self' + geocoder, font-src 'self') blocks index.html/donate.html inline scripts, the cdnjs d3/topojson tags and Google Fonts; SEC-04/SEC-06 not done yet");
       const violations = [];
       await page.exposeFunction("__cspv", v => violations.push(v));
       await page.addInitScript(() => document.addEventListener("securitypolicyviolation", e => window.__cspv(`${e.violatedDirective} ${e.blockedURI}`)));
       await page.goto(pg);
       if (pg === "index.html") {
         await page.waitForFunction(() => window.goaMap && window.goaMap.ready(), null, { timeout: 8000 });
-        await page.locator("#wx").click();
         await heroSearch(page, ADDR.hartford.q);
         await expectFilled(page, "r-net");
       }

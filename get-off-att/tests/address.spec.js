@@ -76,7 +76,6 @@ for (const k of ["huntsville", "dc", "ekalaka", "hartford"]) {
 }
 
 test("Ekalaka: coverage copy does not call T-Mobile 'about the same' when it claims 0%", async ({ page }) => {
-  knownBug("QA-04", "index.html:584 says 'Verizon and T-Mobile claim about the same' whenever the best rival is within 5 pts of AT&T, even when the other files 0%");
   await gotoHome(page);
   await heroSearch(page, ADDR.ekalaka.q);
   const cov = await expectFilled(page, "r-cov");
@@ -90,7 +89,7 @@ test("DC gets statewide BEAD info like every state", async ({ page }) => {
   await expect(await expectFilled(page, "r-fut")).toContainText("Statewide, not your address");
 });
 
-test("no-match address offers ZIP-only and opens the wizard at the location step", async ({ page, geo }) => {
+test("no-match address offers ZIP-only and opens the wizard at the first unanswered step (QA-01)", async ({ page, geo }) => {
   await gotoHome(page);
   await heroSearch(page, ADDR.nomatch.q);
   const msg = page.locator("#h-msg");
@@ -98,7 +97,7 @@ test("no-match address offers ZIP-only and opens the wizard at the location step
   await expect(page.locator("#results")).toBeHidden();
   await msg.getByRole("button", { name: "Use ZIP 35805 only" }).click();
   await expect(page.locator("#wiz")).toBeVisible();
-  await expect(page.locator(".wiz-step.on .q")).toHaveText("Where do you live?");
+  await expect(page.locator(".wiz-step.on .q")).toHaveText("What's your monthly AT&T phone bill?");
   await expect(page.locator("#w-zip")).toHaveValue("35805");
   await expect(page.locator("#w-st")).toHaveValue("AL");
   await expect(page.locator("#cmapPanel")).toContainText("ZIP 35805 is in");
@@ -130,9 +129,10 @@ test("geocoder timeout (20 s) shows a retry message and ignores a late reply", a
   await page.clock.fastForward(20_500);
   await expect(page.locator("#h-msg")).toContainText("The Census address service didn't answer");
   await expect(page.locator("#h-go")).toBeEnabled();
-  // a late JSONP reply hits the stub callback and is dropped
-  const late = await page.evaluate(() => Object.keys(window).filter(k => /^goaGeo/.test(k)).map(k => typeof window[k]));
-  expect(late).toEqual(["function"]);
+  // The JSONP runs in the sandboxed geo.html bridge (SEC-03): no callback globals in the page itself
+  const late = await page.evaluate(() => Object.keys(window).filter(k => /^goaGeo/.test(k)));
+  expect(late).toEqual([]);
+  await expect(page.locator("#results")).toBeHidden();
 });
 
 test("empty hero submit asks for an address; a bare ZIP points at the map", async ({ page, geo }) => {
@@ -176,7 +176,6 @@ test("results buttons: exit plan, another address, change answers", async ({ pag
 });
 
 test("plan line never prints a dash for an unknown speed (Ekalaka, Verizon 5G Home)", async ({ page }) => {
-  knownBug("QA-06", "index.html:518 renders mbps(p.down) as '–' when isp_plans.json has down:null, giving '5G Home (...): –, $60.00/mo'");
   await gotoHome(page);
   await heroSearch(page, ADDR.ekalaka.q);
   const net = await expectFilled(page, "r-net");
@@ -184,7 +183,6 @@ test("plan line never prints a dash for an unknown speed (Ekalaka, Verizon 5G Ho
 });
 
 test("hero bare ZIP the map doesn't know doesn't promise a county", async ({ page }) => {
-  knownBug("QA-07", "hero ZIP path (index.html:305) always says 'Showing your county on the map' even when map.js can't find the ZIP (e.g. 20500)");
   await gotoHome(page);
   await heroSearch(page, "20500");
   await expect(page.locator("#cmapStatus")).toHaveText("ZIP 20500 not found.");

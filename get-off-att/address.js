@@ -1,12 +1,11 @@
 /* Address lookups. Real data only:
    - U.S. Census Bureau geocoder (geocoding.geo.census.gov): one address in, the matched address,
      its coordinates, ZIP, state, 2020 census block and county out. Called straight from the
-     browser with JSONP; the address goes nowhere else.
+     browser with JSONP inside a sandboxed iframe (geo.html); the address goes nowhere else.
    - FCC carrier coverage squares, data/fcc/tiles/{ST}.json (pipeline/build_fcc_tiles.py)
    - Ookla measured speeds, data/tiles/{ST}.json (pipeline/build_ookla.py)
-   window.goaAddr = {geocode, carriers, measured, json, pretty} */
+   window.goaAddr = {geocode, warm, carriers, measured, json, pretty} */
 {
-const GEO = "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?benchmark=Public_AR_Current&vintage=Current_Current&layers=2020%20Census%20Blocks,Counties&format=jsonp";
 const cache = new Map();
 // One fetch per file per page; null when the file is missing or broken
 const json = url => {
@@ -25,31 +24,55 @@ function pretty(a){
   return a;
 }
 
-let seq = 0;
-// Resolves to a list of matches (possibly empty); rejects when the geocoder can't be reached
-function geocode(q, ms = 20000){
-  return new Promise((resolve, reject) => {
-    const cb = "goaGeo" + (++seq) + Date.now().toString(36), s = document.createElement("script");
-    let done = false;
-    const end = keep => { done = true; clearTimeout(t); s.remove(); if (keep) window[cb] = () => {}; else delete window[cb]; };
-    window[cb] = d => {
-      if (done) return; end(false);
-      const seen = new Set(), out = [];
-      for (const m of (d && d.result && d.result.addressMatches) || []) {
-        const g = m.geographies || {}, b = (g["2020 Census Blocks"] || [])[0], c = (g.Counties || [])[0], a = m.addressComponents || {};
-        if (!m.coordinates || !b) continue;
-        const k = m.matchedAddress + b.GEOID; if (seen.has(k)) continue; seen.add(k);
-        out.push({address: pretty(m.matchedAddress), lat: +m.coordinates.y, lng: +m.coordinates.x, zip: a.zip || "", st: a.state || "",
-          block: String(b.GEOID), county: c ? String(c.GEOID) : String(b.GEOID).slice(0, 5), countyName: c ? c.NAME : ""});
-      }
-      resolve(out);
-    };
-    s.onerror = () => { if (!done) { end(false); reject(new Error("unreachable")); } };
-    const t = setTimeout(() => { if (!done) { end(true); reject(new Error("timeout")); } }, ms);
-    s.src = `${GEO}&callback=${cb}&address=${encodeURIComponent(q)}`;
-    document.head.appendChild(s);
+// The geocoder's JSONP runs in a sandboxed, opaque-origin iframe (geo.html + geo-bridge.js); only
+// plain JSON text comes back, and every field is validated here before the page uses it (SEC-03).
+let bridgeP = null, mid = 0;
+const pend = new Map();
+function bridge(){
+  if (bridgeP) return bridgeP;
+  bridgeP = new Promise((res, rej) => {
+    const f = document.createElement("iframe");
+    f.setAttribute("sandbox", "allow-scripts"); f.src = "geo.html"; f.hidden = true; f.tabIndex = -1; f.title = "Census geocoder";
+    f.setAttribute("aria-hidden", "true");
+    const t = setTimeout(() => { bridgeP = null; f.remove(); rej(new Error("unreachable")); }, 10000);
+    addEventListener("message", e => {
+      if (e.source !== f.contentWindow || !e.data || typeof e.data !== "object") return;
+      if (e.data.ready) { clearTimeout(t); res(f); return; }
+      const p = pend.get(e.data.id); if (!p) return; pend.delete(e.data.id);
+      let d = null; try { d = e.data.ok && typeof e.data.d === "string" ? JSON.parse(e.data.d) : null; } catch (err) { d = null; }
+      d && typeof d === "object" ? p.resolve(d) : p.reject(new Error("unreachable"));
+    });
+    document.body.appendChild(f);
   });
+  return bridgeP;
 }
+const BLOCK = /^\d{15}$/, CTY = /^\d{5}$/, ST = /^[A-Z]{2}$/, ZIP5 = /^\d{5}$/;
+// Resolves to a list of matches (possibly empty); rejects when the geocoder can't be reached
+async function geocode(q, ms = 20000){
+  const id = ++mid;
+  const d = await new Promise((resolve, reject) => {
+    const t = setTimeout(() => { pend.delete(id); reject(new Error("timeout")); }, ms);
+    pend.set(id, {resolve: v => { clearTimeout(t); resolve(v); }, reject: e => { clearTimeout(t); reject(e); }});
+    bridge().then(f => { if (pend.has(id)) f.contentWindow.postMessage({id, q: String(q).slice(0, 300)}, "*"); },
+      e => { const p = pend.get(id); if (p) { pend.delete(id); p.reject(e); } });
+  });
+  const seen = new Set(), out = [];
+  const list = d.result && Array.isArray(d.result.addressMatches) ? d.result.addressMatches : [];
+  for (const m of list.slice(0, 20)) {
+    if (!m || typeof m !== "object") continue;
+    const g = m.geographies || {}, b = (g["2020 Census Blocks"] || [])[0], c = (g.Counties || [])[0], a = m.addressComponents || {};
+    const lat = +(m.coordinates || {}).y, lng = +(m.coordinates || {}).x, block = String(b && b.GEOID);
+    if (!BLOCK.test(block) || !isFinite(lat) || !isFinite(lng) || typeof m.matchedAddress !== "string") continue;
+    const k = m.matchedAddress + block; if (seen.has(k)) continue; seen.add(k);
+    const county = c && CTY.test(String(c.GEOID)) ? String(c.GEOID) : block.slice(0, 5);
+    out.push({address: pretty(m.matchedAddress.slice(0, 200)), lat, lng, block, county,
+      zip: ZIP5.test(a.zip) ? a.zip : "", st: ST.test(a.state) ? a.state : "",
+      countyName: c && typeof c.NAME === "string" ? c.NAME.slice(0, 100) : ""});
+  }
+  return out;
+}
+// Start the bridge early (e.g. when the address box gets focus). It contacts no one until a lookup.
+const warm = () => { bridge().catch(() => {}); };
 
 const tileXY = (lat, lng, z) => {
   const n = 2 ** z, r = lat * Math.PI / 180;
@@ -65,6 +88,7 @@ const km = (lat1, lng1, lat2, lng2) => Math.hypot((lng2 - lng1) * Math.cos(lat1 
    -> null if the state's file didn't load, else {asof, found, att:[outdoors, car], vz, tm} in percent.
    A square missing from the file means none of the three carriers filed 4G LTE there. */
 async function carriers(st, lat, lng){
+  if (!ST.test(st)) return null;
   const d = await json(`data/fcc/tiles/${st}.json`); if (!d || !d.t) return null;
   const z = d.z || 14, [tx, ty] = tileXY(lat, lng, z), a = d.t;
   let x = 0, y = 0, v = null;
@@ -82,6 +106,7 @@ async function carriers(st, lat, lng){
    -> null if the state's file didn't load, else {m: {near, down, up, tests, within}, f: {...}};
    near lists squares within `r` km by distance (falls back to the nearest one within 3 km). */
 async function measured(st, lat, lng, r = 1){
+  if (!ST.test(st)) return null;
   const d = await json(`data/tiles/${st}.json`); if (!d) return null;
   const [hx, hy] = tileXY(lat, lng, 16), out = {};
   for (const k of ["m", "f"]) {
@@ -100,5 +125,5 @@ async function measured(st, lat, lng, r = 1){
   return out;
 }
 
-window.goaAddr = {geocode, carriers, measured, json, pretty};
+window.goaAddr = {geocode, warm, carriers, measured, json, pretty};
 }

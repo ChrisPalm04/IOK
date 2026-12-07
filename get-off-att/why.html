@@ -2,10 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#e4002b">
+<link rel="canonical" href="https://getoffatt.example/why.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Get Off AT&amp;T">
+<meta property="og:title" content="Why Get Off AT&amp;T Exists">
+<meta property="og:description" content="A former AT&amp;T technician and customer on how both ended, with dates and AT&amp;T's own written words.">
+<meta property="og:url" content="https://getoffatt.example/why.html">
+<meta property="og:image" content="https://getoffatt.example/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get Off AT&amp;T: see who else can wire your home. Compare home internet and phone plans by address.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getoffatt.example/icons/og-image.png">
 <title>Why Get Off AT&amp;T Exists</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="A former AT&amp;T technician and customer on how both ended, with dates and AT&amp;T's own written words.">
 <link rel="stylesheet" href="theme.css">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s7);align-items:end}
@@ -40,15 +58,17 @@ blockquote.mine{border-left-color:var(--ink)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
-<div class="draft">Draft for the founder's review. Every fact below comes from the founder's own records. Edit anything before publishing.</div>
+<aside class="draft" aria-label="Draft notice">Draft for the founder's review. Every fact below comes from the founder's own records. Edit anything before publishing.</aside>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
   <div class="links"><a href="#customer">As a customer</a><a href="#employee">As an employee</a><a href="#why">Why this site</a><a href="donate.html">Support</a></div>
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<main id="main">
 <header class="band"><div class="wrap hero">
   <div class="stack-m">
     <h1>I gave AT&amp;T two and a half years. Then it billed me for its own mistakes.</h1>
@@ -98,7 +118,7 @@ blockquote.mine{border-left-color:var(--ink)}
     <p>I started at AT&amp;T on December 1, 2023, as a wire technician, a union job installing and repairing service in people's homes. In May 2025 I earned my pro badge.</p>
     <p>In 2025 I took approved medical leave under the Family and Medical Leave Act for a diagnosed health condition. I came back on October 16, 2025. That same morning I was suspended for five days, for missed meal periods that, before my leave, had only earned coaching.</p>
     <p>In early 2026 I went back out on medical leave. On April 8, 2026, the day I returned, AT&amp;T fired me.</p>
-    <p>In September 2026 I filed a charge with the U.S. Equal Employment Opportunity Commission, and the EEOC issued me a right-to-sue notice. I feel AT&amp;T punished me for taking leave the law says I was entitled to take. Beyond that, the details belong in the proper forum, not here.</p>
+    <p>In September 2026 I filed a charge with the U.S. Equal Employment Opportunity Commission, and the EEOC issued me a right-to-sue notice. That notice isn't a finding either way. I feel AT&amp;T punished me for taking leave the law says I was entitled to take. Beyond that, the details belong in the proper forum, not here.</p>
     <ol class="tl">
       <li><time>December 1, 2023</time><p>Hired as a wire technician.</p></li>
       <li><time>2025</time><p>Approved FMLA leave for a diagnosed health condition.</p></li>
@@ -112,18 +132,22 @@ blockquote.mine{border-left-color:var(--ink)}
 <section class="band night" id="why"><div class="wrap chapter">
   <div class="side stack-s"><span class="tag red">Why this site</span><h2>Not for money</h2></div>
   <div class="body">
-    <p>This site doesn't make a cent. No ads, no commissions, no carrier paying for placement, no data collected. I built it because AT&amp;T taught me, twice, that its systems are built to protect AT&amp;T, and I'd rather that lesson cost you nothing.</p>
+    <p>This site doesn't make a cent. No ads, no commissions, no carrier paying for placement, no data sold. I built it because AT&amp;T taught me, twice, that its systems are built to protect AT&amp;T, and I'd rather that lesson cost you nothing.</p>
     <p>If you're overpaying, this site will show you by how much, out the door, with sources. If you decide to leave, it will walk you out without losing your number. That's the whole point.</p>
     <p style="color:#9aa0ab">Christian Palmquist, Huntsville, Alabama</p>
     <a class="btn btn-red" href="index.html">Compare my bill <svg><use href="#arrow"/></svg></a>
   </div>
 </div></section>
 
+</main>
+
 <footer class="band foot"><div class="wrap">
-  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with or endorsed by AT&amp;T Inc. This page describes the author's own experience and opinions. Quotations are from AT&amp;T's written correspondence to the author.</p></div>
-  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li></ul></div>
-  <div><h4>Story</h4><ul><li><a href="#customer">As a customer</a></li><li><a href="#employee">As an employee</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="donate.html">Support the site</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. This page describes the author's own experience and opinions. Quotations are from AT&amp;T's written correspondence to the author.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">Story</h2><ul><li><a href="#customer">As a customer</a></li><li><a href="#employee">As an employee</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>

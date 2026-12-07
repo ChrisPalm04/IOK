@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Get Off AT&amp;T</title>
 <meta name="robots" content="noindex">
@@ -11,8 +13,6 @@
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/theme.css">
 <style>
 .nf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s7);align-items:center}
@@ -26,15 +26,16 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="/"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <a class="logo" href="/"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
   <div class="links"><a href="/#coverage">Coverage map</a><a href="/#how">How it works</a><a href="/why.html">Why this exists</a><a href="/donate.html">Support</a></div>
   <a class="btn btn-primary btn-sm" href="/">Compare my bill</a>
 </div></nav>
 
-<main class="band"><div class="wrap nf">
+<main id="main" class="band"><div class="wrap nf">
   <div class="stack-m">
     <span class="tag red"><i></i>Error 404</span>
     <h1>This page isn't on the bill.</h1>
@@ -53,10 +54,12 @@
 </div></main>
 
 <footer class="band foot"><div class="wrap">
-  <div class="stack-s"><a class="logo" href="/" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with or endorsed by AT&amp;T Inc. or any carrier. Company names are trademarks of their owners, used only to identify them. Not financial or legal advice.</p></div>
-  <div><h4>Compare</h4><ul><li><a href="/">Your address</a></li><li><a href="/#how">How it works</a></li><li><a href="/methodology.html">Methodology</a></li></ul></div>
-  <div><h4>Leave</h4><ul><li><a href="/#exit">Exit plan</a></li><li><a href="/#rights">Your rights</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="/why.html">Why this exists</a></li><li><a href="/donate.html">Support the site</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+  <div class="stack-s"><a class="logo" href="/" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="/">Your address and phone plans</a></li><li><a href="/methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">Leave</h2><ul><li><a href="/#exit">Exit plan</a></li><li><a href="/#rights">Your rights</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="/why.html">Why this exists</a></li><li><a href="/donate.html">Support</a></li><li><a href="/styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="/methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>

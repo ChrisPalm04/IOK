@@ -75,16 +75,13 @@ test.describe("without d3/topojson", () => {
 
   test("address lookup still works", async ({ page }) => {
     await page.goto("index.html");
-    await page.locator("#wx").click();
     await heroSearch(page, ADDR.hartford.q);
     await expectFilled(page, "r-net");
     await expectFilled(page, "r-cov");
   });
 
   test("a remembered address still renders on return", async ({ page }) => {
-    knownBug("QA-02", "restore loop at index.html:657 waits forever for goaMap.ready(); if map.js fails (no d3), returning visitors get a blank results area");
     await page.goto("index.html");
-    await page.locator("#wx").click();
     await page.locator("#h-rem").check();
     await heroSearch(page, ADDR.hartford.q);
     await expectFilled(page, "r-net");

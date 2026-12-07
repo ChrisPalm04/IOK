@@ -31,8 +31,10 @@ async function wirelessToLoc(page, { bill = "200", lines = 2 } = {}) {
   await expectStep(page, "Where do you live?", 5, 6);
 }
 
-test("first visit opens the wizard; close button and backdrop close it", async ({ page }) => {
-  await gotoHome(page, { keepWizard: true });
+test("first visit leaves the hero usable; the wizard opens on request and close button and backdrop close it", async ({ page }) => {
+  await gotoHome(page);
+  await expect(page.locator("#wiz")).toBeHidden(); // QA-09: no auto-open over the address search
+  await page.locator("nav [data-open]").click();
   await expect(page.locator("#wiz")).toBeVisible();
   await expect(page.locator("#wb")).toBeHidden();
   await page.locator("#wx").click();
@@ -291,7 +293,6 @@ test("Internet flow with ZIP only shows county speeds and planned builds", async
 });
 
 test("hero no-match -> 'Use ZIP only' -> wizard still asks for the phone bill before results", async ({ page }) => {
-  knownBug("QA-01", "hero 'Use ZIP only' (index.html:314) opens the wizard at the location step, skipping the bill question; Wireless results are then empty");
   await gotoHome(page);
   await page.locator("#h-addr").fill(ADDR.nomatch.q);
   await page.locator("#h-go").click();

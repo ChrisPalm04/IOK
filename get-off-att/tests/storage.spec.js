@@ -24,7 +24,6 @@ test("unticked: nothing that identifies the street address is stored, and a relo
 });
 
 test("unticked: not even the ZIP or state of the looked-up address is stored", async ({ page }) => {
-  knownBug("QA-03", "save() (index.html:395-398) always writes z/st to localStorage, so the address's ZIP and state persist without Remember, contrary to the privacy note");
   await gotoHome(page);
   await heroSearch(page, ADDR.huntsville.q);
   await expectFilled(page, "r-net");

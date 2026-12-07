@@ -2,11 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#e4002b">
+<link rel="canonical" href="https://getoffatt.example/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Get Off AT&amp;T">
+<meta property="og:title" content="Privacy | Get Off AT&amp;T">
+<meta property="og:description" content="What Get Off AT&amp;T does with your address and answers: your browser keeps them. Nothing is sold, no ads, no analytics.">
+<meta property="og:url" content="https://getoffatt.example/privacy.html">
+<meta property="og:image" content="https://getoffatt.example/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get Off AT&amp;T: see who else can wire your home. Compare home internet and phone plans by address.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getoffatt.example/icons/og-image.png">
 <title>Privacy | Get Off AT&amp;T</title>
 <meta name="description" content="What Get Off AT&amp;T does with your address and answers: your browser keeps them. Nothing is sold, no ads, no analytics.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <style>
 .chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
@@ -25,16 +42,18 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <!-- TODO(owner): remove this banner after review. Contact email and hosting provider are placeholders. -->
-<div class="draft">Draft for the owner's review. Contact email and hosting details are placeholders.</div>
+<aside class="draft" aria-label="Draft notice">Draft for the owner's review. Contact email and hosting details are placeholders.</aside>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="index.html"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
   <div class="links"><a href="#short">Short version</a><a href="#address">Your address</a><a href="#browser">Your answers</a><a href="#others">Who else sees what</a><a href="donate.html">Support</a></div>
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<main id="main">
 <header class="band"><div class="wrap stack-m">
   <h1>Privacy</h1>
   <p class="lead">This site has no accounts, no ads, no analytics and nothing to sell. Your address and answers stay in your browser. Here is exactly what goes where.</p>
@@ -46,10 +65,10 @@
   <div class="body">
     <ul>
       <li><b>We never receive your address.</b> Your browser sends it straight to the U.S. Census Bureau's geocoder.</li>
-      <li><b>Your answers stay on your device.</b> Your bill, lines and the rest are saved in your browser's local storage, not sent to us.</li>
+      <li><b>Your answers stay on your device.</b> Your bill, lines and the rest are saved in your browser's local storage, not sent to us. Where you live (address, ZIP and state) is saved only if you tick "Remember".</li>
       <li><b>No cookies, no analytics, no ads, no tracking pixels.</b> We don't set cookies and don't use any analytics or advertising service.</li>
       <li><b>Our web host keeps standard server logs</b>, like every website: your IP address, the time, and which files your browser asked for.</li>
-      <li><b>Some files load from other companies</b>: fonts from Google, map code from Cloudflare's cdnjs, and the address lookup from the Census Bureau. They see your IP address, as any website you load would.</li>
+      <li><b>Only one other company is contacted</b>: the Census Bureau, and only when you look up an address. It sees your IP address, as any website you load would. Fonts and map code are served by our own host.</li>
       <li><b>We don't sell or share data.</b> There's nothing to sell.</li>
     </ul>
   </div>
@@ -59,7 +78,7 @@
   <div class="side stack-s"><span class="tag red">Your address</span><h2>Where it goes</h2></div>
   <div class="body">
     <p>When you check an address, your browser sends it directly to the U.S. Census Bureau's public geocoder at <code>geocoding.geo.census.gov</code>. The Census Bureau returns the matched address, its coordinates, ZIP code, county and 2020 census block. Our server is not in the middle and never sees the address.</p>
-    <p>The Census Bureau receives the address and your IP address, as with any request to its site. Its own <a href="https://www.census.gov/about/policies/privacy/privacy-policy.html" target="_blank" rel="noopener">privacy policy</a> covers what it does with them.</p>
+    <p>The Census Bureau receives the address and your IP address, as with any request to its site. Its own <a href="https://www.census.gov/about/policies/privacy/privacy-policy.html" target="_blank" rel="noopener noreferrer">privacy policy</a> covers what it does with them.</p>
     <p>Your browser then asks our server for data files about your area: for example, the file for your county and the map files for your state. Those requests show up in our host's logs, so the logs can show <b>which county and state</b> you looked up. They don't show your street address, block or coordinates.</p>
     <p>A ZIP or city typed into the map search stays in your browser. The site matches it against files it has already downloaded.</p>
   </div>
@@ -68,27 +87,24 @@
 <section class="band tint" id="browser"><div class="wrap chapter">
   <div class="side stack-s"><span class="tag red">Your answers</span><h2>What your browser keeps</h2></div>
   <div class="body">
-    <p>So you don't have to start over, the site saves your last answers in your browser's local storage, under the name <code>goa</code>. They never leave your device. That includes:</p>
+    <p>So you don't have to start over, the site saves your last answers in your browser's local storage, under the name <code>goa</code>. They never leave your device. <b>Always saved</b>, so the questions come back filled in:</p>
     <ul>
       <li>what you have with AT&amp;T (phone, internet or both), your monthly bills, plan speed, number of lines and what you owe on phones;</li>
-      <li>your state and ZIP code, your signal rating, and whether you have Spectrum or Xfinity internet.</li>
+      <li>your signal rating, and whether you have Spectrum or Xfinity internet.</li>
     </ul>
-    <p><b>Your street address</b>, census block and coordinates are saved <b>only if you tick "Remember"</b>. Untick it and look up again, and the address is no longer saved.</p>
-    <p>To erase everything, clear this site's data in your browser settings (often under "Cookies and site data"). Private or incognito windows erase it when you close them.</p>
+    <p><b>Saved only if you tick "Remember"</b>: where you live. That is your street address, census block and coordinates, and your ZIP code and state, including a ZIP you type in. Without "Remember", nothing about where you live is kept, and your results aren't shown again on your next visit.</p>
+    <p>Untick "Remember" and the saved address, ZIP and state are erased at once. To erase everything, use "Forget my saved answers" at the bottom of the home page, or clear this site's data in your browser settings (often under "Cookies and site data"). Private or incognito windows erase it when you close them.</p>
   </div>
 </div></section>
 
 <section class="band" id="others"><div class="wrap chapter">
   <div class="side stack-s"><span class="tag red">Other companies</span><h2>Who else sees what</h2></div>
   <div class="body">
-    <p>Loading any web page sends your IP address, browser type and the page address to the server that hosts each file. These are the outside servers this site uses:</p>
+    <p>Loading any web page sends your IP address, browser type and the page address to the server that hosts each file. The fonts (Inter and Inter Tight) and the map code (D3 and TopoJSON) are served from our own host. These are the servers this site uses:</p>
     <table>
       <tr><th>Service</th><th>Why</th><th>When</th></tr>
       <tr><td>Our web host, GitHub Pages <!-- TODO(owner): update if the site moves to Cloudflare Pages; add log retention if known. Do not turn on Cloudflare Web Analytics without updating this page. --></td><td>Serves the site and its data files. Keeps standard access logs.</td><td>Every visit</td></tr>
-      <tr><td>Google Fonts (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>)</td><td>The Inter and Inter Tight typefaces</td><td>Every page</td></tr>
-      <!-- TODO(front-end): delete this row once index.html loads vendor/d3 and vendor/topojson (docs/DEPLOY.md handoff 1), and the cdnjs sentence in "Short version". -->
-      <tr><td>cdnjs by Cloudflare (<code>cdnjs.cloudflare.com</code>)</td><td>D3 and TopoJSON, the code that draws the map</td><td>Home page</td></tr>
-      <tr><td>U.S. Census Bureau geocoder</td><td>Matches your address to a census block</td><td>Only when you look up an address</td></tr>
+      <tr><td>U.S. Census Bureau geocoder</td><td>Matches your address to a census block. The lookup runs in a sealed-off frame that can't read your saved answers.</td><td>Only when you look up an address</td></tr>
     </table>
     <p>None of them get your answers. Links to carriers, providers, the FCC and other sites take you to their pages, under their own privacy policies.</p>
   </div>
@@ -111,11 +127,14 @@
   </div>
 </div></section>
 
+</main>
+
 <footer class="band foot"><div class="wrap">
-  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
-  <div><h4>Compare</h4><ul><li><a href="index.html">Phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support the site</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
-  <div><h4>Policies</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+  <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for Q3 2026. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
 </div></footer>
 </body>
 </html>
