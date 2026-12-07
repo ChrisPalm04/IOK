@@ -35,8 +35,8 @@ for (const k of ["huntsville", "dc", "ekalaka", "hartford"]) {
     await expect(net.locator(".opt.prov")).toHaveCount(x.providers);
     if (x.providers) {
       const wl = x.providers - x.wired;
-      await expect(net.locator("h2")).toHaveText(
-        x.wired ? `${x.wired} wired provider${x.wired === 1 ? "" : "s"} on your block${wl ? `, plus ${wl} wireless` : ""}` : "No wired internet reaches your block");
+      await expect(net.locator("h2")).toHaveText("Home internet: " + (
+        x.wired ? `${x.wired} wired provider${x.wired === 1 ? "" : "s"} on your block${wl ? `, plus ${wl} wireless` : ""}` : "No wired internet reaches your block"));
       // at least one real price; providers without one say so instead of inventing it
       await expect(net.locator(".opt.prov .opt-top .price").first()).toHaveText(/^\$\d[\d,]*\.\d\d\/mo/);
     } else {
@@ -54,14 +54,14 @@ for (const k of ["huntsville", "dc", "ekalaka", "hartford"]) {
       await expect(fut).toContainText(`${S.name}'s federal BEAD grants will pay to connect ${int(S.locations)} homes and businesses`);
       await expect(fut.locator(`a[href="${S.source}"]`)).toHaveText("NTIA");
     } else {
-      await expect(fut.locator("h2")).toHaveText("Nothing funded or announced here yet");
+      await expect(fut.locator("h2")).toHaveText("Coming to your area: Nothing funded or announced here yet");
     }
 
     // 3. Phone coverage: the FCC 2 km square from data/fcc/tiles/{ST}.json + measured speeds from data/tiles
     const cov = await expectFilled(page, "r-cov");
     expect(x.sq && x.sq.found).toBeTruthy();
     // The heading gives the verdict; the lead and a real table give each carrier's figures (UX-07, UX-20)
-    await expect(cov.locator("h2")).toHaveText(/claims? (more|about the same) coverage/);
+    await expect(cov.locator("h2")).toHaveText(/^Phone coverage at your address: .*coverage/);
     await expect(cov.locator(".lead")).toContainText(`AT&T claims 4G or 5G signal outdoors on ${x.sq.att[0]}% of it`);
     for (const [name, key] of [["AT&T", "att"], ["Verizon", "vz"], ["T-Mobile", "tm"]]) {
       const row = cov.locator(".cov-grid table").first().getByRole("row", { name: new RegExp(`^${name}`) });
@@ -95,6 +95,8 @@ test("DC gets statewide BEAD info like every state", async ({ page }) => {
   const fut = await expectFilled(page, "r-fut");
   await expect(fut).toContainText("Statewide, not your address");
   const dc = readJSON("data/future/states.json").states.DC;
+  // Nothing planned at the address: the section is collapsed (UX-18), so open it first
+  if (await fut.locator("details.fut-empty").count()) await fut.locator("details.fut-empty > summary").click();
   await expect(fut.getByRole("link", { name: "source", exact: true })).toHaveAttribute("href", dc.locations_source);
 });
 
@@ -120,7 +122,7 @@ test("geocoder unreachable shows a retry message and re-enables the button", asy
   await heroSearch(page, ADDR.huntsville.q);
   await expect(page.locator("#h-msg")).toContainText("The Census address service didn't answer");
   await expect(page.locator("#h-go")).toBeEnabled();
-  await expect(page.locator("#h-go")).toHaveText("Check my address");
+  await expect(page.locator("#h-go")).toHaveText("Show my options");
   await expect(page.locator("#results")).toBeHidden();
   // recovers once the service answers
   geo.mode = "replay";
@@ -181,7 +183,7 @@ test("results buttons: exit plan, another address, change answers", async ({ pag
   await expect(page.locator("#h-addr")).toBeFocused();
   await page.locator("#addBill").click();
   await expect(page.locator("#wiz")).toBeVisible();
-  await expect(page.locator(".wiz-step.on .q")).toHaveText("What do you have with AT&T?");
+  await expect(page.locator(".wiz-step.on .q")).toHaveText("What's your monthly AT&T phone plan cost?"); // UX-03: starts at the first missing answer
 });
 
 test("plan line never prints a dash for an unknown speed (Ekalaka, Verizon 5G Home)", async ({ page }) => {

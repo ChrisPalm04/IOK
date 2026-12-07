@@ -26,7 +26,7 @@ async function wirelessToLoc(page, { bill = "200", lines = 2 } = {}) {
   for (let n = 2; n > lines; n--) await page.locator("#w-lm").click();
   await expect(page.locator("#w-lines")).toHaveText(String(lines));
   await next(page);
-  await expectStep(page, "How much do you still owe on phones?", 4, 6);
+  await expectStep(page, "How much do you still owe on phones? (optional)", 4, 6);
   await next(page);
   await expectStep(page, "Where do you live?", 5, 6);
 }
@@ -262,7 +262,7 @@ test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans
 
   // tax:true plan: price is the total
   const v = PLANS.find(x => x.c === "Visible" && x.p === "Visible");
-  const vrow = page.locator("#resIn .opt").filter({ has: page.locator("h3", { hasText: /^Visible Visible$/ }) });
+  const vrow = page.locator("#resIn .opt").filter({ has: page.locator("h3", { hasText: /^Visible$/ }) });
   await expect(vrow.locator(".opt-top > .num").first()).toHaveText(`${usd(v.t[lines - 1])}/mo`);
 
   // Headline = best yearly saving among plans shown (bundle-only plans excluded, published price only)
@@ -288,6 +288,10 @@ test("Internet flow with ZIP only shows county speeds and planned builds", async
   await next(page);
   await page.locator("#w-zip").fill("59324");
   await next(page);
+  // UX-19: with only a ZIP, say what that costs first
+  await expect(page.locator("#w-pick")).toContainText("With just a ZIP we can't list providers or prices, only local speeds.");
+  await expect(page.getByRole("button", { name: "Add my address" })).toBeFocused();
+  await page.getByRole("button", { name: "Continue with ZIP" }).click();
   const res = page.locator("#resIn");
   await expect(res.locator(".res-hd .meta").first()).toHaveText("Home internet: Carter County, MT, AT&T bill $65.00");
   await expect(res.locator(".kv", { hasText: "You pay per Mbps" })).toContainText("$0.650");

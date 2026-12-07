@@ -150,12 +150,12 @@ test("assistance and AT&T fee sections render escaped, https-only, and filtered 
   await heroSearch(page, ADDR.huntsville.q);
   await expectFilled(page, "r-net");
   const help = page.locator("#r-help"), fees = page.locator("#r-fees");
-  await expect(help.locator("h2")).toHaveText("Cheaper options if money is tight");
+  await expect(help.locator("h2")).toHaveText("If money is tight: Cheaper options if money is tight");
   await expect(help.locator(".opt")).toHaveCount(1); // the provider-specific plan isn't on this block; the javascript: link is dropped
   await expect(help.locator("h3")).toHaveText("Lifeline <img src=x onerror=alert(1)>");
   await expect(help.locator("img")).toHaveCount(0);
   await expect(help.getByRole("link", { name: /How to apply/ })).toHaveAttribute("href", "https://www.lifelinesupport.org/");
-  await expect(fees.locator("h2")).toHaveText("What AT&T has charged and raised");
+  await expect(fees.locator("h2")).toHaveText("AT&T's charges: What AT&T has charged and raised");
   await expect(fees.locator(".kv")).toHaveCount(1); // the http:// source is dropped
   await expect(fees).toContainText("$3.49");
   await expect(fees).toContainText("Since May 2024");
@@ -176,6 +176,7 @@ test("ZIP results list provider plans with a 'where it serves' caveat; an invali
   await page.locator("#wn").click();
   await page.locator("#w-zip").fill("59324");
   await page.locator("#wn").click();
+  await page.getByRole("button", { name: "Continue with ZIP" }).click(); // UX-19
   const help = page.locator("#r-help");
   await expect(help.locator(".opt")).toHaveCount(2);
   await expect(help).toContainText("where it serves your address");
@@ -188,7 +189,7 @@ test("the committed assistance and AT&T fee files render with sources and unconf
   await heroSearch(page, ADDR.huntsville.q);
   await expectFilled(page, "r-net");
   const H = page.locator("#r-help"), F = page.locator("#r-fees");
-  await expect(H.locator("h2")).toHaveText("Cheaper options if money is tight");
+  await expect(H.locator("h2")).toHaveText("If money is tight: Cheaper options if money is tight");
   // every nationwide program shows; provider plans only for providers on this block
   expect(await H.locator(".opt").count()).toBeGreaterThanOrEqual(help.filter(x => !x.providers).length);
   await expect(F.locator(".kv")).toHaveCount(fees.length);
@@ -256,4 +257,115 @@ test("PM-08: a cable company that files fiber still gets its own plans priced (X
   const x = net.locator(".opt.prov", { hasText: "Xfinity" });
   await expect(x.locator(".opt-top .price")).toHaveText(/^\$\d+\.\d\d\/mo/);
   await expect(x).not.toContainText("Price not collected yet");
+});
+
+/* ---------- results summary and order (UX-02, UX-03, UX-13) ---------- */
+test("UX-02: the summary comes first, adds up the savings, and plans come before internet", async ({ page }) => {
+  await gotoHome(page);
+  await heroSearch(page, ADDR.huntsville.q);
+  await expectFilled(page, "r-net");
+  const sum = page.locator("#res-sum");
+  await expect(sum).toBeVisible();
+  // No bill yet: the summary offers to add it, starting at the bill question (UX-03)
+  await sum.locator("#sumBill").click();
+  await expect(page.locator(".wiz-step.on .q")).toHaveText("What's your monthly AT&T phone plan cost?");
+  await page.locator("#w-bill").fill("200");
+  for (let k = 0; k < 6 && await page.locator("#wiz").isVisible(); k++) await page.locator("#wn").click();
+  await expect(page.locator("#wiz")).toBeHidden();
+  await expectFilled(page, "r-plans");
+  await expect(page.locator("#sum-total")).toHaveText(/^You could save about \$[\d,]+ a year$/);
+  const order = await page.locator("#resIn .res-sec").evaluateAll(s => s.map(x => x.id));
+  expect(order.indexOf("r-plans")).toBeLessThan(order.indexOf("r-net"));
+  const heads = await page.locator("#resIn > *").evaluateAll(s => s.map(x => x.id || x.className));
+  expect(heads.indexOf("res-sum")).toBe(1);
+  // One message once everything settles
+  await expect(page.locator("#resStatus")).toHaveText(/^Results ready for .*\. You could save about \$[\d,]+ a year\.$/);
+  // The summary's phone saving matches the plan headline
+  const yr = (await page.locator("#r-plans-h").textContent()).match(/\$[\d,]+/)[0];
+  await expect(sum).toContainText(`Save ${yr}/yr`);
+  await sum.locator("#fo-top").click();
+  await expect(page.locator("#exit h2")).toBeFocused();
+});
+
+/* ---------- field QA (docs/audits/round2/field-qa.md) ---------- */
+test("FQ-04: a single match for a different street asks 'Did you mean' before using it", async ({ page, geo }) => {
+  geo.override = ADDR.huntsville.file;
+  await gotoHome(page);
+  await heroSearch(page, "4800 Bradley Dr NW, Huntsville, AL 35805");
+  const box = page.locator("#h-msg");
+  await expect(box).toContainText("Did you mean 4800 Bradford Blvd NW, Huntsville, AL 35805?");
+  await expect(page.locator("#results")).toBeHidden();
+  await page.getByRole("button", { name: "Edit my address" }).click();
+  await expect(page.locator("#h-addr")).toBeFocused();
+  await page.locator("#h-go").click();
+  await page.getByRole("button", { name: "Yes, use it" }).click();
+  await expectFilled(page, "r-net");
+  await expect(page.locator("#res-h")).toHaveText("4800 Bradford Blvd NW, Huntsville, AL 35805");
+  // Only the street type differs: accepted without asking
+  await page.locator("#h-addr").fill(ADDR.huntsville.q);
+  await page.locator("#h-go").click();
+  await expect(page.locator("#h-msg")).not.toContainText("Did you mean");
+});
+
+test("FQ-05: Puerto Rico gets one message and no data requests or errors", async ({ page }) => {
+  const asked = [];
+  page.on("request", r => { if (/\/data\/(fcc|isp|county|blocks?|future)\//.test(r.url())) asked.push(r.url()); });
+  await page.goto("index.html");
+  await page.evaluate(g => localStorage.setItem("goa", JSON.stringify({ sv: "i", ibill: 60, lines: 2, owe: 0, mine: "ok", bund: false, rem: true, st: "PR", z: "00901", geo: g })),
+    { address: "1 Calle Fortaleza, San Juan, PR 00901", block: "721270009001000", county: "72127", st: "PR", zip: "00901", lat: 18.46, lng: -66.12, countyName: "" });
+  await page.reload();
+  await expect(page.locator("#resIn")).toContainText("We don't have provider data for Puerto Rico yet");
+  await expect(page.locator("#resIn [aria-busy=true]")).toHaveCount(0);
+  await expect(page.locator("#resIn")).not.toContainText(/didn't load|Loading/);
+  expect(asked.filter(u => /72127|\/PR[./]/.test(u))).toEqual([]);
+});
+
+test("FQ-06: Back from methodology keeps the results; a reload or Forget doesn't", async ({ page }) => {
+  await gotoHome(page);
+  await heroSearch(page, ADDR.huntsville.q);
+  await expectFilled(page, "r-net");
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.goto("methodology.html");
+  await page.goBack();
+  await expectFilled(page, "r-net");
+  await expect(page.locator("#res-h")).toHaveText("4800 Bradford Blvd NW, Huntsville, AL 35805");
+  await expect(page.locator("#h-rem")).not.toBeChecked(); // the tab's copy doesn't tick Remember
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+  // Without Remember, the address never reached localStorage
+  expect(await page.evaluate(() => localStorage.getItem("goa"))).not.toMatch(/bradford/i);
+  await page.locator("#forget").click();
+  expect(await page.evaluate(() => sessionStorage.getItem("goa-s"))).toBeNull();
+});
+
+test("UX-19: Internet with only a ZIP offers to add the address first", async ({ page }) => {
+  await gotoHome(page, { keepWizard: true });
+  await page.locator(".svc label").filter({ has: page.locator("b", { hasText: /^Internet$/ }) }).click();
+  await page.locator("#wn").click();
+  await page.locator("#w-ibill").fill("70");
+  await page.locator("#wn").click();
+  await page.locator("#w-zip").fill("35805");
+  await page.locator("#wn").click();
+  await page.getByRole("button", { name: "Add my address" }).click();
+  await expect(page.locator("#w-addr")).toBeFocused();
+  await expect(page.locator("#w-pick")).toBeEmpty();
+  await expect(page.locator("#wiz")).toBeVisible();
+});
+
+test("FQ-03: providers show before the speed-test tiles arrive, and the measured row fills in place", async ({ page }) => {
+  let release;
+  const gate = new Promise(r => { release = r; });
+  await page.route(/\/data\/tiles\//, async route => { await Promise.race([gate, new Promise(r => setTimeout(r, 5000))]); await route.continue(); });
+  await gotoHome(page);
+  await heroSearch(page, ADDR.huntsville.q);
+  const net = page.locator("#r-net");
+  await expect(net.locator("h2")).toHaveText(/^Home internet: \d+ wired providers? on your block/, { timeout: 4000 });
+  const slot = net.locator("[data-meas]");
+  await expect(slot).toHaveAttribute("aria-busy", "true");
+  await expect(slot).toContainText("Loading…");
+  const h0 = await slot.evaluate(e => e.getBoundingClientRect().height);
+  release();
+  await expect(slot).not.toHaveAttribute("aria-busy", "true");
+  await expect(slot).toContainText(/speed tests?|No tests/);
+  const h1 = await slot.evaluate(e => e.getBoundingClientRect().height);
+  expect(Math.abs(h1 - h0)).toBeLessThanOrEqual(24);
 });
