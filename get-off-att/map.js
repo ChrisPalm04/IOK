@@ -24,7 +24,7 @@ const COL = ["#c20025","#f08a24","#f2c94c","#6cc27a","#0a8f52"];
 const IDX = {d:0,u:1,l:2};
 const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
-let layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
+let fccTried = false, layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
 const tileCache = new Map(), loading = new Set();
 
 const binKey = () => layer === "c" ? (metric === "gap" ? "gap" : "cov") : metric;
@@ -195,7 +195,7 @@ $("cmapQ").addEventListener("input", e => {
   $("cmapList").innerHTML = places.filter(p => p[0].toLowerCase().startsWith(q)).slice(0, 8).map(p => `<option value="${esc(p[0])}, ${esc(p[1])}">`).join("");
 });
 
-window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c], fcc: fcc && fcc[c] || null} : null; }, ready: () => !!places.length };
+window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c], fcc: fcc && fcc[c] || null} : null; }, ready: () => !!places.length && fccTried };
 
 (async () => {
   status.textContent = "Loading county data…";
@@ -210,6 +210,7 @@ window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, n
     const [z, p] = await Promise.all([fetch("data/zip2county.json").then(r => r.json()), fetch("data/places.json").then(r => r.json())]);
     zips = z; places = p;
     fcc = await fetch("data/fcc/counties.json").then(r => r.ok ? r.json() : null).catch(() => null);
+    fccTried = true;
     if (fcc) { $("cmapFccDate").textContent = asOf(); draw(); if (sel2 && sel2[0]) select(...sel2); }
     else if (layer === "c") status.textContent = "FCC coverage data didn't load. Refresh to try again.";
   } catch (e) { status.textContent = "Map data didn't load. Refresh to try again."; }

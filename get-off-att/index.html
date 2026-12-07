@@ -144,7 +144,7 @@
   <div class="cols" style="--n:3">
     <div class="stack-s"><h3>Plan prices</h3><p style="color:var(--ink-2)">From each carrier's own published plan pages, checked <span class="ck-date"></span>, linked on every result. Where a carrier's pages disagreed, we used the higher price and flagged it.</p></div>
     <div class="stack-s"><h3>Taxes and fees</h3><p style="color:var(--ink-2)">The Tax Foundation's <a href="https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/" target="_blank" rel="noopener">2026 wireless tax table</a> for your state where loaded, otherwise its 2026 national average of 28.81%. Carrier fees are itemized separately.</p></div>
-    <div class="stack-s"><h3>Coverage</h3><p style="color:var(--ink-2)">FCC National Broadband Map figures for the share of U.S. land each network covers, June 2025 data. National figures can't see your street, so test before you switch.</p></div>
+    <div class="stack-s"><h3>Coverage</h3><p style="color:var(--ink-2)">FCC National Broadband Map figures for the share of land each network claims to cover, from the June 30, 2026 filings: for your county when you give a ZIP, otherwise national. Carriers file these themselves and they can't see your street, so test before you switch.</p></div>
   </div>
 </div></section>
 
@@ -197,7 +197,8 @@ const PLANS = [
 ];
 const TAX = {AL:27.12,AK:29.09,AZ:27.34,AR:36.43,ID:17.78,IL:39.41,OR:23.96,WA:36.24}; // Tax Foundation 2026, combined %
 const TAX_AVG = 28.81;
-const FCC = {A:{lte:57,g5:32},V:{lte:60,g5:18},T:{lte:45,g5:38}}; // % US land, June 2025 data
+const FCC = {A:{lte:59,g5:37},V:{lte:62,g5:32},T:{lte:50,g5:43}}; // % US land outdoors, 4G LTE and 5G 7/1, FCC June 30, 2026 filings
+const FCCK = {A:"att",V:"vz",T:"tm"};
 const NETN = {V:"Verizon",T:"T-Mobile",VT:"Verizon or T-Mobile"};
 const NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
 const R=[[5,5,"NY"],[10,27,"MA"],[28,29,"RI"],[30,38,"NH"],[39,49,"ME"],[50,54,"VT"],[55,55,"MA"],[56,59,"VT"],[60,69,"CT"],[70,89,"NJ"],[100,149,"NY"],[150,196,"PA"],[197,199,"DE"],[200,200,"DC"],[201,201,"VA"],[202,205,"DC"],[206,219,"MD"],[220,246,"VA"],[247,268,"WV"],[270,289,"NC"],[290,299,"SC"],[300,319,"GA"],[320,339,"FL"],[341,349,"FL"],[350,369,"AL"],[370,385,"TN"],[386,397,"MS"],[398,399,"GA"],[400,427,"KY"],[430,458,"OH"],[460,479,"IN"],[480,499,"MI"],[500,528,"IA"],[530,549,"WI"],[550,567,"MN"],[569,569,"DC"],[570,577,"SD"],[580,588,"ND"],[590,599,"MT"],[600,629,"IL"],[630,658,"MO"],[660,679,"KS"],[680,693,"NE"],[700,714,"LA"],[716,729,"AR"],[730,732,"OK"],[733,733,"TX"],[734,749,"OK"],[750,799,"TX"],[800,816,"CO"],[820,831,"WY"],[832,838,"ID"],[840,847,"UT"],[850,865,"AZ"],[870,884,"NM"],[885,885,"TX"],[889,898,"NV"],[900,961,"CA"],[967,968,"HI"],[970,979,"OR"],[980,994,"WA"],[995,999,"AK"]];
@@ -212,13 +213,20 @@ const rm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
 $("w-st").insertAdjacentHTML("beforeend", Object.entries(NAMES).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
 
-function coverage(net, mine){
-  const a = FCC.A, best = (net === "VT" ? ["V","T"] : [net]).map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
-  const d = best.lte - a.lte; let v, cls;
+function coverage(net, mine, zip){
+  const keys = net === "VT" ? ["V","T"] : [net], a = FCC.A, best = keys.map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
+  const nat = `Nationally, ${net === "VT" ? "its Verizon network's" : NETN[net] + "'s"} 4G covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%; 5G ${best.g5}% vs ${a.g5}%.`;
+  // County figures from the FCC filings, when the map knows the ZIP's county
+  const c = zip && window.goaMap && goaMap.county(zip), cf = c && c.fcc;
+  let d, v, cls, why;
+  if (cf) {
+    const k = keys.sort((x,y) => cf[FCCK[y]][0] - cf[FCCK[x]][0])[0], them = cf[FCCK[k]][0], us = cf.att[0];
+    d = them - us;
+    why = `In ${c.name}${{CT:" Planning Region", LA:" Parish", AK:""}[c.st] ?? " County"}, ${NETN[k]} claims 4G LTE on ${them}% of the land vs AT&T's ${us}%, outdoors, per FCC filings. ${nat}`;
+  } else { d = best.lte - a.lte; why = nat; }
   if (d >= 2) { v = "Better"; cls = "save"; }
   else if (d > -3) { v = "About the same"; cls = ""; }
-  else { v = best.g5 > a.g5 ? "Mixed" : "Worse"; cls = "warn"; }
-  let why = `${net === "VT" ? "Its Verizon network" : NETN[net]} 4G covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%; 5G ${best.g5}% vs ${a.g5}%.`;
+  else { v = !cf && best.g5 > a.g5 ? "Mixed" : "Worse"; cls = "warn"; }
   if (v === "Mixed") why += " Stronger 5G in towns, thinner in rural areas.";
   if (mine === "bad" && v !== "Better") { v = "Worth testing"; cls = "warn"; why += " Your AT&T signal is bad, so another network may well be better where you are."; }
   return {v, cls, why};
@@ -280,7 +288,7 @@ function run(){
   const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
     const plan = p.t[lines-1], fees = p.fee * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax;
     const covered = p.kp ? Math.min(owe / lines, p.kp) * lines : 0;
-    return {...p, plan, fees, tax, month, save: bill - month, year: (bill - month) * 12, covered, cov: coverage(p.net, mine)};
+    return {...p, plan, fees, tax, month, save: bill - month, year: (bill - month) * 12, covered, cv: coverage(p.net, mine, zip)};
   }).sort((a,b) => b.year - a.year);
   const missing = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null).map(p => `${p.c} ${p.p}`);
   const b = rows[0], L = `${lines} line${lines>1?"s":""}`;
@@ -294,19 +302,19 @@ function run(){
     <div class="res-side"><div class="vs"><div class="meta">Monthly, out the door</div>
       <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${Math.min(100, bill / Math.max(bill,b.month) * 100)}%"></i></div><span class="num">${usd(bill,2)}</span></div>
       <div class="r"><span>${esc(b.c)}</span><div class="bar save"><i style="width:${Math.min(100, b.month / Math.max(bill,b.month) * 100)}%"></i></div><span class="num">${usd(b.month,2)}</span></div></div>
-      <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cov.cls}"><i></i>${esc(b.cov.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cov.why)}</p></div>
+      <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cv.cls}"><i></i>${esc(b.cv.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cov.why)}</p></div>
       ${owe > 0 ? `<div class="note"><svg><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due, whichever carrier you pick.${b.kp ? ` ${esc(b.c)}'s Keep &amp; Switch covers up to ${usd(b.covered)} of it.` : ""}</span></div>` : ""}
       <a class="btn btn-quiet btn-sm" href="${esc(b.u)}" target="_blank" rel="noopener">See ${esc(b.c)} plans</a></div></div>`);
   h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h2 style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h2><p class="meta">Ranked by yearly savings. Taxes use ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${CHECKED}.</p></div><div style="margin-top:var(--s4)">`);
   h.push(rows.map(r => `<div class="opt"><div class="opt-top"><h3>${esc(r.c)} <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span></h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
-    <div class="tags"><span class="tag">${esc(NETN[r.net])}</span><span class="tag ${r.cov.cls}"><i></i>Coverage: ${esc(r.cov.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
+    <div class="tags"><span class="tag">${esc(NETN[r.net])}</span><span class="tag ${r.cv.cls}"><i></i>Coverage: ${esc(r.cv.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
     <details><summary>Receipt, coverage and source</summary><table>
       <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
       <tr><td>${r.tax?`Taxes and fees (${rate.toFixed(2)}%)`:"Taxes and fees (included)"}</td><td>${usd(r.tax,2)}</td></tr>
       <tr class="t"><td>Monthly, out the door</td><td>${usd(r.month,2)}</td></tr>
       ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
       ${owe>0?`<tr><td>Phone balance you'd still pay AT&amp;T</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
-    </table><p>${esc(r.n)} ${esc(r.cov.why)}</p><p><a href="${esc(r.u)}" target="_blank" rel="noopener">Plan page</a> · <a href="${esc(r.cov)}" target="_blank" rel="noopener">Check coverage at your address</a></p></details></div>`).join(""));
+    </table><p>${esc(r.n)} ${esc(r.cv.why)}</p><p><a href="${esc(r.u)}" target="_blank" rel="noopener">Plan page</a> · <a href="${esc(r.cov)}" target="_blank" rel="noopener">Check coverage at your address</a></p></details></div>`).join(""));
   h.push(`</div>`);
   if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
   h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2>Done comparing?</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo">Tell AT&amp;T to fuck off</button></div></div>`);
