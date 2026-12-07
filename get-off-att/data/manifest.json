@@ -157,6 +157,30 @@
    "checked": "2026-12-07",
    "coverage": "No payment links yet.",
    "notes": "costs_confirmed is false: costs are estimates."
+  },
+  {
+   "id": "att-fees",
+   "title": "AT&T fee and price-increase history",
+   "path": "data/att_fees.json",
+   "source": "AT&T fee schedules and support pages, FCC/FTC enforcement records, press reports (each entry carries its own source URL)",
+   "source_url": "https://www.att.com/legal/terms.additionalFeesAndCharges.html",
+   "as_of": "2026-12-07",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "27 dated entries, 2013-2026: wireless admin fee, activation, legacy plan increases, internet increases, AutoPay, cancellation, enforcement.",
+   "notes": "Read from search excerpts of first-party pages; primary pages could not be opened from the build container. Unconfirmed entries are flagged in the file. Narrative: docs/research/att-fees.md."
+  },
+  {
+   "id": "assistance",
+   "title": "Lifeline, state programs and ISP low-income plans",
+   "path": "data/assistance.json",
+   "source": "FCC/USAC Lifeline, state commission programs, ISP low-income plan pages (each entry carries its own source URL)",
+   "source_url": "https://www.lifelinesupport.org/",
+   "as_of": "2026-12-07",
+   "built": "2026-12-07",
+   "checked": "2026-12-07",
+   "coverage": "17 entries: federal Lifeline, CA/TX/NY add-ons, 13 ISP and carrier low-income plans keyed by FCC provider id. ACP ended 2024-06-01 and is not listed.",
+   "notes": "Prices read from search excerpts of first-party pages; re-check each source before launch. Narrative: docs/research/assistance.md."
   }
  ]
 }

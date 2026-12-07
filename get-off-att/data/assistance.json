@@ -1,0 +1,197 @@
+[
+  {
+    "program": "Lifeline (federal)",
+    "who_qualifies": "Household income at or below 135% of the Federal Poverty Guidelines, or someone in the household gets SNAP, Medicaid, SSI, Federal Public Housing Assistance (incl. Section 8), or Veterans Pension / Survivors Benefit. One benefit per household; recertify yearly. Must give last 4 of SSN (FCC Feb 2026 NPRM, FCC 26-8, proposes citizenship/full-SSN checks; not adopted as of this check).",
+    "what_you_get": "Monthly discount on one phone or home/mobile internet service from a participating Lifeline company (wireline, wireless, or broadband; broadband must meet FCC minimum standards).",
+    "monthly_price_or_discount": "Up to $9.25/mo off internet or bundled service; up to $5.25/mo off voice-only service",
+    "providers": null,
+    "how_to_apply_url": "https://www.lifelinesupport.org/",
+    "source": "https://www.fcc.gov/lifeline-consumers ; https://www.lifelinesupport.org/how-to-qualify/ ; https://www.usac.org/wp-content/uploads/lifeline/documents/training/2026/Lifeline-March-2026-Webinar-How-to-Apply-for-Lifeline.pdf",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Lifeline - Enhanced Tribal benefit",
+    "who_qualifies": "Households living on qualifying Tribal lands with income at or below 135% FPG or in SNAP, Medicaid, SSI, FPHA, Veterans Pension, or Tribal programs (BIA General Assistance, Tribal TANF, FDPIR, Tribal Head Start income-qualified).",
+    "what_you_get": "Larger monthly Lifeline discount; Link Up may also discount installation/connection on Tribal lands.",
+    "monthly_price_or_discount": "Up to $34.25/mo off phone or internet",
+    "providers": null,
+    "how_to_apply_url": "https://www.lifelinesupport.org/",
+    "source": "https://www.usac.org/wp-content/uploads/lifeline/documents/training/2026/Lifeline-March-2026-Webinar-How-to-Apply-for-Lifeline.pdf ; https://www.fcc.gov/lifeline-consumers",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "California LifeLine (state add-on, CA only)",
+    "who_qualifies": "California households in Medi-Cal, CalFresh, SSI, Section 8, and other listed programs, or under California LifeLine income limits (about $24,600 for 1 person, $50,800 for 4 in the current CPUC sheet).",
+    "what_you_get": "State discount on one home phone or cell phone (not both); separate broadband pilot since Feb 2026 as an alternative. Up to $39 off connection fees.",
+    "monthly_price_or_discount": "Up to $19/mo phone discount (fixed through 12/31/2026); broadband pilot $20/mo, $30/mo if bundled with voice",
+    "providers": null,
+    "how_to_apply_url": "https://www.californialifeline.com/",
+    "source": "https://www.cpuc.ca.gov/consumer-support/financial-assistance-savings-and-discounts/lifeline/california-lifeline-eligibility ; https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/communications-division/documents/lifeline/fact-sheets/lifeline-stat-sheet-051126.pdf",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Texas Lifeline (state add-on, TX only)",
+    "who_qualifies": "Texas Lifeline-eligible households (Texas residents apply through the PUC's Texas Lifeline administrator, not the National Verifier).",
+    "what_you_get": "State discount on basic phone service on top of federal Lifeline.",
+    "monthly_price_or_discount": "Up to $3.50/mo state discount (plus federal Lifeline)",
+    "providers": null,
+    "how_to_apply_url": "https://www.texaslifeline.org/",
+    "source": "https://www.texaslifeline.org/faq ; https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/telecom/26.412/26.412.pdf",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "New York Affordable Broadband Act plans (NY only)",
+    "who_qualifies": "New York households in NSLP free/reduced lunch, SNAP, Medicaid, SCRIE/DRIE, utility affordability/HEAP benefit, or income-qualified. Applies to ISPs with over 20,000 NY customers (Spectrum, Optimum, Verizon, Frontier, AT&T, Kinetic, Starlink, T-Mobile and others each publish an ABA page).",
+    "what_you_get": "A low-cost wired, fixed-wireless or satellite home internet plan from any covered ISP serving the address.",
+    "monthly_price_or_discount": "$15/mo for 25 Mbps or $20/mo for 200 Mbps (ISP chooses which to offer)",
+    "providers": null,
+    "how_to_apply_url": "https://broadband.ny.gov/consumer-resources",
+    "source": "https://broadband.ny.gov/consumer-resources ; https://www.governor.ny.gov/news/governor-hochul-and-attorney-general-james-improve-access-affordable-home-internet-vulnerable",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Xfinity Internet Essentials / Internet Essentials Plus",
+    "who_qualifies": "Xfinity service area; household in NSLP, housing assistance, Medicaid, SNAP, or other listed programs, or income at or below 200% FPL. No Xfinity Internet in last 90 days; no unpaid Comcast debt under 1 year old.",
+    "what_you_get": "Internet Essentials 75/10 Mbps or Internet Essentials Plus 100/20 Mbps; Wi-Fi equipment included, no activation fee, no contract.",
+    "monthly_price_or_discount": "$14.95/mo (75 Mbps); $29.95/mo (100 Mbps Plus)",
+    "providers": [
+      "130317"
+    ],
+    "how_to_apply_url": "https://www.xfinity.com/learn/internet-service/internet-essentials/apply",
+    "source": "https://www.xfinity.com/learn/internet-service/internet-essentials",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Spectrum Internet Assist",
+    "who_qualifies": "Spectrum service area; a household member receives NSLP (incl. Community Eligibility Provision) or SSI (extra criteria in NY). New internet customers (no current Spectrum Internet).",
+    "what_you_get": "50/10 Mbps internet, modem included, no data caps, no contract.",
+    "monthly_price_or_discount": "$25/mo list; $15/mo for eligible households ($10 discount per Spectrum FCC label)",
+    "providers": [
+      "130235"
+    ],
+    "how_to_apply_url": "https://www.spectrum.com/internet/spectrum-internet-assist",
+    "source": "https://www.spectrum.com/internet/spectrum-internet-assist ; https://www.spectrum.com/policies/spectrum-broadband-disclosure ; https://labels.bcl.spectrum.com/RESI-SIA4-A-NAT-EN.html",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Access from AT&T",
+    "who_qualifies": "AT&T home internet area; household in one of 18 federal need-based programs (e.g. SNAP, NSLP; SSI in CA only) or income below 200% FPG.",
+    "what_you_get": "Wired internet up to 100 Mbps (speed depends on address), Wi-Fi gateway and install included, no deposit, no contract; since 2026 also a discount on AT&T Internet Air.",
+    "monthly_price_or_discount": "$30/mo up to 100 Mbps; $15/mo where max speed is 50 Mbps or less (1.5 TB cap); $25/mo off AT&T Internet Air",
+    "providers": [
+      "130077"
+    ],
+    "how_to_apply_url": "https://www.att.com/internet/access/",
+    "source": "https://www.att.com/internet/access/ ; https://about.att.com/story/2026/access-aia-discount.html",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Verizon Forward (Fios, 5G Home, LTE Home, Frontier Fiber)",
+    "who_qualifies": "Household in Lifeline, SNAP, Medicaid, WIC, SSI, federal housing assistance, Pell Grant (current year), or income at or below 200% FPG. Applies to current Verizon home plans and Frontier Fiber plans (Frontier is now part of Verizon); grandfathered plans excluded.",
+    "what_you_get": "Monthly credit on an eligible Verizon or Frontier Fiber home internet plan; can stack with Lifeline. Other discounts (AutoPay etc.) count toward the cap.",
+    "monthly_price_or_discount": "Up to $30/mo off (up to $40 in CA and PA, up to $45 in NY)",
+    "providers": [
+      "131425",
+      "130258"
+    ],
+    "how_to_apply_url": "https://www.verizon.com/discounts/verizon-forward/",
+    "source": "https://www.verizon.com/discounts/verizon-forward/ ; https://frontier.com/discount-programs/verizon-forward",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Cox ConnectAssist",
+    "who_qualifies": "Cox service area; household in SNAP, WIC, Medicaid (some states), Veterans Pension, SSI, or other listed programs (some Cox pages also accept income under 200% FPG). Proof required.",
+    "what_you_get": "Up to 100/5 Mbps, free Wi-Fi modem rental, 1.25 TB data with no overage charges, no term agreement.",
+    "monthly_price_or_discount": "$30/mo",
+    "providers": [
+      "130360"
+    ],
+    "how_to_apply_url": "https://www.cox.com/residential/internet/low-cost-internet-plans.html",
+    "source": "https://www.cox.com/residential/internet/low-cost-internet-plans.html",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Optimum Advantage Internet",
+    "who_qualifies": "Optimum area; household in NSLP, SSI recipient age 65+, veteran receiving public assistance, NYC public-school student, or other listed programs (terms also list SNAP, Medicaid, WIC). Outside NY: new customers only (no Optimum Internet in last 60 days).",
+    "what_you_get": "Up to 100 Mbps, free install and Wi-Fi router, no data caps.",
+    "monthly_price_or_discount": "$15/mo",
+    "providers": [
+      "130370"
+    ],
+    "how_to_apply_url": "https://www.optimum.com/internet/advantage-internet",
+    "source": "https://www.optimum.com/internet/advantage-internet ; https://www.optimum.com/rate-card",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Quantum Fiber Simply Fiber",
+    "who_qualifies": "Quantum Fiber area; household in SNAP, Medicaid, WIC, LIHEAP, SSI or other listed government programs (verified by SheerID). Limited availability.",
+    "what_you_get": "Fiber up to 200 Mbps, Wi-Fi and pro install included, no annual contract.",
+    "monthly_price_or_discount": "$30/mo with $5 bank AutoPay discount",
+    "providers": [
+      "130228"
+    ],
+    "how_to_apply_url": "https://www.quantumfiber.com/simply-fiber-internet.html",
+    "source": "https://www.quantumfiber.com/simply-fiber-internet.html",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Astound Internet First",
+    "who_qualifies": "Astound/RCN/Grande/Wave area; household in NSLP, housing assistance, Medicaid, SNAP, SSI or similar programs.",
+    "what_you_get": "50 Mbps or 150 Mbps internet, free install, no contract or credit check (one-time activation fee may apply).",
+    "monthly_price_or_discount": "$9.95/mo (50 Mbps); $19.95/mo (150 Mbps)",
+    "providers": [
+      "130079"
+    ],
+    "how_to_apply_url": "https://www.astound.com/internetfirst/",
+    "source": "https://www.astound.com/internetfirst/",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Mediacom Xtream Connect",
+    "who_qualifies": "Mediacom area, no unpaid Mediacom balance; household in NSLP, SNAP, Medicaid, FPHA, SSI, WIC, Veterans Pension, Lifeline, Pell Grant, Tribal programs, or similar.",
+    "what_you_get": "100/20 Mbps internet with Wi-Fi and free installation.",
+    "monthly_price_or_discount": "$29.99/mo locked 5 years (older materials cite $14.99; confirm)",
+    "providers": [
+      "130804"
+    ],
+    "how_to_apply_url": "https://mediacomcable.com/xtream-connect",
+    "source": "https://mediacomcable.com/xtream-connect ; https://community.mediacomcable.com/t5/knowledge-base/what-is-xtream-connect/ta-p/3576",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Sparklight Lift Internet",
+    "who_qualifies": "Sparklight/Cable One area; household enrolled in a U.S. government assistance program such as Medicaid, SNAP, TANF, WIC (verified via VerifyPass).",
+    "what_you_get": "200 Mbps internet, free modem, free standard install, no credit check.",
+    "monthly_price_or_discount": "$29.95/mo",
+    "providers": [
+      "130183"
+    ],
+    "how_to_apply_url": "https://www.sparklight.com/lift-internet",
+    "source": "https://www.sparklight.com/lift-internet",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "Breezeline Internet Assist",
+    "who_qualifies": "Breezeline area; household in NSLP, public housing assistance, Medicaid, SNAP or other listed programs.",
+    "what_you_get": "50/10 Mbps internet; modem lease and installation fees waived.",
+    "monthly_price_or_discount": "$9.99/mo plus taxes",
+    "providers": [
+      "280001"
+    ],
+    "how_to_apply_url": "https://www.breezeline.com/support/internet/internet-assist-program/what-other-fees-are-associated-with-internet-assist",
+    "source": "https://www.breezeline.com/support/internet/internet-assist-program/what-other-fees-are-associated-with-internet-assist ; https://www.breezeline.com/assets/documents/Residential-Promotion-TC-4.7.2026.docx.docx.pdf",
+    "source_date": "2026-12-07"
+  },
+  {
+    "program": "T-Mobile Project 10Million (K-12 students)",
+    "who_qualifies": "Households with a K-12 student in NSLP, CEP school, SNAP/EBT, Medicaid, or FDPIR. US and Puerto Rico (not Alaska or most territories). One line per household.",
+    "what_you_get": "Free T-Mobile mobile hotspot plus 200 GB of data per year for up to 5 years (mobile hotspot, not fixed home internet).",
+    "monthly_price_or_discount": "Free ($0)",
+    "providers": [
+      "130403"
+    ],
+    "how_to_apply_url": "https://www.t-mobile.com/brand/project-10-million",
+    "source": "https://www.t-mobile.com/brand/project-10-million ; https://www.t-mobile.com/support/account/project-10million-direct-to-parent-guardian-eligibility",
+    "source_date": "2026-12-07"
+  }
+]

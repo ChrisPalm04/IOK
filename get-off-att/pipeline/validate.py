@@ -222,8 +222,10 @@ def check_plans(R, d, today):
             if t[0] and v > (i + 1) * t[0] + 0.01:
                 R.warn("plan-family", f"{nm}: {i+1} lines (${v}) cost more than {i+1} separate single lines (${(i+1)*t[0]})")
             if v / (i + 1) < 10 or v / (i + 1) > 150: R.warn("plan-range", f"{nm}: ${v/(i+1):.2f}/line at {i+1} lines is outside $10-150")
-        if None in t and not p.get("flag"):
-            R.err("plan-gap", f"{nm}: unpublished line counts {[(i+1) for i, v in enumerate(t) if v is None]} but not flagged")
+        ml = p.get("maxl", len(t))  # a plan sold only up to maxl lines leaves the rest null on purpose
+        if any(v is not None for v in t[ml:]): R.err("plan-maxl", f"{nm}: priced beyond maxl={ml}")
+        if None in t[:ml] and not p.get("flag"):
+            R.err("plan-gap", f"{nm}: unpublished line counts {[(i+1) for i, v in enumerate(t[:ml]) if v is None]} but not flagged")
         if not isinstance(p.get("tax"), bool): R.err("plan-tax", f"{nm}: tax must be true/false")
         if not (is_num(p.get("fee")) and 0 <= p["fee"] <= 10): R.err("plan-fee", f"{nm}: fee {p.get('fee')} not in $0-10 per line")
         if not (is_num(p.get("act")) and 0 <= p["act"] <= 50): R.err("plan-act", f"{nm}: activation {p.get('act')} not in $0-50")

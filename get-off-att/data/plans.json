@@ -97,9 +97,8 @@
    "act": 0,
    "u": "https://www.usmobile.com/",
    "cov": "https://www.usmobile.com/coverage-map",
-   "n": "Taxes and fees included. Priority data and hotspot. Pick its Verizon or T-Mobile network.",
-   "src": "https://www.usmobile.com/blog/family-phone-plans/",
-   "flag": 1,
+   "n": "Taxes and fees included. Priority data and hotspot. Pick its Verizon or T-Mobile network. Verified 2026-12-07: usmobile.com Nov-Dec 2026 posts give $44 a line, no multi-line discount ($390/yr if paid yearly).",
+   "src": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
    "checked": "2026-12-07"
   },
   {
@@ -199,7 +198,7 @@
    "act": 0,
    "u": "https://www.metrobyt-mobile.com/phone-plans",
    "cov": "https://www.metrobyt-mobile.com/coverage/coverage-map",
-   "n": "With Auto Pay. Metro now includes sales tax and regulatory fees in the price. Only 1- and 4-line prices confirmed.",
+   "n": "With Auto Pay. Metro now includes sales tax and regulatory fees in the price. Only 1-line ($50) and 4-line ($30 a line) prices confirmed on metrobyt-mobile.com; 2-, 3- and 5-line prices not published in sources found 2026-12-07.",
    "src": "https://www.metrobyt-mobile.com/phone-plans",
    "flag": 1,
    "checked": "2026-12-07"
@@ -290,6 +289,7 @@
   {
    "c": "T-Mobile",
    "p": "Essentials Saver",
+   "maxl": 1,
    "net": "T",
    "tax": false,
    "fee": 5.49,
@@ -303,9 +303,8 @@
     null
    ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5 Auto Pay discount. Single line only. Not eligible for Keep & Switch.",
+   "n": "With $5 Auto Pay discount ($55 without). Single line only. Not eligible for Keep & Switch. Verified 2026-12-07: t-mobile.com plan and support pages list $50 with AutoPay.",
    "src": "https://www.t-mobile.com/cell-phone-plans",
-   "flag": 1,
    "checked": "2026-12-07"
   },
   {
@@ -324,7 +323,7 @@
     125
    ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount. 3 lines include the 3rd-line-free credit; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data.",
+   "n": "With $5/line Auto Pay discount. 2 lines $90 and 3 lines $90 ($30 a line, 3rd-line-free credit) per t-mobile.com; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data. The 1-line $60 price was not confirmed on 2026-12-07.",
    "src": "https://www.t-mobile.com/cell-phone-plans",
    "flag": 1,
    "checked": "2026-12-07"
@@ -345,7 +344,7 @@
     200
    ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Keep & Switch pays off up to $800 a phone (prepaid card).",
+   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Keep & Switch pays off up to $800 a phone (prepaid card, up to 4 lines).",
    "kp": 800,
    "src": "https://www.t-mobile.com/cell-phone-plans",
    "checked": "2026-12-07"
@@ -366,10 +365,9 @@
     260
    ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Adds satellite texting and streaming. Keep & Switch up to $800 a phone.",
+   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Adds satellite texting and streaming. Keep & Switch up to $800 a phone (up to 4 lines). Verified 2026-12-07: t-mobile.com lists $105/$180/$230/$280 for 1-4 lines before AutoPay and $56.67 a line for 3 lines with AutoPay; 5 lines at the same per-line step.",
    "kp": 800,
    "src": "https://www.t-mobile.com/cell-phone-plans",
-   "flag": 1,
    "checked": "2026-12-07"
   },
   {
@@ -419,12 +417,11 @@
    "p": "Unlimited Value 2.0",
    "net": "A",
    "tax": false,
-   "fee": 3.99,
+   "fee": 4.99,
    "act": 35,
    "u": "https://www.att.com/plans/unlimited-data-plans/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://www.att.com/plans/unlimited-data-plans/",
-   "flag": 1,
+   "src": "https://www.att.com/support/article/wireless/000123504/",
    "t": [
     50,
     90,
@@ -432,7 +429,7 @@
     120,
     150
    ],
-   "n": "With $10/line Auto Pay + paperless discount. Re-checked 2026-12-07: only the 4-line price ($30 a line, att.com) is confirmed; 2-3 line prices not found.",
+   "n": "With $10/line Auto Pay + paperless discount. Verified 2026-12-07: AT&T's plan-change support page lists $50/$90/$105/$120 for 1-4 lines ($60/$110/$135/$160 without), matching att.com plan pages ($50, $45, $35, $30 a line); 5 lines at the $30 4+ line rate.",
    "checked": "2026-12-07"
   },
   {
@@ -440,7 +437,7 @@
    "p": "Unlimited Extra 2.0",
    "net": "A",
    "tax": false,
-   "fee": 3.99,
+   "fee": 4.99,
    "act": 35,
    "u": "https://www.att.com/plans/unlimited-data-plans/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
@@ -460,11 +457,11 @@
    "p": "Unlimited Premium 2.0",
    "net": "A",
    "tax": false,
-   "fee": 3.99,
+   "fee": 4.99,
    "act": 35,
    "u": "https://www.att.com/plans/unlimited-data-plans/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://www.att.com/plans/unlimited-data-plans/",
+   "src": "https://www.att.com/support/article/wireless/000123504/",
    "flag": 1,
    "t": [
     90,
@@ -473,9 +470,9 @@
     200,
     250
    ],
-   "n": "With $10/line Auto Pay + paperless discount. 4+ lines at the current $50/line price (brochure lists $55).",
+   "n": "With $10/line Auto Pay + paperless discount. 1-3 lines ($90/$160/$195) confirmed by AT&T's support page and brochure. 4+ lines use $50 a line (support page, att.com plans page); AT&T's brochure and newer AT&T pages say $55, which would make AT&T cost $20-25 more and savings bigger.",
    "checked": "2026-12-07"
   }
  ],
- "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) were NOT reachable from this container (DNS blocked); prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery fee shown as up to $5.49/line on current plan pages (other T-Mobile pages say $4.49 from 1/21/26); AT&T Administrative & Regulatory Cost Recovery fee $3.99/line per its fee schedule (other pages say $3.49-$4.99). Excluded: AT&T-network MVNOs (Cricket, H2O, Red Pocket AT&T SIM, Consumer Cellular AT&T SIM); Straight Talk (network assigned by device/SIM, can be AT&T); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry)."
+ "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) and the Internet Archive (archive.org, web.archive.org) were NOT reachable from this container; prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery Fee $5.49/voice line since Oct 12, 2026 (was $4.49 from 1/21/26; t-mobile.com disclosures and multiple news reports agree); AT&T Administrative & Regulatory Cost Recovery Fee $4.99/line since Aug 5, 2026 (was $3.99; AT&T fee schedule and multiple news reports agree). Excluded: AT&T-network MVNOs (Cricket, H2O, Red Pocket AT&T SIM, Consumer Cellular AT&T SIM); Straight Talk (network assigned by device/SIM, can be AT&T); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry)."
 }

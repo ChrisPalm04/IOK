@@ -636,16 +636,15 @@
      "typical_down": null,
      "typical_up": null,
      "price": 30,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
+     "price_note": "12-mo promo, then $50/mo standard rate (Cox Oct 2026 Product and Pricing Guide; former Cox areas now sold as Spectrum Internet); Panoramic WiFi +$10/mo; varies by area",
      "intro_months": 12,
-     "price_after": null,
+     "price_after": 50,
      "equipment": 10,
      "one_time": null,
      "data_cap_gb": 1024,
      "contract_months": 0,
-     "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07",
-     "price_after_unknown": true
+     "src": "https://www.cox.com/static/rc-new/520-3358-RC-PHX-TUC.pdf",
+     "checked": "2026-12-07"
     },
     {
      "name": "Internet 500",
@@ -655,16 +654,15 @@
      "typical_down": null,
      "typical_up": null,
      "price": 40,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
+     "price_note": "12-mo promo, then $85/mo standard rate (Cox Oct 2026 Product and Pricing Guide, Spectrum Internet 500 from 16 Sep 2026); Panoramic WiFi +$10/mo; varies by area",
      "intro_months": 12,
-     "price_after": null,
+     "price_after": 85,
      "equipment": 10,
      "one_time": null,
      "data_cap_gb": 1024,
      "contract_months": 0,
-     "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07",
-     "price_after_unknown": true
+     "src": "https://www.cox.com/static/rc-new/520-3375-RC-KSAR.pdf",
+     "checked": "2026-12-07"
     },
     {
      "name": "Internet 1 Gig",
@@ -674,16 +672,15 @@
      "typical_down": null,
      "typical_up": null,
      "price": 60,
-     "price_note": "12-mo promo; Panoramic WiFi +$10/mo; varies by area; promo price: regular price not published here",
+     "price_note": "12-mo promo, then $105/mo standard rate incl. Panoramic WiFi (Cox Oct 2026 Product and Pricing Guide; former Cox areas now sold as Spectrum Internet); varies by area",
      "intro_months": 12,
-     "price_after": null,
+     "price_after": 105,
      "equipment": 10,
      "one_time": null,
      "data_cap_gb": 1024,
      "contract_months": 0,
-     "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07",
-     "price_after_unknown": true
+     "src": "https://www.cox.com/static/rc-new/520-3358-RC-PHX-TUC.pdf",
+     "checked": "2026-12-07"
     },
     {
      "name": "Internet 2 Gig",
@@ -693,16 +690,15 @@
      "typical_down": null,
      "typical_up": null,
      "price": 80,
-     "price_note": "12-mo promo; varies by area; promo price: regular price not published here",
+     "price_note": "12-mo promo, then $125/mo standard rate incl. Panoramic WiFi (Cox Oct 2026 Product and Pricing Guide; former Cox areas now sold as Spectrum Internet); varies by area",
      "intro_months": 12,
-     "price_after": null,
+     "price_after": 125,
      "equipment": 10,
      "one_time": null,
      "data_cap_gb": 1024,
      "contract_months": 0,
-     "src": "https://www.cox.com/residential/internet.html",
-     "checked": "2026-12-07",
-     "price_after_unknown": true
+     "src": "https://www.cox.com/static/rc-new/520-3358-RC-PHX-TUC.pdf",
+     "checked": "2026-12-07"
     }
    ]
   },
@@ -1600,14 +1596,14 @@
      "typical_down": null,
      "typical_up": null,
      "price": 79,
-     "price_note": "starting price; range $79-169 per third-party; quote by address",
+     "price_note": "starting price on provider pages (\"residential plans start at $79/month\"); speed and price vary by address; quote by address",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
      "one_time": null,
      "data_cap_gb": null,
      "contract_months": null,
-     "src": "https://ethericnetworks.com/?p=225300",
+     "src": "https://ethericnetworks.com/internet-provider-in-burlingame-ca",
      "checked": "2026-12-07"
     }
    ]
@@ -2456,14 +2452,14 @@
      "typical_down": null,
      "typical_up": null,
      "price": 70,
-     "price_note": "from third-party; starting price; plus taxes",
+     "price_note": "provider FAQ: Spark 150 Mbps and Gig 1 Gbps both $70/mo, 2 Gig $80/mo; no contract; no data caps; plus taxes; install fee may apply",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
      "one_time": null,
      "data_cap_gb": null,
      "contract_months": 0,
-     "src": "https://highspeedoptions.com/providers/ltd-broadband?plans=show",
+     "src": "https://gigfire.com/faq",
      "checked": "2026-12-07"
     },
     {
@@ -2799,14 +2795,14 @@
      "typical_down": null,
      "typical_up": null,
      "price": 89.95,
-     "price_note": "from third-party; no data caps",
+     "price_note": "provider residential packages page: 50/10 Mbps $89.95/mo (Fort Lonesome; Hardee County page same, limited availability); month-to-month; no data caps; install fees apply; varies by area",
      "intro_months": null,
      "price_after": null,
      "equipment": null,
      "one_time": null,
      "data_cap_gb": null,
      "contract_months": null,
-     "src": "https://broadbandnow.com/RapidSystems",
+     "src": "https://www.rapidsys.com/services/coverage-area-packages/",
      "checked": "2026-12-07"
     }
    ]
