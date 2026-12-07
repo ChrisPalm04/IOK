@@ -11,7 +11,7 @@ const BINS = {
   d: {lim:[25,100,200,400], unit:"Mbps", lab:["Under 25","25–100","100–200","200–400","400+"], hi:true},
   u: {lim:[5,20,50,100], unit:"Mbps", lab:["Under 5","5–20","20–50","50–100","100+"], hi:true},
   l: {lim:[25,35,50,80], unit:"ms", lab:["Under 25","25–35","35–50","50–80","80+"], hi:false},
-  cov: {lim:[25,50,75,90], unit:"of county land covered", lab:["Under 25%","25–50%","50–75%","75–90%","90%+"], hi:true},
+  cov: {lim:[25,50,75,90], unit:"of land covered", lab:["Under 25%","25–50%","50–75%","75–90%","90%+"], hi:true},
   gap: {lim:[-10,-3,3,10], unit:"best rival vs AT&T, % of land", lab:["AT&T 10+ pts ahead","AT&T 3–10 ahead","Within 3 pts","Rival 3–10 ahead","Rival 10+ ahead"], hi:true}
 };
 const CARRIERS = {att:"AT&T", vz:"Verizon", tm:"T-Mobile"};
@@ -25,7 +25,7 @@ const IDX = {d:0,u:1,l:2};
 const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
 let fccTried = false, layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
-const tileCache = new Map(), loading = new Set();
+const tileCache = new Map(), cTileCache = new Map(), loading = new Set();
 
 const binKey = () => layer === "c" ? (metric === "gap" ? "gap" : "cov") : metric;
 const binOf = v => { const b = BINS[binKey()]; let i = b.lim.findIndex(x => v < x); if (i < 0) i = 4; return b.hi ? i : 4 - i; };
@@ -50,12 +50,12 @@ function legend(){
 function size(){
   const r = box.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px";
-  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); }
+  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); cTileCache.forEach(t => t.proj = null); }
   draw();
 }
 
-function tilePoly(x, y){
-  const n = 65536, lon0 = x / n * 360 - 180, lon1 = (x + 1) / n * 360 - 180;
+function tilePoly(x, y, n = 65536){
+  const lon0 = x / n * 360 - 180, lon1 = (x + 1) / n * 360 - 180;
   const lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
   const a = proj([lon0, lat(y)]), c = proj([lon1, lat(y + 1)]);
   return a && c ? [a[0], a[1], c[0] - a[0], c[1] - a[1]] : null;
@@ -65,13 +65,33 @@ function projectTiles(t){
   for (const k of ["m","f"]) { const a = t[k]; for (let i = 0; i < a.length; i += 5) { const r = tilePoly(a[i], a[i+1]); if (r) out[k].push(r[0], r[1], r[2], r[3], a[i+2], a[i+3], a[i+4]); } }
   t.proj = out;
 }
+// FCC carrier squares: decode deltas and packed values once, project per map size
+function projectCTiles(t){
+  // 14 numbers per square: four projected corners, then six values in percent
+  const a = t.t, out = [], n = 1 << t.z, lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
+  let x = 0, y = 0;
+  for (let i = 0; i < a.length; i += 3) {
+    x += a[i]; y += a[i+1]; let v = a[i+2];
+    const l0 = x / n * 360 - 180, l1 = (x + 1) / n * 360 - 180, t0 = lat(y), t1 = lat(y + 1);
+    const p = [proj([l0, t0]), proj([l1, t0]), proj([l1, t1]), proj([l0, t1])];
+    if (p.some(q => !q)) continue;
+    for (const q of p) out.push(q[0], q[1]);
+    for (let j = 0; j < 6; j++) { out.push(v % 21 * 5); v = Math.floor(v / 21); }
+  }
+  t.proj = out;
+}
+const CI = {att:0, vz:1, tm:2};
+function squareVal(a, i){
+  const o = i + 8 + where * 3;
+  return metric === "gap" ? Math.max(a[o+1], a[o+2]) - a[o] : a[o + CI[metric]];
+}
 
 function draw(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
 function paint(){
   if (!counties) return;
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   ctx.setTransform(DPR*T.k,0,0,DPR*T.k,DPR*T.x,DPR*T.y);
-  const showTiles = T.k >= 5 && layer !== "c" && metric !== "l";
+  const showTiles = T.k >= 5 && (layer === "c" ? cTileCache.size > 0 : metric !== "l");
   const css = id => getComputedStyle($(id)).color, nd = css("cmapNd"), cl = css("cmapCl"), sl = css("cmapSl");
   for (const f of counties.features) {
     const v = countyVal(f.id);
@@ -79,7 +99,20 @@ function paint(){
     ctx.fillStyle = v != null ? colorFor(v) : nd;
     ctx.globalAlpha = showTiles && v != null ? .22 : 1; ctx.fill(); ctx.globalAlpha = 1;
   }
-  if (showTiles) {
+  if (showTiles && layer === "c") {
+    // one path per color bin; a same-color hairline stroke closes the seams between squares
+    const bins = COL.map(() => new Path2D());
+    for (const t of cTileCache.values()) {
+      if (!t.proj) projectCTiles(t);
+      const a = t.proj;
+      for (let i = 0; i < a.length; i += 14) {
+        const b = bins[binOf(squareVal(a, i))];
+        b.moveTo(a[i], a[i+1]); b.lineTo(a[i+2], a[i+3]); b.lineTo(a[i+4], a[i+5]); b.lineTo(a[i+6], a[i+7]); b.closePath();
+      }
+    }
+    ctx.lineWidth = .6 / T.k; ctx.lineJoin = "miter";
+    bins.forEach((b, k) => { ctx.fillStyle = ctx.strokeStyle = COL[k]; ctx.fill(b); ctx.stroke(b); });
+  } else if (showTiles) {
     for (const [st, t] of tileCache) {
       if (!t.proj) projectTiles(t);
       const a = t.proj[layer], mi = metric === "d" ? 4 : metric === "u" ? 5 : -1;
@@ -96,11 +129,20 @@ function paint(){
 }
 
 async function loadTiles(st){
+  if (layer === "c") return loadCTiles(st);
   if (tileCache.has(st) || loading.has(st)) return;
   loading.add(st); status.textContent = `Loading street-level tests for ${st}…`;
   try { const r = await fetch(`data/tiles/${st}.json`); tileCache.set(st, await r.json()); if (tileCache.size > 4) tileCache.delete(tileCache.keys().next().value); }
   catch (e) { status.textContent = `Couldn't load tiles for ${st}.`; }
   loading.delete(st); status.textContent = ""; draw();
+}
+async function loadCTiles(st){
+  const key = "c:" + st;
+  if (cTileCache.has(st) || loading.has(key)) return;
+  loading.add(key); status.textContent = `Loading carrier coverage squares for ${st}…`;
+  try { const r = await fetch(`data/fcc/tiles/${st}.json`); if (!r.ok) throw 0; cTileCache.set(st, await r.json()); if (cTileCache.size > 4) cTileCache.delete(cTileCache.keys().next().value); status.textContent = ""; }
+  catch (e) { status.textContent = `Couldn't load carrier squares for ${st}.`; }
+  loading.delete(key); draw();
 }
 function visibleStates(){
   const out = [];
@@ -152,7 +194,7 @@ function select(f, place){
   loadTiles(f.properties.ST);
 }
 
-const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = layer !== "c" && T.k >= 5; });
+const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = T.k >= 5; });
 d3.select(cv).call(zoom).on("click", e => {
   const [mx, my] = d3.pointer(e), p = proj.invert(T.invert([mx, my]));
   if (!p) return; const f = countyAt(p[0], p[1]); if (f) select(f);
@@ -165,8 +207,9 @@ function setLayer(l){
     metric = MEASURES[l][0][0];
   }
   $("cmapWhere").hidden = l !== "c";
-  $("cmapHint").textContent = l === "c" ? "Carrier coverage is shown by county. Click a county for all three carriers." : "Zoom in to see 600 m street-level squares. Click a county for details.";
-  $("cmapHint").hidden = l !== "c" && T.k >= 5;
+  $("cmapHint").textContent = l === "c" ? "Zoom in to see 2 km squares from the carriers' FCC filings. Click a county for all three carriers." : "Zoom in to see 600 m street-level squares. Click a county for details.";
+  $("cmapHint").hidden = T.k >= 5;
+  if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles);
   cv.setAttribute("aria-label", l === "c" ? "Map of carrier coverage by county, from FCC filings" : "Map of measured speeds by county");
   legend(); draw(); if (sel2 && sel2[0]) select(...sel2);
 }
