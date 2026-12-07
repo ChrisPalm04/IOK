@@ -1,0 +1,167 @@
+/* Coverage explorer. Real data only:
+   - Ookla open speed-test tiles (about 600 m squares), aggregated to counties by pipeline/build_ookla.py
+   - Census county boundaries, ZIP-to-county and place points
+   - FCC carrier coverage layers load from data/fcc/ once pipeline/build_fcc.py has run */
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
+const BINS = {
+  d: {lim:[25,100,200,400], unit:"Mbps", lab:["Under 25","25–100","100–200","200–400","400+"], hi:true},
+  u: {lim:[5,20,50,100], unit:"Mbps", lab:["Under 5","5–20","20–50","50–100","100+"], hi:true},
+  l: {lim:[25,35,50,80], unit:"ms", lab:["Under 25","25–35","35–50","50–80","80+"], hi:false}
+};
+const COL = ["#c20025","#f08a24","#f2c94c","#6cc27a","#0a8f52"];
+const IDX = {d:0,u:1,l:2};
+const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
+let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
+let layer = "m", metric = "d", sel = null, raf = 0, fcc = null;
+const tileCache = new Map(), loading = new Set();
+
+const binOf = v => { const b = BINS[metric]; let i = b.lim.findIndex(x => v < x); if (i < 0) i = 4; return b.hi ? i : 4 - i; };
+const colorFor = v => v == null ? null : COL[binOf(v)];
+
+function legend(){
+  const b = BINS[metric], order = b.hi ? [0,1,2,3,4] : [4,3,2,1,0];
+  $("cmapLegend").innerHTML = order.map((ci,k) => `<span><i style="background:${COL[ci]}"></i>${b.lab[k]}</span>`).join("") + `<span class="u">${b.unit}</span><span><i class="nd"></i>No tests</span>`;
+}
+
+function size(){
+  const r = box.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px";
+  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); }
+  draw();
+}
+
+function tilePoly(x, y){
+  const n = 65536, lon0 = x / n * 360 - 180, lon1 = (x + 1) / n * 360 - 180;
+  const lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
+  const a = proj([lon0, lat(y)]), c = proj([lon1, lat(y + 1)]);
+  return a && c ? [a[0], a[1], c[0] - a[0], c[1] - a[1]] : null;
+}
+function projectTiles(t){
+  const out = {m: [], f: []};
+  for (const k of ["m","f"]) { const a = t[k]; for (let i = 0; i < a.length; i += 5) { const r = tilePoly(a[i], a[i+1]); if (r) out[k].push(r[0], r[1], r[2], r[3], a[i+2], a[i+3], a[i+4]); } }
+  t.proj = out;
+}
+
+function draw(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
+function paint(){
+  if (!counties) return;
+  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+  ctx.setTransform(DPR*T.k,0,0,DPR*T.k,DPR*T.x,DPR*T.y);
+  const showTiles = T.k >= 5 && metric !== "l";
+  const css = id => getComputedStyle($(id)).color, nd = css("cmapNd"), cl = css("cmapCl"), sl = css("cmapSl");
+  for (const f of counties.features) {
+    const s = stats[f.id]?.[layer];
+    ctx.beginPath(); path(f);
+    ctx.fillStyle = s ? colorFor(s[IDX[metric]]) : nd;
+    ctx.globalAlpha = showTiles && s ? .22 : 1; ctx.fill(); ctx.globalAlpha = 1;
+  }
+  if (showTiles) {
+    for (const [st, t] of tileCache) {
+      if (!t.proj) projectTiles(t);
+      const a = t.proj[layer], mi = metric === "d" ? 4 : metric === "u" ? 5 : -1;
+      if (mi < 0) continue;
+      const pad = .35 / T.k;
+      for (let i = 0; i < a.length; i += 7) { ctx.fillStyle = colorFor(a[i+mi]); ctx.fillRect(a[i]-pad, a[i+1]-pad, a[i+2]+2*pad, a[i+3]+2*pad); }
+    }
+  }
+  ctx.lineWidth = .5 / T.k; ctx.strokeStyle = cl;
+  if (T.k > 2.2 || !showTiles) { ctx.beginPath(); for (const f of counties.features) path(f); ctx.stroke(); }
+  ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = sl;
+  ctx.beginPath(); path(states); ctx.stroke();
+  if (sel) { ctx.lineWidth = 2.5 / T.k; ctx.strokeStyle = "#0c0d10"; ctx.beginPath(); path(sel); ctx.stroke(); ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+}
+
+async function loadTiles(st){
+  if (tileCache.has(st) || loading.has(st)) return;
+  loading.add(st); status.textContent = `Loading street-level tests for ${st}…`;
+  try { const r = await fetch(`data/tiles/${st}.json`); tileCache.set(st, await r.json()); if (tileCache.size > 4) tileCache.delete(tileCache.keys().next().value); }
+  catch (e) { status.textContent = `Couldn't load tiles for ${st}.`; }
+  loading.delete(st); status.textContent = ""; draw();
+}
+function visibleStates(){
+  const out = [];
+  for (const f of states.features) {
+    const [[x0,y0],[x1,y1]] = d3.geoPath(proj).bounds(f);
+    const a = T.apply([x0,y0]), b = T.apply([x1,y1]);
+    if (b[0] > 0 && a[0] < W && b[1] > 0 && a[1] < H) out.push(f.properties.ST);
+  }
+  return out;
+}
+
+function zoomTo(f, pad = .82){
+  const [[x0,y0],[x1,y1]] = d3.geoPath(proj).bounds(f);
+  const k = Math.min(300, pad / Math.max((x1-x0)/W, (y1-y0)/H));
+  const t = d3.zoomIdentity.translate(W/2, H/2).scale(k).translate(-(x0+x1)/2, -(y0+y1)/2);
+  d3.select(cv).transition().duration(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750).call(zoom.transform, t);
+}
+function zoomPoint(lon, lat, k = 60){
+  const p = proj([lon, lat]); if (!p) return;
+  d3.select(cv).transition().duration(matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750).call(zoom.transform, d3.zoomIdentity.translate(W/2, H/2).scale(k).translate(-p[0], -p[1]));
+}
+function countyAt(lon, lat){ return counties.features.find(f => d3.geoContains(f, [lon, lat])); }
+
+function row(lbl, s, i, unit){ return `<div class="kv"><span>${lbl}</span><b class="num">${s ? fmt(s[i]) + " " + unit : "–"}</b></div>`; }
+function select(f, place){
+  sel = f; draw();
+  if (!f) { $("cmapPanel").innerHTML = $("cmapPanel").dataset.empty; return; }
+  const s = stats[f.id] || {}, m = s.m, x = s.f;
+  const carriers = fcc && fcc[f.id] ? `<div class="kv-h">Carrier coverage, FCC filings (${esc(fcc._asof)})</div>` + ["att","vz","tm"].map(k => fcc[f.id][k] != null ? `<div class="kv"><span>${{att:"AT&amp;T",vz:"Verizon",tm:"T-Mobile"}[k]}</span><b class="num">${fcc[f.id][k]}% of area</b></div>` : "").join("")
+    : `<div class="kv-h">Carrier by carrier</div><p class="meta">AT&amp;T vs Verizon vs T-Mobile from the FCC's mandatory coverage filings. Connecting now. Nothing is shown until it's the FCC's own data.</p>`;
+  $("cmapPanel").innerHTML = `<div class="meta">${place ? esc(place) + " is in" : "County"}</div><h3>${esc(f.properties.NAME)} County, ${esc(f.properties.ST)}</h3>
+    <div class="kv-h">Mobile, measured</div>${row("Download", m, 0, "Mbps")}${row("Upload", m, 1, "Mbps")}${row("Latency", m, 2, "ms")}<div class="kv"><span>Speed tests</span><b class="num">${m ? fmt(m[3]) : "0"}</b></div>
+    <div class="kv-h">Home internet, measured</div>${row("Download", x, 0, "Mbps")}${row("Upload", x, 1, "Mbps")}<div class="kv"><span>Speed tests</span><b class="num">${x ? fmt(x[3]) : "0"}</b></div>
+    ${carriers}<p class="meta" style="margin-top:12px">Averages weighted by test count. Ookla Speedtest data, July–Sept 2026, all carriers combined.</p>`;
+  loadTiles(f.properties.ST);
+}
+
+const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = T.k >= 5; });
+d3.select(cv).call(zoom).on("click", e => {
+  const [mx, my] = d3.pointer(e), p = proj.invert(T.invert([mx, my]));
+  if (!p) return; const f = countyAt(p[0], p[1]); if (f) select(f);
+});
+
+$("cmapLayer").addEventListener("change", e => { layer = e.target.value; draw(); });
+$("cmapMetric").addEventListener("change", e => { metric = e.target.value; legend(); draw(); });
+$("cmapReset").addEventListener("click", () => { select(null); d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity); });
+
+function search(q){
+  q = q.trim(); if (!q) return;
+  if (/^\d{5}$/.test(q)) {
+    const c = zips[q], f = c && byId.get(c);
+    if (!f) { status.textContent = `ZIP ${q} not found.`; return; }
+    select(f, "ZIP " + q); zoomTo(f, .6); return;
+  }
+  const [name, st] = q.split(",").map(s => s.trim().toLowerCase());
+  const hit = places.find(p => p[0].toLowerCase().replace(/ (city|town|village|cdp|borough|municipality)$/,"") === name && (!st || p[1].toLowerCase() === st))
+    || places.find(p => p[0].toLowerCase().startsWith(name) && (!st || p[1].toLowerCase() === st));
+  if (!hit) { status.textContent = `No place called “${q}”. Try “Huntsville, AL” or a ZIP.`; return; }
+  const f = countyAt(hit[3], hit[2]); if (f) select(f, `${hit[0]}, ${hit[1]}`);
+  zoomPoint(hit[3], hit[2], 80);
+}
+$("cmapForm").addEventListener("submit", e => { e.preventDefault(); search($("cmapQ").value); });
+$("cmapQ").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase(); if (q.length < 3 || /^\d/.test(q)) { $("cmapList").innerHTML = ""; return; }
+  $("cmapList").innerHTML = places.filter(p => p[0].toLowerCase().startsWith(q)).slice(0, 8).map(p => `<option value="${esc(p[0])}, ${esc(p[1])}">`).join("");
+});
+
+window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c]} : null; }, ready: () => !!places.length };
+
+(async () => {
+  status.textContent = "Loading county data…";
+  try {
+    const [topo, c] = await Promise.all([fetch("data/us.topo.json").then(r => r.json()), fetch("data/counties.json").then(r => r.json())]);
+    const FIPS = {"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"CT","10":"DE","11":"DC","12":"FL","13":"GA","15":"HI","16":"ID","17":"IL","18":"IN","19":"IA","20":"KS","21":"KY","22":"LA","23":"ME","24":"MD","25":"MA","26":"MI","27":"MN","28":"MS","29":"MO","30":"MT","31":"NE","32":"NV","33":"NH","34":"NJ","35":"NM","36":"NY","37":"NC","38":"ND","39":"OH","40":"OK","41":"OR","42":"PA","44":"RI","45":"SC","46":"SD","47":"TN","48":"TX","49":"UT","50":"VT","51":"VA","53":"WA","54":"WV","55":"WI","56":"WY"};
+    counties = topojson.feature(topo, topo.objects.counties);
+    counties.features.forEach(f => { f.id = f.properties.GEOID; f.properties.ST = FIPS[f.properties.STATEFP]; byId.set(f.id, f); });
+    states = topojson.feature(topo, topo.objects.states); states.features.forEach(f => f.properties.ST = FIPS[f.properties.STATEFP]);
+    stats = c; legend(); size(); status.textContent = "";
+    new ResizeObserver(size).observe(box);
+    const [z, p] = await Promise.all([fetch("data/zip2county.json").then(r => r.json()), fetch("data/places.json").then(r => r.json())]);
+    zips = z; places = p;
+    fcc = await fetch("data/fcc/counties.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  } catch (e) { status.textContent = "Map data didn't load. Refresh to try again."; }
+})();
+}

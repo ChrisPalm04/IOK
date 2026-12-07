@@ -46,21 +46,35 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
-  <div class="links"><a href="#how">How it works</a><a href="why.html">Why this exists</a><a href="#rights">Your rights</a><a href="#sources">Sources</a></div>
+  <div class="links"><a href="#coverage">Coverage map</a><a href="#how">How it works</a><a href="why.html">Why this exists</a><a href="#rights">Your rights</a><a href="#sources">Sources</a></div>
   <button class="btn btn-primary btn-sm" data-open>Compare my bill</button>
 </div></nav>
 
 <header class="band" id="top" style="padding-bottom:var(--s6)"><div class="wrap">
   <div class="hero-top">
     <div class="stack-m">
-      <h1>Stop paying AT&amp;T more than you have to.</h1>
-      <p class="lead">Enter your bill. See exactly what you'd pay elsewhere, taxes and fees included, and whether your coverage gets better or worse. Then leave in six steps.</p>
+      <h1>Real coverage. Real prices. No commercials.</h1>
+      <p class="lead">Measured speeds from real speed tests, down to 600-meter squares of your neighborhood. Search your ZIP or city, then compare what you'd pay, out the door.</p>
     </div>
     <div>
       <div class="hero-cta"><button class="btn btn-red" data-open>Compare my bill <svg><use href="#arrow"/></svg></button><a class="btn btn-quiet" href="#how">How it works</a></div>
-      <ul class="checks"><li><svg><use href="#ok"/></svg>No ads</li><li><svg><use href="#ok"/></svg>No affiliate links</li><li><svg><use href="#ok"/></svg>Nothing leaves your browser</li></ul>
+      <ul class="checks"><li><svg><use href="#ok"/></svg>No ads</li><li><svg><use href="#ok"/></svg>No affiliate links</li><li><svg><use href="#ok"/></svg>Real data only</li></ul>
     </div>
   </div>
+  <div class="cmap-wrap" id="coverage">
+    <div class="cmap-main">
+      <div class="cmap-bar">
+        <form id="cmapForm" role="search"><input type="search" id="cmapQ" list="cmapList" placeholder="ZIP or city, e.g. 35806 or Huntsville, AL" aria-label="Search ZIP or city" autocomplete="off"><datalist id="cmapList"></datalist><button class="btn btn-primary btn-sm" type="submit">Go</button></form>
+        <div class="seg" role="radiogroup" aria-label="Layer" id="cmapLayer"><label><input type="radio" name="cl" value="m" checked><span>Mobile</span></label><label><input type="radio" name="cl" value="f"><span>Home internet</span></label></div>
+        <select id="cmapMetric" aria-label="Measure"><option value="d">Download</option><option value="u">Upload</option><option value="l">Latency</option></select>
+        <button class="btn btn-quiet btn-sm" id="cmapReset" type="button">Reset</button>
+      </div>
+      <div id="cmap"><canvas id="cmapCanvas" aria-label="Map of measured speeds by county"></canvas><div class="cmap-status" id="cmapStatus"></div><i id="cmapNd" hidden style="color:var(--nd)"></i><i id="cmapCl" hidden style="color:var(--cl)"></i><i id="cmapSl" hidden style="color:var(--sl)"></i><div class="cmap-hint" id="cmapHint">Zoom in to see 600 m street-level squares. Click a county for details.</div></div>
+      <div class="cmap-legend" id="cmapLegend"></div>
+    </div>
+    <aside class="cmap-panel" id="cmapPanel" aria-live="polite" data-empty="&lt;div class=&quot;meta&quot;&gt;Pick a place&lt;/div&gt;&lt;h3&gt;Search a ZIP or click a county&lt;/h3&gt;&lt;p class=&quot;meta&quot;&gt;You'll see measured mobile and home internet speeds there, from real speed tests, and how many tests back each number.&lt;/p&gt;"><div class="meta">Pick a place</div><h3>Search a ZIP or click a county</h3><p class="meta">You'll see measured mobile and home internet speeds there, from real speed tests, and how many tests back each number.</p></aside>
+  </div>
+  <p class="meta" style="margin-top:var(--s3)">Speeds: Ookla Speedtest open data, July–September 2026, test-weighted averages, all carriers combined. Boundaries: U.S. Census Bureau. Carrier-by-carrier layers come from the FCC's mandatory coverage filings.</p>
 </div></header>
 
 <section class="band" id="results" aria-live="polite" style="padding-top:var(--s5)"><div class="wrap" id="resIn"></div></section>
@@ -141,20 +155,25 @@
 </div></footer>
 
 <dialog class="wiz" id="wiz" aria-labelledby="wq0">
-  <div class="wiz-hd"><div class="wiz-prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div><button class="wiz-x" id="wx" aria-label="Close">×</button></div>
+  <div class="wiz-hd"><div class="wiz-prog" id="prog"></div><button class="wiz-x" id="wx" aria-label="Close">×</button></div>
   <form id="wf" novalidate>
     <div class="wiz-bd">
-      <div class="wiz-step"><div class="meta">Question 1 of 5</div><div class="q" id="wq0">What's your monthly AT&amp;T phone bill?</div><p class="meta" style="margin-bottom:var(--s4)">The total you pay, taxes included. Leave out home internet.</p><div class="input"><b>$</b><input id="w-bill" inputmode="decimal" placeholder="0.00" aria-label="Monthly bill"><span class="unit">/mo</span></div></div>
-      <div class="wiz-step"><div class="meta">Question 2 of 5</div><div class="q">How many phone lines?</div><p class="meta" style="margin-bottom:var(--s4)">Leave out watches and tablets. Up to 5.</p><div class="stepper"><button type="button" id="w-lm" aria-label="Fewer lines">−</button><output id="w-lines" aria-live="polite">2</output><button type="button" id="w-lp" aria-label="More lines">+</button></div></div>
-      <div class="wiz-step"><div class="meta">Question 3 of 5</div><div class="q">How much do you still owe on phones?</div><p class="meta" style="margin-bottom:var(--s4)">All lines combined, from the myAT&amp;T app. Enter 0 if they're paid off.</p><div class="input"><b>$</b><input id="w-owe" inputmode="decimal" placeholder="0" aria-label="Amount owed"></div></div>
-      <div class="wiz-step"><div class="meta">Question 4 of 5</div><div class="q">Where do you live?</div><p class="meta" style="margin-bottom:var(--s4)">Sets your state's taxes and fees.</p><div class="loc"><div class="input"><input id="w-zip" inputmode="numeric" maxlength="5" placeholder="ZIP" aria-label="ZIP code" autocomplete="postal-code"></div><span>or</span><div class="input"><select id="w-st" aria-label="State"><option value="">State</option></select></div></div></div>
-      <div class="wiz-step"><div class="meta">Question 5 of 5</div><div class="q">How's your AT&amp;T signal?</div><p class="meta" style="margin-bottom:var(--s4)">At home and where you spend your day.</p><div class="seg" role="radiogroup" aria-label="Signal"><label><input type="radio" name="w-sig" value="good"><span>Good</span></label><label><input type="radio" name="w-sig" value="ok" checked><span>OK</span></label><label><input type="radio" name="w-sig" value="bad"><span>Bad</span></label></div><label class="chk"><input type="checkbox" id="w-bund"> I have Spectrum or Xfinity home internet</label></div>
+      <div class="wiz-step" data-k="svc"><div class="meta qn"></div><div class="q" id="wq0">What do you have with AT&amp;T?</div><p class="meta" style="margin-bottom:var(--s4)">We'll compare what you actually use.</p><div class="svc" role="radiogroup" aria-label="Service"><label><input type="radio" name="w-svc" value="w" checked autofocus><b>Wireless</b><span>Phone lines</span></label><label><input type="radio" name="w-svc" value="i"><b>Internet</b><span>Home internet or fiber</span></label><label><input type="radio" name="w-svc" value="b"><b>Both</b><span>Phones and home internet</span></label></div></div>
+      <div class="wiz-step" data-k="bill"><div class="meta qn"></div><div class="q">What's your monthly AT&amp;T phone bill?</div><p class="meta" style="margin-bottom:var(--s4)">The total you pay, taxes included. Leave out home internet.</p><div class="input"><b>$</b><input id="w-bill" inputmode="decimal" placeholder="0.00" aria-label="Monthly bill"><span class="unit">/mo</span></div></div>
+      <div class="wiz-step" data-k="lines"><div class="meta qn"></div><div class="q">How many phone lines?</div><p class="meta" style="margin-bottom:var(--s4)">Leave out watches and tablets. Up to 5.</p><div class="stepper"><button type="button" id="w-lm" aria-label="Fewer lines">−</button><output id="w-lines" aria-live="polite">2</output><button type="button" id="w-lp" aria-label="More lines">+</button></div></div>
+      <div class="wiz-step" data-k="owe"><div class="meta qn"></div><div class="q">How much do you still owe on phones?</div><p class="meta" style="margin-bottom:var(--s4)">All lines combined, from the myAT&amp;T app. Enter 0 if they're paid off.</p><div class="input"><b>$</b><input id="w-owe" inputmode="decimal" placeholder="0" aria-label="Amount owed"></div></div>
+      <div class="wiz-step" data-k="ibill"><div class="meta qn"></div><div class="q">What do you pay AT&amp;T for home internet?</div><p class="meta" style="margin-bottom:var(--s4)">Monthly total, with equipment fees. And the speed you pay for, if you know it.</p><div class="input"><b>$</b><input id="w-ibill" inputmode="decimal" placeholder="0.00" aria-label="Monthly internet bill"><span class="unit">/mo</span></div><div class="input" style="margin-top:var(--s2)"><input id="w-ispd" inputmode="numeric" placeholder="Plan speed, optional" aria-label="Plan speed in Mbps"><span class="unit">Mbps</span></div></div>
+      <div class="wiz-step" data-k="loc"><div class="meta qn"></div><div class="q">Where do you live?</div><p class="meta" style="margin-bottom:var(--s4)" id="locHelp">Your ZIP sets your state's taxes and fees and finds your county's measured speeds.</p><div class="loc"><div class="input"><input id="w-zip" inputmode="numeric" maxlength="5" placeholder="ZIP" aria-label="ZIP code" autocomplete="postal-code"></div><span>or</span><div class="input"><select id="w-st" aria-label="State"><option value="">State</option></select></div></div></div>
+      <div class="wiz-step" data-k="sig"><div class="meta qn"></div><div class="q">How's your AT&amp;T signal?</div><p class="meta" style="margin-bottom:var(--s4)">At home and where you spend your day.</p><div class="seg" role="radiogroup" aria-label="Signal"><label><input type="radio" name="w-sig" value="good"><span>Good</span></label><label><input type="radio" name="w-sig" value="ok" checked><span>OK</span></label><label><input type="radio" name="w-sig" value="bad"><span>Bad</span></label></div><label class="chk"><input type="checkbox" id="w-bund"> I have Spectrum or Xfinity home internet</label></div>
       <p class="err" id="werr" role="alert"></p>
     </div>
     <div class="wiz-ft"><button type="button" class="btn btn-quiet" id="wb">Back</button><button type="submit" class="btn btn-red" id="wn">Next</button></div>
   </form>
 </dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="map.js"></script>
 <script>
 {
 /* ======== DATA. Re-check against each source link and update CHECKED. ======== */
@@ -205,28 +224,40 @@ function coverage(net, mine){
 }
 
 /* ======== wizard ======== */
-const d = $("wiz"), steps = [...d.querySelectorAll(".wiz-step")], bars = [...d.querySelectorAll("#prog i")];
+const d = $("wiz"), all = [...d.querySelectorAll(".wiz-step")], byK = k => all.find(x => x.dataset.k === k);
+const FLOW = {w:["svc","bill","lines","owe","loc","sig"], i:["svc","ibill","loc"], b:["svc","bill","lines","owe","ibill","loc","sig"]};
+const svc = () => (d.querySelector("input[name=w-svc]:checked") || {}).value || "w";
 let i = 0, lines = 2;
+const flow = () => FLOW[svc()];
 const show = () => {
-  steps.forEach((s,k) => s.classList.toggle("on", k === i));
-  bars.forEach((b,k) => b.classList.toggle("on", k <= i));
+  const f = flow(), cur = f[i];
+  all.forEach(s => s.classList.toggle("on", s.dataset.k === cur));
+  $("prog").style.gridTemplateColumns = `repeat(${f.length},minmax(0,1fr))`;
+  $("prog").innerHTML = f.map((_,k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("");
+  byK(cur).querySelector(".qn").textContent = `Question ${i+1} of ${f.length}`;
+  $("locHelp").textContent = svc() === "w" ? "Your ZIP sets your state's taxes and fees and finds your county's measured speeds." : "Enter your ZIP so we can find your county's measured internet speeds.";
   $("wb").style.visibility = i ? "visible" : "hidden";
-  $("wn").textContent = i === steps.length - 1 ? "See my savings" : "Next";
+  $("wn").textContent = i === f.length - 1 ? "See my results" : "Next";
   $("werr").textContent = "";
-  const f = steps[i].querySelector("input:not([type=radio]):not([type=checkbox])"); if (f) setTimeout(() => f.focus(), 30);
+  const inp = byK(cur).querySelector("input:not([type=radio]):not([type=checkbox])"); if (inp) setTimeout(() => inp.focus(), 30);
 };
 const open = e => { e && e.preventDefault(); i = 0; show(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open",""); };
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
 const check = () => {
-  if (i === 0 && !(num($("w-bill").value) > 0)) return "Enter your monthly bill.";
-  if (i === 3) { const z = $("w-zip").value; if (!$("w-st").value && !(z.length === 5 && stateOf(z))) return "Enter a valid ZIP or pick a state."; }
+  const k = flow()[i];
+  if (k === "bill" && !(num($("w-bill").value) > 0)) return "Enter your monthly phone bill.";
+  if (k === "ibill" && !(num($("w-ibill").value) > 0)) return "Enter your monthly internet bill.";
+  if (k === "loc") { const z = $("w-zip").value;
+    if (svc() !== "w" && !(z.length === 5 && stateOf(z))) return "Enter your 5-digit ZIP for internet results.";
+    if (!$("w-st").value && !(z.length === 5 && stateOf(z))) return "Enter a valid ZIP or pick a state."; }
   return "";
 };
 $("wf").addEventListener("submit", e => {
   e.preventDefault();
   const m = check(); if (m) { $("werr").textContent = m; return; }
-  if (i < steps.length - 1) { i++; show(); } else { d.close(); run(); }
+  if (i < flow().length - 1) { i++; show(); } else { d.close(); run(); }
 });
+d.addEventListener("change", e => { if (e.target.name === "w-svc") show(); });
 $("wb").addEventListener("click", () => { if (i > 0) { i--; show(); } });
 $("wx").addEventListener("click", () => d.close());
 d.addEventListener("click", e => { if (e.target === d) d.close(); });
@@ -236,10 +267,14 @@ $("w-zip").addEventListener("input", e => { e.target.value = e.target.value.repl
 
 /* ======== results ======== */
 function run(){
-  const bill = num($("w-bill").value), owe = num($("w-owe").value) || 0;
+  const sv = svc(), zip = $("w-zip").value;
+  const bill = num($("w-bill").value), owe = num($("w-owe").value) || 0, ibill = num($("w-ibill").value), ispd = num($("w-ispd").value);
   const st = $("w-st").value || stateOf($("w-zip").value);
   const mine = (d.querySelector("input[name=w-sig]:checked") || {}).value || "ok", bund = $("w-bund").checked;
-  store.set("goa", {bill, lines, owe, st, z: $("w-zip").value, mine, bund});
+  store.set("goa", {sv, bill, ibill, ispd, lines, owe, st, z: zip, mine, bund});
+  const h = [];
+  if (sv !== "w") h.push(internet(zip, ibill, ispd, sv === "i"));
+  if (sv === "i") { finish(h, zip); return; }
   const rate = TAX[st] ?? TAX_AVG, rateNote = TAX[st] != null ? `${NAMES[st]}'s 2026 rate` : "the 2026 national average";
   const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
     const plan = p.t[lines-1], fees = p.fee * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax;
@@ -252,8 +287,7 @@ function run(){
     <div class="stmt-row"><span>Carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</span><span class="num">${usd(r.fees,2)}</span></div>
     <div class="stmt-row"><span>Taxes and fees ${r.tax?`<span class="meta">${rate.toFixed(2)}%</span>`:`<span class="meta">included in price</span>`}</span><span class="num">${usd(r.tax,2)}</span></div>
     <div class="stmt-row"><span><b>Monthly, out the door</b></span><span class="num"><b>${usd(r.month,2)}</b></span></div>`;
-  const h = [];
-  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Your results: ${L} in ${esc(NAMES[st])}, AT&amp;T bill ${usd(bill,2)}</div><h2>${b && b.save > 0 ? `${esc(b.c)} saves you ${usd(b.year)} a year.` : "You're already paying less than every plan we compared."}</h2></div><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div>`);
+  h.push(`<div class="res-hd" style="${sv === "b" ? "margin-top:var(--s7)" : ""}"><div class="stack-s"><div class="meta">Your results: ${L} in ${esc(NAMES[st])}, AT&amp;T bill ${usd(bill,2)}</div><h2>${b && b.save > 0 ? `${esc(b.c)} saves you ${usd(b.year)} a year.` : "You're already paying less than every plan we compared."}</h2></div><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div>`);
   if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, best match</h3><span class="tag">${esc(NETN[b.net])} network</span></div>${receipt(b)}
     <div class="stmt-total"><div><div class="meta">${b.save > 0 ? "You keep" : "Costs you more"}</div><div class="big num" style="${b.save>0?"":"color:var(--ink)"}">${usd(Math.abs(b.year))}<span style="font-size:.4em;letter-spacing:0">/yr</span></div></div><span class="tag ${b.save>0?"save":""}"><i></i>${usd(Math.abs(b.save),2)} ${b.save>0?"less":"more"} a month</span></div></div>
     <div class="res-side"><div class="vs"><div class="meta">Monthly, out the door</div>
@@ -275,9 +309,31 @@ function run(){
   h.push(`</div>`);
   if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
   h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2>Done comparing?</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo">Tell AT&amp;T to fuck off</button></div></div>`);
+  finish(h, zip);
+}
+function internet(zip, ibill, ispd, solo){
+  const c = window.goaMap && goaMap.county(zip), f = c && c.s && c.s.f, m = c && c.s && c.s.m;
+  const where = c ? `${esc(c.name)} County, ${esc(c.st)}` : `ZIP ${esc(zip)}`;
+  const perMbps = ispd > 0 ? `<div class="kv"><span>You pay per Mbps of plan speed</span><b class="num">${usd(ibill/ispd,3)}</b></div>` : "";
+  return `<div class="res-hd"><div class="stack-s"><div class="meta">Home internet: ${where}, AT&amp;T bill ${usd(ibill,2)}</div><h2>${f ? `Homes near you measure ${f[0].toLocaleString("en-US")} Mbps on average.` : "No home internet speed tests recorded in your county."}</h2></div>${solo ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>
+    <div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>Measured in ${where}</h3><span class="tag">Real speed tests</span></div>
+      <div class="stmt-row"><span>Home internet download</span><span class="num">${f ? f[0] + " Mbps" : "–"}</span></div>
+      <div class="stmt-row"><span>Home internet upload</span><span class="num">${f ? f[1] + " Mbps" : "–"}</span></div>
+      <div class="stmt-row"><span>Latency</span><span class="num">${f ? f[2] + " ms" : "–"}</span></div>
+      <div class="stmt-row"><span>Speed tests behind these numbers</span><span class="num">${f ? f[3].toLocaleString("en-US") : "0"}</span></div>
+      <div class="stmt-row"><span>Mobile download, same county</span><span class="num">${m ? m[0] + " Mbps" : "–"}</span></div>
+      <div class="stmt-total"><div><div class="meta">Your AT&amp;T internet</div><div class="big num" style="color:var(--ink)">${usd(ibill,2)}<span style="font-size:.4em;letter-spacing:0">/mo</span></div></div>${ispd>0?`<span class="tag">${ispd.toLocaleString("en-US")} Mbps plan</span>`:""}</div></div>
+    <div class="res-side"><div class="stack-s"><div class="meta">Who can serve your address</div><p style="font-size:15px;color:var(--ink-2)">Wired internet depends on your exact street address. Every provider must file where it offers service with the FCC. Check yours, then compare each provider's FCC broadband label, which must list the real monthly price and every fee.</p></div>
+      ${perMbps}<a class="btn btn-primary btn-sm" href="https://broadbandmap.fcc.gov/home" target="_blank" rel="noopener">Check my address on the FCC map</a>
+      <div class="note"><svg><use href="#info"/></svg><span>We don't show internet prices until we can source them. Averages are Ookla Speedtest data, July–Sept 2026, all providers combined.</span></div></div></div>`;
+}
+function finish(h, zip){
   $("resIn").innerHTML = h.join("");
   $("results").hidden = false;
   $("edit").onclick = open;
+  if (zip && window.goaMap) goaMap.search(zip);
+  const fo = $("fo");
+  if (!fo) { $("resIn").insertAdjacentHTML("beforeend", `<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2>Ready to leave?</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo">Tell AT&amp;T to fuck off</button></div></div>`); }
   $("fo").onclick = () => { $("exit").hidden = false; $("exit").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); };
   $("results").scrollIntoView({behavior: rm() ? "auto" : "smooth"});
 }
@@ -288,11 +344,13 @@ $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("m
 /* restore or first visit */
 $("results").hidden = true;
 const s = store.get("goa");
-if (s && s.bill > 0 && s.st) {
-  $("w-bill").value = s.bill; lines = s.lines || 2; $("w-lines").textContent = lines; $("w-owe").value = s.owe || "";
+if (s && s.st && (s.bill > 0 || s.ibill > 0)) {
+  const sr = d.querySelector(`input[name=w-svc][value=${s.sv || "w"}]`); if (sr) sr.checked = true;
+  $("w-ibill").value = s.ibill || ""; $("w-ispd").value = s.ispd || "";
+  $("w-bill").value = s.bill || ""; lines = s.lines || 2; $("w-lines").textContent = lines; $("w-owe").value = s.owe || "";
   $("w-zip").value = s.z || ""; $("w-st").value = s.st; $("w-bund").checked = !!s.bund;
   const r = d.querySelector(`input[name=w-sig][value=${s.mine}]`); if (r) r.checked = true;
-  run(); scrollTo(0,0);
+  const go = () => window.goaMap && goaMap.ready() ? (run(), scrollTo(0,0)) : setTimeout(go, 150); go();
 } else open();
 }
 </script>
