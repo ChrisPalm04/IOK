@@ -24,6 +24,7 @@ const COL = ["#c20025","#f08a24","#f2c94c","#6cc27a","#0a8f52"];
 const IDX = {d:0,u:1,l:2};
 const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
+let pin = null, pending = null;
 let fccTried = false, layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
 const tileCache = new Map(), cTileCache = new Map(), loading = new Set();
 
@@ -126,6 +127,9 @@ function paint(){
   ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = sl;
   ctx.beginPath(); path(states); ctx.stroke();
   if (sel) { ctx.lineWidth = 2.5 / T.k; ctx.strokeStyle = "#0c0d10"; ctx.beginPath(); path(sel); ctx.stroke(); ctx.lineWidth = 1.2 / T.k; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+  // the looked-up address: a red dot with a white ring, constant size on screen
+  const pp = pin && proj([pin[1], pin[0]]);
+  if (pp) { ctx.beginPath(); ctx.arc(pp[0], pp[1], 7 / T.k, 0, 2 * Math.PI); ctx.fillStyle = "#e4002b"; ctx.fill(); ctx.lineWidth = 2.5 / T.k; ctx.strokeStyle = "#fff"; ctx.stroke(); }
 }
 
 async function loadTiles(st){
@@ -186,7 +190,7 @@ function select(f, place){
   if (!f) { $("cmapPanel").innerHTML = $("cmapPanel").dataset.empty; return; }
   const s = stats[f.id] || {}, m = s.m, x = s.f;
   const carrierBlock = `<div class="kv-h">Carrier coverage, FCC filings</div>` + carrierRows(f.id);
-  $("cmapPanel").innerHTML = `<div class="meta">${place ? esc(place) + " is in" : "County"}</div><h3>${esc(f.properties.NAME)}${{CT:" Planning Region", LA:" Parish", AK:""}[f.properties.ST] ?? " County"}, ${esc(f.properties.ST)}</h3>
+  $("cmapPanel").innerHTML = `<div class="meta">${place ? esc(place) + " is in" : "County"}</div><h3>${esc(f.properties.NAME)}${{CT:" Planning Region", LA:" Parish", AK:"", DC:""}[f.properties.ST] ?? " County"}, ${esc(f.properties.ST)}</h3>
     ${layer === "c" ? carrierBlock : ""}
     <div class="kv-h">Mobile, measured</div>${row("Download", m, 0, "Mbps")}${row("Upload", m, 1, "Mbps")}${row("Latency", m, 2, "ms")}<div class="kv"><span>Speed tests</span><b class="num">${m ? fmt(m[3]) : "0"}</b></div>
     <div class="kv-h">Home internet, measured</div>${row("Download", x, 0, "Mbps")}${row("Upload", x, 1, "Mbps")}<div class="kv"><span>Speed tests</span><b class="num">${x ? fmt(x[3]) : "0"}</b></div>
@@ -216,7 +220,7 @@ function setLayer(l){
 $("cmapLayer").addEventListener("change", e => setLayer(e.target.value));
 $("cmapMetric").addEventListener("change", e => { metric = e.target.value; legend(); draw(); });
 $("cmapWhere").addEventListener("change", e => { where = +e.target.value; legend(); draw(); });
-$("cmapReset").addEventListener("click", () => { select(null); d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity); });
+$("cmapReset").addEventListener("click", () => { pin = null; select(null); d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity); });
 
 function search(q){
   q = q.trim(); if (!q) return;
@@ -238,7 +242,20 @@ $("cmapQ").addEventListener("input", e => {
   $("cmapList").innerHTML = places.filter(p => p[0].toLowerCase().startsWith(q)).slice(0, 8).map(p => `<option value="${esc(p[0])}, ${esc(p[1])}">`).join("");
 });
 
-window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, name: byId.get(c)?.properties.NAME, st: byId.get(c)?.properties.ST, s: stats[c], fcc: fcc && fcc[c] || null} : null; }, ready: () => !!places.length && fccTried };
+const countyById = c => c && byId.has(c) ? {id: c, name: byId.get(c).properties.NAME, st: byId.get(c).properties.ST, s: stats[c], fcc: fcc && fcc[c] || null} : null;
+// Mark an address, select its county (by GEOID, else the county the point falls in) and zoom to street level
+function mark(lat, lng, label, id){
+  if (!counties || !proj) { pending = [lat, lng, label, id]; return; }
+  pin = [lat, lng];
+  const f = (id && byId.get(id)) || countyAt(lng, lat);
+  if (f) select(f, label); else draw();
+  zoomPoint(lng, lat, 140);
+}
+window.goaMap = {
+  search, ready: () => !!places.length && fccTried, mark,
+  county: z => countyById(zips[z]), countyById,
+  countyAt: (lng, lat) => counties ? (countyAt(lng, lat) || {}).id || null : null
+};
 
 (async () => {
   status.textContent = "Loading county data…";
@@ -255,6 +272,7 @@ window.goaMap = { search, county: z => { const c = zips[z]; return c ? {id: c, n
     fcc = await fetch("data/fcc/counties.json").then(r => r.ok ? r.json() : null).catch(() => null);
     fccTried = true;
     if (fcc) { $("cmapFccDate").textContent = asOf(); draw(); if (sel2 && sel2[0]) select(...sel2); }
+    if (pending) { mark(...pending); pending = null; }
     else if (layer === "c") status.textContent = "FCC coverage data didn't load. Refresh to try again.";
   } catch (e) { status.textContent = "Map data didn't load. Refresh to try again."; }
 })();
