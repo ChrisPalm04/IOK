@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Source for icons/og-image.png (1200x630). Re-render: see docs/DEPLOY.md "Regenerating icons and the OG image". -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+.og{width:1200px;height:630px;box-sizing:border-box;padding:64px 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;background:#fff;position:relative}
+.og::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#e4002b}
+.brand{display:flex;align-items:center;gap:14px;font:700 30px/1 var(--display);letter-spacing:-.02em;color:#0c0d10}
+.brand svg{width:48px;height:48px}
+h1{font:700 68px/1.02 var(--display);letter-spacing:-.035em;margin:36px 0 22px;color:#0c0d10}
+h1 em{font-style:normal;color:#e4002b}
+p{font:500 25px/1.4 var(--text);color:#4a4d55;margin:0;max-width:none}
+.stmt{border-radius:20px;background:#fff;box-shadow:0 0 0 1px #e3e4e7,0 1px 2px #0c0d100f,0 24px 48px -16px #0c0d1033;padding:30px 32px;font:500 22px/1.2 var(--text);color:#0c0d10}
+.stmt .hd{font:600 15px var(--text);text-transform:uppercase;letter-spacing:.08em;color:#767a84;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px dashed #e3e4e7;font-variant-numeric:tabular-nums}
+.row.att span:last-child{color:#c20025;text-decoration:line-through;text-decoration-thickness:2px}
+.tot{display:flex;justify-content:space-between;padding-top:18px;font:700 30px/1 var(--display);letter-spacing:-.02em}
+.tot span:last-child{color:#0a8f52;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="og">
+  <div>
+    <div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Get Off AT&amp;T</div>
+    <h1>See who else can wire <em>your</em> home.</h1>
+    <p>Enter your address. Compare home internet and phone plans from FCC data, then leave with your number intact.</p>
+  </div>
+  <div class="stmt">
+    <div class="hd">Your exit, itemized</div>
+    <div class="row att"><span>AT&amp;T bill</span><span>Overpaying</span></div>
+    <div class="row"><span>Home internet</span><span>By address</span></div>
+    <div class="row"><span>Phone plans</span><span>Side by side</span></div>
+    <div class="tot"><span>Your number</span><span>Kept</span></div>
+  </div>
+</div></body></html>

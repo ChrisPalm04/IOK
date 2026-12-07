@@ -1,0 +1,11 @@
+# Get Off AT&T
+User-agent: *
+Allow: /
+# Raw data shards and build docs are not useful in search results.
+Disallow: /data/
+Disallow: /docs/
+Disallow: /pipeline/
+Disallow: /vendor/
+Disallow: /styleguide.html
+
+Sitemap: https://getoffatt.example/sitemap.xml

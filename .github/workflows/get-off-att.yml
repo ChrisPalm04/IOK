@@ -1,0 +1,179 @@
+name: Get Off AT&T site
+
+# Checks the static site in get-off-att/ and deploys it to GitHub Pages.
+# Deploy runs only on main. Pushes to the working branch run checks only.
+on:
+  push:
+    branches: [main, claude/serene-ramanujan-hioo50]
+    paths:
+      - "get-off-att/**"
+      - ".github/workflows/get-off-att.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "get-off-att/**"
+      - ".github/workflows/get-off-att.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: get-off-att-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: get-off-att
+
+jobs:
+  check:
+    name: Validate site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Size budget (GitHub Pages 1 GB site, 100 MB per file)
+        run: |
+          total=$(du -sb --exclude=node_modules --exclude=tests --exclude=pipeline --exclude=docs . | cut -f1)
+          echo "Site size: $((total / 1048576)) MiB in $(find . -type f -not -path './node_modules/*' | wc -l) files"
+          test "$total" -lt 900000000 || { echo "::error::Site is over 900 MB (Pages limit is 1 GB)"; exit 1; }
+          big=$(find . -type f -size +50M -not -path './node_modules/*')
+          if [ -n "$big" ]; then echo "::error::Files over 50 MB (Pages hard limit 100 MB): $big"; exit 1; fi
+
+      - name: JSON validity (full for small files, 20-file sample per shard dir)
+        run: |
+          python3 - <<'PY'
+          import glob, json, random, sys
+          bad = []
+          def check(paths):
+              for p in paths:
+                  try:
+                      with open(p, encoding="utf-8") as f:
+                          json.load(f)
+                  except Exception as e:
+                      bad.append(f"{p}: {e}")
+          small = glob.glob("data/*.json") + glob.glob("data/future/*.json") + glob.glob("data/fcc/*.json")
+          check(small)
+          print(f"checked {len(small)} top-level data files")
+          for d in ("data/fixed", "data/fcc/tiles", "data/tiles"):
+              files = sorted(glob.glob(f"{d}/**/*.json", recursive=True))
+              sample = random.sample(files, min(20, len(files)))
+              check(sample)
+              print(f"{d}: {len(files)} shards, spot-checked {len(sample)}")
+          check(["site.webmanifest"])
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          PY
+
+      - name: JavaScript syntax
+        run: for f in *.js vendor/*.js; do node --check "$f" || exit 1; done
+
+      - name: Internal link check
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.refs = []; self.ids = set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if "id" in a: self.ids.add(a["id"])
+                  for k in ("href", "src"):
+                      if a.get(k): self.refs.append(a[k])
+          pages = {}
+          for f in glob.glob("*.html"):
+              p = P(); p.feed(open(f, encoding="utf-8").read()); pages[f] = p
+          errors = []
+          for f, p in pages.items():
+              for ref in p.refs:
+                  u = urlsplit(ref)
+                  if u.scheme or ref.startswith(("//", "data:", "mailto:", "tel:", "javascript:")):
+                      continue
+                  path = unquote(u.path)
+                  if not path:
+                      # same-page fragment; ids can be added by JS, so warn only
+                      if u.fragment and u.fragment not in p.ids:
+                          print(f"warning: {f}: #{u.fragment} has no static id")
+                      continue
+                  target = path.lstrip("/") if path.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(f), path))
+                  if target in ("", "."):
+                      target = "index.html"
+                  if target.endswith("/"):
+                      target += "index.html"
+                  if not os.path.exists(target):
+                      errors.append(f"{f}: broken link {ref}")
+          for x in ("robots.txt", "sitemap.xml"):
+              for loc in re.findall(r"https://getoffatt\.example/([^<\s]*)", open(x).read()):
+                  if loc and not os.path.exists(loc) and loc != "sitemap.xml":
+                      errors.append(f"{x}: {loc} does not exist")
+          print(f"checked {sum(len(p.refs) for p in pages.values())} refs in {len(pages)} pages")
+          if errors:
+              print("\n".join(errors)); sys.exit(1)
+          PY
+
+      - name: Test suite (Playwright)
+        run: |
+          if [ -f package.json ]; then
+            if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+            npx playwright install --with-deps chromium
+            npx playwright test
+          else
+            echo "No get-off-att/package.json yet; skipping tests."
+          fi
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            get-off-att/playwright-report
+            get-off-att/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: get-off-att-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage public files only
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a \
+            --exclude node_modules --exclude tests --exclude pipeline --exclude docs \
+            --exclude 'package*.json' --exclude 'playwright*' --exclude test-results \
+            --exclude '.*' \
+            ./ "$RUNNER_TEMP/site/"
+          echo "Staged $(find "$RUNNER_TEMP/site" -type f | wc -l) files, $(du -sh "$RUNNER_TEMP/site" | cut -f1)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
