@@ -122,14 +122,15 @@ test("Connecticut ZIP maps to its planning region with the estimate note", async
   await expect(page.locator("#w-st")).toHaveValue("CT");
 });
 
-test("zooming in loads street-level squares for the visible state", async ({ page }) => {
+test("zooming in loads street-level squares for the visible area", async ({ page }) => {
   await gotoHome(page);
-  const tiles = page.waitForResponse(r => /\/data\/tiles\/AL\.json$/.test(r.url()));
+  // zoom-9 chunks of the view (pipeline/shards.py); Huntsville is in chunk 132-203
+  const tiles = page.waitForResponse(r => /\/data\/tiles\/m\/132-203\.json(\?|$)/.test(r.url()));
   await search(page, "35805");
-  // ZIP search zooms to the county (scale > 5), which loads AL's 600 m squares
+  // ZIP search zooms to the county (scale > 5), which loads the 600 m squares in view
   await tiles;
   await expect(page.locator("#cmapHint")).toBeHidden();
-  const ctiles = page.waitForResponse(r => /\/data\/fcc\/tiles\/AL\.json$/.test(r.url()));
+  const ctiles = page.waitForResponse(r => /\/data\/fcc\/tiles\/132-203\.json(\?|$)/.test(r.url()));
   await layer(page, "Carriers");
   await ctiles;
   await expect(page.locator("#cmapStatus")).toHaveText("");

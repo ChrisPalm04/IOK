@@ -3,11 +3,15 @@
 Inputs (args): ookla mobile parquet, ookla fixed parquet, Census county shapefile, output dir.
 Outputs:
   counties.json  {geoid: {n: name, s: state, m: [down_mbps, up_mbps, lat_ms, tests, devices, tiles], f: [...]}}
-  tiles/{ST}.json {m: [x, y, down, up, tests, x, y, ...], f: [...]}  flat; x,y = zoom-16 slippy tile index (about 600 m)
+  tiles/index.json + tiles/{m|f}/{cx}-{cy}.json  squares (zoom-16 slippy tiles, about 600 m: x, y, down, up,
+      tests) in zoom-9 chunks, written by shards.write_ookla (format: README_shards.md). Then run
+      python3 pipeline/reshard.py --version to refresh data/version.json.
 Means are test-weighted, as Ookla recommends.
 """
 import sys, json, os, collections
 import numpy as np, pyarrow.parquet as pq, shapefile, shapely
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shards
 from shapely.geometry import shape
 
 mob, fix, shp, out = sys.argv[1:5]
@@ -25,7 +29,7 @@ tree = shapely.STRtree(geoms)
 print("counties", len(meta))
 
 counties = {g: {"n": n, "s": s} for g, n, s in meta}
-tiles = collections.defaultdict(lambda: {"m": [], "f": []})
+tiles = {"m": [], "f": []}
 
 for key, path in (("m", mob), ("f", fix)):
     t = pq.read_table(path, columns=["quadkey","tile_x","tile_y","avg_d_kbps","avg_u_kbps","avg_lat_ms","tests","devices"]).to_pandas()
@@ -42,12 +46,10 @@ for key, path in (("m", mob), ("f", fix)):
             b = int(ch); m = 1 << (15 - i)
             if b & 1: x |= m
             if b & 2: y |= m
-        tiles[meta[c][2]][key].extend([x, y, round(d/1000), round(u/1000), int(n)])
+        tiles[key].append((x, y, round(d/1000), round(u/1000), int(n)))
     for c, a in agg.items():
         counties[meta[c][0]][key] = [round(a[0]/a[3]/1000, 1), round(a[1]/a[3]/1000, 1), round(a[2]/a[3]), a[3], a[4], a[5]]
 
-os.makedirs(os.path.join(out, "tiles"), exist_ok=True)
 json.dump(counties, open(os.path.join(out, "counties.json"), "w"), separators=(",", ":"))
-for st, v in tiles.items():
-    json.dump(v, open(os.path.join(out, "tiles", st + ".json"), "w"), separators=(",", ":"))
+print("chunks, bytes", shards.write_ookla(tiles, os.path.join(out, "tiles")))
 print("done")

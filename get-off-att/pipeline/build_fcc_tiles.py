@@ -9,16 +9,20 @@ outdoors and in a car, and writes one file per state for the map to load on zoom
 Usage: python3 build_fcc_tiles.py OUT_DIR CACHE_DIR [AL,GA,...]   (needs FCC_USERNAME, FCC_HASH_VALUE; pip install h3 numpy)
   Downloads about 10 GB (153 zip files) into CACHE_DIR, one at a time, deleting each after use.
 
-Output: OUT_DIR/tiles/{ST}.json  {"z": 14, "asof": "2026-06-30", "t": [dx, dy, v, dx, dy, v, ...]}
-  Squares sorted by y then x; dx, dy are deltas from the previous square (the first from 0, 0).
-  v packs six values q = round(share * 20), each 0..20 (5% steps), as sum(q[j] * 21**j) for
-  j = att outdoors, vz outdoors, tm outdoors, att in car, vz in car, tm in car.
-  Share = hexagons covered x hexagon area / square area, so squares that are partly water or
-  outside the U.S. read lower. A square on a state line goes to the state with the most hexagons.
+Output: OUT_DIR/tiles/index.json + OUT_DIR/tiles/{cx}-{cy}.json, zoom-9 chunks written by
+  shards.write_fcc (format: README_shards.md): per square six values q = round(share * 20), each 0..20
+  (5% steps), for att outdoors, vz outdoors, tm outdoors, att in car, vz in car, tm in car.
+  Then run python3 pipeline/reshard.py --version to refresh data/version.json.
+  Share = summed true area of the covered hexagons (h3.cell_area per cell) / spherical area of the
+  square, so squares that are partly water or outside the U.S. read lower. (Files built before
+  2026-12-07 used count x h3.average_hexagon_area(9), about 4-5% above real res-9 cells at U.S.
+  latitudes, so partly covered squares could read one 5% step high: audit DV-01.) Squares are not split by state: a square on a state line pools every state's hexagons.
 """
 import io, json, math, os, sys, time, urllib.request, zipfile
 from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
 import numpy as np, h3
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shards
 
 API = "https://broadbandmap.fcc.gov/api/public/map"
 CARRIERS = ["130077", "131425", "130403"]  # AT&T, Verizon, T-Mobile: order of the packed values
@@ -56,13 +60,16 @@ def read_dbf(data):
 
 
 def tiles_of(ids):
-    lat = np.empty(len(ids)); lng = np.empty(len(ids))
+    """Zoom-14 square key and true area (km2) of every hexagon."""
+    lat = np.empty(len(ids)); lng = np.empty(len(ids)); area = np.empty(len(ids))
     for i, c in enumerate(ids):
-        lat[i], lng[i] = h3.cell_to_latlng(c.decode())
+        h = c.decode()
+        lat[i], lng[i] = h3.cell_to_latlng(h)
+        area[i] = h3.cell_area(h, "km^2")
     x = np.clip(((lng + 180) / 360 * N).astype(np.int64), 0, N - 1)
     s = np.sin(np.radians(lat))
     y = np.clip(((0.5 - np.log((1 + s) / (1 - s)) / (4 * math.pi)) * N).astype(np.int64), 0, N - 1)
-    return x * N + y
+    return x * N + y, area
 
 
 def main():
@@ -77,7 +84,6 @@ def main():
                  and (only is None or STFIPS[f["state_fips"]] in only)]
         if files: break
     print(len(files), "files as of", as_of, flush=True)
-    hex_km2 = h3.average_hexagon_area(9, "km^2")
 
     parts = []  # (tile keys, column 0..5, state index) per file, reduced at the end
     st_list = sorted(STFIPS)
@@ -87,41 +93,31 @@ def main():
         with zipfile.ZipFile(zpath) as z:
             env, ids = read_dbf(z.read([m for m in z.namelist() if m.endswith(".dbf")][0]))
         os.remove(zpath)
-        keys = tiles_of(ids)
+        keys, area = tiles_of(ids)
         c = CARRIERS.index(f["provider_id"])
         si = st_list.index(f["state_fips"])
-        parts.append((keys, c, si))                  # outdoors: every hexagon
-        parts.append((keys[env == 1], c + 3, si))    # in a car
+        parts.append((keys, area, c, si))                        # outdoors: every hexagon
+        parts.append((keys[env == 1], area[env == 1], c + 3, si))  # in a car
         print(f"{n+1}/{len(files)} {STFIPS[f['state_fips']]} {f['provider_name'][:12]} {len(ids):,} hexes {time.time()-t0:.0f}s", flush=True)
 
     allk = np.unique(np.concatenate([p[0] for p in parts]))
-    counts = np.zeros((len(allk), 6), dtype=np.int64)
+    covered = np.zeros((len(allk), 6))          # km2 of covered hexagons per square and column
     votes = np.zeros((len(allk), len(st_list)), dtype=np.int64)
-    for keys, col, si in parts:
-        u, cnt = np.unique(keys, return_counts=True)
-        idx = np.searchsorted(allk, u)
-        counts[idx, col] += cnt
-        if col < 3: votes[idx, si] += cnt
+    for keys, area, col, si in parts:
+        idx = np.searchsorted(allk, keys)
+        covered[:, col] += np.bincount(idx, weights=area, minlength=len(allk))
+        if col < 3: votes[:, si] += np.bincount(idx, minlength=len(allk))
     x, y = allk // N, allk % N
-    lat = np.degrees(np.arctan(np.sinh(math.pi * (1 - 2 * (y + 0.5) / N))))
-    sq_km2 = (40075.016686 / N * np.cos(np.radians(lat))) ** 2
-    q = np.clip(np.rint(counts * hex_km2 / sq_km2[:, None] * 20), 0, 20).astype(np.int64)
+    # exact area of the Web-Mercator square on a sphere of the authalic radius (h3's cell_area uses the same)
+    lat0 = np.arctan(np.sinh(math.pi * (1 - 2 * y / N))); lat1 = np.arctan(np.sinh(math.pi * (1 - 2 * (y + 1) / N)))
+    sq_km2 = 6371.007180918475 ** 2 * (2 * math.pi / N) * (np.sin(lat0) - np.sin(lat1))
+    q = np.clip(np.rint(covered / sq_km2[:, None] * 20), 0, 20).astype(np.int64)
     packed = (q * (21 ** np.arange(6))).sum(axis=1)
     state = votes.argmax(axis=1)
 
-    os.makedirs(os.path.join(out, "tiles"), exist_ok=True)
-    total = 0
-    for si, fips in enumerate(st_list):
-        m = state == si
-        if not m.any(): continue
-        order = np.lexsort((x[m], y[m]))
-        xs, ys, vs = x[m][order], y[m][order], packed[m][order]
-        dx = np.diff(xs, prepend=0); dy = np.diff(ys, prepend=0)
-        flat = np.column_stack([dx, dy, vs]).ravel().tolist()
-        path = os.path.join(out, "tiles", STFIPS[fips] + ".json")
-        json.dump({"z": Z, "asof": as_of, "t": flat}, open(path, "w"), separators=(",", ":"))
-        total += m.sum()
-    print("squares", total, "done", flush=True)
+    # the state vote is no longer stored (chunks are geographic); a square counts once, wherever it lies
+    chunks, nbytes = shards.write_fcc(list(zip(x.tolist(), y.tolist(), packed.tolist())), as_of, os.path.join(out, "tiles"))
+    print("squares", len(x), "chunks", chunks, "done", flush=True)
 
 
 main()

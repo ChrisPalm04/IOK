@@ -2,7 +2,8 @@
 
 Usage: python3 pipeline/flag_fixed_outliers.py [data/fixed]
 
-Each shard is decoded with json, checked to re-encode byte-for-byte (same compact format as
+Works on the county files (whole shards or county heads: "p", "o" and "flags" live there; block parts
+in data/fixed/{county5}/ are not touched). Each file is decoded with json, checked to re-encode byte-for-byte (same compact format as
 build_fixed.py writes), given "flags" from build_fixed.outlier_flags() (or has a stale "flags" removed),
 and written back. No FCC value is changed. Idempotent.
 """
@@ -23,9 +24,12 @@ def main():
             sys.exit(f"{fn}: does not re-encode to identical bytes; refusing to rewrite")
         old = raw.pop("flags", None)
         flags = outlier_flags(raw["p"], raw["o"])
+        parts = raw.pop("parts", None)
         if flags:
             raw["flags"] = flags
             shards += 1; rows += len(flags)
+        if parts is not None:
+            raw["parts"] = parts  # stays last, as pipeline/shards.py writes it
         if flags != (old or []):
             new = json.dumps(raw, separators=(",", ":"))
             delta += len(new) - len(txt)

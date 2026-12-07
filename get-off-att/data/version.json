@@ -1,0 +1,1 @@
+{"note":"content hash per dataset; loaders append ?v=<hash>. Regenerate: python3 pipeline/reshard.py --version","data":{"data/tiles/":"a8266aee0c","data/fcc/tiles/":"5ad5f7788a","data/fixed/":"8c1b3f6801","data/fcc/counties.json":"6849bf8c7c","data/places.json":"af75176b37","data/zip2county.json":"491a7bdd64"}}

@@ -40,6 +40,25 @@ test("_headers: only geo.html may load the Census host, and only as an opaque sa
   }
 });
 
+test("_headers: every data file gets exactly one Cache-Control; versioned sets are immutable", () => {
+  test.skip(!fs.existsSync(FILE), "no _headers file");
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const ver = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "data/version.json"), "utf8")).data);
+  const seen = new Set();
+  for (const f of walk(path.join(ROOT, "data"))) {
+    const rel = path.relative(ROOT, f).split(path.sep).join("/");
+    const dir = rel.replace(/\/[^/]+$/, "/"); // one check per folder of shards is enough
+    if (/\/\d+\.json$|\/-?\d+--?\d+\.json$/.test(rel) && seen.has(dir)) continue;
+    seen.add(dir);
+    const h = headersFor("/" + rel);
+    const cc = h["cache-control"] || "";
+    expect(cc, rel).not.toBe("");
+    expect(cc.split(",").filter(x => /max-age/.test(x)).length, `${rel}: one Cache-Control rule`).toBe(1);
+    if (/immutable/.test(cc)) expect(ver.some(p => rel.startsWith(p)), `${rel} is immutable but not versioned in data/version.json`).toBe(true);
+    expect(h["cross-origin-resource-policy"], rel).toBe("same-origin");
+  }
+});
+
 test.describe("under the _headers CSP", () => {
   test.skip(!fs.existsSync(FILE), "no _headers file");
   test.beforeEach(async ({ page }) => {

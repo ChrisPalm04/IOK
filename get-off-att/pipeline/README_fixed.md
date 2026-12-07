@@ -39,6 +39,8 @@ uint64 sorted and `block` int64). Run time about 20-30 minutes on 4 cores; peak 
 - Connecticut: blocks use 2020 GEOIDs whose county part is the former county (09001-09015), which
   is also what the FCC summary uses, so shards are keyed by the block's own first 5 digits.
 
+**Layout:** counties up to 31 KB are one file in the format below; larger counties are a county head plus block parts `data/fixed/{county5}/{i}.json` (pipeline/README_shards.md). Every data URL carries `?v=<hash>` from `data/version.json`.
+
 **Shard format** `data/fixed/{county5}.json` (compact JSON, decoded by `fixed.js`): `asof`, `county`,
 `files` (FCC file names), `summary_file`, `note`, `tot` (locations with a terrestrial offer in the
 county), `p` provider dictionary `[provider_id, brand]`, `o` distinct offers
@@ -60,7 +62,7 @@ Exact details are in the build script docstring.
 shard is missing, otherwise `{asof, block, county, locations, offers[], satellite[]}`. A block with
 no residential terrestrial location returns `locations: 0, offers: []` with the county's satellite
 list. `goaFixed.county(county5)` resolves to the decoded shard plus `providers` (per provider+tech
-locations served and share of `tot`) and `satellite`. Up to 6 shards are cached.
+locations served and share of `tot`) and `satellite`. Up to 6 county files and 12 block parts are cached. A lookup in a split county downloads the head (about 1 KB brotli) and one part (about 6 KB).
 
 **Limitations**
 - Availability is what providers filed with the FCC ("could serve within 10 business days"), not

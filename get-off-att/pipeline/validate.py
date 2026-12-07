@@ -19,6 +19,9 @@ import argparse, collections, datetime, json, math, os, re, shutil, subprocess, 
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shards  # noqa: E402  small-file layouts (tile chunks, fixed parts, version.json)
+
 # ----------------------------------------------------------------------------------------------- constants
 STFIPS = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", "09": "CT", "10": "DE", "11": "DC",
           "12": "FL", "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN", "19": "IA", "20": "KS", "21": "KY",
@@ -453,7 +456,7 @@ def node_crosscheck(R, root, samples):
         R.warn("node", "node not found: fixed.js itself not exercised (Python port only)"); return
     js = r"""
 const fs=require('fs'),path=require('path');const root=process.argv[2];const req=JSON.parse(fs.readFileSync(0,'utf8'));
-global.window={};global.fetch=u=>{const p=path.join(root,u);return Promise.resolve(fs.existsSync(p)?{ok:true,json:()=>Promise.resolve(JSON.parse(fs.readFileSync(p,'utf8')))}:{ok:false,json:()=>Promise.reject()})};
+global.window={};global.fetch=u=>{const p=path.join(root,String(u).split('?')[0]);return Promise.resolve(fs.existsSync(p)?{ok:true,json:()=>Promise.resolve(JSON.parse(fs.readFileSync(p,'utf8')))}:{ok:false,json:()=>Promise.reject()})};
 eval(fs.readFileSync(path.join(root,'fixed.js'),'utf8'));
 (async()=>{const out={};for(const b of req){const r=await window.goaFixed.lookup(b);out[b]=r&&{locations:r.locations,offers:r.offers.map(o=>({pid:o.pid,brand:o.brand,tech:o.tech,down:o.down,up:o.up,lowLat:o.lowLat,served:o.served}))};}
 process.stdout.write(JSON.stringify(out));})();"""
@@ -476,11 +479,48 @@ process.stdout.write(JSON.stringify(out));})();"""
         os.unlink(jsf)
 
 
+def check_fixed_layout(R, d, keys):
+    """data/fixed/{c5}.json is a whole shard or a head with "parts"; data/fixed/{c5}/{i}.json are its parts."""
+    nparts = 0
+    for c5 in sorted(keys):
+        head = load(R, os.path.join(d, c5 + ".json"))
+        if head is None: continue
+        pdir = os.path.join(d, c5)
+        have = sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []
+        if "parts" not in head:
+            if have: R.agg("error", "fixed-stray", "part files for a county stored whole (fixed.js never reads them)", c5)
+            if not all(k in head for k in shards.BLOCK_KEYS): R.agg("error", "fixed-field", "whole shard without block arrays", c5)
+            continue
+        if any(k in head for k in shards.BLOCK_KEYS): R.agg("error", "fixed-head", "county head also carries block arrays", c5)
+        st = head["parts"]
+        if not (isinstance(st, list) and all(isinstance(x, int) and 0 <= x < 10**10 for x in st) and all(a < b for a, b in zip(st, st[1:]))):
+            R.agg("error", "fixed-head", "parts is not an ascending list of block suffixes", c5); continue
+        want = [f"{i}.json" for i in range(len(st) + 1)]
+        if sorted(have, key=lambda f: int(f.split(".")[0]) if f.split(".")[0].isdigit() else -1) != want:
+            R.agg("error", "fixed-partfiles", "part files differ from the head's parts list", f"{c5}: {len(have)} files, {len(want)} expected"); continue
+        nparts += len(want)
+        bounds = [0] + st + [10**10]
+        for i in range(len(want)):
+            p = load(R, os.path.join(pdir, f"{i}.json"))
+            if p is None: continue
+            if set(p) != set(shards.BLOCK_KEYS): R.agg("error", "fixed-part", "part keys", f"{c5}/{i}: {sorted(p)}"); continue
+            if not p["b"]: R.agg("error", "fixed-part", "empty part", f"{c5}/{i}"); continue
+            first, last = p["b"][0], sum(p["b"])
+            # fixed.js picks part i for suffixes in [parts[i-1], parts[i]): every block must sit in its range
+            if not (bounds[i] <= first and last < bounds[i + 1]) or (i and first != bounds[i]):
+                R.agg("error", "fixed-part-range", "part holds blocks outside its range (lookups would miss them)", f"{c5}/{i}")
+            if len(p["c"]) and max(p["k"], default=-1) >= len(p["c"]): R.agg("error", "fixed-k", "combo index out of range in part", f"{c5}/{i}")
+    stray = sorted(x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x)) and x not in keys)
+    if stray: R.err("fixed-stray", "part folders without a county file", stray[:10])
+    R.stat("block part files", nparts)
+
+
 def check_fixed(R, root, counties, full, ct_regions):
     R.sec("data/fixed shards (FCC BDC fixed broadband by block)")
     d = os.path.join(root, "data", "fixed")
-    files = sorted(f for f in os.listdir(d) if f.endswith(".json"))
+    files = sorted(f for f in os.listdir(d) if re.fullmatch(r"\d{5}\.json", f))
     keys = {f[:-5] for f in files}
+    check_fixed_layout(R, d, keys)
     acc = dict(asof=collections.Counter(), summary_file=collections.Counter(), brands=collections.defaultdict(collections.Counter),
                maxd={}, outlier={}, served=collections.Counter(), tot=0, blocks=0, decoded=0)
     t0 = time.time()
@@ -491,8 +531,10 @@ def check_fixed(R, root, counties, full, ct_regions):
     copper_locs = collections.Counter(); zero_locs = collections.Counter(); zero_only = [0]
     for i, f in enumerate(files):
         c5 = f[:-5]
-        raw = load(R, os.path.join(d, f))
-        if raw is None: continue
+        try:
+            raw = shards.read_fixed(d, c5)  # a split county is joined back into the one-shard format
+        except Exception as e:
+            R.agg("error", "fixed-parts", "county head or part does not load", f"{c5}: {e}"); continue
         check_fixed_shard(R, c5, raw, acc, full)
         # copper offers above 140 Mbps: count block locations affected (for the audit)
         hot = {oi for oi, o in enumerate(raw["o"]) if o[1] == 10 and o[2] > TECH_WARN_DOWN[10]}
@@ -724,6 +766,8 @@ def check_fcc_counties(R, d, counties):
         extra = set(v) - {"att", "vz", "tm", "e"}
         if extra: R.agg("error", "fcc-field", "unknown fields", f"{g}:{sorted(extra)}")
         if "e" in v and (v["e"] != 1 or not g.startswith("09")): R.agg("error", "fcc-e", "estimate flag outside Connecticut", g)
+        if g.startswith("09") and g in counties and v.get("e") != 1:
+            R.agg("error", "fcc-e", "CT planning region without the estimate flag (every region is estimated from former counties: DV-02)", g)
         if g[:2] in TERRITORY_FIPS: R.agg("warn", "fcc-territory", "territory county not on the map (harmless, unused)", g)
         elif g not in counties: R.agg("error", "fcc-unknown", "county not on the map", g)
     miss = sorted(set(counties) - keys)
@@ -741,48 +785,82 @@ def check_fcc_counties(R, d, counties):
 
 
 # ----------------------------------------------------------------------------------------------- FCC tiles
+def near_any_state(sbox, lon, lat, m):
+    """True where the point lies within m degrees of some state's bounding box"""
+    ok = np.zeros(len(lon), dtype=bool)
+    for b in sbox.values():
+        if b: ok |= in_box(b, lon, lat, m)
+    return ok
+
+
+def check_chunks(R, d, ix, kinds, cols, tz, sub):
+    """index.json vs chunk files; per-chunk shape. -> {kind: array rows [x, y, cols...]} (absolute tiles)"""
+    out = {}
+    n = 1 << ix["z"]; sh = tz - ix["z"]
+    if ix.get("tz") != tz: R.err("chunk-tz", f"{d}: index tz {ix.get('tz')} != {tz}")
+    for k, key in kinds.items():
+        keys = shards.undelta(ix.get(key) or [])
+        if any(b <= a for a, b in zip(keys, keys[1:])) or (keys and keys[0] < 0): R.err("chunk-index", f"{d} {k}: index keys not ascending")
+        folder = os.path.join(d, sub(k))
+        files = {f for f in os.listdir(folder) if re.fullmatch(r"\d+-\d+\.json", f)}
+        want = {f"{q % n}-{q // n}.json" for q in keys}
+        if files != want: R.err("chunk-files", f"{folder}: {len(files - want)} chunk files not in the index, {len(want - files)} listed but missing", sorted(files ^ want)[:5])
+        rows = []
+        for q in keys:
+            cx, cy = q % n, q // n
+            c = load(R, os.path.join(folder, f"{cx}-{cy}.json"))
+            if c is None: continue
+            L = len(c.get("x", []))
+            if not L or any(len(c.get(x, [])) != L for x in ["y"] + [x for x in cols if x != "q"]) or ("q" in cols and (len(c["q"]) != 6 or any(len(a) != L for a in c["q"]))):
+                R.agg("error", "chunk-shape", "empty chunk or columns of different length", f"{sub(k)}/{cx}-{cy}"); continue
+            xy = shards.chunk_xy(c)
+            if any(b < 0 for b in c["y"]) or any(a <= 0 and b == 0 and i for i, (a, b) in enumerate(zip(c["x"], c["y"]))) or any(a < 0 for a in c["x"]):
+                R.agg("error", "chunk-order", "squares not strictly sorted by row then column", f"{sub(k)}/{cx}-{cy}")
+            if max(x for x, _ in xy) >= 1 << sh or max(y for _, y in xy) >= 1 << sh:
+                R.agg("error", "chunk-range", "square outside its chunk", f"{sub(k)}/{cx}-{cy}")
+            vals = [c[x] for x in cols if x != "q"] + (c["q"] if "q" in cols else [])
+            for i, (x, y) in enumerate(xy):
+                rows.append([(cx << sh) + x, (cy << sh) + y] + [v[i] for v in vals])
+        out[k] = np.asarray(rows, dtype=np.float64).reshape(-1, 2 + len(cols) + (5 if "q" in cols else 0))
+    return out
+
+
 def check_fcc_tiles(R, root, sbox, full):
-    R.sec("fcc/tiles (carrier coverage squares, zoom 14)")
+    R.sec("fcc/tiles (carrier coverage squares, zoom 14, zoom-9 chunks)")
     d = os.path.join(root, "data", "fcc", "tiles")
-    files = sorted(os.listdir(d))
-    if {f[:-5] for f in files} != USPS: R.err("fcct-states", f"state files differ from 50+DC: {sorted({f[:-5] for f in files} ^ USPS)}")
-    seen = {}
-    total = 0
-    for f in files:
-        st = f[:-5]
-        raw = load(R, os.path.join(d, f))
-        if raw is None: continue
-        if raw.get("z") != 14: R.err("fcct-z", f"{st}: z={raw.get('z')}")
-        if raw.get("asof") != FCC_ASOF: R.err("fcct-asof", f"{st}: asof {raw.get('asof')} != {FCC_ASOF}")
-        t = np.asarray(raw.get("t", []), dtype=np.int64)
-        if len(t) % 3: R.err("fcct-len", f"{st}: t length not a multiple of 3"); continue
-        t = t.reshape(-1, 3)
-        x = np.cumsum(t[:, 0]); y = np.cumsum(t[:, 1]); v = t[:, 2]
-        N = 1 << 14
-        if len(x) == 0: R.err("fcct-empty", f"{st}: no squares"); continue
-        if x.min() < 0 or x.max() >= N or y.min() < 0 or y.max() >= N: R.err("fcct-range", f"{st}: x/y outside zoom-14 grid")
-        key = y * N + x
-        if (np.diff(key) <= 0).any(): R.err("fcct-order", f"{st}: squares not strictly sorted by y then x (address.js lookup stops early and misses squares)")
-        if v.min() < 0 or v.max() >= 21 ** 6: R.err("fcct-v", f"{st}: packed value out of range")
-        q = np.stack([(v // 21 ** j) % 21 for j in range(6)], axis=1)
-        bad = (q[:, 3:] > q[:, :3]).any(axis=1)
-        if bad.any(): R.err("fcct-incar", f"{st}: {int(bad.sum())} squares with in-car share above outdoor share")
-        if (v == 0).any(): R.agg("warn", "fcct-zero", "squares stored with all six values 0 (coverage rounds to 0%; harmless, could be dropped)", f"{st}: {int((v == 0).sum())}")
-        # squares should sit in (or right next to) their state
-        lon = (x + 0.5) / N * 360 - 180
-        lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (y + 0.5) / N))))
-        if st in sbox and sbox[st]:
-            # coverage legitimately extends over lakes, bays and sounds the land-only map shapes leave out
-            far = ~in_box(sbox[st], lon, lat, 0.5)
-            near = ~in_box(sbox[st], lon, lat, 0.05) & ~far
-            if far.any(): R.err("fcct-geo", f"{st}: {int(far.sum())} squares more than 0.5 deg outside the state's bounding box (wrong state?)")
-            if near.any(): R.agg("warn", "fcct-geo-water", "squares just outside the state's land outline (Great Lakes, sounds, islands the map omits)", f"{st}: {int(near.sum())}")
-        for kk in key.tolist() if full else []:
-            if kk in seen: R.agg("error", "fcct-dup", "square in two state files", f"{st}/{seen[kk]}")
-            seen[kk] = st
-        total += len(key)
-    R.stat("squares", total)
+    legacy = [f for f in os.listdir(d) if re.fullmatch(r"[A-Z]{2}\.json", f)]
+    if legacy: R.err("fcct-legacy", f"old state files left next to the chunks (no loader reads them): {sorted(legacy)[:5]}")
+    ix = load(R, os.path.join(d, "index.json"))
+    if ix is None: return
+    if ix.get("asof") != FCC_ASOF: R.err("fcct-asof", f"index asof {ix.get('asof')} != {FCC_ASOF}")
+    a = check_chunks(R, d, ix, {"c": "k"}, ["q"], 14, lambda k: "")["c"]
+    asofs = collections.Counter()
+    for f in glob_chunks(d):
+        asofs[json.load(open(f)).get("asof")] += 1
+    if set(asofs) != {FCC_ASOF}: R.err("fcct-asof", f"chunk asof values {dict(asofs)}")
     R.flush()
+    if not len(a): R.err("fcct-empty", "no squares"); return
+    x, y = a[:, 0].astype(np.int64), a[:, 1].astype(np.int64); q = a[:, 2:8].astype(np.int64)
+    N = 1 << 14
+    if x.min() < 0 or x.max() >= N or y.min() < 0 or y.max() >= N: R.err("fcct-range", "x/y outside zoom-14 grid")
+    if q.min() < 0 or q.max() > 20: R.err("fcct-v", "share step outside 0..20")
+    bad = (q[:, 3:] > q[:, :3]).any(axis=1)
+    if bad.any(): R.err("fcct-incar", f"{int(bad.sum())} squares with in-car share above outdoor share")
+    z0 = int((q.sum(axis=1) == 0).sum())
+    if z0: R.warn("fcct-zero", f"{z0} squares stored with all six values 0 (coverage rounds to 0%; harmless, could be dropped)")
+    u = np.unique(y * N + x)
+    if len(u) != len(x): R.err("fcct-dup", f"{len(x) - len(u)} duplicate squares")
+    lon = (x + 0.5) / N * 360 - 180
+    lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (y + 0.5) / N))))
+    # coverage legitimately extends over lakes, bays and sounds the land-only map shapes leave out
+    far = ~near_any_state(sbox, lon, lat, 0.5)
+    if far.any(): R.err("fcct-geo", f"{int(far.sum())} squares more than 0.5 deg outside every state's bounding box")
+    R.stat("squares", len(x)); R.stat("chunks", len(shards.undelta(ix["k"])))
+    R.flush()
+
+
+def glob_chunks(d):
+    return [os.path.join(d, f) for f in os.listdir(d) if re.fullmatch(r"\d+-\d+\.json", f)]
 
 
 # ----------------------------------------------------------------------------------------------- Ookla
@@ -810,34 +888,31 @@ def check_ookla(R, root, counties, sbox):
             tests_by_state[(v.get("s"), k)] += tests
     R.flush()
     d = os.path.join(root, "data", "tiles")
-    files = sorted(os.listdir(d))
-    if {f[:-5] for f in files} != USPS: R.err("ookt-states", f"state files differ from 50+DC: {sorted({f[:-5] for f in files} ^ USPS)}")
+    legacy = [f for f in os.listdir(d) if re.fullmatch(r"[A-Z]{2}\.json", f)]
+    if legacy: R.err("ookt-legacy", f"old state files left next to the chunks (no loader reads them): {sorted(legacy)[:5]}")
+    ix = load(R, os.path.join(d, "index.json"))
+    if ix is None: return
+    rows = check_chunks(R, d, ix, {"m": "m", "f": "f"}, ["d", "u", "n"], 16, lambda k: k)
     N = 1 << 16; tot = 0
-    for f in files:
-        st = f[:-5]
-        raw = load(R, os.path.join(d, f))
-        if raw is None: continue
-        for k in ("m", "f"):
-            a = np.asarray(raw.get(k, []), dtype=np.int64)
-            if len(a) % 5: R.err("ookt-len", f"{st}.{k}: length not a multiple of 5"); continue
-            a = a.reshape(-1, 5); tot += len(a)
-            x, y, dn, upl, tests = a.T
-            if x.min() < 0 or x.max() >= N or y.min() < 0 or y.max() >= N: R.err("ookt-range", f"{st}.{k}: x/y outside zoom-16 grid")
-            if (tests < 1).any(): R.err("ookt-tests", f"{st}.{k}: tile with < 1 test")
-            if (dn < 0).any() or (upl < 0).any(): R.err("ookt-speed", f"{st}.{k}: negative speed")
-            hi = int((dn > 5000).sum())
-            if hi: R.warn("ookt-speed", f"{st}.{k}: {hi} tiles average over 5 Gbps down")
-            u = np.unique(y * N + x)
-            if len(u) != len(x): R.err("ookt-dup", f"{st}.{k}: {len(x) - len(u)} duplicate tiles")
-            if int(tests.sum()) != int(tests_by_state[(st, k)]):
-                R.err("ookt-sum", f"{st}.{k}: tile tests {int(tests.sum())} != county tests {int(tests_by_state[(st, k)])}")
-            lon = (x + 0.5) / N * 360 - 180
-            lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (y + 0.5) / N))))
-            if st in sbox and sbox[st]:
-                far = ~in_box(sbox[st], lon, lat, 0.3)
-                near = ~in_box(sbox[st], lon, lat, 0.02) & ~far
-                if far.any(): R.err("ookt-geo", f"{st}.{k}: {int(far.sum())} tiles more than 0.3 deg outside the state's bounding box")
-                if near.any(): R.agg("warn", "ookt-geo-gap", "tiles outside the map's state outline: the simplified map drops some islands (Block Island RI, Hatteras Island NC)", f"{st}.{k}: {int(near.sum())}")
+    for k in ("m", "f"):
+        a = rows[k].astype(np.int64); tot += len(a)
+        if not len(a): R.err("ookt-empty", f"{k}: no squares"); continue
+        x, y, dn, upl, tests = a.T
+        if x.min() < 0 or x.max() >= N or y.min() < 0 or y.max() >= N: R.err("ookt-range", f"{k}: x/y outside zoom-16 grid")
+        if (tests < 1).any(): R.err("ookt-tests", f"{k}: tile with < 1 test")
+        if (dn < 0).any() or (upl < 0).any(): R.err("ookt-speed", f"{k}: negative speed")
+        hi = int((dn > 5000).sum())
+        if hi: R.warn("ookt-speed", f"{k}: {hi} tiles average over 5 Gbps down")
+        u = np.unique(y * N + x)
+        if len(u) != len(x): R.err("ookt-dup", f"{k}: {len(x) - len(u)} duplicate tiles")
+        want = sum(v for (st, kk), v in tests_by_state.items() if kk == k)
+        if int(tests.sum()) != int(want):
+            R.err("ookt-sum", f"{k}: tile tests {int(tests.sum())} != county tests {int(want)}")
+        lon = (x + 0.5) / N * 360 - 180
+        lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * (y + 0.5) / N))))
+        far = ~near_any_state(sbox, lon, lat, 0.3)
+        if far.any(): R.err("ookt-geo", f"{k}: {int(far.sum())} tiles more than 0.3 deg outside every state's bounding box")
+    R.stat("chunks", len(shards.undelta(ix["m"])) + len(shards.undelta(ix["f"])))
     R.stat("tiles", tot)
     R.flush()
 
@@ -1002,6 +1077,22 @@ def check_cross(R, root, data, acc):
 
 
 # ----------------------------------------------------------------------------------------------- main
+def check_version(R, root):
+    R.sec("version.json (cache-busting hashes the loaders append as ?v=)")
+    v = load(R, os.path.join(root, "data", "version.json"))
+    if v is None: return
+    got, want = v.get("data") or {}, shards.version_map(root)
+    stale = sorted(k for k in want if got.get(k) != want[k])
+    if stale: R.err("version-stale", "data/version.json does not match the data: browsers would keep the old files a year. Run python3 pipeline/reshard.py --version", stale)
+    extra = sorted(set(got) - set(want))
+    if extra: R.warn("version-extra", "prefixes in version.json that no loader versions", extra)
+    # total site file count (Cloudflare Pages limit 20,000 files)
+    n = sum(len([f for f in fs if not f.startswith(".")]) for dp, dn, fs in os.walk(root) if not any(x in dp for x in ("node_modules", "test-results", ".git", "playwright-report", "__pycache__")))
+    R.stat("site files", n)
+    if n > 19000: R.err("site-files", f"{n} files: Cloudflare Pages allows 20,000 per deployment")
+    R.flush()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1043,6 +1134,7 @@ def main():
     dn = load(R, D("donate.json"))
     if dn: check_donate(R, dn)
     check_cross(R, root, data, acc)
+    check_version(R, root)
     e, w = R.counts()
     print(f"\n{'FULL' if a.full else 'CI'} validation finished in {time.time() - t0:.0f}s: {e} error(s), {w} warning(s)")
     if a.json:

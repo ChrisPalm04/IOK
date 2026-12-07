@@ -5,7 +5,8 @@ const path = require("path");
 const { test, expect, ADDR, ROOT, gotoHome, heroSearch, expectFilled } = require("./helpers");
 
 const read = rel => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
-const serve = (page, rel, body) => page.route(new RegExp(rel.replace(/[.]/g, "\\.") + "$"), r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
+// data loaders append ?v=<hash> (data/version.json), so match with or without a query string
+const serve = (page, rel, body) => page.route(new RegExp(rel.replace(/[.]/g, "\\.") + "(\\?.*)?$"), r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) }));
 const XSS = tag => `<img src=x onerror="(window.__xss=window.__xss||[]).push('${tag}')">`;
 
 test("poisoned data files never inject markup or javascript: links", async ({ page, allowErrors }) => {

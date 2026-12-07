@@ -13,7 +13,9 @@ Usage:
   Needs FCC_USERNAME and FCC_HASH_VALUE (free: broadbandmap.fcc.gov, Manage API Access).
 
 Per state: download each file, stream it (pandas chunks), delete the zip, aggregate, then write
-OUT_DIR/{county5}.json for every county and LOC2BLOCK/{ST}.npz (location_id -> block_geoid).
+OUT_DIR/{county5}.json for every county (large counties as a head plus OUT_DIR/{county5}/{i}.json block
+parts, shards.write_fixed; README_shards.md) and LOC2BLOCK/{ST}.npz (location_id -> block_geoid).
+Then run python3 pipeline/reshard.py --version to refresh data/version.json.
 Satellite per-location files are streamed but only reduced to per-county max speeds per provider
 (and used for the location -> block map); they are not stored per block.
 
@@ -38,6 +40,8 @@ Shard format (all arrays plain JSON; see README_fixed.md):
 import argparse, collections, json, os, sys, time, urllib.request, zipfile
 from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
 from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shards
 
 import numpy as np
 import pandas as pd
@@ -231,10 +235,7 @@ def process_state(job):
         c5 = "%05d" % cty
         sh = encode_county(c5, county_out.get(cty), blocks_full, nloc, brand, satmax.get(cty, []),
                            sat_share.get(cty, {}), files)
-        txt = json.dumps(sh, separators=(",", ":"))
-        with open(os.path.join(A.out, c5 + ".json"), "w") as f:
-            f.write(txt)
-        total_bytes += len(txt)
+        total_bytes += shards.write_fixed(sh, A.out)[1]
         summary[c5] = {"tot": sh["tot"], "cp": [[sh["p"][p][0], t, n] for p, t, n in sh["cp"]], "nb": len(sh["n"])}
     with open(os.path.join(A.scratch, "summary_%s.json" % usps), "w") as f:
         json.dump(summary, f)

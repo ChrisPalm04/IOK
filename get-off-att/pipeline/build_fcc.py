@@ -24,7 +24,8 @@ Connecticut: the FCC still reports CT by its eight former counties, while Census
 site) use the nine planning regions that replaced them in 2022. Towns nest in both, so
 ct_regions.json (built from the Census 2020 and 2023 county subdivision gazetteers) gives each
 region's land by former county. A region's value is the land-weighted mean of its former counties'
-values; regions drawing on more than one former county are flagged "e": 1 (estimate).
+values. Every region is flagged "e": 1 (estimate): even a region inside a single former county gets
+that whole county's value, which covers more land than the region (audit DV-02).
 """
 import csv, io, json, os, sys, urllib.request, zipfile
 from fcc_http import fcc_open  # credentials stay on the FCC host across redirects (SEC-09)
@@ -81,8 +82,7 @@ def main():
     for region, parts in xw.items():
         if all(c in res for c in parts):
             res[region] = {k: [round(sum(w * res[c][k][i] for c, w in parts.items()), 1) for i in (0, 1)] for k in CARRIERS.values()}
-            if sum(1 for w in parts.values() if w > 0) > 1:
-                res[region]["e"] = 1
+            res[region]["e"] = 1  # always an estimate, even when one former county holds the whole region (DV-02)
     for c in {c for parts in xw.values() for c in parts}:
         res.pop(c, None)
     if len(res["_nat"]) != 3 or len(counties) < 3000:

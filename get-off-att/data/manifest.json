@@ -24,19 +24,19 @@
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "All 3,144 map counties except 02282 Yakutat (no FCC row); CT planning regions estimated from former counties by land share (flag e). Also territory rows, unused.",
-   "notes": "Outdoor (stationary) and in-vehicle 4G LTE as filed by carriers. File bdc_us_provider_summary_by_geography_J26_24nov2026.csv. Built by pipeline/build_fcc.py."
+   "notes": "Outdoor (stationary) and in-vehicle 4G LTE as filed by carriers. File bdc_us_provider_summary_by_geography_J26_24nov2026.csv. Built by pipeline/build_fcc.py. All nine CT planning regions carry e:1 (estimated from former counties; DV-02)."
   },
   {
    "id": "fcc-tiles",
    "title": "Carrier 4G LTE coverage squares (about 2 km)",
-   "path": "data/fcc/tiles/{ST}.json",
+   "path": "data/fcc/tiles/index.json",
    "source": "FCC Broadband Data Collection, Provider / Hexagon Coverage (H3 res 9), 4G LTE, AT&T / Verizon / T-Mobile",
    "source_url": "https://broadbandmap.fcc.gov/data-download/nationwide-data",
    "as_of": "2026-06-30",
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "50 states + DC, 2,267,465 zoom-14 squares.",
-   "notes": "Share of each square covered in 5% steps, outdoors and in car. Built by pipeline/build_fcc_tiles.py."
+   "notes": "Share of each square covered in 5% steps, outdoors and in car. Built by pipeline/build_fcc_tiles.py. Current files predate the DV-01 fix: shares used h3.average_hexagon_area(9), about 4-5% above true res-9 cells at U.S. latitudes, so partly covered squares can read one 5% step high. The builder now sums h3.cell_area per hexagon; the next rebuild corrects this. Served as zoom-9 chunks (data/fcc/tiles/{cx}-{cy}.json) listed in index.json; see pipeline/README_shards.md."
   },
   {
    "id": "ookla-counties",
@@ -53,14 +53,14 @@
   {
    "id": "ookla-tiles",
    "title": "Measured speeds by map square (about 600 m)",
-   "path": "data/tiles/{ST}.json",
+   "path": "data/tiles/index.json",
    "source": "Ookla Speedtest Open Data (Global Performance Tiles), mobile and fixed",
    "source_url": "https://github.com/teamookla/ookla-open-data",
    "as_of": "2026-09-30",
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "50 states + DC, 2,019,634 zoom-16 tiles (mobile + fixed).",
-   "notes": "Same quarter as ookla-counties. Built by pipeline/build_ookla.py."
+   "notes": "Same quarter as ookla-counties. Built by pipeline/build_ookla.py. Served as zoom-9 chunks (data/tiles/m|f/{cx}-{cy}.json) listed in index.json; see pipeline/README_shards.md."
   },
   {
    "id": "plans",

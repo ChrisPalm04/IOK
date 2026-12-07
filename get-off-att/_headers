@@ -68,9 +68,45 @@
 /site.webmanifest
   Cache-Control: public, max-age=86400
 
-# Data: file names are not versioned, so no long or immutable cache. One hour, then serve stale
-# while revalidating for a day. To cache for a year, publish each build under a versioned path
-# (data/2026-06-30/fixed/01089.json) or add ?v=<asof> from a small uncached manifest.
-/data/*
+# Data. The big, address-level sets (tiles, FCC coverage, fixed broadband, places, ZIP lookup) are
+# requested with ?v=<content hash> from data/version.json (fixed.js goaV), so they can be immutable;
+# version.json itself is always revalidated. Regenerate it after any data change:
+# python3 pipeline/reshard.py --version (validate.py fails on stale hashes). If version.json can't be
+# read, the loaders fetch with cache: "no-cache", which revalidates even an immutable entry.
+# Everything else under data/ is small and unversioned: one hour, then stale-while-revalidate.
+# Each file must match exactly one Cache-Control rule (tests/csp.spec.js checks every file).
+/data/version.json
+  Cache-Control: public, max-age=0, must-revalidate
+/data/tiles/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/fcc/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/fixed/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/places.json
+  Cache-Control: public, max-age=31536000, immutable
+/data/zip2county.json
+  Cache-Control: public, max-age=31536000, immutable
+/data/future/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/us.topo.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/counties.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/plans.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/isp_plans.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/taxes.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/donate.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/manifest.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/assistance.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/data/att_fees.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# CORP for every data file (no Cache-Control here, so it never overlaps the rules above).
+/data/*
   Cross-Origin-Resource-Policy: same-origin

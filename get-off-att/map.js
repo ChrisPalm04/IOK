@@ -26,17 +26,31 @@ const MEASURES = {
   c: [["gap","Best rival vs AT&T"],["att","AT&T"],["vz","Verizon"],["tm","T-Mobile"]]
 };
 MEASURES.f = MEASURES.m;
-const COL = ["#c20025","#f08a24","#f2c94c","#6cc27a","#0a8f52"];
+/* Colour-blind-safe ramps (a11y N10/UX-23), worst -> best, one set per map ground. Lightness is monotone,
+   so the order survives every type of colour blindness; hue runs orange (worse) -> blue (better). Checked
+   with a deuteranopia/protanopia/tritanopia simulation (Machado 2009, severity 100): every pair of swatches
+   is at least 18 deltaE (CAM02-UCS) apart (diverging: 15), and every swatch is >= 3:1 against the ground
+   (light #f7f7f8, dark #101215). The old red-to-green ramp: 11.9 and 1.48:1. */
+const PAL = {
+  light: {seq: ["#db7314","#92604b","#61596d","#2a40ad","#242244"], div: ["#783605","#ae5900","#8a8a8a","#0074c0","#00489b"]},
+  dark: {seq: ["#a04700","#d4714e","#a6999e","#6bb0ff","#bfddff"], div: ["#ffce7c","#e99239","#6f6f6f","#59aded","#a5deff"]}
+};
 const IDX = {d:0,u:1,l:2};
 const box = $("cmap"), cv = $("cmapCanvas"), ctx = cv.getContext("2d"), status = $("cmapStatus");
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, proj, path, counties, states, byId = new Map(), stats = {}, zips = {}, places = [];
 let pin = null, pending = null, topoRef = null, P2 = null, CSS = null, lookupsP = null;
 let fccTried = false, layer = "m", metric = "d", where = 0, sel = null, sel2 = null, raf = 0, fcc = null;
-const tileCache = new Map(), cTileCache = new Map(), loading = new Set();
+/* Street-level squares come in zoom-9 chunks (about 60 km; pipeline/shards.py) through goaAddr.tiles,
+   shared with the address lookups. Only chunks in view are loaded (perf fix 2). */
+const chunks = new Map(); // "kind:cx-cy" -> {kind, d (decoded), proj, bins}
+const MAXC = {m: 40, f: 16, c: 64}; // more chunks than this in view: ask the user to zoom in
+let tooMany = false, loadSeq = 0;
 
 const binKey = () => layer === "c" ? (metric === "gap" ? "gap" : "cov") : metric;
 const binOf = v => { const b = BINS[binKey()]; let i = b.lim.findIndex(x => v < x); if (i < 0) i = 4; return b.hi ? i : 4 - i; };
-const colorFor = v => v == null ? null : COL[binOf(v)];
+const theme = () => (CSS && CSS[3]) ? "dark" : "light";
+const COL = () => PAL[theme()][binKey() === "gap" ? "div" : "seq"];
+const colorFor = v => v == null ? null : COL()[binOf(v)];
 // FCC value for a county under the current carrier measure; null when the FCC has nothing for it
 function carrierVal(id){
   const c = fcc && fcc[id]; if (!c) return null;
@@ -51,13 +65,14 @@ function countyVal(id){
 function legend(){
   const b = BINS[binKey()], order = b.hi ? [0,1,2,3,4] : [4,3,2,1,0];
   const unit = layer === "c" ? (metric === "gap" ? b.unit : `${CARRIERS[metric]}, ${b.unit}`) + (where ? ", in a car" : ", outdoors") : b.unit;
-  $("cmapLegend").innerHTML = order.map((ci,k) => `<span><i style="background:${COL[ci]}"></i>${esc(b.lab[k])}</span>`).join("") + `<span class="u">${esc(unit)}</span><span><i class="nd"></i>${layer === "c" ? "No FCC data" : "No tests"}</span>`;
+  readCSS();
+  $("cmapLegend").innerHTML = order.map((ci,k) => `<span><i style="background:${COL()[ci]}"></i>${esc(b.lab[k])}</span>`).join("") + `<span class="u">${esc(unit)}</span><span><i class="nd"></i>${layer === "c" ? "No FCC data" : "No tests"}</span>`;
 }
 
 function size(){
   const r = box.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px";
-  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); tileCache.forEach(t => t.proj = null); cTileCache.forEach(t => t.proj = null); buildP2(); }
+  if (states) { proj = d3.geoAlbersUsa().fitExtent([[12,12],[W-12,H-12]], states); path = d3.geoPath(proj, ctx); chunks.forEach(t => { t.proj = null; t.bins = null; }); buildP2(); }
   draw();
 }
 /* Project the topology's arcs once per map size and keep each county, the county borders and the
@@ -69,39 +84,66 @@ function buildP2(){
   const fs = topojson.feature(t, t.objects.counties).features;
   P2 = {c: new Map(fs.map(f => [f.properties.GEOID, mk(f)])), borders: mk(topojson.mesh(t, t.objects.counties)), states: mk(topojson.feature(t, t.objects.states))};
 }
-// Theme colours are read once, and again only when the colour scheme changes
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { CSS = null; draw(); });
+// Theme colours (and the ramp: light or dark ground) are read once, and again when the colour scheme changes
+function readCSS(){
+  if (CSS) return;
+  const css = id => getComputedStyle($(id)).color;
+  const bg = (getComputedStyle(box).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(Number);
+  CSS = [css("cmapNd"), css("cmapCl"), css("cmapSl"), .2126 * bg[0] + .7152 * bg[1] + .0722 * bg[2] < 128];
+}
+const recolor = () => { CSS = null; chunks.forEach(t => t.bins = null); if (counties) { legend(); draw(); } };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
+new MutationObserver(recolor).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme", "class", "style"]});
 
-function tilePoly(x, y, n = 65536){
-  const lon0 = x / n * 360 - 180, lon1 = (x + 1) / n * 360 - 180;
-  const lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
-  const a = proj([lon0, lat(y)]), c = proj([lon1, lat(y + 1)]);
-  return a && c ? [a[0], a[1], c[0] - a[0], c[1] - a[1]] : null;
-}
-function projectTiles(t){
-  const out = {m: [], f: []};
-  for (const k of ["m","f"]) { const a = t[k]; for (let i = 0; i < a.length; i += 5) { const r = tilePoly(a[i], a[i+1]); if (r) out[k].push(r[0], r[1], r[2], r[3], a[i+2], a[i+3], a[i+4]); } }
-  t.proj = out;
-}
-// FCC carrier squares: decode deltas and packed values once, project per map size
-function projectCTiles(t){
-  // 14 numbers per square: four projected corners, then six values in percent
-  const a = t.t, out = [], n = 1 << t.z, lat = yy => Math.atan(Math.sinh(Math.PI * (1 - 2 * yy / n))) * 180 / Math.PI;
-  let x = 0, y = 0;
-  for (let i = 0; i < a.length; i += 3) {
-    x += a[i]; y += a[i+1]; let v = a[i+2];
-    const l0 = x / n * 360 - 180, l1 = (x + 1) / n * 360 - 180, t0 = lat(y), t1 = lat(y + 1);
+const kind = () => layer === "c" ? "c" : layer;
+const tlat = (y, n) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
+// Project a chunk's squares once per map size: corners (x0,y0,x1,y1,x2,y2,x3,y3) per square, plus a bounding box
+function projectChunk(t){
+  const d = t.d, n = t.kind === "c" ? 16384 : 65536, N = d.x.length;
+  const xy = new Float32Array(N * 8), ok = new Uint8Array(N);
+  let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+  for (let i = 0; i < N; i++) {
+    const l0 = d.x[i] / n * 360 - 180, l1 = (d.x[i] + 1) / n * 360 - 180, t0 = tlat(d.y[i], n), t1 = tlat(d.y[i] + 1, n);
     const p = [proj([l0, t0]), proj([l1, t0]), proj([l1, t1]), proj([l0, t1])];
     if (p.some(q => !q)) continue;
-    for (const q of p) out.push(q[0], q[1]);
-    for (let j = 0; j < 6; j++) { out.push(v % 21 * 5); v = Math.floor(v / 21); }
+    ok[i] = 1;
+    for (let j = 0; j < 4; j++) {
+      const [px, py] = p[j]; xy[i * 8 + j * 2] = px; xy[i * 8 + j * 2 + 1] = py;
+      if (px < bx0) bx0 = px; if (px > bx1) bx1 = px; if (py < by0) by0 = py; if (py > by1) by1 = py;
+    }
   }
-  t.proj = out;
+  t.proj = {xy, ok, box: [bx0, by0, bx1, by1]};
 }
 const CI = {att:0, vz:1, tm:2};
-function squareVal(a, i){
-  const o = i + 8 + where * 3;
-  return metric === "gap" ? Math.max(a[o+1], a[o+2]) - a[o] : a[o + CI[metric]];
+function squareVal(t, i){
+  const d = t.d;
+  if (t.kind !== "c") return metric === "d" ? d.d[i] : d.u[i];
+  const q = j => d.q[j + where * 3][i] * 5;
+  return metric === "gap" ? Math.max(q(1), q(2)) - q(0) : q(CI[metric]);
+}
+/* Squares grouped by colour bin, cached until the measure, the theme or the map size changes.
+   Ookla (600 m): index lists per bin, drawn with fillRect and culled to the view (fast path).
+   FCC (2 km): one Path2D per bin (quads; at most 1,024 squares per chunk). */
+function chunkBins(t){
+  const key = [metric, where, theme()].join("|");
+  if (t.bins && t.bins.key === key) return t.bins.paths;
+  if (!t.proj) projectChunk(t);
+  if (t.kind !== "c") {
+    const lists = [[], [], [], [], []], ok = t.proj.ok;
+    for (let i = 0; i < ok.length; i++) if (ok[i]) lists[binOf(squareVal(t, i))].push(i);
+    t.bins = {key, paths: lists.map(l => Int32Array.from(l))};
+    return t.bins.paths;
+  }
+  const {xy, ok} = t.proj, paths = [0,1,2,3,4].map(() => new Path2D());
+  for (let i = 0; i < ok.length; i++) {
+    if (!ok[i]) continue;
+    // grown 4% about the centre so neighbours overlap: no hairline seams, and no per-frame stroke
+    const b = paths[binOf(squareVal(t, i))], o = i * 8, mx = (xy[o] + xy[o+4]) / 2, my = (xy[o+1] + xy[o+5]) / 2, g = 1.04;
+    const X = j => mx + (xy[o+j] - mx) * g, Y = j => my + (xy[o+j+1] - my) * g;
+    b.moveTo(X(0), Y(0)); b.lineTo(X(2), Y(2)); b.lineTo(X(4), Y(4)); b.lineTo(X(6), Y(6)); b.closePath();
+  }
+  t.bins = {key, paths};
+  return paths;
 }
 
 function draw(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
@@ -109,34 +151,39 @@ function paint(){
   if (!counties) return;
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   ctx.setTransform(DPR*T.k,0,0,DPR*T.k,DPR*T.x,DPR*T.y);
-  const showTiles = T.k >= 5 && (layer === "c" ? cTileCache.size > 0 : metric !== "l");
-  if (!CSS) { const css = id => getComputedStyle($(id)).color; CSS = [css("cmapNd"), css("cmapCl"), css("cmapSl")]; }
+  const K = kind(), vis = [];
+  if (T.k >= 5 && !tooMany && (K === "c" || metric !== "l")) {
+    // chunks of the current kind that overlap the view (culled on their projected bounding box)
+    const [vx0, vy0] = T.invert([0, 0]), [vx1, vy1] = T.invert([W, H]);
+    for (const t of chunks.values()) {
+      if (t.kind !== K || !t.d) continue;
+      if (!t.proj) projectChunk(t);
+      const b = t.proj.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
+      vis.push(t);
+    }
+  }
+  const showTiles = vis.length > 0;
+  readCSS();
   const [nd, cl, sl] = CSS;
   for (const f of counties.features) {
     const v = countyVal(f.id), p = P2.c.get(f.id); if (!p) continue;
     ctx.fillStyle = v != null ? colorFor(v) : nd;
     ctx.globalAlpha = showTiles && v != null ? .22 : 1; ctx.fill(p); ctx.globalAlpha = 1;
   }
-  if (showTiles && layer === "c") {
-    // one path per color bin; a same-color hairline stroke closes the seams between squares
-    const bins = COL.map(() => new Path2D());
-    for (const t of cTileCache.values()) {
-      if (!t.proj) projectCTiles(t);
-      const a = t.proj;
-      for (let i = 0; i < a.length; i += 14) {
-        const b = bins[binOf(squareVal(a, i))];
-        b.moveTo(a[i], a[i+1]); b.lineTo(a[i+2], a[i+3]); b.lineTo(a[i+4], a[i+5]); b.lineTo(a[i+6], a[i+7]); b.closePath();
-      }
-    }
-    ctx.lineWidth = .6 / T.k; ctx.lineJoin = "miter";
-    bins.forEach((b, k) => { ctx.fillStyle = ctx.strokeStyle = COL[k]; ctx.fill(b); ctx.stroke(b); });
-  } else if (showTiles) {
-    for (const [st, t] of tileCache) {
-      if (!t.proj) projectTiles(t);
-      const a = t.proj[layer], mi = metric === "d" ? 4 : metric === "u" ? 5 : -1;
-      if (mi < 0) continue;
-      const pad = .35 / T.k;
-      for (let i = 0; i < a.length; i += 7) { ctx.fillStyle = colorFor(a[i+mi]); ctx.fillRect(a[i]-pad, a[i+1]-pad, a[i+2]+2*pad, a[i+3]+2*pad); }
+  if (showTiles) {
+    // one path per colour bin and chunk (squares slightly overlap, see chunkBins)
+    const col = COL(), [vx0, vy0] = T.invert([0, 0]), [vx1, vy1] = T.invert([W, H]), pad = .35 / T.k;
+    for (const t of vis) {
+      const bins = chunkBins(t), xy = t.proj.xy;
+      bins.forEach((b, k) => {
+        ctx.fillStyle = col[k];
+        if (t.kind === "c") { ctx.fill(b); return; }
+        for (let j = 0; j < b.length; j++) {
+          const o = b[j] * 8, x = xy[o], y = xy[o+1], x2 = xy[o+4], y2 = xy[o+5];
+          if (x2 < vx0 || x > vx1 || y2 < vy0 || y > vy1) continue;
+          ctx.fillRect(x - pad, y - pad, x2 - x + 2 * pad, y2 - y + 2 * pad);
+        }
+      });
     }
   }
   ctx.lineWidth = .5 / T.k; ctx.strokeStyle = cl;
@@ -151,31 +198,52 @@ function paint(){
 
 // One download and one parse per file, shared with address.js when it is loaded
 const getJSON = url => window.goaAddr ? goaAddr.json(url) : fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
-async function loadTiles(st){
-  if (!/^[A-Z]{2}$/.test(st || "")) return;
-  if (layer === "c") return loadCTiles(st);
-  if (tileCache.has(st) || loading.has(st)) return;
-  loading.add(st); status.textContent = `Loading street-level tests for ${st}…`;
-  try { const t = await getJSON(`data/tiles/${st}.json`); if (!t) throw 0; tileCache.set(st, t); if (tileCache.size > 4) tileCache.delete(tileCache.keys().next().value); }
-  catch (e) { status.textContent = `Couldn't load tiles for ${st}.`; say(status.textContent); loading.delete(st); draw(); return; }
-  loading.delete(st); status.textContent = ""; draw();
+const HINT = () => layer === "c" ? "Zoom in to see 2 km squares from the carriers' FCC filings. Click a county for all three carriers." : "Zoom in to see 600 m street-level squares. Click a county for details.";
+function hint(){
+  const h = $("cmapHint");
+  if (T.k < 5) { h.textContent = HINT(); h.hidden = false; }
+  else if (tooMany) { h.textContent = "Zoom in closer to see the squares for this area."; h.hidden = false; }
+  else h.hidden = true;
 }
-async function loadCTiles(st){
-  const key = "c:" + st;
-  if (cTileCache.has(st) || loading.has(key)) return;
-  loading.add(key); status.textContent = `Loading carrier coverage squares for ${st}…`;
-  try { const t = await getJSON(`data/fcc/tiles/${st}.json`); if (!t) throw 0; cTileCache.set(st, t); if (cTileCache.size > 4) cTileCache.delete(cTileCache.keys().next().value); status.textContent = ""; }
-  catch (e) { status.textContent = `Couldn't load carrier squares for ${st}.`; say(status.textContent); }
-  loading.delete(key); draw();
-}
-function visibleStates(){
-  const out = [];
-  for (const f of states.features) {
-    const [[x0,y0],[x1,y1]] = d3.geoPath(proj).bounds(f);
-    const a = T.apply([x0,y0]), b = T.apply([x1,y1]);
-    if (b[0] > 0 && a[0] < W && b[1] > 0 && a[1] < H) out.push(f.properties.ST);
+// lon/lat box of the view (sampled: the Albers USA insets are not rectangles in lon/lat)
+function viewBox(){
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) {
+    const p = proj.invert(T.invert([W * i / 4, H * j / 4])); if (!p || !isFinite(p[0]) || !isFinite(p[1])) continue;
+    x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
   }
-  return out;
+  return x0 <= x1 ? [x0, Math.max(-85, y0), x1, Math.min(85, y1)] : null;
+}
+// Load the chunks in view for the current layer (zoom 5 and closer)
+async function loadVisible(){
+  const seq = ++loadSeq, K = kind();
+  if (!counties || T.k < 5 || !window.goaAddr || (K !== "c" && metric === "l")) { tooMany = false; hint(); draw(); return; }
+  const ix = await goaAddr.tiles.index(K);
+  if (seq !== loadSeq) return;
+  const b = viewBox();
+  if (!ix || !b) { if (!ix) { status.textContent = "Couldn't load the street-level squares. Refresh to try again."; say(status.textContent); } return; }
+  const n = 2 ** ix.z, tx = lon => Math.max(0, Math.min(n - 1, Math.floor((lon + 180) / 360 * n)));
+  const ty = lat => { const r = lat * Math.PI / 180; return Math.max(0, Math.min(n - 1, Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n))); };
+  const want = [];
+  for (let cy = ty(b[3]); cy <= ty(b[1]); cy++) for (let cx = tx(b[0]); cx <= tx(b[2]); cx++) if (ix.has.has(cy * n + cx)) want.push([cx, cy]);
+  tooMany = want.length > MAXC[K]; hint();
+  if (tooMany) { draw(); return; }
+  const miss = want.filter(([cx, cy]) => !chunks.has(`${K}:${cx}-${cy}`));
+  if (miss.length) status.textContent = K === "c" ? "Loading carrier coverage squares…" : "Loading street-level tests…";
+  const got = await Promise.all(miss.map(([cx, cy]) => goaAddr.tiles.chunk(K, cx, cy).then(d => [cx, cy, d])));
+  let failed = false;
+  for (const [cx, cy, d] of got) {
+    if (!d) { failed = true; continue; }
+    const id = `${K}:${cx}-${cy}`; chunks.delete(id); chunks.set(id, {kind: K, d, proj: null, bins: null});
+  }
+  // bounded memory: drop the oldest chunks that are not in view
+  const keep = new Set(want.map(([cx, cy]) => `${K}:${cx}-${cy}`));
+  for (const id of chunks.keys()) { if (chunks.size <= 160) break; if (!keep.has(id)) chunks.delete(id); }
+  if (seq === loadSeq) {
+    status.textContent = failed ? "Couldn't load some squares here. Zoom or pan to try again." : "";
+    if (failed) say(status.textContent);
+  }
+  draw();
 }
 
 function zoomTo(f, pad = .82){
@@ -218,10 +286,14 @@ function select(f, place, announce = true){
   const nm = `${f.properties.NAME}${{CT:" Planning Region", LA:" Parish", AK:"", DC:""}[f.properties.ST] ?? " County"}, ${f.properties.ST}`;
   cv.setAttribute("aria-label", `${baseLabel()}. Selected: ${nm}`);
   if (announce) say(`${nm} selected. Mobile download ${m && m[0] != null ? fmt(m[0]) + " Mbps" : "not measured"}. Details in the panel beside the map.`);
-  loadTiles(f.properties.ST);
 }
 
-const zoom = d3.zoom().scaleExtent([1, 400]).on("zoom", e => { T = e.transform; draw(); }).on("end", () => { if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles); $("cmapHint").hidden = T.k >= 5; });
+/* Touch (a11y N16 / UX-09): one finger scrolls the page; two fingers pan and pinch the map. "Explore map"
+   (shown on touch screens) switches one-finger panning on. Mouse, wheel and keys work as before. */
+let exploring = false;
+const zoom = d3.zoom().scaleExtent([1, 400])
+  .filter(e => e.type.startsWith("touch") ? exploring || (e.touches && e.touches.length > 1) : (!e.ctrlKey || e.type === "wheel") && !e.button)
+  .on("zoom", e => { T = e.transform; draw(); }).on("end", () => { loadVisible(); });
 const baseLabel = () => layer === "c" ? "Map of carrier coverage by county, from FCC filings" : "Map of measured speeds by county";
 d3.select(cv).call(zoom).on("click", e => {
   const [mx, my] = d3.pointer(e), p = proj.invert(T.invert([mx, my]));
@@ -235,14 +307,12 @@ function setLayer(l){
     metric = MEASURES[l][0][0];
   }
   $("cmapWhereL").hidden = l !== "c";
-  $("cmapHint").textContent = l === "c" ? "Zoom in to see 2 km squares from the carriers' FCC filings. Click a county for all three carriers." : "Zoom in to see 600 m street-level squares. Click a county for details.";
-  $("cmapHint").hidden = T.k >= 5;
-  if (T.k >= 5) visibleStates().slice(0,3).forEach(loadTiles);
+  loadVisible();
   cv.setAttribute("aria-label", baseLabel());
   legend(); draw(); if (sel2 && sel2[0]) select(sel2[0], sel2[1], false);
 }
 $("cmapLayer").addEventListener("change", e => setLayer(e.target.value));
-$("cmapMetric").addEventListener("change", e => { metric = e.target.value; legend(); draw(); });
+$("cmapMetric").addEventListener("change", e => { metric = e.target.value; legend(); loadVisible(); });
 $("cmapWhere").addEventListener("change", e => { where = +e.target.value; legend(); draw(); });
 $("cmapReset").addEventListener("click", () => { pin = null; select(null); d3.select(cv).transition().duration(rm() ? 0 : 500).call(zoom.transform, d3.zoomIdentity); say("Map reset to the whole country."); });
 // Keyboard and button alternatives to drag, wheel and pinch (WCAG 2.1.1, 2.5.7)
@@ -262,6 +332,37 @@ cv.addEventListener("keydown", e => {
   else return;
   e.preventDefault();
 });
+
+// Touch: the second finger often lands in its own touchstart, which d3 would treat as a one-finger pan.
+// Re-send it with both touches so the gesture starts as a pinch.
+cv.addEventListener("touchstart", e => {
+  if (exploring || e.touches.length !== 2 || e.changedTouches.length !== 1 || e.__goa) return;
+  try {
+    const t = [...e.touches], ev = new TouchEvent("touchstart", {touches: t, targetTouches: [...e.targetTouches], changedTouches: t, cancelable: true, bubbles: true});
+    ev.__goa = true; e.stopImmediatePropagation(); cv.dispatchEvent(ev);
+  } catch (err) { /* TouchEvent constructor missing: d3 pans with the second finger */ }
+}, {capture: true, passive: true});
+const tip = document.createElement("div");
+tip.className = "cmap-tip"; tip.hidden = true; tip.setAttribute("aria-hidden", "true");
+tip.textContent = "Use two fingers to move the map, or tap Explore map";
+const exploreBtn = document.createElement("button");
+exploreBtn.type = "button"; exploreBtn.className = "cmap-explore"; exploreBtn.setAttribute("aria-pressed", "false");
+exploreBtn.textContent = "Explore map";
+box.append(tip, exploreBtn);
+const coarse = matchMedia("(pointer: coarse)");
+const showExplore = () => { exploreBtn.hidden = !coarse.matches; if (!coarse.matches && exploring) setExplore(false); };
+function setExplore(on){
+  exploring = on; box.classList.toggle("on", on);
+  exploreBtn.setAttribute("aria-pressed", String(on)); exploreBtn.textContent = on ? "Done exploring" : "Explore map";
+  tip.hidden = true;
+}
+exploreBtn.addEventListener("click", () => setExplore(!exploring));
+coarse.addEventListener("change", showExplore); showExplore();
+let tipT = 0;
+box.addEventListener("touchmove", e => {
+  if (exploring || e.touches.length !== 1) return;
+  tip.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => { tip.hidden = true; }, 1800);
+}, {passive: true});
 
 // ZIP and place lookups are only needed for search and the ZIP flows: load them on first use (perf fix 3)
 const lookups = () => lookupsP || (lookupsP = Promise.all([getJSON("data/zip2county.json"), getJSON("data/places.json")])
@@ -308,7 +409,9 @@ window.goaMap = {
   search, ready: () => !!counties && fccTried, mark, lookups,
   // county(zip) answers once lookups() has resolved; before that it returns null
   county: z => countyById(zips[z]), countyById,
-  countyAt: (lng, lat) => counties ? (countyAt(lng, lat) || {}).id || null : null
+  countyAt: (lng, lat) => counties ? (countyAt(lng, lat) || {}).id || null : null,
+  // current zoom transform and loaded square chunks (read-only; tests and debugging)
+  view: () => ({k: T.k, x: T.x, y: T.y, chunks: [...chunks.keys()], tooMany, exploring})
 };
 
 (async () => {
