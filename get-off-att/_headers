@@ -1,0 +1,69 @@
+# Response headers for Cloudflare Pages / Netlify. Owner: security (see docs/audits/security.md).
+# GitHub Pages ignores this file: there, the <meta> CSP and <meta name="referrer"> in each page
+# are the only protection, and frame-ancestors / HSTS / Permissions-Policy are not available.
+#
+# Rules: a header must be set by ONE matching rule only. Cloudflare joins duplicate headers from
+# overlapping rules with a comma (two Cache-Control values, or two CSPs that are both enforced),
+# so security headers live under /* and Cache-Control lives in rules that never overlap.
+#
+# CSP: this header is the baseline for every path. It still allows the Census geocoder host because
+# geo.html (the sandboxed JSONP bridge, finding SEC-03) needs it, and index.html needs it until that
+# bridge ships. Pages tighten it further with their own <meta> CSP (both policies are enforced), so
+# index.html ends up with script-src 'self' only. Requires the inline <script> blocks of index.html
+# and donate.html to be moved to app.js / donate.js (SEC-04) and Google Fonts to be self-hosted
+# (SEC-06); until then those pages break under this policy.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://geocoding.geo.census.gov; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=(), clipboard-write=(self)
+  # HSTS: *.pages.dev is already preloaded. On the custom domain, add includeSubDomains (and preload)
+  # only once every subdomain serves HTTPS.
+  Strict-Transport-Security: max-age=31536000
+
+# ---- caching (non-overlapping rules) ----
+# HTML: always revalidate so a deploy is picked up at once.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Site scripts and CSS have fixed names: short cache. Add ?v=<build> to their <script>/<link> URLs
+# (or hash the file names) and these can move to the immutable rule below.
+/app.js
+  Cache-Control: public, max-age=300, must-revalidate
+/map.js
+  Cache-Control: public, max-age=300, must-revalidate
+/address.js
+  Cache-Control: public, max-age=300, must-revalidate
+/fixed.js
+  Cache-Control: public, max-age=300, must-revalidate
+/future.js
+  Cache-Control: public, max-age=300, must-revalidate
+/donate.js
+  Cache-Control: public, max-age=300, must-revalidate
+/geo-bridge.js
+  Cache-Control: public, max-age=300, must-revalidate
+/theme.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Vendored libraries carry their version in the file name: cache for a year.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+/site.webmanifest
+  Cache-Control: public, max-age=86400
+
+# Data: file names are not versioned, so no long or immutable cache. One hour, then serve stale
+# while revalidating for a day. To cache for a year, publish each build under a versioned path
+# (data/2026-06-30/fixed/01089.json) or add ?v=<asof> from a small uncached manifest.
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: same-origin
