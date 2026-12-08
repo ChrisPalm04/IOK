@@ -360,9 +360,72 @@ dl.stmt-rows dd{margin:0}
 .opt td:last-child .num{white-space:nowrap}
 .res-toc a,.opt summary{min-height:44px}
 .opt td a{display:inline-block;padding:12px 0}
-@media(max-width:760px){#top .hero-cta .btn-red{display:none}}
 html{scroll-padding-bottom:80px}
 /* Map layer tabs: "Home internet" stays on one line; the whole control row wraps instead */
 .cmap-bar .seg{grid-template-columns:repeat(var(--n,3),minmax(max-content,1fr));min-width:0}
 .cmap-bar .seg span{white-space:nowrap;padding:0 10px}
 @media(max-width:360px){.cmap-bar .seg span{padding:0 6px;font-size:14px}}
+
+/* part 3: the 5-second hook (docs/strategy/C1-conversion-education.md 3.1-3.2). The estimator and its red
+   button show at every width: nothing in the hero is hidden on phones. */
+.hero{padding-top:clamp(28px,5vw,80px);padding-bottom:var(--s6)}
+.hero h1{font-size:clamp(36px,5.6vw,68px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s4) var(--s7);align-items:end}
+.hero-copy>*+*{margin-top:var(--s4)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.est{display:grid;gap:var(--s2)}
+.est-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,1fr);gap:var(--s2) var(--s3);align-items:end}
+.est-go{grid-column:1/-1;min-height:56px;font-size:18px}
+.est .label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.est .input{min-height:52px;padding:0 12px}
+.est input,.est select{width:100%;min-height:50px;border:0;background:transparent;color:var(--ink);font:600 18px var(--text);font-variant-numeric:tabular-nums}
+.est input:focus,.est select:focus{outline:none}
+.est .input:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.est .input[aria-invalid=true],.est .input:has([aria-invalid=true]){box-shadow:inset 0 0 0 2px var(--red-ink)}
+.est .err:empty{display:none}
+.hero .checks{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:var(--s3) 0 0;font-size:14px;color:var(--ink-2)}
+.hero .checks li{display:flex;gap:6px;align-items:center}
+.hero .checks svg{width:16px;height:16px;color:var(--save)}
+@media(max-width:480px){.est-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.est-bill{grid-column:1/-1}}
+.proof{margin-top:var(--s5);max-width:none;font-size:15px;color:var(--ink-2);padding:var(--s3) var(--s4);border-left:3px solid var(--red);background:var(--bg-2);border-radius:0 var(--r1) var(--r1) 0}
+.proof b{color:var(--ink);font-variant-numeric:tabular-nums}
+.proof .meta{font-size:13px}
+.est-out-wrap:not(:empty){margin-top:var(--s5)}
+.est-out{display:grid;gap:var(--s3);padding:var(--s5);border-radius:var(--r3);background:var(--bg);box-shadow:var(--edge),var(--lift)}
+.est-out .big{font:700 clamp(26px,4vw,40px)/1.1 var(--display);letter-spacing:-.02em;color:var(--save);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.est-out .big.neutral{color:var(--ink)}
+.est-out p{font-size:16px;color:var(--ink-2)}
+.est-out .res-btns .btn{white-space:normal;text-align:center;line-height:1.2}
+.addr-h{font-size:clamp(20px,2.4vw,26px);margin-bottom:var(--s2)}
+.hero .addr{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line)}
+.map-band{padding-top:var(--s6)}
+.map-h{font-size:clamp(24px,3vw,32px)}
+
+/* "what you give up", needs picker, network notes (C1 3.3-3.4, P2-2) */
+.give{font-size:14px;color:var(--ink-2);margin-top:8px}
+.give b{color:var(--ink)}
+.give a{white-space:nowrap}
+.tag.fit-ok{background:var(--save-wash);color:var(--save)}
+.tag.fit-no{background:var(--bg-3);color:var(--ink-2)}
+.opt.miss{opacity:.72}
+.opt .why-not{font-size:14px;color:var(--ink-2);margin-top:6px}
+.needs{margin-top:var(--s5);padding:var(--s4);border-radius:var(--r2);background:var(--bg-2)}
+.needs legend{float:left;width:100%;font:650 18px/1.3 var(--display);margin-bottom:var(--s3)}
+.needs legend .meta{font:400 14px var(--text);margin-left:6px}
+.chips{clear:both;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--field-edge);font-size:15px;font-weight:600;cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
+.chip input:checked+span::before{content:"✓";margin-right:6px}
+.chip input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.chip input:disabled+span{opacity:.5;cursor:not-allowed}
+.needs .meta{margin-top:var(--s2)}
+.catch{margin-top:var(--s4);border-top:1px solid var(--line);padding-top:var(--s2)}
+.catch summary{cursor:pointer;font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.catch p{margin-top:var(--s2);font-size:15px;color:var(--ink-2)}
+.catch dfn{font-style:normal;font-weight:700;color:var(--ink)}
+.more-plans>summary{font-size:16px}
+.net-note{margin-top:var(--s4);font-size:15px;color:var(--ink-2);max-width:80ch}
+.net-note b{color:var(--ink)}
+.rel{font-size:14px;color:var(--ink-2);margin-top:6px}

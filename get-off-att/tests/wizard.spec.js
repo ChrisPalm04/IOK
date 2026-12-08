@@ -252,6 +252,8 @@ test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans
   await expect(row).toHaveCount(1);
   await expect(row.locator(".opt-top > .num").first()).toHaveText(`${usd(month)}/mo`);
   await expect(row.locator(".sv")).toHaveText(`Save ${usd((bill - month) * 12, 0)}/yr`);
+  // Past the top few, plans sit under "Show all N plans"
+  if (!(await row.isVisible())) await page.locator("#morePlans > summary").click();
   await row.locator("summary").click();
   const cells = row.locator("table tr");
   await expect(cells.filter({ hasText: "Plan, 2 lines" })).toContainText(usd(plan));
@@ -268,7 +270,8 @@ test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans
   // Headline = best yearly saving among plans shown (bundle-only plans excluded, published price only)
   const otd = x => { const pl = x.t[lines - 1], f = (x.fee || 0) * lines; return pl + f + (x.tax ? 0 : (pl + f) * rate / 100); };
   const shown = PLANS.filter(x => !x.bund && x.t[lines - 1] != null);
-  const best = shown.reduce((a, b) => (otd(b) < otd(a) ? b : a));
+  // A plan whose fees aren't published (fee: null) is never the headline
+  const best = shown.filter(x => x.fee != null).reduce((a, b) => (otd(b) < otd(a) ? b : a));
   // Ties name every carrier (PM-13)
   const tied = [...new Set(shown.filter(x => Math.abs(otd(x) - otd(best)) < .005).map(x => x.c))];
   const names = tied.length < 3 ? tied.join(" and ") : tied.slice(0, -1).join(", ") + " and " + tied[tied.length - 1];

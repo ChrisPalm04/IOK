@@ -10,13 +10,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#e4002b">
-<title>Get Off AT&amp;T</title>
-<meta name="description" content="Enter your address. See who can wire your home and for how much, what's being built near you, and how each carrier covers your street. Then leave AT&amp;T, number intact.">
+<title>How much extra are you paying AT&amp;T? | Get Off AT&amp;T</title>
+<meta name="description" content="Put in your AT&amp;T bill and ZIP. See every cheaper plan on the same big networks, taxes in, and how to leave without losing your number. No ads, no commissions.">
 <link rel="canonical" href="https://getoffatt.example/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Get Off AT&amp;T">
 <meta property="og:title" content="Get Off AT&amp;T">
-<meta property="og:description" content="Enter your address. See who can wire your home and for how much, what's being built near you, and how each carrier covers your street. Then leave AT&amp;T, number intact.">
+<meta property="og:description" content="Put in your AT&amp;T bill and ZIP. See every cheaper plan on the same big networks, taxes in, and how to leave without losing your number. No ads, no commissions.">
 <meta property="og:url" content="https://getoffatt.example/">
 <meta property="og:image" content="https://getoffatt.example/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -37,12 +37,9 @@
 <script defer src="site.js"></script>
 <script defer src="app.js"></script>
 <style>
-.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s6);align-items:end}
-.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .checks{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:var(--s4) 0 0;font-size:14px;color:var(--ink-2)}
 .checks li{display:flex;gap:8px;align-items:center}
 .checks svg{width:16px;height:16px;color:var(--save)}
-@media(max-width:860px){.hero-top{grid-template-columns:1fr}}
 .mini{border-radius:var(--r2);background:var(--bg);box-shadow:var(--edge);padding:var(--s4);margin-bottom:var(--s4);min-height:150px;display:grid;align-content:center;gap:10px}
 .mini .input{min-height:48px}.mini .input input{min-height:46px;font-size:18px}
 .mini .ln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
@@ -75,32 +72,75 @@
 
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#top"><svg><use href="#mark"/></svg>Get Off AT&amp;T</a>
-  <div class="links"><a href="#coverage">Coverage map</a><a href="#how">How it works</a><a href="why.html">Why this exists</a><a href="#rights">Your rights</a><a href="#sources">Sources</a><a href="donate.html">Support</a></div>
+  <div class="links"><a href="#coverage">Coverage map</a><a href="#how">How it works</a><a href="why.html">Why this exists</a><a href="#rights">Your rights</a><a href="switch.html">Switch checklist</a><a href="donate.html">Support</a></div>
   <button class="btn btn-primary btn-sm" data-open>Compare my bill</button>
 </div></nav>
 
 <main id="main">
-<header class="band" id="top" style="padding-bottom:var(--s6)"><div class="wrap">
-  <div class="hero-top">
-    <div class="stack-m">
-      <h1>Real coverage. Real prices. No commercials.</h1>
-      <p class="lead">Enter your address. See which companies can wire your home and what they charge, what's being built near you, how each carrier covers your street, and what you'd pay, out the door.</p>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hook" data-polite="You may be paying AT&amp;T for the name.">You're paying AT&amp;T extra for the logo.</h1>
+      <p class="lead" data-polite="Cheaper brands use the same three big networks, AT&amp;T's included. Enter your bill and ZIP to see what you could save, taxes in.">Cheaper brands rent the same three big networks, AT&amp;T's included. Enter your bill and ZIP to see what you'd keep, taxes in.</p>
     </div>
-    <div>
-      <div class="hero-cta"><button class="btn btn-red" data-open>Compare my bill (2 minutes) <svg aria-hidden="true"><use href="#arrow"/></svg></button><a class="btn btn-quiet" href="#how">How it works</a></div>
-      <ul class="checks"><li><svg aria-hidden="true"><use href="#ok"/></svg>No ads</li><li><svg aria-hidden="true"><use href="#ok"/></svg>No affiliate links</li><li><svg aria-hidden="true"><use href="#ok"/></svg>Real data only</li></ul>
+    <div class="hero-act">
+      <form class="est" id="est" aria-labelledby="est-h" novalidate>
+        <h2 class="sr-only" id="est-h">Estimate your savings</h2>
+        <div class="est-row">
+          <div class="est-f est-bill"><label class="label" for="e-bill">Monthly AT&amp;T bill</label><div class="input"><b aria-hidden="true">$</b><input id="e-bill" inputmode="decimal" autocomplete="off" placeholder="180" aria-describedby="e-help e-err"></div></div>
+          <div class="est-f"><label class="label" for="e-lines">Lines</label><div class="input"><select id="e-lines"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+          <div class="est-f"><label class="label" for="e-zip">ZIP</label><div class="input"><input id="e-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="35805" aria-describedby="e-zhelp e-err"></div></div>
+          <button class="btn btn-red est-go" type="submit" id="e-go">Show my savings <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="meta" id="e-help">Your phone plan with AT&amp;T's fees and taxes, without phone payments. A rough number is fine.</p>
+        <p class="sr-only" id="e-zhelp">Your ZIP sets your state's tax rate. Leave it blank to use the national average.</p>
+        <p class="err" id="e-err" role="alert"></p>
+      </form>
+      <ul class="checks"><li><svg aria-hidden="true"><use href="#ok"/></svg>No ads</li><li><svg aria-hidden="true"><use href="#ok"/></svg>No commissions</li><li><svg aria-hidden="true"><use href="#ok"/></svg>Nobody pays to be ranked</li></ul>
     </div>
   </div>
-  <form class="addr" id="hAddr" role="search" aria-label="Look up your address" novalidate>
+  <div id="estOut" class="est-out-wrap" aria-live="polite"></div>
+  <p class="proof" id="proof" hidden></p>
+  <form class="addr" id="hAddr" role="search" aria-labelledby="addr-h" novalidate>
+    <h2 class="addr-h" id="addr-h">Want it exact? Check your street.</h2>
+    <p class="meta" id="h-bill">See each network's coverage on your street, who can wire your home and what they charge.</p>
     <label for="h-addr" class="label">Your street address</label>
     <p class="meta" id="h-ex">Include city and state, like 123 Main St, Huntsville, AL</p>
     <div class="addr-row"><div class="input"><input id="h-addr" type="text" autocomplete="street-address" enterkeyhint="search" placeholder="123 Main St, Huntsville, AL 35805" aria-describedby="h-ex h-priv h-msg"></div><button class="btn btn-primary" type="submit" id="h-go">Show my options</button></div>
     <div class="addr-foot"><label class="chk"><input type="checkbox" id="h-rem"> Remember it on this device</label><p class="meta" id="h-priv">Your address goes from your browser straight to the U.S. Census geocoder to find your block. It isn't stored or sent anywhere else, unless you tick Remember, which keeps it, with its ZIP and state, in this browser only. <a href="privacy.html">Privacy</a>.</p></div>
-    <p class="meta" id="h-bill">Have your AT&amp;T bill handy? Add it next to see what you'd save.</p>
     <div id="h-msg" class="addr-msg" role="status"></div>
   </form>
+</div></header>
+
+<section class="band" id="results" style="padding-top:var(--s5)"><div class="wrap" id="resIn"></div></section>
+<p id="resStatus" class="sr-only" role="status"></p>
+<span id="newtab" hidden>Opens in a new tab.</span>
+
+<section class="band tint" id="exit" hidden><div class="wrap exit-grid">
+  <div class="stack-m">
+    <h2>Your exit plan</h2>
+    <p class="lead">Do it in this order. You keep your number and dodge surprise fees.</p>
+    <p><a class="btn btn-primary btn-sm" href="switch.html">Open the switch checklist</a> <span class="meta">It ticks off each step as you go and works out when to leave.</span></p>
+    <ol class="steps">
+      <li><h3>Test coverage first</h3><p>Check the new carrier's map at home and work. Visible offers a free eSIM trial with a temporary number, so you can test its network before you port. Other trials may need your number first, so read the terms.</p></li>
+      <li><h3>Get your transfer PIN and account number</h3><p>Dial *PORT (*7678) from your AT&amp;T phone, or use your profile in the myAT&amp;T app, to get a number transfer PIN. It expires in a few days, so get it right before you switch. Turn off Wireless Account Lock if you set it. Write down your account number.</p></li>
+      <li><h3>Unlock your phone</h3><p>AT&amp;T unlocks a phone that's paid off, was bought more than 60 days ago and isn't reported lost or stolen. Your bill can't be past due. Still owe on it? Pay it off first. A switch deal may pay you back. You can request the unlock at att.com/deviceunlock even after you leave.</p></li>
+      <li><h3>Sign up with the new carrier. Don't cancel AT&amp;T.</h3><p>Ask the new carrier to port your number. When the port completes, that AT&amp;T line closes on its own. Cancel first and you can lose your number. Other lines and AT&amp;T Internet stay open until you close them.</p></li>
+      <li><h3>Close what's left and save proof</h3><p>Once every line works on the new carrier, close the AT&amp;T account in chat or by phone. Screenshot the confirmation. Had AT&amp;T Internet? Return the gateway within 21 days or AT&amp;T charges a non-return fee, usually $150. Keep the shipping receipt.</p></li>
+      <li><h3>Check the final bill</h3><p>AT&amp;T doesn't prorate when you leave: you pay for the whole bill period. Port near the end of your cycle. Your phone balance comes due on the last bill. If a charge is wrong and AT&amp;T won't fix it, file at consumercomplaints.fcc.gov. It's free, and AT&amp;T must answer in writing within 30 days.</p></li>
+    </ol>
+  </div>
+  <div class="card lift stack-s">
+    <h3>Message for the AT&amp;T chat</h3>
+    <p class="meta">Polite, short, on the record.</p>
+    <pre class="msg" id="msg">Hi, I've ported my number(s) to another carrier. Please close my account and confirm in writing that there will be no further charges beyond my final bill. Thank you.</pre>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="copy">Copy message</button><span class="meta" id="copyMsg" role="status"></span></div>
+  </div>
+</div></section>
+
+<section class="band map-band" aria-labelledby="map-h"><div class="wrap">
+  <h2 id="map-h" class="map-h">Coverage and speeds, county by county</h2>
   <div class="cmap-wrap" id="coverage">
-    <h2 class="sr-only">Coverage map</h2>
     <div class="cmap-main">
       <div class="cmap-bar">
         <form id="cmapForm" role="search" aria-label="Map search"><label for="cmapQ">Find a ZIP or city</label><input type="search" id="cmapQ" list="cmapList" placeholder="e.g. 35806 or Huntsville, AL" autocomplete="off"><datalist id="cmapList"></datalist><button class="btn btn-primary btn-sm" type="submit">Go</button></form>
@@ -119,31 +159,6 @@
     <aside class="cmap-panel" id="cmapPanel" tabindex="0" aria-label="Place details" data-empty="&lt;div class=&quot;meta&quot;&gt;Pick a place&lt;/div&gt;&lt;h3&gt;Search a ZIP or click a county&lt;/h3&gt;&lt;p class=&quot;meta&quot;&gt;You'll see measured mobile and home internet speeds there, from real speed tests, and how much of it AT&amp;amp;T, Verizon and T-Mobile each cover, from their FCC filings.&lt;/p&gt;"><div class="meta">Pick a place</div><h3>Search a ZIP or click a county</h3><p class="meta">You'll see measured mobile and home internet speeds there, from real speed tests, and how much of it AT&amp;T, Verizon and T-Mobile each cover, from their FCC filings.</p></aside>
   </div>
   <p class="meta" style="margin-top:var(--s3)">Speeds: Ookla Speedtest open data, <span data-asof="ookla-counties" data-asof-fmt="quarter">July–September 2026</span>, test-weighted averages, all carriers combined. Carriers: FCC National Broadband Map, share of land with 4G LTE or better as AT&amp;T, Verizon and T-Mobile filed it, by county and in 2 km squares, as of <span id="cmapFccDate" data-asof="fcc-counties">June 30, 2026</span>. Boundaries: U.S. Census Bureau. Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for <span data-asof="ookla-counties" data-asof-fmt="q">Q3 2026</span>; Ookla trademarks used under license and reprinted with permission; <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>
-</div></header>
-
-<section class="band" id="results" style="padding-top:var(--s5)"><div class="wrap" id="resIn"></div></section>
-<p id="resStatus" class="sr-only" role="status"></p>
-<span id="newtab" hidden>Opens in a new tab.</span>
-
-<section class="band tint" id="exit" hidden><div class="wrap exit-grid">
-  <div class="stack-m">
-    <h2>Your exit plan</h2>
-    <p class="lead">Do it in this order. You keep your number and dodge surprise fees.</p>
-    <ol class="steps">
-      <li><h3>Test coverage first</h3><p>Check the new carrier's map at home and work. Visible offers a free eSIM trial with a temporary number, so you can test its network before you port. Other trials may need your number first, so read the terms.</p></li>
-      <li><h3>Get your transfer PIN and account number</h3><p>Dial *PORT (*7678) from your AT&amp;T phone, or use your profile in the myAT&amp;T app, to get a number transfer PIN. It expires in a few days, so get it right before you switch. Turn off Wireless Account Lock if you set it. Write down your account number.</p></li>
-      <li><h3>Unlock your phone</h3><p>AT&amp;T unlocks a phone that's paid off, was bought more than 60 days ago and isn't reported lost or stolen. Your bill can't be past due. Still owe on it? Pay it off first. A switch deal may pay you back. You can request the unlock at att.com/deviceunlock even after you leave.</p></li>
-      <li><h3>Sign up with the new carrier. Don't cancel AT&amp;T.</h3><p>Ask the new carrier to port your number. When the port completes, that AT&amp;T line closes on its own. Cancel first and you can lose your number. Other lines and AT&amp;T Internet stay open until you close them.</p></li>
-      <li><h3>Close what's left and save proof</h3><p>Once every line works on the new carrier, close the AT&amp;T account in chat or by phone. Screenshot the confirmation. Had AT&amp;T Internet? Return the gateway within 21 days or AT&amp;T charges a non-return fee, usually $150. Keep the shipping receipt.</p></li>
-      <li><h3>Check the final bill</h3><p>AT&amp;T doesn't prorate when you leave: you pay for the whole bill period. Port near the end of your cycle. Your phone balance comes due on the last bill. If a charge is wrong and AT&amp;T won't fix it, file at consumercomplaints.fcc.gov. It's free, and AT&amp;T must answer in writing within 30 days.</p></li>
-    </ol>
-  </div>
-  <div class="card lift stack-s">
-    <h3>Message for the AT&amp;T chat</h3>
-    <p class="meta">Polite, short, on the record.</p>
-    <pre class="msg" id="msg">Hi, I've ported my number(s) to another carrier. Please close my account and confirm in writing that there will be no further charges beyond my final bill. Thank you.</pre>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="copy">Copy message</button><span class="meta" id="copyMsg" role="status"></span></div>
-  </div>
 </div></section>
 
 <section class="band tint" id="how"><div class="wrap stack-m">

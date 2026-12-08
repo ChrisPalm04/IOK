@@ -21,19 +21,48 @@ const cleanPlan = p => {
   if (!p || typeof p !== "object" || !Array.isArray(p.t)) return null;
   const n = v => v == null || !isFinite(+v) ? null : +v;
   const maxl = n(p.maxl) >= 1 ? Math.floor(n(p.maxl)) : null;
-  return {...p, t: p.t.slice(0, 5).map((v, k) => maxl && k >= maxl ? null : n(v)), fee: n(p.fee) || 0, act: n(p.act) || 0, pre: n(p.pre) || 0, kp: n(p.kp) || 0, tax: p.tax === true, maxl};
+  // Phone payoff deal: the "payoff" object; a bare legacy "kp" (cap per line) only when there is no payoff object
+  const o = p.payoff && typeof p.payoff === "object" && !Array.isArray(p.payoff) ? p.payoff : null, pz = v => n(v) > 0 ? n(v) : null;
+  const po = o && pz(o.per_line) ? {name: typeof o.name === "string" && o.name.trim() && o.name.length < 80 ? o.name.trim() : "switching deal",
+      per_line: pz(o.per_line), max_lines: pz(o.max_lines), min_lines: pz(o.min_lines), per_account: pz(o.per_account),
+      src: Array.isArray(o.src) ? o.src.find(u => typeof u === "string") || "" : typeof o.src === "string" ? o.src : ""}
+    : pz(p.kp) ? {name: "switching deal", per_line: pz(p.kp), max_lines: null, min_lines: null, per_account: null, src: ""} : null;
+  // Who owns the brand ("owned_by": "AT&T" for Cricket), shown as written; "via" names the network it runs on
+  const own = [p.owned_by, p.own, p.owner].find(v => typeof v === "string" && v.trim() && v.length < 60) || "";
+  const via = typeof p.via === "string" && p.via.trim() && p.via.length < 400 ? p.via.trim() : "";
+  // fee/act null = unknown: $0 in the math, and every place that shows the price says the fees are unknown
+  return {...p, t: p.t.slice(0, 5).map((v, k) => maxl && k >= maxl ? null : n(v)), fee: n(p.fee) || 0, act: n(p.act) || 0,
+    feeUnk: n(p.fee) == null, actUnk: n(p.act) == null, pre: n(p.pre) || 0, po, own: own.trim(), via, tax: p.tax === true, maxl};
+};
+/* Phone payoff, best case: nothing below min_lines; otherwise the balance split evenly across lines, each line
+   capped at per_line, at most max_lines lines, and the account capped at per_account (or per_line x max_lines). */
+const payoff = (p, owe, lines) => {
+  const o = p.po;
+  if (!o || !(owe > 0) || !(lines > 0) || (o.min_lines && lines < o.min_lines)) return 0;
+  const covered = Math.min(owe / lines, o.per_line) * Math.min(lines, o.max_lines || lines);
+  const cap = o.per_account != null ? o.per_account : o.max_lines ? o.per_line * o.max_lines : Infinity;
+  return Math.min(covered, cap, owe);
 };
 const getJSON = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+let TAX_SRC = "";
 const dataReady = Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.json")]).then(([p, t]) => {
   if (p && Array.isArray(p.plans) && p.plans.length) { PLANS = p.plans.map(cleanPlan).filter(Boolean); ATT = Array.isArray(p.att) ? p.att.map(cleanPlan).filter(Boolean) : []; if (p.checked) CHECKED = fmtDate(p.checked); }
   if (t && t.rates) {
     const rates = {}; for (const [k, v] of Object.entries(t.rates)) if (NAMES[k] && isFinite(+v)) rates[k] = +v;
     TAX = rates; if (isFinite(+t.avg) && t.avg != null) TAX_AVG = +t.avg; if (/^\d{4}$/.test(String(t.year))) TAX_YEAR = +t.year;
-    if (safeUrl(t.source)) $("taxSrc").href = safeUrl(t.source);
+    if (safeUrl(t.source)) { $("taxSrc").href = TAX_SRC = safeUrl(t.source); }
   }
   document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
   document.querySelectorAll(".tax-yr").forEach(e => e.textContent = TAX_YEAR);
   $("taxAvg").textContent = TAX_AVG.toFixed(2) + "%";
+});
+/* Plan features (data/plan_features.json, key "<carrier>|<plan>") and brand-level data priority
+   (data/network_priority.json). Both optional: a plan without a field shows nothing for it. Brand rows the
+   researchers mark contested, conflicting or inferred are not used. */
+let FEAT = {}, NPRI = [];
+const featReady = Promise.all([getJSON("data/plan_features.json"), getJSON("data/network_priority.json")]).then(([f, n]) => {
+  if (f && f.plans && typeof f.plans === "object" && !Array.isArray(f.plans)) FEAT = f.plans;
+  if (n && Array.isArray(n.brands)) NPRI = n.brands.filter(b => b && typeof b.brand === "string" && typeof b.priority === "string" && !/contested|conflict|inference|\[claim\]|not specified/i.test(String(b.detail || "")));
 });
 // "Data as of" dates come from data/manifest.json: site.js fills every [data-asof] in the page; the results
 // reuse its copy (one request). Without site.js, fall back to a direct read.
@@ -83,29 +112,126 @@ const isBusy = b => b.getAttribute("aria-disabled") === "true";
 document.querySelectorAll(".ck-date").forEach(e => e.textContent = CHECKED);
 $("w-st").insertAdjacentHTML("beforeend", Object.entries(NAMES).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(""));
 
-/* Coverage verdict for a plan's network vs AT&T. cx.sq: the FCC 2 km square at the address; cx.cty: the county */
+/* Network fit for a plan's network vs AT&T (docs/research/contest/P2-2-network.md, "Network fit verdict").
+   cx.sq: the FCC 2 km square at the address; cx.cty: the county. gap = best of the plan's networks minus AT&T,
+   outdoors (gap) and in a car (gapc), in points of land claimed. One threshold everywhere: 5 points.
+   Rules, first match wins: C0 AT&T's network -> same towers; C1 no local data -> test; C2 gap >= 5 -> better;
+   C3 within 5 -> about the same; C5 in-car gap <= -5 -> weaker on the road; C4 bad AT&T signal -> worth
+   testing; C6 AT&T ahead but your signal is bad -> test; C7 AT&T ahead by 5-15 -> test; C8 by 15+ -> AT&T wins.
+   T1: every network under 80% here -> a "good" becomes "test". fit: good | test | poor. */
+const COVK = 5;
 function coverage(net, mine, cx){
-  if (net !== "VT" && !FCC[net]) return {v: "Not compared", cls: "", why: `We have no FCC coverage figures for ${NETN[net] ? NETN[net] + "'s" : "this"} network to compare with AT&T. Check its own map at your address.`};
+  if (net === "A") return {v: "Same towers", cls: "save", fit: "good", local: true, why: "Runs on AT&T's own network, so your coverage stays the same as on your AT&T phone today."};
+  if (net !== "VT" && !FCC[net]) return {v: "Not compared", cls: "", fit: "test", why: `We have no FCC coverage figures for ${NETN[net] ? NETN[net] + "'s" : "this"} network to compare with AT&T. Check its own map at your address.`};
   const keys = net === "VT" ? ["V","T"] : [net], a = FCC.A, best = keys.map(k => FCC[k]).sort((x,y) => y.lte - x.lte)[0];
   const nat = `Nationally, ${net === "VT" ? "its Verizon network's" : NETN[net] + "'s"} 4G LTE covers ${best.lte}% of U.S. land vs AT&T's ${a.lte}%, and 5G (7/1 Mbps) ${best.g5}% vs ${a.g5}%, outdoors, per the ${FCCSRC()}.`;
   const sq = cx && cx.sq && cx.sq.found !== undefined ? cx.sq : null, c = cx && cx.cty, cf = c && c.fcc;
-  let d, v, cls, why, local = false;
-  if (sq) {
-    const k = keys.slice().sort((x,y) => sq[FCCK[y]][0] - sq[FCCK[x]][0])[0], them = sq[FCCK[k]][0], us = sq.att[0];
-    d = them - us; local = true;
-    why = `In the 2 km square around your address, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings.`;
-    if (cf) { const k2 = keys.slice().sort((x,y) => cf[FCCK[y]][0] - cf[FCCK[x]][0])[0]; why += ` Across ${cName(c)}: ${nf(cf[FCCK[k2]][0])}% vs ${nf(cf.att[0])}%.`; }
-  } else if (cf) {
-    const k = keys.slice().sort((x,y) => cf[FCCK[y]][0] - cf[FCCK[x]][0])[0], them = cf[FCCK[k]][0], us = cf.att[0];
-    d = them - us; local = true;
-    why = `In ${cName(c)}, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings. ${nat}`;
-  } else { d = best.lte - a.lte; why = nat; }
-  if (d >= 2) { v = "Better"; cls = "save"; }
-  else if (d > -3) { v = "About the same"; cls = ""; }
-  else { v = !local && best.g5 > a.g5 ? "Mixed" : "Worse"; cls = "warn"; }
-  if (v === "Mixed") why += " Stronger 5G in towns, thinner in rural areas.";
-  if (mine === "bad" && v !== "Better") { v = "Worth testing"; cls = "warn"; why += " Your AT&T signal is bad, so another network may well be better where you are."; }
-  return {v, cls, why};
+  const d0 = sq || cf || null, v0 = (d, k, i) => +((d[k] || [])[i]) || 0;
+  let gap = null, gapc = null, why = nat, thin = false;
+  if (d0) {
+    const k = keys.slice().sort((x,y) => v0(d0, FCCK[y], 0) - v0(d0, FCCK[x], 0))[0], them = v0(d0, FCCK[k], 0), us = v0(d0, "att", 0);
+    gap = them - us; gapc = v0(d0, FCCK[k], 1) - v0(d0, "att", 1);
+    thin = Math.max(us, v0(d0, "vz", 0), v0(d0, "tm", 0)) < 80;
+    why = sq ? `In the 2 km square around your address, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings.`
+      : `In ${cName(c)}, ${NETN[k]} claims 4G LTE on ${nf(them)}% of the land vs AT&T's ${nf(us)}%, outdoors, per FCC filings. ${nat}`;
+    if (sq && cf) { const k2 = keys.slice().sort((x,y) => v0(cf, FCCK[y], 0) - v0(cf, FCCK[x], 0))[0]; why += ` Across ${cName(c)}: ${nf(cf[FCCK[k2]][0])}% vs ${nf(cf.att[0])}%.`; }
+  }
+  let v, cls = "warn", fit;
+  if (gap == null) { v = "Test first"; fit = "test"; why += " We have no figures for your area, so test it before you move your number."; }
+  else if (gap >= COVK && gapc > -COVK) { v = "Better"; cls = "save"; fit = "good"; }
+  else if (gap > -COVK && gap < COVK && gapc > -COVK && mine !== "bad") { v = "About the same"; cls = ""; fit = "good"; }
+  else if (gap > -COVK && gapc <= -COVK) { v = "Weaker on the road"; fit = "test"; why += " In a car, AT&T claims more. Test your commute first."; }
+  else if (gap > -COVK) { v = "Worth testing"; fit = "good"; why += " Your AT&T signal is bad, so another network may well be better where you are."; }
+  else if (mine === "bad") { v = "Worth testing"; fit = "test"; why += " AT&T claims more here, but your AT&T signal is bad. Test before you switch."; }
+  else if (gap > -15) { v = "Test first"; fit = "test"; why += " AT&T claims more here. Test before you switch."; }
+  else { v = "Worse"; fit = "poor"; why += " AT&T's towers win here. Plans on AT&T's own network keep them."; }
+  if (thin && fit === "good") { fit = "test"; why += " Every network claims under 80% here, and maps are least reliable in thin areas, so test first."; }
+  return {v, cls, why, fit, local: gap != null};
+}
+
+/* ---- plan features: data priority, hotspot, video, travel. Every reader returns null when the data
+   doesn't say, and nothing is shown for it. ---- */
+const feat = p => { const f = p && FEAT[`${p.c}|${p.p}`]; return f && typeof f === "object" && !Array.isArray(f) ? f : {}; };
+const fnum = v => typeof v === "number" && isFinite(v) ? v : null;
+const isUnl = v => typeof v === "string" && /^unlimited$/i.test(v.trim());
+const fstr = v => typeof v === "string" && v.trim() && v.length < 400 ? v.trim() : "";
+const AFTER = {"same as postpaid": "same", "below postpaid": "below", "lowest": "lowest"};
+const HOST = {A: "AT&T", V: "Verizon", T: "T-Mobile", VT: "Verizon or T-Mobile"};
+const BIG = /^(AT&T|Verizon|T-Mobile)$/;
+// "Visible", "Visible+", "Google Fi": a brand row matches the plan name, or the carrier when no other brand row starts with it
+function brandPri(p){
+  const lc = x => String(x).toLowerCase(), ok = NPRI.filter(b => String(p.net || "").includes(b.network));
+  const full = ok.find(b => lc(b.brand) === lc(`${p.c} ${p.p}`) || lc(b.brand) === lc(p.p));
+  if (full) return full;
+  const byC = ok.filter(b => lc(b.brand) === lc(p.c));
+  return byC.length && !NPRI.some(b => lc(b.brand) !== lc(p.c) && lc(b.brand).startsWith(lc(p.c))) ? byC[0] : null;
+}
+// gb: full-priority data per line (Infinity = all of it, 0 = none, null = unknown); after: priority beyond it
+function prio(p){
+  const f = feat(p), c1 = "pri_gb" in f, raw = c1 ? f.pri_gb : f.priority_gb;
+  const gb = isUnl(raw) || (c1 && raw === null && fnum(f.pri_tier) != null) ? Infinity : fnum(raw) != null && raw >= 0 ? raw : null;
+  let after = AFTER[f.priority_after] || null;
+  if (!after && fnum(f.pri_tier) != null) after = f.pri_tier >= 3 ? "same" : f.pri_tier === 2 ? "below" : "lowest";
+  if (gb == null && !after) { const b = brandPri(p); if (b) after = AFTER[b.priority] || null; }
+  const cap = fnum(f.cap_gb);
+  return {gb, after, cap: cap > 0 ? cap : null};
+}
+const fullPri = pr => pr.gb === Infinity || (pr.after === "same" && !(pr.gb > 0));
+function hot(p){
+  const f = feat(p), v = "hot_gb" in f ? f.hot_gb : f.hotspot_gb, aft = f.hot_kbps_after != null ? f.hot_kbps_after : f.hotspot_after;
+  if (isUnl(v)) {
+    const slow = fnum(aft) != null ? aft < 1000 : /kbps|\b[23]G\b/i.test(String(aft || ""));
+    return slow ? {gb: 0, txt: "Hotspot only at slow speeds"} : {gb: Infinity, txt: "Unlimited hotspot"};
+  }
+  const n = fnum(v);
+  return n == null || n < 0 ? null : {gb: n, txt: n === 0 ? "No hotspot" : `${nf(n)} GB hotspot`};
+}
+const video = p => { const v = fstr(feat(p).video); return /^(SD|480p)$/i.test(v) ? "Video in standard definition (480p)" : /^720p$/i.test(v) ? "Video at 720p" : ""; };
+// Travel abroad: included roaming data in 100+ countries passes; paid passes, add-ons and "none" don't
+function travel(p){
+  const i = feat(p).intl;
+  if (!i || typeof i !== "object" || Array.isArray(i)) return null;
+  if (typeof i.data_roam === "string" || fnum(i.countries) != null) return (i.data_roam && i.data_roam !== "none") || i.countries >= 100 ? "ok" : "no";
+  const o = fstr(i.other);
+  if (!o) return null;
+  const n = Math.max(0, ...[...o.matchAll(/(\d{2,3})\+?\s*(?:countries|destinations)/gi)].map(m => +m[1]));
+  const neg = /\bnone\b|not included|add-on|pay[- ]per|\bpaid\b|pass(?:es)? extra|purchasable|auto-added|no included|no roaming|days?\/mo/i.test(o);
+  return n >= 100 && /data/i.test(o) && !neg ? "ok" : "no";
+}
+// The priority badge and the "what you give up" line (P2-2 card "deprioritization")
+function priBadge(p){
+  const pr = prio(p), h = HOST[p.net] || "";
+  if (fullPri(pr)) return {cls: "save", tag: "Full priority when busy", give: ""};
+  const later = pr.after === "lowest" ? "goes to the back of the line" : "can slow down";
+  const before = h && !BIG.test(p.c) ? `, before ${h}'s own customers` : "";
+  if (pr.gb > 0) return {cls: "", tag: `Full priority for ${nf(pr.gb)} GB`, give: `After ${nf(pr.gb)} GB a month, data ${later} when a tower is busy${before}`};
+  if (pr.after || pr.gb === 0) return {cls: "warn", tag: pr.after === "lowest" ? "Last in line when busy" : "Slows first when busy", give: `Data ${later} when a tower is busy${before}`};
+  return null;
+}
+function giveUp(r){
+  const out = [], pb = priBadge(r), h = hot(r), vd = video(r);
+  if (pb && pb.give) out.push(pb.give);
+  if (h && h.gb !== Infinity && !(h.gb >= 15)) out.push(h.txt);
+  if (vd) out.push(vd);
+  if (r.pre) out.push("You pay 12 months upfront");
+  return out;
+}
+/* Needs picker (C1 3.4): each chip passes ("ok"), fails ("no", with a reason) or isn't confirmed ("?") */
+const NEEDS = [["busy", "Fast even when it's busy"], ["steady", "Never slows down"], ["cheap", "Cheapest possible"], ["hot", "Hotspot"], ["intl", "Travel abroad"], ["cov", "Works where I live"]];
+const NEED_MAX = 3;
+let picked = [];
+function needOne(k, r){
+  const pr = prio(r);
+  if (k === "busy") return fullPri(pr) || pr.gb >= 50 ? ["ok"] : pr.gb > 0 ? ["no", `Full priority only for ${nf(pr.gb)} GB`] : pr.after || pr.gb === 0 ? ["no", "Slows when a tower is busy"] : ["?", "data priority"];
+  if (k === "steady") return pr.cap ? ["no", `Slowed after ${nf(pr.cap)} GB`] : fullPri(pr) ? ["ok"] : pr.gb > 0 ? ["no", `Can slow after ${nf(pr.gb)} GB`] : pr.after || pr.gb === 0 ? ["no", "Slows when a tower is busy"] : ["?", "data priority"];
+  if (k === "hot") { const h = hot(r); return !h ? ["?", "hotspot"] : h.gb >= 15 ? ["ok"] : ["no", h.txt]; }
+  if (k === "intl") { const t = travel(r); return !t ? ["?", "travel abroad"] : t === "ok" ? ["ok"] : ["no", "No roaming data included abroad"]; }
+  if (k === "cov") return !r.cv.local ? ["?", "coverage (add your address)"] : r.cv.fit === "good" ? ["ok"] : r.cv.fit === "poor" ? ["no", "AT&T's towers win where you live"] : ["?", "coverage (test first)"];
+  return ["ok"]; // cheap: no filter, cheapest first
+}
+function needFit(r){
+  const res = picked.map(k => needOne(k, r)), no = res.filter(x => x[0] === "no").map(x => x[1]), un = res.filter(x => x[0] === "?").map(x => x[1]);
+  return {st: no.length ? "miss" : un.length ? "unconf" : "fit", no, un};
 }
 
 /* ======== address lookup, shared by the hero and the wizard ======== */
@@ -330,7 +456,8 @@ function sumBody(S, sum, A, phoneOn){
   const li = [];
   if (S.sv !== "i") li.push(`<li><b>Phone:</b> ${!phoneOn ? `<button type="button" class="btn btn-quiet btn-sm" id="sumBill">Add your phone bill to see your savings</button>`
     : !P ? "comparing plans…" : P.err ? "plan prices didn't load. Refresh to try again."
-    : P.saves ? `${esc(P.names)}, ${usd(P.month,2)}/mo out the door (with taxes and fees). Save ${usd(P.year)}/yr. <a href="#r-plans">See it</a>`
+    : P.fit === "none" ? `no plan we compared is confirmed to fit everything you picked. <a href="#r-plans">See the plans</a>`
+    : P.saves ? `${esc(P.names)}, ${usd(P.month,2)}/mo out the door (with taxes and fees)${P.fit ? ", and it fits what you picked" : ""}. Save ${usd(P.year)}/yr. <a href="#r-plans">See it</a>`
     : `no plan we compared costs less than your ${usd(S.bill,2)}. <a href="#r-plans">See every plan</a>`}</li>`);
   if (S.sv !== "w") li.push(`<li><b>Home internet:</b> ${!A ? `add your street address to see providers and prices. <a href="#hAddr" id="sumAddr">Look up my address</a>`
     : !N ? "checking the providers on your block…"
@@ -338,11 +465,11 @@ function sumBody(S, sum, A, phoneOn){
     : `${N.count ? `${int(N.count)} provider${N.count === 1 ? "" : "s"} on your block` : "no provider files service on your block"}${S.ibill > 0 && N.count ? ", none cheaper than what you pay" + (N.need ? " at your speed" : "") : ""}. <a href="#r-net">Details</a>`}</li>`);
   if (sum.cov) li.push(`<li><b>Signal:</b> ${sum.cov} ${A ? '<a href="#r-cov">Details</a>' : ""}</li>`);
   return `<p class="big" id="sum-total">${total}</p><ul class="facts">${li.join("")}</ul>
-    <div class="hero-cta">${phoneOn && P && !P.err ? '<a class="btn btn-primary btn-sm" href="#r-plans">See the best phone plan</a>' : ""}<button type="button" class="btn btn-red btn-sm" id="fo-top">How to leave</button></div>`;
+    <div class="hero-cta">${phoneOn && P && !P.err ? '<a class="btn btn-primary btn-sm" href="#r-plans">See the best phone plan</a><a class="btn btn-quiet btn-sm" href="#catch">What\'s the catch?</a>' : ""}<button type="button" class="btn btn-red btn-sm" id="fo-top">How to leave</button><a class="btn btn-quiet btn-sm" href="switch.html">Switch checklist</a></div>`;
 }
 
 async function render(S){
-  const my = ++tok; settled = false; await Promise.all([dataReady, manifestReady]); if (my !== tok) return;
+  const my = ++tok; settled = false; await Promise.all([dataReady, manifestReady, featReady]); if (my !== tok) return;
   const A = !!S.geo, g = S.geo, h = [], phoneOn = S.sv !== "i" && S.bill > 0, sum = {};
   if (!A && S.zip && window.goaMap) { try { await goaMap.lookups(); } catch (e) { /* ZIP lookups unavailable: state-level results */ } if (my !== tok) return; }
   const cty = () => window.goaMap ? (A ? goaMap.countyById(g.county) || goaMap.county(g.zip) : goaMap.county(S.zip)) : null;
@@ -381,7 +508,7 @@ async function render(S){
     if (S.sv === "w" && !phoneOn) h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans${S.st && NAMES[S.st] ? ` in ${esc(NAMES[S.st])}` : ""}</div><h2 id="res-h" tabindex="-1">Compare phone plans, out the door</h2></div></div><p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your area.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button>`);
     h.push(OPT_SLOTS);
   }
-  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2 id="fo-h" data-polite="Ready? Leave AT&amp;T.">Ready? Tell AT&amp;T to fuck off.</h2><p class="lead">Here's how to leave without losing your number.</p></div><button class="btn btn-white btn-xl" id="fo" aria-controls="exit">Show me how to leave</button></div></div><p class="meta" id="donateLine" hidden style="margin-top:var(--s4)">This site has no ads and takes no commissions. If it helped, you can <a href="donate.html">chip in toward hosting</a>.</p>`);
+  h.push(`<div class="redfield" style="margin-top:var(--s7);border-radius:var(--r3);padding:var(--s6)"><div class="end"><div class="stack-s"><h2 id="fo-h" data-polite="Ready? Leave AT&amp;T.">Ready? Tell AT&amp;T to fuck off.</h2><p class="lead">Here's how to leave without losing your number.</p><p><a href="switch.html">Open your switch checklist</a></p></div><button class="btn btn-white btn-xl" id="fo" aria-controls="exit">Show me how to leave</button></div></div><p class="meta" id="donateLine" hidden style="margin-top:var(--s4)">This site has no ads and takes no commissions. If it helped, you can <a href="donate.html">chip in toward hosting</a>.</p>`);
   $("resIn").innerHTML = h.join("");
   // The first heading of the results takes focus; the page doesn't read out the whole block (a11y B1)
   const rh = $("resIn").querySelector("h2");
@@ -395,6 +522,7 @@ async function render(S){
     $("fo-top") && ($("fo-top").onclick = showExit);
   };
   const drawSum = () => { if (my === tok && $("sum-in")) { $("sum-in").innerHTML = sumBody(S, sum, A, phoneOn); wire(); } };
+  sumHook = drawSum;
   // Adding the bill starts at the first question still missing, not question 1 (UX-03)
   const addBill = () => { const r = d.querySelector("input[name=w-svc][value=b]"); if (S.sv === "i" && r) r.checked = true; open(null, firstMissing()); };
   wire();
@@ -409,7 +537,8 @@ async function render(S){
   donateReady.then(ok => { if (ok && my === tok && $("donateLine")) $("donateLine").hidden = false; });
   // Fill the map first: it changes the page height above the results. Then scroll on the next frame (UX-01).
   if (window.goaMap) { if (A) goaMap.mark(g.lat, g.lng, "Your address", g.county); else if (S.zip) goaMap.search(S.zip); }
-  requestAnimationFrame(() => { if (my === tok) $("results").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); });
+  // The hero estimate shows its own number in place, so the page stays where it is (S.stay)
+  if (!S.stay) requestAnimationFrame(() => { if (my === tok) $("results").scrollIntoView({behavior: rm() ? "auto" : "smooth"}); });
   if (rh && !S.quiet) rh.focus({preventScroll: true});
   const done = ps => Promise.allSettled(ps).then(() => { if (my !== tok) return; drawSum(); settled = true; say(`Results ready${A ? ` for ${g.address}` : ""}. ${$("sum-total").textContent}.`); });
   const fx = {};
@@ -514,7 +643,7 @@ async function fixedSec(S, msP, fx = {}){
   const meas = `<div class="meas" data-meas aria-busy="true">${measBody(null)}</div>`;
   const notYet = () => secHd(L, "Providers by address aren't available yet", "r-net") + `<p class="lead" style="margin-top:var(--s3)">We're still loading the FCC's provider-by-address data into this site. Until then, the FCC's own map lists every provider at your address.</p><div style="margin-top:var(--s4)">${meas}</div><div style="margin-top:var(--s4)">${link("https://broadbandmap.fcc.gov/home", "Check my address on the FCC map", "btn btn-primary btn-sm")}</div>`;
   if (!window.goaFixed) return notYet();
-  const [r, isp] = await Promise.all([goaFixed.lookup(g.block).catch(() => undefined), goaAddr.json("data/isp_plans.json")]);
+  const [r, isp, REL] = await Promise.all([goaFixed.lookup(g.block).catch(() => undefined), goaAddr.json("data/isp_plans.json"), goaAddr.json("data/isp_reliability.json")]);
   if (r === null) return notYet(); // no FCC file for this county on the site yet
   if (r === undefined) return secHd(L, "The FCC provider data didn't load", "r-net") + `<p class="meta" style="margin-top:var(--s3)">Refresh to try again, or check the ${link("https://broadbandmap.fcc.gov/home", "FCC map")}.</p>${meas}`;
   const offers = (r && r.offers) || [], sats = (r && r.satellite) || [], n = r && r.locations;
@@ -571,7 +700,7 @@ async function fixedSec(S, msP, fx = {}){
     return `<div class="opt prov"><div class="opt-top"><h3>${esc(x.name)}${x.att && !/^AT&T/i.test(x.name) ? ' <span class="tag red">AT&amp;T</span>' : ""}</h3>${p ? `<span class="price">${priceTxt(p)}</span>${sv}` : `<span class="meta">${x.pk.unmatched ? `No published plan for its ${esc(techName(x.os[0].tech))} service here` : "Price not collected yet"}</span><span></span>`}</div>
       <div class="tags">${x.os.map(o => `<span class="tag ${o.tech === "fiber" ? "save" : ""}">${esc(tl(o.tech)[0])}</span>`).join("")}${x.os.some(o => pct(o.share) != null && pct(o.share) < .5) ? '<span class="tag warn">Serves part of your block</span>' : ""}</div>
       <ul class="facts">${x.os.map(o => `<li><b>${o.tech === "copper" && +o.down > 140 ? "Copper (DSL/G.fast)" : esc(tl(o.tech)[2])}:</b> ${spdPair(o.down, o.up)}${o.flagged ? " (as filed with the FCC; likely a filing error)" : ""}${o.lowLat === false ? ", high latency" : ""}. ${esc(reach(o, n))}.</li>`).join("")}
-        ${p ? `<li><b>${esc(p.name || "Cheapest plan")}</b>${why}: ${spd}${priceTxt(p)}${equipTxt(p).replace(", includes", ", including")}${+p.one_time ? `, plus ${usd(+p.one_time,2)} up front` : ""}.</li>` : ""}</ul>
+        ${p ? `<li><b>${esc(p.name || "Cheapest plan")}</b>${why}: ${spd}${priceTxt(p)}${equipTxt(p).replace(", includes", ", including")}${+p.one_time ? `, plus ${usd(+p.one_time,2)} up front` : ""}.</li>` : ""}</ul>${relLine(REL, x.pid)}
       <details><summary>${x.pk.ok.length ? `All ${x.pk.ok.length} plan${x.pk.ok.length === 1 ? "" : "s"} available here, fees and sources` : "Where to find prices"}</summary>${x.pk.ok.length ? `<table>${planRows(x.pk.ok)}</table>` : ""}
         <p>${lbl ? link(lbl, "FCC broadband labels") + " (every fee, by law)" : "Ask for the FCC broadband label: providers must show the full monthly price and every fee."}${x.prov && x.prov.plans_url ? ` · ${link(x.prov.plans_url, "Plan page")}` : ""}${isp && isp.checked ? ` · Prices checked ${esc(fmtDate(isp.checked))}` : ""}</p></details></div>`;
   };
@@ -582,6 +711,18 @@ async function fixedSec(S, msP, fx = {}){
     + (G.length ? `<div style="margin-top:var(--s5)">${G.map(card).join("")}</div>` : `<p class="meta" style="margin-top:var(--s3)">${n ? "" : "The FCC's location list has no residential location on your block, so no wired provider is listed for it. "}Check the FCC map for your exact address: filings change every six months, and you can add a missing location.</p>`)
     + sat + (meas ? `<div style="margin-top:var(--s5)">${meas}</div>` : "")
     + `<p class="src">Providers, technologies and speeds: FCC National Broadband Map, provider filings${r && r.asof ? ` as of ${esc(fmtDate(r.asof))}` : ""}, top advertised speeds by location. Prices: each provider's plan pages and broadband labels${isp && isp.checked ? `, checked ${esc(fmtDate(isp.checked))}` : ""}.${isp ? "" : " Prices aren't loaded yet."}</p>`;
+}
+/* Customer satisfaction for a provider, from data/isp_reliability.json (ACSI and J.D. Power), with its sources.
+   Shown only where the file has a score for this FCC provider ID. Scores are national or regional, not your street. */
+function relLine(R, pid){
+  const x = R && R.providers && R.providers[String(pid)], S = (R && R.sources) || {}, own = x && x.src && typeof x.src === "object" ? x.src : {};
+  if (!x || typeof x !== "object") return "";
+  const yr = v => /^\d{4}$/.test(String(v)) ? String(v) : "", out = [], src = u => { const h = link(u, "source"); return h ? ` (${h})` : ""; };
+  const a = x.acsi;
+  if (a && fnum(a.score) != null && yr(a.year)) out.push(`ACSI ${yr(a.year)}: ${int(a.score)} out of 100${fstr(a.brand) ? ` for ${esc(a.brand)}` : ""}${src(own.acsi || S[`acsi_${yr(a.year)}`])}`);
+  const jd = (Array.isArray(x.jdpower) ? x.jdpower : []).filter(j => j && fnum(j.score) != null && fnum(j.rank) != null && yr(j.year) && fstr(j.region));
+  if (jd.length) out.push(`J.D. Power ${yr(jd[0].year)}: ${jd.map(j => `${esc(j.region)} ${int(j.score)}, ranked ${int(j.rank)}${j.tie === true ? " (tied)" : ""}`).join("; ")}${src(own.jdpower || S[`jdpower_${yr(jd[0].year)}`])}`);
+  return out.length ? `<p class="rel"><b>Customer ratings:</b> ${out.join(". ")}. National or regional surveys, not your street.</p>` : "";
 }
 const DISCLAIM = `Carriers and providers file coverage and availability with the FCC themselves. Prices change. Check with the provider at your address before you switch. <a href="methodology.html">How we get the numbers</a>.`;
 // ZIP mode: county measured speeds only
@@ -659,6 +800,14 @@ function coverageSec(S, sq, ms, c, sum = {}){
     body = `<p class="lead" style="margin-top:var(--s3)">Across the county, ${claims(cf)} These are the carriers' own claims.</p><div class="cov-grid">${covTable(`All of ${esc(cName(c))}, 4G or 5G signal`, cf)}</div>`;
   }
   sum.cov = sq || cf ? title.replace(/\.?$/, ".") : "";
+  // Which brands rent which network (data/plans.json "net"), said plainly (P2-2 cards same-towers, keep-the-towers)
+  const by = n => [...new Set(PLANS.filter(p => p.net === n && !BIG.test(p.c)).map(p => p.c + (p.own ? ` (owned by ${p.own})` : "")))];
+  const bV = by("V"), bT = by("T"), bA = by("A"), d0 = sq && sq.found ? sq : cf;
+  const lead = d0 ? (["vz", "tm"].sort((x, y) => (+d0[y][0] || 0) - (+d0[x][0] || 0))[0]) : "vz", attAhead = d0 && (+d0.att[0] || 0) - Math.max(+d0.vz[0] || 0, +d0.tm[0] || 0) >= COVK;
+  const ex = lead === "tm" ? [bT[0], "T-Mobile"] : [bV[0], "Verizon"], ex2 = ex[0] ? ex : bV[0] ? [bV[0], "Verizon"] : [bT[0], "T-Mobile"];
+  const parts = [bV.length ? `${andJoin(bV)} on Verizon's` : "", bT.length ? `${andJoin(bT)} on T-Mobile's` : "", bA.length ? `${andJoin(bA)} on AT&T's` : ""].filter(Boolean);
+  const netNote = parts.length ? `<p class="net-note"><b>Same towers, different bill.</b> Cheaper brands rent these three networks: ${esc(parts.join("; "))}.${ex2[0] ? ` If ${ex2[1]} covers you, ${esc(ex2[0])} covers you: same towers.` : ""}${attAhead ? ` AT&amp;T claims the most here. ${bA.length ? `${esc(andJoin(bA))} ${bA.length > 1 ? "run" : "runs"} on AT&amp;T's own towers, so you can keep them for less.` : "Plans on AT&amp;T's own network keep these towers; we don't have their prices yet."} Test any other network before you move your number.` : ""}</p>` : "";
+  body += netNote;
   const near = m && m.near.length ? `<div class="kv-h" style="margin-top:var(--s5)">Measured mobile speeds within ${nf(m.within)} km, all carriers</div>
     <div class="kv"><span>Average of ${int(m.tests)} test${m.tests === 1 ? "" : "s"}</span><b class="num">${mbps(m.down)} down / ${mbps(m.up)} up</b></div>
     ${m.near.slice(0, 5).map(s => `<div class="kv"><span>${s.here ? "Your square" : `${s.d < .1 ? "Next door" : s.d.toFixed(1) + " km away"}`} <span class="meta">· ${int(s.tests)} test${s.tests === 1 ? "" : "s"}</span></span><b class="num">${mbps(s.down)} / ${mbps(s.up)}</b></div>`).join("")}
@@ -740,68 +889,200 @@ function optSecs(my, pidsP){
 }
 
 /* ---- 4. Phone plans ---- */
+// "Verizon's network", "Verizon's or T-Mobile's network"
+const netOf = net => net === "VT" ? "Verizon's or T-Mobile's network" : NETN[net] ? `${NETN[net]}'s network` : "its own network";
+const ownTag = p => p.own ? `<span class="tag red">Owned by ${esc(p.own)}</span>` : "";
+// fee/act null in the data: the price shown leaves them out, and says so
+const feeTag = p => p.feeUnk || p.actUnk ? '<span class="tag warn">Fees unknown</span>' : "";
+// "via" names the network a brand runs on (AT&T-network plans); an "Owned by X." opening repeats the owner tag
+const viaLine = p => { const o = `Owned by ${p.own}.`, v = p.own && p.via.toLowerCase().startsWith(o.toLowerCase()) ? p.via.slice(o.length).trim() : p.via; return v ? `<p class="sub via">${esc(v)}</p>` : ""; };
+// Out the door for every plan at the visitor's line count and state. Shared by the hero estimate and the results.
+function quote(S){
+  const {lines, st, bund, owe = 0, bill} = S, rate = TAX[st] ?? TAX_AVG;
+  const otd = p => { const plan = p.t[lines-1], fees = (p.fee || 0) * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax; return {...p, plan, fees, tax, month}; };
+  const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
+    const r = otd(p);
+    return {...r, save: bill - r.month, year: (bill - r.month) * 12, covered: payoff(p, owe, lines)};
+  }).sort((a,b) => b.year - a.year);
+  const att = ATT.filter(p => p.t && p.t[lines-1] != null).map(otd).sort((a,b) => a.month - b.month);
+  return {rows, att, a0: att[0], rate};
+}
+const andJoin = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+// Plans section state, so the needs picker can re-rank in place
+let PH = null, sumHook = null;
+const PLANS_SHOWN = 5;
 function phone(S, cx, zipMode, sum = {}){
+  PH = {S, cx, zipMode, sum};
   const {bill, owe, lines, st, mine, bund} = S;
   if (!PLANS.length) sum.phone = {err: true};
   if (!PLANS.length) return `<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans</div><h2 id="r-plans-h">Phone plan prices didn't load</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div><p class="meta" style="margin-top:var(--s3)">We won't compare your bill against old prices. Refresh to try again.</p>`;
-  const rate = TAX[st] ?? TAX_AVG, rateNote = TAX[st] != null ? `${esc(NAMES[st])}'s ${+TAX_YEAR} rate` : `the ${+TAX_YEAR} national average`;
-  const otd = p => { const plan = p.t[lines-1], fees = (p.fee || 0) * lines, tax = p.tax ? 0 : (plan + fees) * rate / 100, month = plan + fees + tax; return {...p, plan, fees, tax, month}; };
-  const rows = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] != null).map(p => {
-    const r = otd(p), covered = p.kp ? Math.min(owe / lines, p.kp) * lines : 0;
-    return {...r, save: bill - r.month, year: (bill - r.month) * 12, covered, cv: coverage(p.net, mine, cx)};
-  }).sort((a,b) => b.year - a.year);
-  const att = ATT.filter(p => p.t && p.t[lines-1] != null).map(otd).sort((a,b) => a.month - b.month), a0 = att[0];
+  const Q = quote(S), rate = Q.rate, rateNote = TAX[st] != null ? `${esc(NAMES[st])}'s ${+TAX_YEAR} rate` : `the ${+TAX_YEAR} national average`;
+  const all = Q.rows.map(r => ({...r, cv: coverage(r.net, mine, cx)})), att = Q.att, a0 = Q.a0;
+  all.forEach(r => { r.nf = needFit(r); });
+  // AT&T's towers lead at this address (both other networks "test" or "poor" on local figures): plans on AT&T's
+  // network go first (P2-2 card "keep-the-towers")
+  const other = ["V", "T"].map(n => coverage(n, mine, cx)), attLeads = other.every(c => c.local && c.fit !== "good") && other.some(c => /Test first|Worse/.test(c.v));
+  const onAtt = all.filter(r => r.net === "A");
+  const RANK = {fit: 0, unconf: 1, miss: 2};
+  const rows = all.slice().sort((a, b) => (picked.length ? RANK[a.nf.st] - RANK[b.nf.st] : 0) || (attLeads ? (a.net === "A" ? 0 : 1) - (b.net === "A" ? 0 : 1) : 0) || b.year - a.year);
   const gone = PLANS.filter(p => (bund || !p.bund) && p.t[lines-1] == null), name = p => `${p.c} ${p.p}`;
   // Past maxl a plan isn't sold at that size: that's "not offered", not an unconfirmed price (RF-5)
   const notSold = gone.filter(p => p.maxl && lines > p.maxl), missing = gone.filter(p => !(p.maxl && lines > p.maxl)).map(name);
-  const b = rows[0], L = `${lines} line${lines>1?"s":""}`, h = [];
+  const fits = picked.length ? rows.filter(r => r.nf.st === "fit") : rows;
+  const known = fits.filter(r => !r.feeUnk), lead = known.length ? known : fits;
+  const b = lead[0] || rows[0], bFits = !!fits[0], L = `${lines} line${lines>1?"s":""}`, h = [];
   const max = Math.max(bill, b ? b.month : 0, a0 ? a0.month : 0);
   // A definition list, so each amount is tied to its label (UX-07)
   const receipt = r => `<dl class="stmt-rows"><div class="stmt-row"><dt>${esc(r.p)}, ${L}</dt><dd class="num">${usd(r.plan,2)}</dd></div>
-    <div class="stmt-row"><dt>Extra carrier fees${r.fee?` (${usd(r.fee,2)} a line)`:""}</dt><dd class="num">${usd(r.fees,2)}</dd></div>
+    <div class="stmt-row"><dt>Extra carrier fees${r.feeUnk ? ": unknown, not included" : r.fee?` (${usd(r.fee,2)} a line)`:""}</dt><dd class="num">${r.feeUnk ? "?" : usd(r.fees,2)}</dd></div>
     <div class="stmt-row"><dt>${r.tax?`Taxes and government fees <span class="meta">est. ${rate.toFixed(2)}%</span>`:"Taxes: already in the price"}</dt><dd class="num">${r.tax ? usd(r.tax,2) : "—"}</dd></div>
     <div class="stmt-row"><dt><b>Monthly, out the door</b></dt><dd class="num"><b>${usd(r.month,2)}</b></dd></div></dl>`;
   // Ties name every carrier (PM-13); "saves you $0" never shows (PM-14)
-  const tied = b ? [...new Set(rows.filter(r => Math.abs(r.month - b.month) < .005).map(r => r.c))] : [];
-  const andJoin = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  const saves = b && Math.round(b.year) >= 1;
-  sum.phone = {saves, names: andJoin(tied), month: b ? b.month : 0, year: b ? b.year : 0};
+  const tied = b ? [...new Set(lead.filter(r => Math.abs(r.month - b.month) < .005).map(r => r.c))] : [];
+  const saves = b && bFits && Math.round(b.year) >= 1;
+  sum.phone = {saves, names: andJoin(tied), month: b ? b.month : 0, year: b ? b.year : 0, fit: picked.length ? (bFits ? "fit" : "none") : ""};
   if (zipMode && b) sum.cov = `Coverage vs AT&amp;T for ${esc(b.c)}: ${esc(b.cv.v)}.`;
-  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans: ${L} in ${esc(NAMES[st] || "your state")}, AT&amp;T bill ${usd(bill,2)}</div><h2 id="r-plans-h">${saves ? `${esc(andJoin(tied))} save${tied.length > 1 ? "" : "s"} you ${usd(b.year)} a year.` : "You're already paying the same as or less than every plan we compared."}</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>`);
-  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}, cheapest${tied.length > 1 ? ` <span class="meta">(tied with ${esc(andJoin(tied.filter(c => c !== b.c)))})</span>` : ""}</h3><span class="tag">${esc(NETN[b.net] || b.net)} network</span></div>${receipt(b)}
+  const s1 = tied.length > 1 ? "" : "s";
+  const head = !picked.length ? (saves ? `${esc(andJoin(tied))} save${s1} you ${usd(b.year)} a year.` : "You're already paying the same as or less than every plan we compared.")
+    : !bFits ? "No plan we compared is confirmed to fit everything you picked."
+    : saves ? `${esc(andJoin(tied))} fit${s1} what you picked and save${s1} you ${usd(b.year)} a year.` : `The cheapest plan that fits what you picked costs ${usd(Math.abs(b.year))} a year more than you pay.`;
+  h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Phone plans: ${L} in ${esc(NAMES[st] || "your state")}, AT&amp;T bill ${usd(bill,2)}</div><h2 id="r-plans-h">${head}</h2></div>${zipMode && S.sv === "w" ? '<button class="btn btn-quiet btn-sm" id="edit">Change answers</button>' : ""}</div>`);
+  const tags = r => { const pb = priBadge(r); return `<span class="tag">${esc(NETN[r.net] || r.net)} network</span>${ownTag(r)}${feeTag(r)}<span class="tag ${r.cv.cls}"><i></i>Coverage: ${esc(r.cv.v)}</span>${pb ? `<span class="tag ${pb.cls}">${esc(pb.tag)}</span>` : ""}`; };
+  const give = r => { const g = giveUp(r); return g.length ? `<p class="give"><b>What you give up:</b> ${esc(g.join(". "))}. <a href="#catch">What's the catch?</a></p>` : ""; };
+  const kpLim = r => { const o = r.po, cap = o.per_account != null ? o.per_account : o.max_lines ? o.per_line * o.max_lines : 0;
+    return [`up to ${usd(o.per_line)} a line`, o.max_lines ? `${int(o.max_lines)} line${o.max_lines === 1 ? "" : "s"} at most` : "", o.min_lines > 1 ? `${int(o.min_lines)} lines at least` : "", cap ? `${usd(cap)} an account at most` : ""].filter(Boolean).join(", "); };
+  const kpNote = r => !r.po ? "" : r.po.min_lines && lines < r.po.min_lines ? ` ${esc(r.c)}'s ${esc(r.po.name)} needs at least ${int(r.po.min_lines)} lines, so it pays nothing for ${L}.`
+    : ` ${esc(r.c)}'s ${esc(r.po.name)} pays back up to ${usd(r.covered)} of it, best case (${kpLim(r)}).`;
+  if (b) h.push(`<div class="res-grid"><div class="stmt"><div class="stmt-hd"><h3>${esc(b.c)}${b.p && b.p !== b.c ? ` ${esc(b.p)}` : ""}, ${picked.length ? (bFits ? "cheapest that fits you" : "cheapest, not confirmed to fit") : "cheapest"}${tied.length > 1 ? ` <span class="meta">(tied with ${esc(andJoin(tied.filter(c => c !== b.c)))})</span>` : ""}</h3><span class="tag">${esc(netOf(b.net)).replace(/^./, c => c.toUpperCase())}</span></div>${viaLine(b)}${receipt(b)}
     <div class="stmt-total"><div><div class="meta">${b.save > 0 ? "You keep" : "Costs you more"}</div><div class="big num" style="${b.save>0?"":"color:var(--ink)"}">${usd(Math.abs(b.year))}<span style="font-size:.4em;letter-spacing:0">/yr</span></div></div><span class="tag ${b.save>0?"save":""}"><i></i>${usd(Math.abs(b.save),2)} ${b.save>0?"less":"more"} a month</span></div></div>
     <div class="res-side"><div class="vs" role="img" aria-label="Monthly, out the door: AT&amp;T today ${usd(bill,2)}${a0 ? `, AT&amp;T's own price ${usd(a0.month,2)}` : ""}, ${esc(b.c)} ${usd(b.month,2)}"><div class="meta">Monthly, out the door</div>
       <div class="r"><span>AT&amp;T today</span><div class="bar red"><i style="width:${bill / max * 100}%"></i></div><span class="num">${usd(bill,2)}</span></div>
       ${a0 ? `<div class="r"><span>AT&amp;T's own price${a0 && a0.flag ? " (unconfirmed)" : ""}</span><div class="bar"><i style="width:${a0.month / max * 100}%"></i></div><span class="num">${usd(a0.month,2)}</span></div>` : ""}
       <div class="r"><span>${esc(b.c)}</span><div class="bar save"><i style="width:${b.month / max * 100}%"></i></div><span class="num">${usd(b.month,2)}</span></div></div>
       ${a0 ? `<p style="font-size:15px;color:var(--ink-2)">AT&amp;T's own ${esc(a0.p)} for ${L} costs ${usd(a0.month,2)} a month out the door today${bill - a0.month >= 5 ? `, ${usd(bill - a0.month,2)} less than you pay. Older plans and add-ons explain some of the gap` : a0.month > bill ? ". That's more than you pay now, so you're likely on an older, cheaper plan. Switching AT&amp;T plans wouldn't save you money" : ""}.${a0.flag ? ` <span class="flag">AT&amp;T's price for ${L} is unconfirmed.</span>` : ""}</p>` : ""}
+      <div class="tags">${tags(b)}</div>${give(b)}
       <hr class="rule"><div class="stack-s"><div class="meta">Coverage vs AT&amp;T</div><div><span class="tag ${b.cv.cls}"><i></i>${esc(b.cv.v)}</span></div><p style="font-size:15px;color:var(--ink-2)">${esc(b.cv.why)}</p></div>
-      ${owe > 0 ? `<div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due on your last AT&amp;T bill, whichever carrier you pick.${b.kp ? ` ${esc(b.c)}'s Keep &amp; Switch covers up to ${usd(b.covered)} of it.` : ""}</span></div>` : ""}
-      ${link(b.u, `See ${esc(b.c)} plans`, "btn btn-quiet btn-sm")}</div></div>`);
-  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h3 class="d2" style="font-size:clamp(24px,3vw,32px)">Every option, out the door</h3><p class="meta">Ranked by yearly savings on the monthly price; one-time costs are listed on each plan. Taxes are an estimate: ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${esc(CHECKED)}.</p><p class="meta">${DISCLAIM}</p></div><div style="margin-top:var(--s4)">`);
-  h.push(rows.map(r => `<div class="opt"><div class="opt-top"><h3>${esc(r.c)}${r.p && r.p !== r.c ? ` <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span>` : ""}</h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
-    <div class="tags"><span class="tag">${esc(NETN[r.net] || r.net)}</span><span class="tag ${r.cv.cls}"><i></i>Coverage: ${esc(r.cv.v)}</span>${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>
+      ${owe > 0 ? `<div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>You owe ${usd(owe)} on phones. Leaving makes it due on your last AT&amp;T bill, whichever carrier you pick.${kpNote(b)}</span></div>` : ""}
+      <div class="res-btns">${link(b.u, `See ${esc(b.c)} plans`, "btn btn-quiet btn-sm")}<a class="btn btn-primary btn-sm" href="switch.html">Start my switch checklist</a></div></div></div>`);
+  // Needs picker (C1 3.4)
+  const nFit = picked.length ? rows.filter(r => r.nf.st === "fit").length : 0, nUn = picked.length ? rows.filter(r => r.nf.st === "unconf").length : 0;
+  const nMsg = picked.length ? `${int(nFit)} of ${int(rows.length)} plans fit what you picked${nUn ? `; ${int(nUn)} more aren't confirmed either way` : ""}. Savings are always against your ${usd(bill,2)} bill.` : "Pick what you need and we'll rank the cheapest plans that fit. Plans whose details we couldn't confirm say so.";
+  PH.msg = picked.length ? `${int(nFit)} plan${nFit === 1 ? " fits" : "s fit"} what you picked.${bFits && b ? ` Cheapest: ${b.c} ${b.p}, ${usd(b.month,2)} a month.` : ""}` : "Plans ranked by price.";
+  h.push(`<fieldset class="needs" id="needs"><legend>What matters to you? <span class="meta">Pick up to ${NEED_MAX}</span></legend><div class="chips">${NEEDS.map(([k, l]) => `<label class="chip"><input type="checkbox" name="need" value="${k}"${picked.includes(k) ? " checked" : ""}${!picked.includes(k) && picked.length >= NEED_MAX ? " disabled" : ""}><span>${esc(l)}</span></label>`).join("")}</div><p class="meta">${nMsg}</p></fieldset>`);
+  // "What's the catch?" (C1 3.3, P2-2 cards same-towers and deprioritization): every figure is computed from the data
+  const brands = n => [...new Set(all.filter(r => r.net === n && !BIG.test(r.c)).map(r => r.c))];
+  const ex = brands("V")[0] || brands("T")[0], exNet = brands("V")[0] ? "Verizon" : "T-Mobile";
+  const aPri = a0 ? prio(a0) : null;
+  const steady = all.filter(r => fullPri(prio(r))).sort((x, y) => x.month - y.month)[0];
+  h.push(`<details class="catch" id="catch"><summary>What's the catch?</summary>
+    <p>There are three big networks: AT&amp;T, Verizon and T-Mobile. Cheaper brands don't build towers; they rent these.${ex ? ` ${esc(ex)} runs on ${exNet}'s towers, so if ${exNet} covers you, ${esc(ex)} covers you too.` : ""}</p>
+    <p>The real catch is <dfn id="deprio">deprioritization</dfn>: when a tower is packed, the network serves its higher-priority customers first and everyone else's data waits, so it slows down. On a quiet tower it makes no difference. You'd notice it at a stadium, a festival or a jammed downtown at rush hour.${aPri && aPri.gb > 0 && aPri.gb !== Infinity ? ` AT&amp;T does it too: its ${esc(a0.p)} has full priority only for the first ${nf(aPri.gb)} GB a month.` : ""}</p>
+    ${steady && a0 && steady.month < a0.month ? `<p>Want to skip the line? Pick <b>Never slows down</b> above. ${esc(steady.c)} ${esc(steady.p)} keeps full priority for ${usd(steady.month,2)} a month out the door for ${L}, vs ${usd(a0.month,2)} for AT&amp;T's ${esc(a0.p)}.</p>` : ""}
+    <p class="meta">Data priority from each carrier's plan pages and published tests (data/plan_features.json, data/network_priority.json). <a href="methodology.html">How we get the numbers</a>.</p></details>`);
+  if (attLeads) h.push(`<div class="note" style="margin-top:var(--s4)"><svg aria-hidden="true"><use href="#info"/></svg><span>AT&amp;T's network claims more coverage where you live. ${onAtt.length ? `${esc(andJoin([...new Set(onAtt.map(r => r.c + (r.own ? ` (owned by ${r.own})` : "")))]))} ${onAtt.length > 1 ? "run" : "runs"} on AT&amp;T's own towers, so your coverage stays the same, and ${onAtt.length > 1 ? "they're" : "it's"} listed first.` : "Plans on AT&amp;T's own network keep the same towers. We don't have their prices yet."}</span></div>`);
+  h.push(`<div class="stack-s" style="margin-top:var(--s7)"><h3 class="d2" style="font-size:clamp(24px,3vw,32px)">${picked.length ? "Cheapest that fits you first" : "Every option, out the door"}</h3><p class="meta">${picked.length ? "Plans that fit everything you picked come first, then plans we couldn't confirm, then plans that don't fit." : "Ranked by yearly savings on the monthly price."} One-time costs are listed on each plan. Taxes are an estimate: ${rateNote}, ${rate.toFixed(2)}%, on plans that don't include them. Prices with autopay where offered. Checked ${esc(CHECKED)}.</p><p class="meta">${DISCLAIM}</p></div><div style="margin-top:var(--s4)">`);
+  const fitTag = r => !picked.length ? "" : r.nf.st === "fit" ? '<span class="tag fit-ok">Fits you</span>' : r.nf.st === "unconf" ? '<span class="tag warn">Not confirmed</span>' : '<span class="tag fit-no">Doesn\'t fit</span>';
+  const why = r => !picked.length || r.nf.st === "fit" ? "" : `<p class="why-not">${r.nf.no.length ? `Doesn't fit: ${esc(r.nf.no.join("; "))}.` : ""}${r.nf.un.length ? `${r.nf.no.length ? " " : ""}Not confirmed: ${esc(r.nf.un.join(", "))}.` : ""}</p>`;
+  const card = r => `<div class="opt${picked.length && r.nf.st === "miss" ? " miss" : ""}"><div class="opt-top"><h3>${esc(r.c)}${r.p && r.p !== r.c ? ` <span style="font-weight:500;color:var(--ink-2)">${esc(r.p)}</span>` : ""}</h3><span class="num">${usd(r.month,2)}/mo</span><span class="num sv ${r.save>0?"":"neg"}">${r.save>0?"Save "+usd(r.year)+"/yr":usd(-r.year)+"/yr more"}</span></div>
+    <div class="tags">${fitTag(r)}${tags(r)}${r.bund?'<span class="tag red">Needs home internet</span>':""}${r.flag?'<span class="tag warn">Some figures unconfirmed</span>':""}</div>${viaLine(r)}${why(r)}${give(r)}
     ${r.act || r.pre ? `<p class="sub">One-time: ${[r.act ? `${usd(r.act*lines,2)} activation` : "", r.pre ? `${usd(r.pre*lines,2)} paid upfront for 12 months, before taxes` : ""].filter(Boolean).join(", ")}. Not in the monthly or yearly figures.</p>` : ""}
     <details><summary>Receipt, coverage and source</summary><table>
-      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.fees?`<tr><td>Extra carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
+      <tr><td>Plan, ${L}</td><td>${usd(r.plan,2)}</td></tr>${r.feeUnk ? `<tr><td>Extra carrier fees: unknown, not included</td><td>?</td></tr>` : r.fees?`<tr><td>Extra carrier fees</td><td>${usd(r.fees,2)}</td></tr>`:""}
       <tr><td>${r.tax?`Taxes and government fees (est. ${rate.toFixed(2)}%)`:"Taxes: already in the price"}</td><td>${r.tax ? usd(r.tax,2) : "—"}</td></tr>
       <tr class="t"><td>Monthly, out the door</td><td>${usd(r.month,2)}</td></tr>
-      ${r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months, before taxes</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
-      ${owe>0?`<tr><td>${r.kp ? "Phone balance after Keep &amp; Switch reimbursement (best case)" : "Phone balance you'd still pay AT&amp;T"}</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
-    </table><p>${esc(r.n || "")} ${esc(r.cv.why)}</p><p>${link(r.src || r.u, "Plan page")}${r.checked ? `, checked ${esc(fmtDate(r.checked))}` : ""} · ${link(r.cov, "Check coverage at your address")}</p></details></div>`).join(""));
+      ${r.actUnk ? `<tr><td>One-time activation: unknown, not included</td><td>?</td></tr>` : r.act?`<tr><td>One-time activation</td><td>${usd(r.act*lines,2)}</td></tr>`:""}${r.pre?`<tr><td>Paid upfront, 12 months, before taxes</td><td>${usd(r.pre*lines,2)}</td></tr>`:""}
+      ${owe>0?`<tr><td>${r.covered > 0 ? `Phone balance after ${esc(r.po.name)} (best case: ${kpLim(r)})` : "Phone balance you'd still pay AT&amp;T"}</td><td>${usd(owe-r.covered,2)}</td></tr>`:""}
+    </table><p>${esc(r.n || "")} ${esc(r.cv.why)}</p><p>${link(r.src || r.u, "Plan page")}${r.checked ? `, checked ${esc(fmtDate(r.checked))}` : ""} · ${link(r.cov, "Check coverage at your address")}</p></details></div>`;
+  const top = rows.slice(0, PLANS_SHOWN), rest = rows.slice(PLANS_SHOWN);
+  h.push(top.map(card).join(""));
+  if (rest.length) h.push(`<details class="sat more-plans" id="morePlans"><summary>Show all ${int(rows.length)} plans</summary>${rest.map(card).join("")}</details>`);
   h.push(`</div>`);
   if (notSold.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not offered for ${L}: ${esc(notSold.map(p => `${name(p)} (${p.maxl === 1 ? "single line only" : `up to ${p.maxl} lines`})`).join(", "))}.</p>`);
   if (missing.length) h.push(`<p class="meta" style="margin-top:var(--s3)">Not shown for ${L} because the carrier doesn't publish that price: ${esc(missing.join(", "))}.</p>`);
   if (att.length) h.push(`<details class="sat"><summary>AT&amp;T's own current plans for ${L}</summary>${att.map(a => `<div class="kv"><span>${esc(a.p)}${a.flag ? ` <span class="flag">· price for ${L} unconfirmed</span>` : ""}<br><span class="meta">${esc(a.n || "")} ${usd(a.fees,2)} fees, ${usd(a.tax,2)} taxes. ${link(a.src || a.u, "Source")}</span></span><b class="num">${usd(a.month,2)}/mo</b></div>`).join("")}</details>`);
   return h.join("");
 }
+// The needs picker re-ranks the plans in place; focus stays on the chip that changed
+function redrawPlans(val){
+  const el = $("r-plans");
+  if (!PH || !el) return;
+  const box = () => el.querySelector("#needs"), y0 = box() ? box().getBoundingClientRect().top : null;
+  const t = document.createElement("div"); t.innerHTML = phone(PH.S, PH.cx, PH.zipMode, PH.sum);
+  el.replaceChildren(...t.childNodes);
+  // Keep the picker where it was on screen (the summary above it can change height)
+  if (y0 != null && box()) scrollBy(0, box().getBoundingClientRect().top - y0);
+  const ed = el.querySelector("#edit"); if (ed) ed.onclick = open;
+  const f = el.querySelector(`#needs input[value="${val}"]`); if (f) f.focus({preventScroll: true});
+  politeIn(el);
+  if (sumHook) sumHook();
+  say(PH.msg);
+}
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest("#needs") || t.name !== "need") return;
+  picked = [...document.querySelectorAll("#needs input[name=need]:checked")].map(x => x.value).filter(k => NEEDS.some(n => n[0] === k)).slice(0, NEED_MAX);
+  redrawPlans(t.value);
+});
+// In-page links to the catch panel and the needs picker open and focus them
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href="#catch"], a[href="#needs"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1), el = $(id);
+  if (!el) return;
+  e.preventDefault();
+  if (id === "catch") { el.open = true; const s = el.querySelector("summary"); el.scrollIntoView({behavior: rm() ? "auto" : "smooth", block: "start"}); s.focus({preventScroll: true}); }
+  else { el.scrollIntoView({behavior: rm() ? "auto" : "smooth", block: "start"}); const c = el.querySelector("input:not(:disabled)"); if (c) c.focus({preventScroll: true}); }
+});
 
 $("footExit").addEventListener("click", showExit);
 $("forget").addEventListener("click", () => { try { localStorage.removeItem("goa"); } catch (e) { /* storage blocked */ } sess.clear(); $("h-rem").checked = $("w-rem").checked = false; $("forgetMsg").textContent = "Your saved answers and address are erased from this browser."; });
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("msg").textContent); $("copyMsg").textContent = "Copied."; } catch(e) { $("copyMsg").textContent = "Select the text and copy it."; } };
 
+/* ======== the hero estimate (C1 3.2, steps 0-1): bill, lines and ZIP give a dollar figure at once, with no
+   geocoder call. The full results are built below it without moving the page. ======== */
+const planName = r => `${esc(r.c)}${r.p && r.p !== r.c ? ` ${esc(r.p)}` : ""}${r.own ? ` (owned by ${esc(r.own)})` : ""}`;
+/* Proof line under the hook (P2-5 option A): AT&T's cheapest unlimited for 2 lines out the door vs the cheapest
+   plan we list, both from data/plans.json, taxed with data/taxes.json (the visitor's state when known). */
+function proofLine(st){
+  const Q = quote({lines: 2, st, bill: 0, owe: 0, bund: false}), a = Q.a0;
+  const alt = Q.rows.filter(r => !r.flag && !r.feeUnk).sort((x, y) => x.month - y.month)[0];
+  if (!a || !alt || !(alt.month < a.month)) return "";
+  const known = TAX[st] != null;
+  const src = [link(a.src || a.u, "AT&amp;T"), link(alt.src || alt.u, esc(alt.c)), TAX_SRC ? link(TAX_SRC, "tax rates") : ""].filter(Boolean).join(", ");
+  return `AT&amp;T's cheapest unlimited, 2 lines${known ? ` in ${esc(NAMES[st])}` : ""}: <b>${usd(a.month,2)}</b> a month out the door${a.flag ? " (AT&amp;T price unconfirmed)" : ""}. ${planName(alt)}, on ${esc(netOf(alt.net))}: <b>${usd(alt.month,2)}</b>${alt.tax > 0 ? " with tax" : ", taxes in"}. That's <b>${usd((a.month - alt.month) * 12)}</b> a year. <span class="meta">${known ? `${esc(NAMES[st])}'s` : "National average"} ${+TAX_YEAR} wireless tax rate. Sources: ${src}.</span>`;
+}
+const showProof = st => dataReady.then(() => { const h = proofLine(st), p = $("proof"); p.innerHTML = h; p.hidden = !h; });
+$("e-zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); });
+["e-bill", "e-zip"].forEach(id => $(id).addEventListener("input", () => { $(id).removeAttribute("aria-invalid"); $("e-err").textContent = ""; }));
+$("est").addEventListener("submit", async e => {
+  e.preventDefault();
+  const bill = num($("e-bill").value), z = $("e-zip").value.trim(), ln = Math.min(5, Math.max(1, parseInt($("e-lines").value, 10) || 2)), err = $("e-err");
+  const bad = (id, m) => { $(id).setAttribute("aria-invalid", "true"); err.textContent = m; $(id).focus(); };
+  if (!(bill > 0)) return bad("e-bill", "Enter what you pay AT&T a month, like 180.");
+  if (z && !(z.length === 5 && stateOf(z))) return bad("e-zip", "Enter a 5-digit U.S. ZIP, or leave it blank to use the national average tax.");
+  await dataReady; await featReady;
+  // The answers carry into the wizard, so "Change answers" starts from them
+  if (svc() === "i") d.querySelector("input[name=w-svc][value=b]").checked = true;
+  $("w-bill").value = String(bill); lines = ln; $("w-lines").textContent = ln;
+  if (z) { $("w-zip").value = z; $("w-st").value = stateOf(z); if (geo && geo.zip !== z) { geo = null; $("h-addr").value = $("w-addr").value = ""; } }
+  const S = readForm(), out = $("estOut");
+  if (!PLANS.length) { out.innerHTML = `<div class="est-out"><p>Plan prices didn't load, and we won't guess with old ones. Refresh to try again.</p></div>`; return; }
+  const Q = quote(S), b = Q.rows.find(r => !r.feeUnk) || Q.rows[0], saves = b && Math.round(b.year) >= 1, L = `${ln} line${ln > 1 ? "s" : ""}`;
+  const place = TAX[S.st] != null ? `${NAMES[S.st]}'s ${TAX_YEAR} tax rate` : `the ${TAX_YEAR} national average tax rate`;
+  const give = saves ? giveUp(b) : [];
+  out.innerHTML = `<div class="est-out"><p class="big${saves ? "" : " neutral"}">${saves ? `You could keep about ${usd(b.year)} a year.` : "Honestly? You're on a good deal."}</p>
+    <p>${saves ? `${planName(b)}, on ${esc(netOf(b.net))}: ${usd(b.month,2)} a month for ${L}, out the door. You pay AT&amp;T ${usd(bill,2)}.` : `Nothing we compared beats ${usd(bill,2)} a month for ${L}.${b ? ` The cheapest is ${planName(b)} at ${usd(b.month,2)}.` : ""}`}</p>
+    ${give.length ? `<p class="meta"><b>What you give up:</b> ${esc(give.join(". "))}.</p>` : ""}
+    <p class="meta">A rough estimate with ${esc(place)}. Nobody paid to be ranked.</p>
+    <div class="res-btns"><a class="btn btn-primary btn-sm" href="#needs">Pick what matters to me</a><a class="btn btn-quiet btn-sm" href="#catch">What's the catch?</a><button type="button" class="btn btn-quiet btn-sm" id="estAddr">Check coverage at my address</button><a class="btn btn-quiet btn-sm" href="switch.html">Start my switch checklist</a></div></div>`;
+  $("estAddr").onclick = () => { $("hAddr").scrollIntoView({behavior: rm() ? "auto" : "smooth", block: "center"}); $("h-addr").focus({preventScroll: true}); };
+  showProof(S.st);
+  save(S); render({...S, quiet: true, stay: true});
+});
+
 /* restore or first visit */
 $("results").hidden = true;
+addEventListener("DOMContentLoaded", () => showProof($("w-st").value));
 // Restore: every stored value is validated before use (SEC-07). No wizard on first visit (a11y M7, QA-09).
 // Back or Forward to this page: this tab's own copy wins (FQ-06). It holds the place even without Remember,
 // and the scroll position. A reload or a new visit uses only what "Remember" allows.
@@ -822,7 +1103,8 @@ if (s) {
   $("w-ibill").value = pos(s.ibill); $("w-ispd").value = pos(s.ispd); $("w-bill").value = pos(s.bill); $("w-owe").value = pos(s.owe);
   lines = Math.min(5, Math.max(1, parseInt(s.lines, 10) || 2)); $("w-lines").textContent = lines;
   $("w-bund").checked = s.bund === true;
-  if (rem) { $("w-zip").value = /^\d{5}$/.test(s.z) ? s.z : ""; $("w-st").value = NAMES[s.st] ? s.st : ""; }
+  $("e-bill").value = pos(s.bill); $("e-lines").value = String(lines);
+  if (rem) { $("w-zip").value = $("e-zip").value = /^\d{5}$/.test(s.z) ? s.z : ""; $("w-st").value = NAMES[s.st] ? s.st : ""; }
   $("w-rem").checked = $("h-rem").checked = ss ? lrem : rem;
   if (g) setGeo(g);
   if (g || (rem && $("w-st").value && (+$("w-bill").value > 0 || +$("w-ibill").value > 0))) {
