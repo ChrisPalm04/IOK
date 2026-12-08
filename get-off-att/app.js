@@ -243,8 +243,13 @@ function picker(box, ms, onPick){
   box.querySelectorAll(".pick").forEach(b => b.onclick = () => { box.innerHTML = ""; onPick(ms[+b.dataset.i]); });
   box.querySelector(".pick").focus();
 }
-function setGeo(m){
-  geo = m; $("w-addr").value = $("h-addr").value = m.address;
+// The address fields (address.js): street, unit, city, state and ZIP. The unit is never geocoded; it rides on geo.
+const HF = goaAddr.forms.h, WF = goaAddr.forms.w;
+const isGeo = q => !!geo && !!q && q === goaAddr.keyOf(geo);
+function setGeo(m, unit){
+  geo = {...m, unit: goaAddr.cleanUnit(unit != null ? unit : m.unit)};
+  const f = goaAddr.migrate(geo) || {};
+  HF.set(f); WF.set(f);
   $("w-zip").value = m.zip; if (NAMES[m.st]) $("w-st").value = m.st;
 }
 const remember = () => $("w-rem").checked || $("h-rem").checked;
@@ -257,7 +262,7 @@ $("h-addr").addEventListener("input", () => $("h-addr").removeAttribute("aria-in
 
 // Continue with a ZIP only: county figures and prices, without the block's providers (UX-18, QA-01)
 function zipOnly(z){
-  geo = null; $("h-addr").value = ""; $("w-addr").value = ""; $("h-addr").removeAttribute("aria-invalid"); $("h-msg").innerHTML = "";
+  geo = null; HF.clear(); WF.clear(); $("h-addr").removeAttribute("aria-invalid"); $("h-msg").innerHTML = "";
   if (z) { $("w-zip").value = z; if (stateOf(z)) $("w-st").value = stateOf(z); if (window.goaMap) goaMap.search(z); }
   open(null, firstMissing());
 }
@@ -288,12 +293,14 @@ function didYouMean(box, m, yes, edit){
 
 $("hAddr").addEventListener("submit", async e => {
   e.preventDefault();
-  const q = $("h-addr").value.trim(), msg = $("h-msg"), go = $("h-go"), inp = $("h-addr");
+  const msg = $("h-msg"), go = $("h-go"), inp = $("h-addr");
   if (isBusy(go)) return;
-  const bad = html => { msg.innerHTML = html; inp.setAttribute("aria-invalid", "true"); };
+  const bad = (html, el = inp) => { msg.innerHTML = html; el.setAttribute("aria-invalid", "true"); };
+  const raw = inp.value.trim(), bareZip = /^\d{5}(-\d{4})?$/.test(raw), q = bareZip ? raw : HF.query(), f = HF.get();
   if (!q) { bad(`<p class="err">Enter your street address, city and state.</p>`); inp.focus(); return; }
   inp.removeAttribute("aria-invalid");
-  if (geo && q === geo.address) { showAddr(); return; }
+  if (!bareZip && !f.zip && !(f.city && f.st)) { const el = f.city ? $("h-st") : $("h-city"); bad(`<p class="err">Add your city and state, or your ZIP.</p>`, el); el.focus(); return; }
+  if (isGeo(q)) { setGeo(geo, HF.unit()); showAddr(); return; }
   // A ZIP (or ZIP+4, FQ-09) on its own: show the county, and offer prices by ZIP (UX-18)
   if (/^\d{5}(-\d{4})?$/.test(q)) {
     const z = q.slice(0, 5);
@@ -313,9 +320,9 @@ $("hAddr").addEventListener("submit", async e => {
     return;
   }
   msg.innerHTML = "";
-  if (ms.length > 1) { picker(msg, ms, m => { setGeo(m); showAddr(); }); return; }
-  if (differs(q, ms[0])) { didYouMean(msg, ms[0], m => { setGeo(m); showAddr(); }, () => { inp.focus(); inp.select(); }); return; }
-  setGeo(ms[0]); showAddr();
+  if (ms.length > 1) { picker(msg, ms, m => { setGeo(m, HF.unit()); showAddr(); }); return; }
+  if (differs(q, ms[0])) { didYouMean(msg, ms[0], m => { setGeo(m, HF.unit()); showAddr(); }, () => { inp.focus(); inp.select(); }); return; }
+  setGeo(ms[0], HF.unit()); showAddr();
 });
 function showAddr(){ const S = readForm(); save(S); render(S); }
 
@@ -360,6 +367,7 @@ const check = () => {
   const bad = (id, m) => { const f = $(id); if (f) f.setAttribute("aria-invalid", "true"); return m; };
   if (k === "bill" && !(num($("w-bill").value) > 0)) return bad("w-bill", "Enter your monthly phone plan cost.");
   if (k === "ibill" && !(num($("w-ibill").value) > 0)) return bad("w-ibill", "Enter your monthly internet bill.");
+  if (k === "loc" && $("w-addr").value.trim()) { WF.normalize(); const f = WF.get(); if (!f.zip && !(f.city && f.st)) return bad(f.city ? "w-st" : "w-city", "Add your city and state, or your ZIP."); }
   if (k === "loc" && !$("w-addr").value.trim()) {
     if (svc() !== "w" && !zipOk()) return bad("w-zip", "Enter your street address, or at least your 5-digit ZIP.");
     if (!$("w-st").value && !zipOk()) return bad("w-zip", "Enter your address, a valid ZIP or pick a state."); }
@@ -367,9 +375,9 @@ const check = () => {
 };
 // Geocode the wizard's address; true when we can move on
 async function locate(){
-  const a = $("w-addr").value.trim();
+  const a = WF.query();
   if (!a) { geo = null; return true; }
-  if (geo && a === geo.address) return true;
+  if (isGeo(a)) { setGeo(geo, WF.unit()); return true; }
   busy = true; const wn = $("wn"), txt = wn.textContent; busyBtn(wn, true, "Finding your address…"); $("wstat").textContent = "Finding your address…";
   let ms;
   try { ms = await goaAddr.geocode(a); }
@@ -379,12 +387,12 @@ async function locate(){
     const z = (a.match(ZIPRE) || [])[1] || ($("w-zip").value.length === 5 ? $("w-zip").value : "");
     $("w-addr").setAttribute("aria-invalid", "true");
     $("werr").innerHTML = `The Census Bureau couldn't match that address. Check the street number and spelling, and include the city and state.${z && stateOf(z) ? ` <button type="button" class="btn btn-quiet btn-sm" id="w-zonly" style="margin-top:8px">Continue with ZIP ${esc(z)} only</button>` : " Or clear it and use your ZIP."}`;
-    if ($("w-zonly")) $("w-zonly").onclick = () => { geo = null; $("w-addr").value = ""; $("h-addr").value = ""; $("w-zip").value = z; $("w-st").value = stateOf(z); next(); };
+    if ($("w-zonly")) $("w-zonly").onclick = () => { geo = null; WF.clear(); HF.clear(); $("w-zip").value = z; $("w-st").value = stateOf(z); next(); };
     return false;
   }
-  if (ms.length > 1) { $("werr").textContent = ""; picker($("w-pick"), ms, m => { setGeo(m); next(); }); return false; }
-  if (differs(a, ms[0])) { $("werr").textContent = ""; didYouMean($("w-pick"), ms[0], m => { setGeo(m); next(); }, () => { $("w-addr").focus(); $("w-addr").select(); }); return false; }
-  setGeo(ms[0]); return true;
+  if (ms.length > 1) { $("werr").textContent = ""; picker($("w-pick"), ms, m => { setGeo(m, WF.unit()); next(); }); return false; }
+  if (differs(a, ms[0])) { $("werr").textContent = ""; didYouMean($("w-pick"), ms[0], m => { setGeo(m, WF.unit()); next(); }, () => { $("w-addr").focus(); $("w-addr").select(); }); return false; }
+  setGeo(ms[0], WF.unit()); return true;
 }
 const next = () => { if (i < flow().length - 1) { i++; show(); } else { closing = true; d.close(); run(); } };
 let closing = false;
@@ -418,7 +426,7 @@ $("w-zip").addEventListener("input", e => { e.target.value = e.target.value.repl
 
 /* ======== results ======== */
 function readForm(){
-  const a = $("w-addr").value.trim(), g = geo && a === geo.address ? geo : null;
+  const g = isGeo(WF.key()) ? {...geo, unit: WF.unit()} : null;
   return {sv: svc(), zip: g ? g.zip : $("w-zip").value, bill: num($("w-bill").value), owe: num($("w-owe").value) || 0, ibill: num($("w-ibill").value), ispd: num($("w-ispd").value),
     st: (g && NAMES[g.st] ? g.st : "") || $("w-st").value || stateOf($("w-zip").value), lines,
     mine: (d.querySelector("input[name=w-sig]:checked") || {}).value || "ok", bund: $("w-bund").checked, geo: g};
@@ -494,7 +502,7 @@ async function render(S){
       ["r-cov", "Phone coverage", loadingSec("r-cov", "Phone coverage at your address", "Loading carrier filings and speed tests…")],
       ["r-plans", "Phone plans", phoneOn ? loadingSec("r-plans", "Phone plans", "Comparing plans…") : `<section class="res-sec" id="r-plans" aria-labelledby="r-plans-h">${secHd("Phone plans", "Compare phone plans, out the door", "r-plans")}<p class="lead" style="margin-top:var(--s3)">Add your AT&amp;T phone bill and line count to see every plan with your state's taxes, and how each network covers your address.</p><button class="btn btn-primary" style="margin-top:var(--s4)" id="addBill">Add my phone bill</button></section>`]];
     if (phoneOn) secs.unshift(...secs.splice(2, 2).reverse());
-    h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Your results for</div><h2 id="res-h" tabindex="-1">${esc(g.address)}</h2><p class="meta">Census block ${esc(g.block)} (the few streets around you)${g.countyName ? `, ${esc(g.countyName)}` : ""}. Matched by the U.S. Census geocoder.</p></div><div class="res-btns"><button class="btn btn-quiet btn-sm" id="newAddr">Another address</button><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div></div>
+    h.push(`<div class="res-hd"><div class="stack-s"><div class="meta">Your results for</div><h2 id="res-h" tabindex="-1">${esc(g.address)}</h2><p class="meta">Census block ${esc(g.block)} (the few streets around you)${g.countyName ? `, ${esc(g.countyName)}` : ""}. Matched by the U.S. Census geocoder.</p>${g.unit ? `<p class="meta res-unit" id="res-unit">Results are for your building at ${esc(g.address)}. Everything below is looked up by census block or map square, not by unit, so your unit (${esc(g.unit)}) doesn't change it. It wasn't sent anywhere.</p>` : ""}</div><div class="res-btns"><button class="btn btn-quiet btn-sm" id="newAddr">Another address</button><button class="btn btn-quiet btn-sm" id="edit">Change answers</button></div></div>
       <nav class="res-toc" aria-label="Your results">${secs.map(([id, l]) => `<a href="#${id}">${l}</a>`).join("")}</nav>`);
     secs.forEach(x => h.push(x[2]));
     h.push(OPT_SLOTS);
@@ -1084,7 +1092,7 @@ $("est").addEventListener("submit", async e => {
   // The answers carry into the wizard, so "Change answers" starts from them
   if (svc() === "i") d.querySelector("input[name=w-svc][value=b]").checked = true;
   $("w-bill").value = String(bill); lines = ln; $("w-lines").textContent = ln;
-  if (z) { $("w-zip").value = z; $("w-st").value = stateOf(z); if (geo && geo.zip !== z) { geo = null; $("h-addr").value = $("w-addr").value = ""; } }
+  if (z) { $("w-zip").value = z; $("w-st").value = stateOf(z); if (geo && geo.zip !== z) { geo = null; HF.clear(); WF.clear(); } $("h-zip").value = z; }
   const S = readForm(), out = $("estOut");
   if (!PLANS.length) { out.innerHTML = `<div class="est-out"><p>Plan prices didn't load, and we won't guess with old ones. Refresh to try again.</p></div>`; return; }
   const Q = quote(S), b = Q.rows.find(r => !r.feeUnk) || Q.rows[0], saves = b && Math.round(b.year) >= 1, L = `${ln} line${ln > 1 ? "s" : ""}`;
@@ -1116,7 +1124,7 @@ if (s) {
   const pos = v => isFinite(+v) && +v > 0 ? String(+v) : "";
   const validGeo = g => g && typeof g === "object" && /^\d{15}$/.test(g.block) && /^\d{5}$/.test(g.county) && /^[A-Z]{2}$/.test(g.st)
     && /^(\d{5})?$/.test(g.zip || "") && isFinite(+g.lat) && isFinite(+g.lng) && typeof g.address === "string" && g.address.length < 200
-    ? {address: g.address, block: g.block, county: g.county, st: g.st, zip: g.zip || "", lat: +g.lat, lng: +g.lng, countyName: typeof g.countyName === "string" ? g.countyName.slice(0, 100) : ""} : null;
+    ? {address: g.address, block: g.block, county: g.county, st: g.st, zip: g.zip || "", lat: +g.lat, lng: +g.lng, countyName: typeof g.countyName === "string" ? g.countyName.slice(0, 100) : "", unit: goaAddr.cleanUnit(g.unit)} : null;
   const sv = pick(s.sv, ["w","i","b"], "w"), mine = pick(s.mine, ["good","ok","bad"], "ok"), lrem = !!(store.get("goa") || {}).rem, rem = ss ? true : s.rem === true, g = rem ? validGeo(s.geo) : null;
   d.querySelector(`input[name=w-svc][value=${sv}]`).checked = true;
   d.querySelector(`input[name=w-sig][value=${mine}]`).checked = true;
