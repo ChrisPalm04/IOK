@@ -83,7 +83,9 @@ test.describe("calculator math", () => {
     expect(tests).not.toContain("US Mobile");
     const att = Object.values(readJSON("data/isp_plans.json").providers).find(p => p.name === "AT&T");
     const f300 = att.plans.find(p => p.name === "Fiber 300");
-    expect(await page.evaluate(() => goaSwitch.FIBER.tiers["300"])).toMatchObject({ alone: f300.price, bundled: f300.price_bundle });
+    expect(await page.evaluate(() => goaSwitch.FIBER.tiers["300"])).toMatchObject({ alone: f300.price_after, bundled: null });
+    const f5 = att.plans.find(p => p.down === 5000);
+    expect(await page.evaluate(() => goaSwitch.FIBER.tiers["5G"])).toMatchObject({ alone: f5.price_after, bundled: f5.price_after - f5.wireless_discount });
   });
 
   test("the page shows example 1 from typed answers, with sources inline", async ({ page }) => {
@@ -134,10 +136,10 @@ test("query params from the home page prefill the questions", async ({ page }) =
   await expect(page.locator("#split")).toContainText("Keep AT&T Fiber 300 on its own");
 });
 
-test("split bundle: fiber alone $50 vs $35 bundled, and the bundle can win", async ({ page }) => {
+test("split bundle: unknown discount is named, not guessed; the 5 Gig bundle can win", async ({ page }) => {
   await open(page, "?svc=b&lines=1&bill=60");
-  // stay: 60 + 35 = 95; split: 50 + 25 = 75
-  await expect(page.locator("#split")).toContainText("save $20.00 a month");
+  // 300: no published wireless discount. stay: 60 + 50 = 110; split: 50 + 25 = 75
+  await expect(page.locator("#split")).toContainText("save about $35.00 a month, unless the wireless discount");
   await page.locator("#bill").fill("30");
   await page.locator("#tier").selectOption("5G");
   // stay: 30 + 100 = 130; split: 125 + 25 = 150

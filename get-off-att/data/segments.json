@@ -142,14 +142,14 @@
   {
    "id": "fiber-bundle",
    "name": "AT&T Fiber + wireless bundle",
-   "att_offer": "Since June 7, 2026: Fiber 300 $50 alone/$35 with AT&T postpaid wireless; 500 $65/$50; 1 Gig $80/$60; 5 Gig $125/$100 ($15-25 off). Stay Value 2.0 + Fiber 300: $89.99/$134.98/$174.96 (1/2/4 lines, before taxes).",
+   "att_offer": "AT&T Fiber with AutoPay: 300 $50, 500 $65, 1 Gig $80, 5 Gig $125. Bundle discount with AT&T wireless published only for 5 Gig ($25/mo). New fiber customers get $15-25 off for 12 months (not combinable with bundle offers). Stay Value 2.0 + Fiber 300: about $104.99/$149.98/$189.96 (1/2/4 lines, before taxes).",
    "att_value_monthly": 15,
    "best_alternatives": [
     {
      "brand": "AT&T Fiber alone + Visible",
      "offer": "Keep AT&T Fiber 300 at $50, move phones to Visible",
      "price": "$75/$100/$150",
-     "source": "https://about.att.com/story/2026/new-att-fiber-plans.html ; https://www.visible.com/plans"
+     "source": "https://www.att.com/internet/fiber/ ; https://www.visible.com/plans"
     },
     {
      "brand": "Xfinity",
@@ -170,8 +170,8 @@
      "source": "https://www.verizon.com/home/internet/fios-fastest-internet/"
     }
    ],
-   "verdict": "Appears to win, doesn't. The $15-25 bundle saving (by Fiber tier) is smaller than the $15-35 saved by keeping AT&T Fiber and moving phones to Visible.",
-   "source": "https://about.att.com/story/2026/new-att-fiber-plans.html",
+   "verdict": "Appears to win, doesn't. Fiber 300 costs $50 with or without AT&T wireless, so keeping the fiber and moving phones to Visible saves the full phone difference. Only 5 Gig has a published $25 bundle discount.",
+   "source": "https://www.att.com/internet/fiber/ ; https://about.att.com/story/2026/new-att-fiber-plans.html",
    "as_of": "2026-12-08",
    "confidence": "high"
   },

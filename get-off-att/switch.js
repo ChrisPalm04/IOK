@@ -39,11 +39,12 @@
     {brand: "Visible", net: "V", days: 15, note: "free eSIM on Verizon's network, no card", src: "https://www.visible.com/help/free-trial"},
     {brand: "T-Mobile", net: "T", days: 30, note: "free eSIM in the T-Life app", src: "https://www.t-mobile.com/support/coverage/t-mobile-trial"}
   ];
-  // AT&T Fiber since 2026-06-07: alone / with AT&T postpaid wireless, AutoPay included (factcheck-B
-  // att-fiber-june2026). Replaced by data/isp_plans.json (AT&T price / price_bundle) once loaded.
-  var FIBER = {src: "https://about.att.com/story/2026/new-att-fiber-plans.html",
-    tiers: {"300": {name: "Fiber 300", alone: 50, bundled: 35}, "500": {name: "Fiber 500", alone: 65, bundled: 50},
-      "1G": {name: "Fiber 1 Gig", alone: 80, bundled: 60}, "5G": {name: "Fiber 5 Gig", alone: 125, bundled: 100}}};
+  // AT&T Fiber regular prices with AutoPay (att.com/internet/fiber, checked 2026-12-08). The $35-$100 prices are a
+  // 12-month new-customer promo, not a wireless bundle price. AT&T publishes a wireless bundle discount only for
+  // 5 Gig ($25/mo); for the other speeds it is unknown (bundled: null). Replaced by data/isp_plans.json once loaded.
+  var FIBER = {src: "https://www.att.com/internet/fiber/",
+    tiers: {"300": {name: "Fiber 300", alone: 50, bundled: null}, "500": {name: "Fiber 500", alone: 65, bundled: null},
+      "1G": {name: "Fiber 1 Gig", alone: 80, bundled: null}, "5G": {name: "Fiber 5 Gig", alone: 125, bundled: 100}}};
   // Step text the fact-checks corrected (applied over data/switching.json)
   var FIX = {
     trial: {detail: "Keep AT&T on your phone and add a free trial eSIM as a second line. Test at home, at work, on your commute and indoors.",
@@ -201,7 +202,7 @@
     if (S.bill > 0) { A = cents(S.inc ? S.bill - I + C : S.bill); Asrc = "bill"; }
     else { A = price(attPlan, lines, rate); Asrc = "plan"; }
     var tier = FIBER.tiers[S.tier] || FIBER.tiers["300"];
-    var loss = S.svc === "b" && S.keep ? tier.alone - tier.bundled : 0;
+    var loss = S.svc === "b" && S.keep && tier.bundled != null ? tier.alone - tier.bundled : 0;
     var rows = D.plans.map(function (p) { return {p: p, m: price(p, lines, rate)}; }).filter(function (x) { return x.m != null; });
     var cheapest = rows.filter(function (x) { return !x.p.bund; }).sort(function (a, b) { return a.m - b.m; })[0];
     var options = [];
@@ -263,7 +264,8 @@
     });
     var cash = M.phones.length ? '<ul class="facts"><li><b>Cash you need to leave now:</b> ' + usd(best.upfront) + " (phone balance " + usd(R.sumB) + ", first month " + usd(best.R) + (best.one ? ", activation " + usd(best.one) : "") + "). AT&amp;T bills the balance on the final bill and won't unlock a phone until it's paid. " + src("https://www.att.com/support/article/wireless/KM1395721", "att.com") + "</li>" + (best.back ? "<li><b>Money back:</b> " + usd(best.back) + "</li>" : "") + "</ul>" : "";
     // Show the math
-    var lossNote = M.loss ? "<li>Every option includes the " + usd(M.loss) + " a month bundle discount you'd lose on " + esc(M.tier.name) + " " + src(FIBER.src) + ".</li>" : "";
+    var lossNote = M.loss ? "<li>Every option includes the " + usd(M.loss) + " a month bundle discount you'd lose on " + esc(M.tier.name) + " " + src(FIBER.src) + ".</li>"
+      : S.svc === "b" && S.keep && M.tier.bundled == null ? "<li>If your AT&amp;T bill shows a wireless discount on " + esc(M.tier.name) + ", you'd lose it when the phones leave. AT&amp;T doesn't publish that amount for this speed, so it isn't counted here.</li>" : "";
     var math = '<details class="sat"><summary>Show the math</summary><ul class="facts">' +
       "<li>AT&amp;T service each month: <b>" + usd(M.A) + "</b>" + (M.Asrc === "bill" ? (S.inc && M.phones.length ? " = your bill " + usd(S.bill) + " − phone payments " + usd(M.I) + " + promo credits " + usd(M.C) : " = your bill") : " = " + esc(M.attPlan.p) + " for " + M.lines + " line" + (M.lines > 1 ? "s" : "") + ", plus the $" + M.attPlan.fee.toFixed(2) + " line fee and " + M.rate.toFixed(2) + "% tax " + src(M.attPlan.src)) + ".</li>" +
       "<li>Other plans are out the door: plan + carrier fees + " + M.rate.toFixed(2) + "% wireless tax (" + (S.st ? esc(S.st) : "national average") + ") unless the price includes tax. " + src(D.taxSrc, "Tax Foundation") + "</li>" + lossNote +
@@ -308,15 +310,19 @@
     }
     // Split the bundle (P2-4 split_bundle)
     if (S.svc === "b") {
-      var tier = M.tier, stayBoth = M.A > 0 ? cents(M.A + tier.bundled) : null, split = c ? cents(tier.alone + c.m) : null;
-      var line = stayBoth != null && split != null
+      var tier = M.tier, known = tier.bundled != null, fb = known ? tier.bundled : tier.alone;
+      var stayBoth = M.A > 0 ? cents(M.A + fb) : null, split = c ? cents(tier.alone + c.m) : null;
+      var line = stayBoth != null && split != null && !known
+        ? (split < stayBoth ? "<p class=\"verdict-h sm\">Keep AT&amp;T " + esc(tier.name) + " on its own. Move the phones.</p><p>You'd save about <b>" + usd(stayBoth - split) + " a month</b>, unless the wireless discount on your fiber bill is bigger than that.</p>"
+          : "<p class=\"verdict-h sm\">Your bundle wins. Keep it.</p><p>Moving only the phones would cost " + usd(split - stayBoth) + " a month more, before any bundle discount you'd also lose.</p>")
+        : stayBoth != null && split != null
         ? (split < stayBoth ? "<p class=\"verdict-h sm\">Keep AT&amp;T " + esc(tier.name) + " on its own. Move the phones.</p><p>You'd still save <b>" + usd(stayBoth - split) + " a month</b>.</p>"
           : "<p class=\"verdict-h sm\">Your bundle wins. Keep it.</p><p>Moving only the phones would cost " + usd(split - stayBoth) + " a month more.</p>")
         : "";
       h.push('<div class="opt" id="split"><h3>Split the bundle?</h3>' + line +
-        '<table class="calc-t"><tbody><tr><th scope="row">Keep both at AT&amp;T<span class="meta">phone service ' + usd(M.A) + " + " + esc(tier.name) + " with wireless $" + tier.bundled + "</span></th><td class=\"num\">" + usd(stayBoth) + "</td></tr>" +
+        '<table class="calc-t"><tbody><tr><th scope="row">Keep both at AT&amp;T<span class="meta">phone service ' + usd(M.A) + " + " + esc(tier.name) + (known ? " with wireless $" + tier.bundled : " $" + tier.alone + " before any wireless discount on your bill") + "</span></th><td class=\"num\">" + usd(stayBoth) + "</td></tr>" +
         '<tr><th scope="row">Keep ' + esc(tier.name) + " alone, move the phones<span class=\"meta\">$" + tier.alone + (c ? " + " + esc(label(c.p)) + " " + usd(c.m) : "") + "</span></th><td class=\"num\">" + usd(split) + "</td></tr></tbody></table>" +
-        "<p class=\"meta\">AT&amp;T Fiber since June 7, 2026: " + Object.keys(FIBER.tiers).map(function (k) { var x = FIBER.tiers[k]; return esc(x.name) + " $" + x.alone + " alone, $" + x.bundled + " with AT&amp;T wireless"; }).join("; ") + ". AutoPay included. " + src(FIBER.src, "about.att.com") + "</p>" +
+        "<p class=\"meta\">AT&amp;T Fiber regular prices with AutoPay: " + Object.keys(FIBER.tiers).map(function (k) { var x = FIBER.tiers[k]; return esc(x.name) + " $" + x.alone + (x.bundled != null ? " ($" + x.bundled + " with eligible AT&amp;T wireless)" : ""); }).join("; ") + ". New customers pay less for the first 12 months, but you already have AT&amp;T Fiber, so that promo doesn't apply. " + src(FIBER.src, "att.com") + "</p>" +
         (n <= 2 ? "<p class=\"meta\">Also worth a look: AT&amp;T OneConnect bundles 1 Gig fiber and wireless for $90 (one person) or $120 (two), taxes and fees included. " + src("https://www.androidauthority.com/att-oneconnect-plan-3653551/", "androidauthority.com") + "</p>" : "") +
         "</div>");
     }
@@ -459,8 +465,10 @@
       var TIER = {300: "300", 500: "500", 1000: "1G", 5000: "5G"};
       att.plans.forEach(function (p) {
         var k = p && p.tech === "fiber" && TIER[+p.down];
-        if (k && isFinite(+p.price) && +p.price > 0 && isFinite(+p.price_bundle) && +p.price_bundle > 0) {
-          FIBER.tiers[k] = {name: FIBER.tiers[k].name, alone: +p.price, bundled: +p.price_bundle};
+        var reg = p && p.price_after != null && isFinite(+p.price_after) && +p.price_after > 0 ? +p.price_after : +(p && p.price);
+        if (k && isFinite(reg) && reg > 0) {
+          var wd = p.wireless_discount != null && isFinite(+p.wireless_discount) && +p.wireless_discount > 0 && +p.wireless_discount < reg ? +p.wireless_discount : null;
+          FIBER.tiers[k] = {name: FIBER.tiers[k].name, alone: reg, bundled: wd != null ? reg - wd : null};
           if (safeUrl(p.src)) FIBER.src = p.src;
         }
       });

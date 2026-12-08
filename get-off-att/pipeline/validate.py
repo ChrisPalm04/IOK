@@ -825,6 +825,9 @@ def check_isp(R, d, acc, fcc_names, today):
                 R.agg("warn", "isp-typical-in-note", "typical speed only in the note, typical_down empty", pn)
             pb = x.get("price_bundle")  # price only with another service from the same company (shown as a note)
             if pb is not None and not (is_num(pb) and is_num(pr) and 10 <= pb < pr): R.err("isp-bundle", f"{pn}: price_bundle {pb!r} must be below price {pr!r}")
+            wd = x.get("wireless_discount")  # monthly discount only with the same company's wireless (shown on switch.html)
+            reg_ = x["price_after"] if is_num(x.get("price_after")) else pr
+            if wd is not None and not (is_num(wd) and is_num(reg_) and 0 < wd < reg_): R.err("isp-bundle", f"{pn}: wireless_discount {wd!r} must be between 0 and the regular price {reg_!r}")
             if "flag" in x and x["flag"] != 1: R.err("isp-flag", f"{pn}: flag must be 1 or absent")
             if "cap_src" in x and not https(x["cap_src"]): R.err("isp-src", f"{pn}: cap_src must be https")
             if not https(x.get("src")): R.err("isp-src", f"{pn}: src must be https")
