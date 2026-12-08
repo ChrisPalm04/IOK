@@ -5,24 +5,47 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   verify-rules:
     name: Verify rule correctness
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Go 1.x
-        uses: actions/setup-go@v2
-        with:
-          go-version: ^1.18
-
       - name: Check out code into the Go module directory
-        uses: actions/checkout@v2
-
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v41
+        uses: actions/checkout@v4
         with:
-          files: indicators/*.{yml,yaml}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # Replaces tj-actions/changed-files (compromised in March 2025, CVE-2025-30066) with plain git.
+      - name: Get changed rule files
+        id: changed-files
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "pull_request" ]; then base="$PR_BASE"; else base="$PUSH_BEFORE"; fi
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            git ls-files -- 'indicators/*.yml' 'indicators/*.yaml' > changed.txt
+          else
+            git diff --name-only --diff-filter=ACMR "$base" HEAD -- 'indicators/*.yml' 'indicators/*.yaml' > changed.txt
+          fi
+          echo "Changed rule files: $(wc -l < changed.txt)"
 
       - name: Verify rule references
-        run: go run ./tools/internal/verify-rule-references ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          set -euo pipefail
+          if [ -s changed.txt ]; then
+            tr '\n' '\0' < changed.txt | xargs -0 go run ./tools/internal/verify-rule-references
+          else
+            echo "No rule files changed."
+          fi
