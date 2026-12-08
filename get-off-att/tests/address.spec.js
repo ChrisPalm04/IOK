@@ -161,7 +161,7 @@ test("several matches: picker lists them and the chosen one renders", async ({ p
   const a = fixture(ADDR.huntsville.file), b = fixture(ADDR.hartford.file);
   geo.override = { result: { addressMatches: [...a.result.addressMatches, ...b.result.addressMatches] } };
   await gotoHome(page);
-  await heroSearch(page, "550 Main St");
+  await heroSearch(page, "550 Main St, Springfield, IL");
   const picks = page.locator("#h-msg .pick");
   await expect(picks).toHaveCount(2);
   await expect(picks.first()).toBeFocused();

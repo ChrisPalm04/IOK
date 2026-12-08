@@ -43,7 +43,11 @@ test("ticked: address is stored and restored on reload; unticking forgets it", a
 
   await page.reload();
   await expect(page.locator("#wiz")).toBeHidden(); // returning visitor: no auto-wizard
-  await expect(page.locator("#h-addr")).toHaveValue("4800 Bradford Blvd NW, Huntsville, AL 35805");
+  // restored into the split address fields (street, city, state, ZIP)
+  await expect(page.locator("#h-addr")).toHaveValue("4800 Bradford Blvd NW");
+  await expect(page.locator("#h-city")).toHaveValue("Huntsville");
+  await expect(page.locator("#h-st")).toHaveValue("AL");
+  await expect(page.locator("#h-zip")).toHaveValue("35805");
   await expect(page.locator("#h-rem")).toBeChecked();
   await expectFilled(page, "r-net");
   await expectFilled(page, "r-cov");

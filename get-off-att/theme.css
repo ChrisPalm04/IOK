@@ -224,11 +224,6 @@ dialog.wiz::backdrop{background:#0c0d10b3;backdrop-filter:blur(6px);-webkit-back
 .err{color:var(--red-ink);font-weight:600;font-size:14px;min-height:1.4em;margin-top:var(--s2)}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px;margin-top:var(--s4)}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
-.loc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:var(--s2);align-items:end}
-.loc>span{padding-bottom:18px}
-.loc>span{font-size:14px;color:var(--ink-3)}
-.loc .input{padding:0 12px}
-.loc select{font-size:17px}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:0}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line);counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 15px var(--display);grid-row:span 2}
@@ -293,13 +288,20 @@ pre.msg{white-space:pre-wrap;margin:0;padding:var(--s4);border-radius:var(--r2);
 /* address lookup */
 .addr{display:grid;gap:var(--s2);margin-top:var(--s6);max-width:880px}
 .addr .label{font-weight:600;font-size:15px}
-.addr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}
-.addr-row .btn{min-height:56px}
-.addr-row .input input,#w-addr{font-weight:500;font-size:18px;font-variant-numeric:normal}
-@media(max-width:600px){.addr-row{grid-template-columns:1fr}}
+#w-addr{font-weight:500;font-size:18px;font-variant-numeric:normal}
 .addr-foot{display:flex;flex-wrap:wrap;gap:0 var(--s5);align-items:center}
 .addr-foot .chk{margin-top:0;white-space:nowrap}
 .addr-foot p{flex:1 1 320px}
+/* Address fields: street full width, then Apt | ZIP and City | State side by side (one row of four on wide screens) */
+.addr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s3);align-items:end}
+.addr-grid .input{padding:0 12px}
+.addr-grid .input input,.addr-grid .input select,#h-addr{font-weight:500;font-size:17px;font-variant-numeric:normal}
+.addr .addr-grid .label{display:block;margin-bottom:6px}
+.opt-l{font-weight:400;color:var(--ink-3)}
+.addr-go .btn{min-height:56px}
+@media(min-width:760px){.addr .addr-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1.2fr)}}
+@media(max-width:600px){.addr-go .btn{width:100%}}
+.res-unit{margin-top:var(--s2)}
 .addr-msg:empty{display:none}
 .addr-msg .err{margin-top:0}
 .picks{display:grid;gap:var(--s2);margin-top:var(--s2)}
