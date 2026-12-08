@@ -317,7 +317,7 @@
    "p": "Unlimited",
    "net": "V",
    "t": [
-    30,
+    40,
     60,
     90,
     120,
@@ -328,10 +328,10 @@
    "act": 0,
    "u": "https://www.spectrum.com/mobile/plans",
    "cov": "https://www.spectrum.com/mobile/coverage-map",
-   "n": "Needs Spectrum Internet and Auto Pay. $10 more a line if internet ends. Promo: first line free for 1 year (not counted).",
+   "n": "Needs Spectrum Internet and AutoPay. $40 for one line; 2 lines $60 total, then $30 per added line (Spectrum's FAQ; the plan card shows the $30 per-line price). Promo: first line free for 1 year for new customers (not counted).",
    "bund": 1,
    "src": "https://www.spectrum.com/mobile/plans",
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "payoff": {
     "name": "Phone balance buyout",
     "per_line": 500,
@@ -339,11 +339,10 @@
     "min_lines": 2,
     "per_account": 2500,
     "form": "Visa Reward Card",
-    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "terms": "Needs Spectrum Internet. At least 2 lines must transfer; $500 a line up to 5 lines ($2,500 per account). Lines must stay active at least one year. One-time offer. Early termination fees, leases and interest are not covered; leased or paid-off phones don't count. Paid as a Visa Reward Card (no cash or ATM access).",
     "new_accounts_only": null,
     "src": [
-     "https://www.spectrum.com/mobile/switch",
-     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+     "https://www.spectrum.com/mobile/switch"
     ],
     "checked": "2026-12-08"
    }
@@ -364,11 +363,10 @@
    "act": 0,
    "u": "https://www.spectrum.com/mobile/plans",
    "cov": "https://www.spectrum.com/mobile/coverage-map",
-   "n": "Requires Spectrum Internet. $40 per line (calculator page: $39.99). Speeds reduced after 50GB; 10GB hotspot; up to 720p. Spectrum pages also show $40 for one Unlimited line, which conflicts with the $30 Unlimited entry.",
+   "n": "Needs Spectrum Internet and AutoPay. $40 per line. Speeds may be slower after 50GB; 10GB hotspot; 720p video. Promo: first line $10/mo for 1 year for new customers (not counted).",
    "src": "https://www.spectrum.com/mobile/plans",
    "checked": "2026-12-08",
    "bund": 1,
-   "flag": 1,
    "payoff": {
     "name": "Phone balance buyout",
     "per_line": 500,
@@ -376,18 +374,17 @@
     "min_lines": 2,
     "per_account": 2500,
     "form": "Visa Reward Card",
-    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "terms": "Needs Spectrum Internet. At least 2 lines must transfer; $500 a line up to 5 lines ($2,500 per account). Lines must stay active at least one year. One-time offer. Early termination fees, leases and interest are not covered; leased or paid-off phones don't count. Paid as a Visa Reward Card (no cash or ATM access).",
     "new_accounts_only": null,
     "src": [
-     "https://www.spectrum.com/mobile/switch",
-     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+     "https://www.spectrum.com/mobile/switch"
     ],
     "checked": "2026-12-08"
    }
   },
   {
    "c": "Spectrum Mobile",
-   "p": "Unlimited Premium",
+   "p": "Unlimited Plus Premium",
    "net": "V",
    "t": [
     60,
@@ -401,8 +398,8 @@
    "act": 0,
    "u": "https://www.spectrum.com/mobile/plans",
    "cov": "https://www.spectrum.com/mobile/coverage-map",
-   "n": "Requires Spectrum Internet. $60 for one line, $50 per line with 2+ lines. Spectrum's resource page says taxes and fees are included, other pages do not; treated as extra.",
-   "src": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+   "n": "Needs Spectrum Internet and AutoPay. The plan card shows $50/mo a line; the price for a single line isn't stated, so we use $60 for one line (earlier Spectrum page) and $50 a line with 2+ lines. Priority data with no slowdown threshold; 50GB hotspot; 4K video. Promo: first line $20/mo for 1 year (not counted).",
+   "src": "https://www.spectrum.com/mobile/plans",
    "checked": "2026-12-08",
    "bund": 1,
    "flag": 1,
@@ -413,11 +410,10 @@
     "min_lines": 2,
     "per_account": 2500,
     "form": "Visa Reward Card",
-    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "terms": "Needs Spectrum Internet. At least 2 lines must transfer; $500 a line up to 5 lines ($2,500 per account). Lines must stay active at least one year. One-time offer. Early termination fees, leases and interest are not covered; leased or paid-off phones don't count. Paid as a Visa Reward Card (no cash or ATM access).",
     "new_accounts_only": null,
     "src": [
-     "https://www.spectrum.com/mobile/switch",
-     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+     "https://www.spectrum.com/mobile/switch"
     ],
     "checked": "2026-12-08"
    }
@@ -436,12 +432,12 @@
    "tax": false,
    "fee": 0,
    "act": 0,
-   "u": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "u": "https://www.xfinity.com/learn/mobile/plan",
    "cov": "https://www.xfinity.com/mobile/network-coverage",
-   "n": "Needs Xfinity Internet (price includes multi-product discount).",
+   "n": "Needs Xfinity Internet; $30 a line includes the $10/mo internet-customer discount. Data may be slowed after 50GB in congestion; hotspot slows after 15GB; 720p video. Xfinity shows no multi-line table, so 2-5 lines are $30 x lines. Promo: one free Select line for the first year (not counted).",
    "bund": 1,
-   "src": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
-   "checked": "2026-12-07"
+   "src": "https://www.xfinity.com/learn/mobile/plan",
+   "checked": "2026-12-08"
   },
   {
    "c": "Xfinity Mobile",
@@ -457,12 +453,12 @@
    "tax": false,
    "fee": 0,
    "act": 0,
-   "u": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "u": "https://www.xfinity.com/learn/mobile/plan",
    "cov": "https://www.xfinity.com/mobile/network-coverage",
-   "n": "Needs Xfinity Internet (price includes multi-product discount). More premium data and hotspot.",
+   "n": "Needs Xfinity Internet; $45 a line with the internet-customer discount. Hotspot slows after 50GB; 4K video. No multi-line table on Xfinity's page, so 2-5 lines are $45 x lines. Promo: $15/mo for the first year (not counted).",
    "bund": 1,
-   "src": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
-   "checked": "2026-12-07"
+   "src": "https://www.xfinity.com/learn/mobile/plan",
+   "checked": "2026-12-08"
   },
   {
    "c": "T-Mobile",

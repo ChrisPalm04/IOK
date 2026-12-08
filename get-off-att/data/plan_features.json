@@ -792,9 +792,9 @@
     "support": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
     "priority_gb": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
     "priority_after": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "hotspot_gb": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+    "hotspot_gb": "https://www.spectrum.com/mobile/plans",
     "hotspot_after": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "video": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+    "video": "https://www.spectrum.com/mobile/plans",
     "intl": "https://www.spectrum.com/mobile/plans",
     "throttle": "https://www.spectrum.com/policies/mobile-broadband-disclosures"
    },
@@ -843,9 +843,9 @@
     "support": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
     "priority_gb": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
     "priority_after": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "hotspot_gb": "https://mobile.spectrum.com/support/article/360000362908/plan-package-options",
+    "hotspot_gb": "https://www.spectrum.com/mobile/plans",
     "hotspot_after": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "video": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+    "video": "https://www.spectrum.com/mobile/plans",
     "intl": "https://www.spectrum.com/mobile/plans",
     "wifi_calling": "https://www.spectrum.com/mobile/plans/unlimited-data.html",
     "perks": "https://www.spectrum.com/mobile/plans",
@@ -856,60 +856,6 @@
     "video": "spectrum.net table says up to 720p; an older Spectrum page says 480p",
     "g5": "All plans include 5G nationwide; Verizon 5G UW / midband access not confirmed on spectrum.com",
     "term": "not found in carrier sources searched 2026-12-08",
-    "support": "24/7 phone and live chat; Spectrum stores",
-    "_requires": "Spectrum Internet account required"
-   }
-  },
-  "Spectrum Mobile|Unlimited Premium": {
-   "priority_gb": "unlimited",
-   "priority_after": null,
-   "hotspot_gb": 50,
-   "hotspot_after": "600 kbps",
-   "video": "4K",
-   "g5": "5g",
-   "intl": {
-    "ca_mx": "Talk, text and data included in Canada & Mexico; 2,000 min/mo calling to Canada & Mexico",
-    "other": "Talk, text and data in 215+ countries; data slowed to 1 Mbps after 20GB"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": false,
-   "term": null,
-   "perks": [
-    "$10/mo device credit (up to $360/yr)",
-    "Anytime Upgrade",
-    "Smartwatch data line included"
-   ],
-   "throttle": "Disclosures list no GB threshold; one Spectrum page says data may be slower in high demand after 100GB",
-   "support": [
-    "stores",
-    "phone",
-    "chat"
-   ],
-   "src": {
-    "esim": "https://www.spectrum.com/mobile/products/phones/esim-info",
-    "byod": "https://www.spectrum.com/mobile/byod",
-    "prepaid": "https://mobile.spectrum.com/support/article/360000362908/plan-package-options",
-    "g5": "https://www.spectrum.com/mobile/5g",
-    "support": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
-    "priority_gb": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "hotspot_gb": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
-    "hotspot_after": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
-    "video": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
-    "intl": "https://www.spectrum.com/mobile/plans",
-    "wifi_calling": "https://www.spectrum.com/mobile/plans/unlimited-data.html",
-    "perks": "https://www.spectrum.com/mobile/5g",
-    "throttle": "https://www.spectrum.com/policies/mobile-broadband-disclosures"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "priority_gb": "CORRECTED from 50: Spectrum's broadband disclosures say Premium data 'is served ahead of lower priority data traffic' with no GB threshold. Older resource page said 50GB; a coverage-map page says 100GB",
-    "priority_after": "CORRECTED from 'below postpaid' to null: n/a with no priority threshold; parity with Verizon postpaid not stated",
-    "video": "Most Spectrum pages say 4K (toggle in app); spectrum.net table says 1080p",
-    "g5": "All plans include 5G nationwide; Verizon 5G UW / midband access not confirmed on spectrum.com",
-    "term": "not found in carrier sources searched 2026-12-08",
-    "throttle": "CORRECTED: old value (slow after 50GB) conflicts with current disclosures",
     "support": "24/7 phone and live chat; Spectrum stores",
     "_requires": "Spectrum Internet account required"
    }
@@ -949,7 +895,7 @@
     "priority_after": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
     "hotspot_gb": "https://www.xfinity.com/learn/mobile/plan",
     "hotspot_after": "https://www.xfinity.com/hub/mobile/how-to-use-your-phone-internationally",
-    "video": "https://www.xfinity.com/support/articles/video-resolution-affect-data-usage",
+    "video": "https://www.xfinity.com/learn/mobile/plan",
     "throttle": "https://www.xfinity.com/learn/mobile/plan"
    },
    "as_of": "2026-12-08",
@@ -1001,7 +947,7 @@
     "priority_gb": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
     "hotspot_gb": "https://www.xfinity.com/learn/mobile/plan",
     "hotspot_after": "https://www.xfinity.com/hub/mobile/how-to-use-your-phone-internationally",
-    "video": "https://www.xfinity.com/support/articles/video-resolution-affect-data-usage",
+    "video": "https://www.xfinity.com/learn/mobile/plan",
     "perks": "https://www.xfinity.com/learn/mobile/plan"
    },
    "as_of": "2026-12-08",
@@ -1877,6 +1823,60 @@
     "term": "postpaid month-to-month not explicitly confirmed in sources read",
     "priority_after": "n/a: all data is premium",
     "hotspot_after": "speed after 250GB not stated on the plan page"
+   }
+  },
+  "Spectrum Mobile|Unlimited Plus Premium": {
+   "priority_gb": "unlimited",
+   "priority_after": null,
+   "hotspot_gb": 50,
+   "hotspot_after": "600 kbps",
+   "video": "4K",
+   "g5": "5g",
+   "intl": {
+    "ca_mx": "Talk, text and data included in Canada & Mexico; 2,000 min/mo calling to Canada & Mexico",
+    "other": "Talk, text and data in 215+ countries; data slowed to 1 Mbps after 20GB"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": false,
+   "term": null,
+   "perks": [
+    "$10/mo device credit (up to $360/yr)",
+    "Anytime Upgrade",
+    "Smartwatch data line included"
+   ],
+   "throttle": "Data is served ahead of lower-priority traffic; Spectrum's disclosures give no slowdown threshold",
+   "support": [
+    "stores",
+    "phone",
+    "chat"
+   ],
+   "src": {
+    "esim": "https://www.spectrum.com/mobile/products/phones/esim-info",
+    "byod": "https://www.spectrum.com/mobile/byod",
+    "prepaid": "https://mobile.spectrum.com/support/article/360000362908/plan-package-options",
+    "g5": "https://www.spectrum.com/mobile/5g",
+    "support": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+    "priority_gb": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
+    "hotspot_gb": "https://www.spectrum.com/mobile/plans",
+    "hotspot_after": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+    "video": "https://www.spectrum.com/mobile/plans",
+    "intl": "https://www.spectrum.com/mobile/plans",
+    "wifi_calling": "https://www.spectrum.com/mobile/plans/unlimited-data.html",
+    "perks": "https://www.spectrum.com/mobile/5g",
+    "throttle": "https://www.spectrum.com/policies/mobile-broadband-disclosures"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "CORRECTED from 50: Spectrum's broadband disclosures say Premium data 'is served ahead of lower priority data traffic' with no GB threshold. Older resource page said 50GB; a coverage-map page says 100GB",
+    "priority_after": "CORRECTED from 'below postpaid' to null: n/a with no priority threshold; parity with Verizon postpaid not stated",
+    "video": "Most Spectrum pages say 4K (toggle in app); spectrum.net table says 1080p",
+    "g5": "All plans include 5G nationwide; Verizon 5G UW / midband access not confirmed on spectrum.com",
+    "term": "not found in carrier sources searched 2026-12-08",
+    "throttle": "CORRECTED: old value (slow after 50GB) conflicts with current disclosures",
+    "support": "24/7 phone and live chat; Spectrum stores",
+    "_requires": "Spectrum Internet account required"
    }
   }
  }
