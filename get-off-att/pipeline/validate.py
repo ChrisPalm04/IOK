@@ -46,7 +46,11 @@ ISP_TECH_FAMILY = {"fiber": {50}, "cable": {40}, "copper": {10}, "fixed_wireless
 ISP_DOWN_MAX = {"fiber": 10000, "cable": 2500, "copper": 300, "fixed_wireless": 2000, "satellite": 500}
 THIRD_PARTY = ("broadbandnow.com", "highspeedinternet.com", "ispreports.org", "broadbandsearch.net",
                "highspeedoptions.com", "allconnect.com", "bestneighborhood.org")
-NET_LETTERS = {"V": "Verizon", "T": "T-Mobile", "A": "AT&T", "B": "Boost (own network + roaming)"}
+NET_LETTERS = {"V": "Verizon", "T": "T-Mobile", "A": "AT&T"}  # Boost runs on AT&T since 2025-11-15: net "A" + via
+# Brands AT&T owns: an alternatives-list plan from one of these must say so (owned_by "AT&T", via "Owned by AT&T...")
+ATT_OWNED = re.compile(r"\bcricket\b", re.I)
+PAYOFF_KEYS = {"name", "per_line", "max_lines", "min_lines", "per_account", "form", "terms", "new_accounts_only", "src", "checked"}
+NP_PRIORITY = {"same as postpaid", "below postpaid", "lowest", "unknown"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -209,8 +213,8 @@ def check_plans(R, d, today):
         net = p.get("net", "")
         if not (isinstance(net, str) and net and set(net) <= set(NET_LETTERS) and len(set(net)) == len(net)):
             R.err("plan-net", f"{nm}: net {net!r} not built from {sorted(NET_LETTERS)}")
-        if grp == "plans" and "A" in net: R.err("plan-net", f"{nm}: an AT&T-network plan in the alternatives list")
         if grp == "att" and net != "A": R.err("plan-net", f"{nm}: AT&T list entry with net {net!r}")
+        check_plan_label(R, grp, p, nm, net)
         t = p.get("t")
         if not (isinstance(t, list) and len(t) == 5):
             R.err("plan-t", f"{nm}: t must have 5 entries (1-5 lines)"); continue
@@ -230,8 +234,14 @@ def check_plans(R, d, today):
         if None in t[:ml] and not p.get("flag"):
             R.err("plan-gap", f"{nm}: unpublished line counts {[(i+1) for i, v in enumerate(t[:ml]) if v is None]} but not flagged")
         if not isinstance(p.get("tax"), bool): R.err("plan-tax", f"{nm}: tax must be true/false")
-        if not (is_num(p.get("fee")) and 0 <= p["fee"] <= 10): R.err("plan-fee", f"{nm}: fee {p.get('fee')} not in $0-10 per line")
-        if not (is_num(p.get("act")) and 0 <= p["act"] <= 50): R.err("plan-act", f"{nm}: activation {p.get('act')} not in $0-50")
+        # null fee/act = unknown; only allowed on a flagged plan whose note says the fees are unconfirmed
+        for k, hi in (("fee", 10), ("act", 50)):
+            v = p.get(k)
+            if v is None and k in p:
+                if not p.get("flag"): R.err(f"plan-{k}", f"{nm}: {k} is null (unknown) but the plan is not flagged")
+                elif not re.search(r"fees?\b.*(unknown|unconfirmed)|(unknown|unconfirmed).*\bfees?\b", p.get("n") or "", re.I):
+                    R.err(f"plan-{k}", f"{nm}: {k} is null but the note does not say the fees are unknown/unconfirmed")
+            elif not (is_num(v) and 0 <= v <= hi): R.err(f"plan-{k}", f"{nm}: {k} {v!r} not in $0-{hi}")
         if p.get("tax") and p.get("fee"): R.warn("plan-fee", f"{nm}: taxes-included plan also charges a per-line fee")
         for k in ("u", "cov", "src"):
             if not https(p.get(k)): R.err("plan-url", f"{nm}: {k} must be an https URL: {p.get(k)!r}")
@@ -244,6 +254,7 @@ def check_plans(R, d, today):
         if "pre" in p and not (is_num(p["pre"]) and abs(p["pre"] - 12 * t[0]) < 1):
             R.err("plan-pre", f"{nm}: prepaid total {p.get('pre')} is not 12 x ${t[0]}")
         if "kp" in p and not (is_num(p["kp"]) and 0 < p["kp"] <= 1500): R.err("plan-kp", f"{nm}: kp {p.get('kp')}")
+        check_payoff(R, grp, p, nm, today)
         # quoted dollar amounts in the note that contradict t
         n_txt = p.get("n") or ""
         m = re.search(r"\$(\d+(?:\.\d\d)?) a line", n_txt)
@@ -253,6 +264,129 @@ def check_plans(R, d, today):
     if flagged: R.warn("plan-flagged", f"{len(flagged)} of {len(rows)} plans are flagged as conflicting/incomplete in primary sources", flagged)
     if (today - datetime.date.fromisoformat(d.get("checked", "1970-01-01"))).days > 120:
         R.warn("plan-stale", f"plans.json checked {d.get('checked')}, over 120 days ago")
+    R.flush()
+
+
+def check_plan_label(R, grp, p, nm, net):
+    """AT&T-network brands may sit in the alternatives list only when labelled: via (user-facing line naming AT&T)
+    and via_src (https proof). owned_by names the parent company; AT&T-owned brands (Cricket) must carry
+    owned_by "AT&T" and a via that starts "Owned by AT&T"."""
+    via, vsrc, own = p.get("via"), p.get("via_src"), p.get("owned_by")
+    if own is not None and not (isinstance(own, str) and own.strip()): R.err("plan-own", f"{nm}: owned_by must be a non-empty string")
+    if grp == "att":
+        if via is not None or own is not None: R.err("plan-own", f"{nm}: AT&T's own plans take no via/owned_by label")
+        return
+    if "A" in net:
+        if not (isinstance(via, str) and "AT&T" in via):
+            R.err("plan-via", f"{nm}: an AT&T-network plan in the alternatives list needs a via label that names AT&T")
+        if not https(vsrc): R.err("plan-via", f"{nm}: via needs an https via_src, got {vsrc!r}")
+        if net != "A": R.err("plan-net", f"{nm}: AT&T-network plans must be net 'A' (list other networks as a separate plan), got {net!r}")
+    elif via is not None or vsrc is not None:
+        R.err("plan-via", f"{nm}: via/via_src are only for AT&T-network plans (net {net!r})")
+    if ATT_OWNED.search(p.get("c") or "") or own == "AT&T":
+        if own != "AT&T": R.err("plan-own", f"{nm}: brand owned by AT&T must carry owned_by 'AT&T', got {own!r}")
+        if not (isinstance(via, str) and via.startswith("Owned by AT&T")):
+            R.err("plan-own", f"{nm}: AT&T-owned brand's via must start with 'Owned by AT&T'")
+        if net != "A": R.err("plan-own", f"{nm}: AT&T-owned brand with net {net!r}")
+
+
+def check_payoff(R, grp, p, nm, today):
+    """payoff = {name, per_line, max_lines, min_lines, per_account, form, terms, new_accounts_only, src[], checked}.
+    per_account null = per_line x max_lines. Payout for L lines owing B in total: 0 if L < min_lines, else
+    min(B/L, per_line) x min(L, max_lines), capped at per_account. kp (older code) must mirror per_line and is
+    only allowed where min_lines is 1, because older code ignores min_lines."""
+    po = p.get("payoff")
+    if po is None:
+        if "kp" in p: R.err("plan-kp", f"{nm}: kp without a payoff object (per-line cap, line limits, source)")
+        return
+    if grp == "att": R.err("plan-payoff", f"{nm}: AT&T plans carry no switcher payoff"); return
+    if not isinstance(po, dict): R.err("plan-payoff", f"{nm}: payoff must be an object"); return
+    miss, extra = PAYOFF_KEYS - set(po), set(po) - PAYOFF_KEYS
+    if miss: R.err("plan-payoff", f"{nm}: payoff missing {sorted(miss)}")
+    if extra: R.err("plan-payoff", f"{nm}: payoff has unknown keys {sorted(extra)}")
+    pl, mx, mn, pa = po.get("per_line"), po.get("max_lines"), po.get("min_lines"), po.get("per_account")
+    isint = lambda x: isinstance(x, int) and not isinstance(x, bool)
+    if not (is_num(pl) and 0 < pl <= 1500): R.err("plan-payoff", f"{nm}: payoff per_line {pl!r} not in $1-1500"); return
+    if not (isint(mx) and 1 <= mx <= 12): R.err("plan-payoff", f"{nm}: payoff max_lines {mx!r} not an integer 1-12"); return
+    if not (isint(mn) and 1 <= mn <= mx): R.err("plan-payoff", f"{nm}: payoff min_lines {mn!r} not an integer 1..max_lines")
+    if pa is not None and not (is_num(pa) and pl <= pa <= pl * mx):
+        R.err("plan-payoff", f"{nm}: payoff per_account {pa!r} must be null or between per_line ${pl} and per_line x max_lines ${pl * mx}")
+    if "kp" in p:
+        if p["kp"] != pl: R.err("plan-kp", f"{nm}: kp {p['kp']} differs from payoff.per_line {pl}")
+        if mn != 1: R.err("plan-kp", f"{nm}: kp set on a payoff needing {mn}+ lines; older code would pay 1-line switchers")
+    ml = p.get("maxl")
+    if ml and isint(mn) and mn > ml: R.err("plan-payoff", f"{nm}: payoff needs {mn} lines but the plan sells at most {ml}")
+    for k in ("name", "form", "terms"):
+        if not (isinstance(po.get(k), str) and po[k].strip()): R.err("plan-payoff", f"{nm}: payoff {k} must be a non-empty string")
+    if po.get("new_accounts_only") not in (True, False, None): R.err("plan-payoff", f"{nm}: payoff new_accounts_only must be true/false/null")
+    src = po.get("src")
+    if not (isinstance(src, list) and src and all(https(u) for u in src)): R.err("plan-payoff", f"{nm}: payoff src must be a non-empty list of https URLs")
+    if not is_date(po.get("checked")): R.err("plan-payoff", f"{nm}: payoff checked must be YYYY-MM-DD")
+    elif (today - datetime.date.fromisoformat(po["checked"])).days > 120: R.warn("plan-stale", f"{nm}: payoff terms checked {po['checked']}, over 120 days ago")
+
+
+# ----------------------------------------------------------------------------------------------- research datasets
+def src_urls(s):
+    return [u.strip() for u in (s or "").split(";") if u.strip()]
+
+
+def check_research(R, root, today):
+    """switching.json, lockin.json, segments.json, network_priority.json: schema, https sources, payoff fields."""
+    R.sec("research datasets (switching, lockin, segments, network_priority)")
+    D = lambda f: load(R, os.path.join(root, "data", f), required=False)
+    asof = lambda v: isinstance(v, str) and re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", v)
+    isint = lambda v: isinstance(v, int) and not isinstance(v, bool)
+
+    def srcs(where, s):
+        us = src_urls(s)
+        if not us or not all(https(u) for u in us): R.err("res-src", f"{where}: source must be https URL(s) separated by ' ; ', got {s!r}")
+    sw = D("switching.json")
+    if sw is not None:
+        if not is_date(sw.get("checked")): R.err("res-date", "switching.json: checked missing")
+        for x in sw.get("steps", []):
+            srcs(f"switching step {x.get('id')}", x.get("source"))
+            if not asof(x.get("as_of")): R.err("res-date", f"switching step {x.get('id')}: as_of {x.get('as_of')!r}")
+            det = x.get("detail", "")
+            if re.search(r"FCC rule|FCC requires|one business day", det) and "landline" not in det:
+                R.err("res-port", f"switching step {x.get('id')}: the FCC one-business-day rule covers landline ports only; say so")
+        for x in sw.get("tests", []):
+            srcs(f"switching test {x.get('brand')}", x.get("source"))
+            if not isinstance(x.get("requires_port_in"), bool): R.err("res-test", f"switching test {x.get('brand')}: requires_port_in must be true/false")
+        for x in sw.get("payoff_programs", []):
+            b = x.get("brand")
+            for k in ("per_line_max", "max_lines", "min_lines", "per_account_max"):
+                if k not in x: R.err("res-payoff", f"payoff {b}: missing {k} (null if not stated)")
+            pl, mx, mn, pa = x.get("per_line_max"), x.get("max_lines"), x.get("min_lines"), x.get("per_account_max")
+            if pl is not None and not (is_num(pl) and 0 <= pl <= 1500): R.err("res-payoff", f"payoff {b}: per_line_max {pl!r}")
+            if mx is not None and not (isint(mx) and 1 <= mx <= 12): R.err("res-payoff", f"payoff {b}: max_lines {mx!r}")
+            if mn is not None and not (isint(mn) and 1 <= mn <= (mx or 12)): R.err("res-payoff", f"payoff {b}: min_lines {mn!r}")
+            if pa is not None and not (is_num(pa) and pa > 0): R.err("res-payoff", f"payoff {b}: per_account_max {pa!r}")
+            if is_num(pl) and isint(mx) and is_num(pa) and not (pl <= pa <= pl * mx): R.err("res-payoff", f"payoff {b}: per_account_max {pa} outside ${pl}-${pl * mx}")
+            srcs(f"payoff {b}", x.get("source"))
+            if not asof(x.get("as_of")): R.err("res-date", f"payoff {b}: as_of {x.get('as_of')!r}")
+    li = D("lockin.json")
+    if li is not None:
+        for x in li.get("items", []):
+            for k in ("id", "lock", "who_it_affects", "cost_to_exit", "how_to_exit", "source", "as_of", "confidence"):
+                if k not in x: R.err("res-field", f"lockin {x.get('id')}: missing {k}")
+            srcs(f"lockin {x.get('id')}", x.get("source"))
+            if x.get("confidence") not in ("high", "medium", "low"): R.err("res-field", f"lockin {x.get('id')}: confidence {x.get('confidence')!r}")
+    sg = D("segments.json")
+    if sg is not None:
+        for x in sg.get("segments", []):
+            srcs(f"segment {x.get('id')}", x.get("source"))
+            for a in x.get("best_alternatives", []):
+                srcs(f"segment {x.get('id')} / {a.get('brand')}", a.get("source"))
+            v = x.get("att_value_monthly")
+            if v is not None and not is_num(v): R.err("res-field", f"segment {x.get('id')}: att_value_monthly {v!r}")
+    npj = D("network_priority.json")
+    if npj is not None:
+        for b in npj.get("brands", []):
+            if b.get("network") not in NET_LETTERS: R.err("np-net", f"{b.get('brand')}: network {b.get('network')!r}")
+            if b.get("priority") not in NP_PRIORITY: R.err("np-priority", f"{b.get('brand')}: priority {b.get('priority')!r} not in {sorted(NP_PRIORITY)}")
+            if "contested" in (b.get("detail") or "").lower() and b.get("priority") != "unknown":
+                R.err("np-priority", f"{b.get('brand')}: contested tier must be 'unknown', not {b.get('priority')!r}")
+            srcs(f"priority {b.get('brand')}", b.get("source"))
     R.flush()
 
 
@@ -689,6 +823,10 @@ def check_isp(R, d, acc, fcc_names, today):
                 if v is not None and not (is_num(v) and (dn is None or v <= dn)): R.err("isp-typical", f"{pn}: {k} {v!r} above max")
             if re.search(r"typical\w* \d", note) and x.get("typical_down") is None:
                 R.agg("warn", "isp-typical-in-note", "typical speed only in the note, typical_down empty", pn)
+            pb = x.get("price_bundle")  # price only with another service from the same company (shown as a note)
+            if pb is not None and not (is_num(pb) and is_num(pr) and 10 <= pb < pr): R.err("isp-bundle", f"{pn}: price_bundle {pb!r} must be below price {pr!r}")
+            if "flag" in x and x["flag"] != 1: R.err("isp-flag", f"{pn}: flag must be 1 or absent")
+            if "cap_src" in x and not https(x["cap_src"]): R.err("isp-src", f"{pn}: cap_src must be https")
             if not https(x.get("src")): R.err("isp-src", f"{pn}: src must be https")
             elif any(h in x["src"] for h in THIRD_PARTY):
                 third += 1; R.agg("warn", "isp-third-party", "price sourced from a third-party comparison site, not the provider", pn)
@@ -1287,6 +1425,7 @@ def main():
     if dn: check_donate(R, dn)
     check_isp_reliability(R, root, data["isp"])
     check_plan_features(R, root, data["plans"])
+    check_research(R, root, today)
     check_cross(R, root, data, acc)
     check_version(R, root)
     e, w = R.counts()

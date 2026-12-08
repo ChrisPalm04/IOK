@@ -49,18 +49,18 @@
    "id": "trial",
    "phase": "before",
    "title": "Test the new network free on a second eSIM",
-   "detail": "Keep AT&T on line 1 and add a free trial eSIM (Verizon 30 days, T-Mobile 30 days, US Mobile 30 days, Visible 15 days). Test home, work, commute and indoors.",
+   "detail": "Keep AT&T on line 1 and add a free trial eSIM (Verizon 30 days, T-Mobile 30 days, Visible 15 days). Test home, work, commute and indoors. US Mobile's 30-day trial is not a test-before-you-leave trial: it starts only when you port a number in, which cancels that line at AT&T.",
    "time": "1-4 weeks",
    "cost": "$0",
    "pitfall": "Trials require an unlocked phone and are limited to one per 12 months.",
-   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial ; https://www.verizon.com/plans/free-trial ; https://www.visible.com/help/free-trial ; https://www.usmobile.com/blog/free-esim-trial/",
    "as_of": "2026-12-08"
   },
   {
    "id": "payoff-plan",
    "phase": "before",
    "title": "Decide how the phone balances get paid",
-   "detail": "Porting cancels the line and AT&T bills the remaining installment balance in full on the final bill. Either pay it yourself and claim a rival's payoff card, or use a 0% advance (US Mobile/PayPal).",
+   "detail": "Porting cancels the line and AT&T bills the remaining installment balance in full on the final bill. Either pay it yourself and claim a rival's payoff card, or use a 0% advance (US Mobile/PayPal, a loan you repay).",
    "time": "30 min",
    "cost": "Remaining device balance (reimbursable up to program caps)",
    "pitfall": "Rival payoff cards arrive weeks later; you front the money.",
@@ -115,11 +115,11 @@
    "id": "port",
    "phase": "switch",
    "title": "Start the port with the new carrier, not AT&T",
-   "detail": "Sign up with the new carrier and give it the account number, PIN and matching name/ZIP. Port all family lines in the same session. Simple ports must finish within one business day by FCC rule; wireless ports often take minutes to hours.",
-   "time": "Minutes to 1 business day",
+   "detail": "Sign up with the new carrier and give it the account number, PIN and matching name/ZIP. Port all family lines in the same session. Mobile-to-mobile ports follow a voluntary industry standard of about 2.5 hours and often finish in minutes to hours. The FCC's one-business-day rule covers landline and landline-to-mobile ports, not mobile-to-mobile.",
+   "time": "Minutes to hours",
    "cost": "New plan's first month",
    "pitfall": "Do NOT call AT&T to cancel; cancelling first can cancel the transfer and lose the number.",
-   "source": "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+   "source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-52/subpart-C/section-52.35 ; https://docs.fcc.gov/public/attachments/FCC-09-41A1_Rcd.pdf",
    "as_of": "2026-12-08"
   },
   {
@@ -161,9 +161,9 @@
    "title": "Return the gateway within 21 days",
    "detail": "Take unpacked equipment and account number to The UPS Store or FedEx Office Pack & Ship; they scan it and give a tracking receipt. No drop boxes.",
    "time": "20 min",
-   "cost": "$0 if returned; $150 gateway / $65 per extender if not",
-   "pitfall": "Keep the receipt; the fee auto-refunds only if gear arrives within 6 months.",
-   "source": "https://www.att.com/support/how-to/internet/equipment-return/",
+   "cost": "$0 if returned; if not: $150 Wi-Fi Gateway, $200 All-Fi Hub, $65 per extender",
+   "pitfall": "Keep the receipt. One third-party source says the fee is refunded automatically if the gear arrives within 6 months (unconfirmed).",
+   "source": "https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html ; https://www.att.com/support/article/my-account/KM1009508/",
    "as_of": "2026-12-08"
   },
   {
@@ -181,7 +181,7 @@
    "id": "claim-payoff",
    "phase": "after",
    "title": "Submit the payoff claim to the new carrier",
-   "detail": "Upload the final bill or financing screenshots per number (carrier, model, term, phone number, payoff amount). T-Mobile cards typically arrive 24-48 hours after Day 15 and expire after month 6.",
+   "detail": "Upload the final bill or financing screenshots per number (carrier, model, term, phone number, payoff amount). T-Mobile sends the card about 15 days after the requirements are met; it expires after 6 months.",
    "time": "30 min",
    "cost": "$0",
    "pitfall": "Card amount is based on the documented payoff; missing documentation delays or voids it.",
@@ -195,71 +195,92 @@
    "offer": "Free Trial eSIM (unlocked eSIM phone, once per 12 months)",
    "days": 30,
    "cost": "$0, no credit card",
-   "source": "https://www.verizon.com/plans/free-trial"
+   "source": "https://www.verizon.com/plans/free-trial",
+   "requires_port_in": false,
+   "as_of": "2026-12-08"
   },
   {
    "brand": "T-Mobile",
    "offer": "T-Mobile Trial eSIM via T-Life app (replaced 90-day Network Pass in July 2025)",
    "days": 30,
    "cost": "$0",
-   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial"
+   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+   "requires_port_in": false,
+   "as_of": "2026-12-08"
   },
   {
    "brand": "US Mobile",
-   "offer": "Free eSIM trial, 30GB premium data",
+   "offer": "Free eSIM trial, 30GB premium data; requires porting a number in (cancels it at AT&T), so it is not a test before you leave; becomes a paid plan on day 30 unless cancelled",
    "days": 30,
    "cost": "$0 (payment method on file)",
-   "source": "https://www.usmobile.com/blog/free-esim-trial/"
+   "source": "https://www.usmobile.com/blog/free-esim-trial/ ; https://www.reviews.org/mobile/us-mobile-free-trial/",
+   "requires_port_in": true,
+   "as_of": "2026-12-08"
   },
   {
    "brand": "Visible",
-   "offer": "Free eSIM trial (unlocked iPhone, Pixel or Galaxy; terms from 2023, re-verify)",
+   "offer": "Free eSIM trial (eSIM-compatible iPhone, Pixel or Galaxy; not a member or trial user in the last 12 months)",
    "days": 15,
    "cost": "$0, no credit card",
-   "source": "https://www.androidcentral.com/phones/carriers/visible-extends-esim-free-trial-android"
+   "source": "https://www.visible.com/help/free-trial",
+   "requires_port_in": false,
+   "as_of": "2026-12-08"
   },
   {
    "brand": "Verizon",
    "offer": "Postpaid device/service return window",
    "days": 30,
    "cost": "$50 restocking fee per device",
-   "source": "https://verizon.com/support/return-policy/"
+   "source": "https://verizon.com/support/return-policy/",
+   "requires_port_in": false,
+   "as_of": "2026-12-08"
   },
   {
    "brand": "T-Mobile",
    "offer": "Buyer's remorse return (14 days in store, 20 days if shipped)",
    "days": 14,
    "cost": "$25-$75 restocking fee",
-   "source": "https://www.t-mobile.com/responsibility/legal/return-policy"
+   "source": "https://www.t-mobile.com/responsibility/legal/return-policy",
+   "requires_port_in": false,
+   "as_of": "2026-12-08"
   }
  ],
  "payoff_programs": [
   {
    "brand": "T-Mobile",
-   "max": "$800 per line; 4 or 8 lines (T-Mobile pages conflict)",
+   "max": "$800 per line, up to 4 lines",
    "per_line_max": 800,
-   "method": "Virtual prepaid Mastercard, typically 24-48h after Day 15; expires end of 6th month",
-   "conditions": "Port from a postpaid carrier (not prepaid) on any eligible plan incl. Essentials; upload final bill or financing screenshots per number; credit may apply",
-   "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
-   "as_of": "2026-05"
+   "method": "Virtual prepaid Mastercard, about 15 days after the requirements are met; expires after 6 months",
+   "conditions": "Port from a postpaid carrier (not prepaid) on an eligible plan incl. Essentials. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). Upload the final bill or financing screenshots per number.",
+   "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch ; https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/ ; https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720",
+   "as_of": "2026-12-08",
+   "max_lines": 4,
+   "min_lines": 1,
+   "per_account_max": null
   },
   {
    "brand": "Verizon",
-   "max": "Up to $800 (undated community post) or $650/line less trade-in value, $350 for ETF (May 2026); unverified for Dec 2026",
-   "per_line_max": 650,
-   "method": "Prepaid card",
-   "conditions": "Port in from a non-Verizon carrier; earlier terms required trade-in, new Verizon device on payments, 6 months active",
-   "source": "https://www.iclarified.com/53169/verizon-offers-to-pay-switchers-up-to-650-per-line-2gbmonth-of-bonus-data-for-life",
-   "as_of": "2026-05-30"
+   "max": "No current payoff amount published; Verizon runs periodic switcher offers, so check current terms",
+   "per_line_max": null,
+   "max_lines": null,
+   "min_lines": null,
+   "per_account_max": null,
+   "method": "n/a",
+   "conditions": "A Nov 2026 review of Verizon's switch page found a free trial and no phone payoff.",
+   "source": "https://blog.ecoatm.com/which-carriers-will-pay-off-your-phone-if-you-switch/",
+   "as_of": "2026-11-19"
   },
   {
    "brand": "US Mobile",
-   "max": "$1,000 lifetime per person (advance, must be repaid)",
+   "max": "$1,000 lifetime per person (an advance you repay, not a gift)",
    "per_line_max": null,
    "method": "0% PayPal advance (Pay in 4 or Pay Monthly up to 24 months); you pay AT&T yourself",
    "conditions": "Buy eligible US Mobile plan within 6 hours of approval; activate within 60 days of funds",
    "source": "https://www.usmobile.com/help/docs/getting-started/free-your-phone",
-   "as_of": "2026-12-08"
+   "as_of": "2026-12-08",
+   "max_lines": null,
+   "min_lines": null,
+   "per_account_max": 1000
   },
   {
    "brand": "Visible",
@@ -268,7 +289,35 @@
    "method": "n/a",
    "conditions": "Visible Payback covers only Visible-financed devices; 5OFF5 switcher discount ended 2026-10-29",
    "source": "https://www.visible.com/help/visible-payback",
+   "as_of": "2026-12-08",
+   "max_lines": null,
+   "min_lines": null,
+   "per_account_max": null
+  },
+  {
+   "brand": "Spectrum Mobile",
+   "max": "$500 per line, 2-5 lines ($2,500 per account)",
+   "per_line_max": 500,
+   "max_lines": 5,
+   "min_lines": 2,
+   "per_account_max": 2500,
+   "method": "Visa Reward Card",
+   "conditions": "Needs Spectrum Internet; at least 2 lines; ETFs, leases and interest not covered; one-time offer",
+   "source": "https://www.spectrum.com/mobile/switch ; https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program",
+   "as_of": "2026-12-08"
+  },
+  {
+   "brand": "Boost Mobile",
+   "max": "Up to $500 per line (reward card, based on payoff or ETF owed)",
+   "per_line_max": 500,
+   "max_lines": null,
+   "min_lines": null,
+   "per_account_max": null,
+   "method": "Mastercard reward card",
+   "conditions": "Port from AT&T, Verizon, T-Mobile, Spectrum or Xfinity postpaid; line active 60+ days; repay the full card if you cancel or move to an ineligible plan within 12 months. Line limit not stated in the terms.",
+   "source": "https://www.boostmobile.com/contract_buyout/terms_and_conditions",
    "as_of": "2026-12-08"
   }
- ]
+ ],
+ "payoff_fields": "per_line_max: $ cap per line (0 = no payoff, null = not a per-line payment); max_lines: most lines paid (null = not stated); min_lines: fewest lines required (null = none stated); per_account_max: $ cap per account or person (null = per_line_max x max_lines). Payout for L lines owing B in total: if L < min_lines then 0, else min(B/L, per_line_max) x min(L, max_lines), capped at per_account_max."
 }

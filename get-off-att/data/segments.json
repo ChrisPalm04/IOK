@@ -4,8 +4,8 @@
   {
    "id": "signature-fan",
    "name": "Employer discount (AT&T Signature / FAN)",
-   "att_offer": "$10/line/mo (lines 1-5) or 20% per line, only on Unlimited Premium 2.0; AT&T pages conflict. Stay incl. $4.99/line fee: $84.99/$149.98/$179.96 (1/2/4 lines) at $10 off; $76.99/$137.98/$179.96 at 20%.",
-   "att_value_monthly": 10,
+   "att_offer": "Up to 20% off Unlimited Premium 2.0 smartphone lines (amount set by the employer agreement), applied after AutoPay and multi-line discounts. At 20%, stay incl. $4.99/line fee: $76.99/$137.98/$179.96 (1/2/4 lines). The $10/line figure applies to legacy Unlimited Premium, not Premium 2.0.",
+   "att_value_monthly": 18,
    "best_alternatives": [
     {
      "brand": "Visible",
@@ -26,15 +26,15 @@
      "source": "https://www.visible.com/plans"
     }
    ],
-   "verdict": "Appears to win, doesn't. Discount only on AT&T's $90 Premium plan; Premium-class MVNO lines are $32-60/mo cheaper at 1-2 lines and equal at 4 (before AT&T taxes).",
-   "source": "https://www.att.com/signatureprog ; https://att.com/plans/unlimited-data-plans/signature ; https://www.att.com/signature/employee-discounts/microsoft/",
+   "verdict": "Appears to win, doesn't. Discount only on AT&T's $90 Premium plan; Premium-class MVNO lines are $32-50/mo cheaper at 1-2 lines and equal at 4 (before AT&T taxes).",
+   "source": "https://www.att.com/wireless/what-is-att-signature-program/ ; https://www.att.com/support/article/my-account/KM1009244/ ; https://www.att.com/signature/employee-discounts/microsoft/",
    "as_of": "2026-12-08",
    "confidence": "medium"
   },
   {
    "id": "military-veteran",
    "name": "Military and veterans",
-   "att_offer": "Hero/appreciation discount: 20% Premium 2.0, 15% Extra 2.0, 10% Value 2.0 (AutoPay+paperless). Stay incl. fee: Premium $76.99/$137.98/$179.96; Value $49.99/$90.98/$127.96. May not stack with fiber bundle discount.",
+   "att_offer": "Hero/appreciation discount: up to 20% on Unlimited Premium 2.0 (AutoPay+paperless); discounts on Extra 2.0 and Value 2.0 not confirmed. Stay incl. fee: Premium $76.99/$137.98/$179.96 (1/2/4 lines). May not stack with fiber bundle discount.",
    "att_value_monthly": 18,
    "best_alternatives": [
     {
@@ -57,14 +57,14 @@
     }
    ],
    "verdict": "Appears to win, doesn't. T-Mobile military is $1.50 cheaper at 1 line, $27 at 2 and $18 at 4; Visible is about $80/mo cheaper for a 4-line family.",
-   "source": "https://www.att.com/military/",
+   "source": "https://www.att.com/support/article/wireless/KM1436361 ; https://www.att.com/offers/discount-program/appreciation/",
    "as_of": "2026-12-08",
    "confidence": "medium"
   },
   {
    "id": "firstnet-responder",
    "name": "First responders (FirstNet)",
-   "att_offer": "FirstNet Mobile-Unlimited $47.99/mo (AT&T pricing sheet, Aug 2026, per search extract) with priority/preemption on Band 14; family members up to 25% off consumer plans; new FirstNet lineup reported from May 28, 2026 (prices unconfirmed).",
+   "att_offer": "FirstNet: about $45-$48 a line. Legacy agency plans: Unlimited Standard $42.99, Unlimited Enhanced (with hotspot) $47.99. Relaunched as FirstNet Value 2.0 / Extra 2.0 in May 2026; reported $45 (Value 2.0) and $59.50 (Extra 2.0) for 1 line with AutoPay are unconfirmed. Priority/preemption on Band 14; family members up to 25% off consumer plans.",
    "att_value_monthly": null,
    "best_alternatives": [
     {
@@ -86,15 +86,15 @@
      "source": "https://www.visible.com/plans"
     }
    ],
-   "verdict": "Genuine AT&T win for on-duty responders who need FirstNet priority/preemption (~$48/line). Not a win for their family lines: Visible at $25/line beats the 25% family discount.",
-   "source": "https://tmo.report/2026/05/att-is-refreshing-their-firstnet-plans/ ; https://att.com/offers/firstresponders.html",
+   "verdict": "Genuine AT&T win for on-duty responders who need FirstNet priority/preemption (about $45-$48 a line). Not a win for their family lines: Visible at $25/line beats the 25% family discount.",
+   "source": "https://www.firstnet.com/agency-plans ; https://tmo.report/2026/05/att-is-refreshing-their-firstnet-plans/",
    "as_of": "2026-12-08",
    "confidence": "low"
   },
   {
    "id": "teacher-nurse",
    "name": "Teachers and nurses",
-   "att_offer": "Teachers: 20%/15%/10% on Premium/Extra/Value 2.0 (hero program). Nurses/physicians: separate healthcare offer, percentage unconfirmed. Stay same as military.",
+   "att_offer": "Teachers: up to 20% on Unlimited Premium 2.0 (hero program; Extra/Value 2.0 discounts not confirmed). Nurses/physicians: separate healthcare offer, percentage unconfirmed. Premium 2.0 stay same as military.",
    "att_value_monthly": 18,
    "best_alternatives": [
     {
@@ -110,8 +110,8 @@
      "source": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/"
     }
    ],
-   "verdict": "Appears to win, doesn't. Discounted Value 2.0 ($49.99 for 1 line, $127.96 for 4) is still about $25-28 more than Visible.",
-   "source": "https://www.att.com/military/ ; https://www.att.com/offers/discount-program/appreciation/",
+   "verdict": "Appears to win, doesn't. Discounted Premium 2.0 ($76.99 for 1 line, $179.96 for 4) still costs about $52-80 more a month than Visible.",
+   "source": "https://www.att.com/support/article/wireless/KM1436361 ; https://www.att.com/offers/discount-program/appreciation/",
    "as_of": "2026-12-08",
    "confidence": "medium"
   },
@@ -176,7 +176,7 @@
      "source": "https://www.verizon.com/home/internet/fios-fastest-internet/"
     }
    ],
-   "verdict": "Appears to win, doesn't. The $15-20 bundle credit is smaller than the $15-35 saved by keeping AT&T Fiber and moving phones to Visible.",
+   "verdict": "Appears to win, doesn't. The $15-25 bundle saving (by Fiber tier) is smaller than the $15-35 saved by keeping AT&T Fiber and moving phones to Visible.",
    "source": "https://about.att.com/story/2026/new-att-fiber-plans.html",
    "as_of": "2026-12-08",
    "confidence": "high"
