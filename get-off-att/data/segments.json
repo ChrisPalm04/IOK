@@ -1,0 +1,304 @@
+{
+ "checked": "2026-12-08",
+ "segments": [
+  {
+   "id": "signature-fan",
+   "name": "Employer discount (AT&T Signature / FAN)",
+   "att_offer": "$10/line/mo (lines 1-5) or 20% per line, only on Unlimited Premium 2.0; AT&T pages conflict. Stay incl. $4.99/line fee: $84.99/$149.98/$179.96 (1/2/4 lines) at $10 off; $76.99/$137.98/$179.96 at 20%.",
+   "att_value_monthly": 10,
+   "best_alternatives": [
+    {
+     "brand": "Visible",
+     "offer": "Visible+ Pro, premium data, taxes included",
+     "price": "$45/$90/$180 (1/2/4 lines)",
+     "source": "https://www.visible.com/plans"
+    },
+    {
+     "brand": "US Mobile",
+     "offer": "Unlimited Premium (Verizon or T-Mobile network), taxes included",
+     "price": "$44/$88/$176",
+     "source": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/"
+    },
+    {
+     "brand": "Visible",
+     "offer": "Visible base plan",
+     "price": "$25/$50/$100",
+     "source": "https://www.visible.com/plans"
+    }
+   ],
+   "verdict": "Appears to win, doesn't. Discount only on AT&T's $90 Premium plan; Premium-class MVNO lines are $32-60/mo cheaper at 1-2 lines and equal at 4 (before AT&T taxes).",
+   "source": "https://www.att.com/signatureprog ; https://att.com/plans/unlimited-data-plans/signature ; https://www.att.com/signature/employee-discounts/microsoft/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "military-veteran",
+   "name": "Military and veterans",
+   "att_offer": "Hero/appreciation discount: 20% Premium 2.0, 15% Extra 2.0, 10% Value 2.0 (AutoPay+paperless). Stay incl. fee: Premium $76.99/$137.98/$179.96; Value $49.99/$90.98/$127.96. May not stack with fiber bundle discount.",
+   "att_value_monthly": 18,
+   "best_alternatives": [
+    {
+     "brand": "T-Mobile",
+     "offer": "Experience More with Military Savings, AutoPay, + $5.49/line fee",
+     "price": "$75.49/$110.98/$161.96 (1/2/4 lines; $70/$100/$140 before fee)",
+     "source": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-military-savings-plan"
+    },
+    {
+     "brand": "Verizon",
+     "offer": "Military account credit $10 (1 phone), $25 (2-3), $20 (4+) on Unlimited plans (third-party report)",
+     "price": "credit only; base plan price applies",
+     "source": "https://www.operationmilitarykids.org/?p=56614"
+    },
+    {
+     "brand": "Visible",
+     "offer": "Visible, no verification needed, taxes included",
+     "price": "$25/$50/$100",
+     "source": "https://www.visible.com/plans"
+    }
+   ],
+   "verdict": "Appears to win, doesn't. T-Mobile military is $1.50 cheaper at 1 line, $27 at 2 and $18 at 4; Visible is about $80/mo cheaper for a 4-line family.",
+   "source": "https://www.att.com/military/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "firstnet-responder",
+   "name": "First responders (FirstNet)",
+   "att_offer": "FirstNet Mobile-Unlimited $47.99/mo (AT&T pricing sheet, Aug 2026, per search extract) with priority/preemption on Band 14; family members up to 25% off consumer plans; new FirstNet lineup reported from May 28, 2026 (prices unconfirmed).",
+   "att_value_monthly": null,
+   "best_alternatives": [
+    {
+     "brand": "Verizon",
+     "offer": "First responder pricing on Unlimited Welcome, 4 lines",
+     "price": "$25/line headline with 4 lines",
+     "source": "https://www.verizon.com/firstresponders"
+    },
+    {
+     "brand": "T-Mobile",
+     "offer": "Essentials First Responder (2025 launch price, current unconfirmed)",
+     "price": "$45 for 1 line",
+     "source": "https://www.t-mobile.com/news/offers/essentials-first-responder-essentials-military"
+    },
+    {
+     "brand": "Visible",
+     "offer": "For family lines",
+     "price": "$25/line",
+     "source": "https://www.visible.com/plans"
+    }
+   ],
+   "verdict": "Genuine AT&T win for on-duty responders who need FirstNet priority/preemption (~$48/line). Not a win for their family lines: Visible at $25/line beats the 25% family discount.",
+   "source": "https://tmo.report/2026/05/att-is-refreshing-their-firstnet-plans/ ; https://att.com/offers/firstresponders.html",
+   "as_of": "2026-12-08",
+   "confidence": "low"
+  },
+  {
+   "id": "teacher-nurse",
+   "name": "Teachers and nurses",
+   "att_offer": "Teachers: 20%/15%/10% on Premium/Extra/Value 2.0 (hero program). Nurses/physicians: separate healthcare offer, percentage unconfirmed. Stay same as military.",
+   "att_value_monthly": 18,
+   "best_alternatives": [
+    {
+     "brand": "Visible",
+     "offer": "Visible",
+     "price": "$25/$50/$100",
+     "source": "https://www.visible.com/plans"
+    },
+    {
+     "brand": "US Mobile",
+     "offer": "Unlimited Starter, taxes included",
+     "price": "$25/$50/$100",
+     "source": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/"
+    }
+   ],
+   "verdict": "Appears to win, doesn't. Discounted Value 2.0 ($49.99 for 1 line, $127.96 for 4) is still about $25-28 more than Visible.",
+   "source": "https://www.att.com/military/ ; https://www.att.com/offers/discount-program/appreciation/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "55-plus",
+   "name": "55 and older",
+   "att_offer": "Unlimited 55+: $40 (1 line) or $35/line for 2 lines, max 2 lines, AutoPay+paperless, taxes/fees extra. Stay incl. fee: $44.99 / $79.98.",
+   "att_value_monthly": 15,
+   "best_alternatives": [
+    {
+     "brand": "Visible",
+     "offer": "Visible, taxes included",
+     "price": "$25 / $50 (1/2 lines)",
+     "source": "https://www.visible.com/plans"
+    },
+    {
+     "brand": "T-Mobile",
+     "offer": "Essentials Choice 55 2.0 (taxes and fees extra)",
+     "price": "$50 regular 1 line; about $70 for 2 lines (medium confidence)",
+     "source": "https://www.kiplinger.com/personal-finance/gadgets/t-mobile-discounts-55-military-veterans-first-responders"
+    }
+   ],
+   "verdict": "Appears to win, doesn't against MVNOs. Fair vs T-Mobile 55, but Visible saves a 2-line couple about $30/mo (~$360/yr).",
+   "source": "https://about.att.com/story/2025/55-plus.html ; https://www.att.com/plans/unlimited-data-plans/55-plus-discount/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "fiber-bundle",
+   "name": "AT&T Fiber + wireless bundle",
+   "att_offer": "Since June 7, 2026: Fiber 300 $50 alone/$35 with AT&T postpaid wireless; 500 $65/$50; 1 Gig $80/$60; 5 Gig $125/$100 ($15-25 off). Stay Value 2.0 + Fiber 300: $89.99/$134.98/$174.96 (1/2/4 lines, before taxes).",
+   "att_value_monthly": 15,
+   "best_alternatives": [
+    {
+     "brand": "AT&T Fiber alone + Visible",
+     "offer": "Keep AT&T Fiber 300 at $50, move phones to Visible",
+     "price": "$75/$100/$150",
+     "source": "https://about.att.com/story/2026/new-att-fiber-plans.html ; https://www.visible.com/plans"
+    },
+    {
+     "brand": "T-Mobile",
+     "offer": "Essentials + 5G Home Internet Rely ($35 with voice line), + fees",
+     "price": "$100.49/$135.98/$156.96",
+     "source": "https://www.t-mobile.com/home-internet/plans"
+    },
+    {
+     "brand": "Xfinity",
+     "offer": "300 Mbps ($55, 5-yr guarantee) + Mobile Select $30/line; 1 free line for 12 months promo",
+     "price": "$85/$115/$175 ($55/$85/$145 in promo year)",
+     "source": "https://www.xfinity.com/learn/deals/featured-deals"
+    },
+    {
+     "brand": "Spectrum",
+     "offer": "Internet Advantage ($30 yr 1, then $50) + Mobile Unlimited $30/line; 1 free line 1 yr promo",
+     "price": "$80/$110/$170 after year 1",
+     "source": "https://www.spectrum.com/mobile/plans"
+    },
+    {
+     "brand": "Verizon",
+     "offer": "Fios 300 $40, $30 with Verizon mobile; 5G Home $60, $35 with mobile",
+     "price": "internet only",
+     "source": "https://www.verizon.com/home/internet/fios-fastest-internet/"
+    }
+   ],
+   "verdict": "Appears to win, doesn't. The $15-20 bundle credit is smaller than the $15-35 saved by keeping AT&T Fiber and moving phones to Visible.",
+   "source": "https://about.att.com/story/2026/new-att-fiber-plans.html",
+   "as_of": "2026-12-08",
+   "confidence": "high"
+  },
+  {
+   "id": "oneconnect",
+   "name": "AT&T OneConnect (1 Gig fiber + lines, one price)",
+   "att_offer": "Taxes and fees included, AutoPay, BYOD eSIM, new customers at fiber addresses: Individual $90 (1 line), Duo $120 (2 lines), Family $225 (up to 10 lines).",
+   "att_value_monthly": 15,
+   "best_alternatives": [
+    {
+     "brand": "AT&T 1 Gig alone + Visible",
+     "offer": "1 Gig at $80 standalone + Visible lines",
+     "price": "$105/$130/$180 (1/2/4 lines); $280 at 8 lines",
+     "source": "https://about.att.com/story/2026/new-att-fiber-plans.html ; https://www.visible.com/plans"
+    },
+    {
+     "brand": "AT&T Fiber 300 alone + Visible",
+     "offer": "If gig speed not needed",
+     "price": "$75/$100/$150",
+     "source": "https://about.att.com/story/2026/new-att-fiber-plans.html"
+    }
+   ],
+   "verdict": "Genuine AT&T win for 1-2 lines wanting gig fiber ($15 and $10/mo cheaper) and for 6-10 line families. Loses at 4 lines ($225 vs $180) or if 300 Mbps is enough.",
+   "source": "https://www.androidauthority.com/att-oneconnect-plan-3653551/ ; https://www.att.com/support/article/my-account/000120187/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "perks",
+   "name": "Plan perks (streaming, ActiveArmor, international, hotspot)",
+   "att_offer": "No streaming included on 2.0 plans (none found). ActiveArmor basic free; Advanced $7/line/mo since Feb 18, 2026. Premium 2.0: 100 GB hotspot, 20 Latin American countries + Canada/Mexico; others: US/Canada/Mexico. International Day Pass $12/day ($6 extra lines), max 10 days per bill.",
+   "att_value_monthly": 0,
+   "best_alternatives": [
+    {
+     "brand": "HBO Max",
+     "offer": "Basic with Ads, bought directly",
+     "price": "$10.99/mo",
+     "source": "https://www.macrumors.com/2025/10/21/hbo-max-gets-another-price-increase/"
+    },
+    {
+     "brand": "Google Fi",
+     "offer": "Unlimited Standard, international data, 25 GB hotspot",
+     "price": "$50/$80/$100 (1/2/4 lines)",
+     "source": "https://fi.google.com/about/plans"
+    },
+    {
+     "brand": "US Mobile",
+     "offer": "Unlimited Premium with hotspot and priority data",
+     "price": "$44/line",
+     "source": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/"
+    }
+   ],
+   "verdict": "No real win. Premium 2.0 costs $40/mo more than Value for perks worth under $10/mo to most people; only heavy hotspot users and Latin America travelers get value.",
+   "source": "https://www.att.com/support/article/wireless/KM1175103 ; https://www.att.com/support/article/wireless/000116671",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "big-family",
+   "name": "Large families (5+ lines) and kids/seniors on a parent's plan",
+   "att_offer": "Value 2.0 5 lines $150 + $24.95 fees = $174.95; extra line at 4+ about $30 + $4.99 fee. Mix-and-match plans per line.",
+   "att_value_monthly": null,
+   "best_alternatives": [
+    {
+     "brand": "Visible",
+     "offer": "5 lines, taxes included",
+     "price": "$125",
+     "source": "https://www.visible.com/plans"
+    },
+    {
+     "brand": "T-Mobile",
+     "offer": "Essentials 5 lines + $5.49/line fee",
+     "price": "$152.45",
+     "source": "https://www.t-mobile.com/cell-phone-plans"
+    },
+    {
+     "brand": "AT&T OneConnect",
+     "offer": "Family, up to 10 lines + 1 Gig fiber, taxes included",
+     "price": "$225",
+     "source": "https://www.androidauthority.com/att-oneconnect-plan-3653551/"
+    }
+   ],
+   "verdict": "Leave wins on wireless alone ($50/mo cheaper at 5 lines with Visible). With fiber at 6-10 lines, OneConnect is AT&T's one real winner.",
+   "source": "https://www.att.com/support/article/wireless/000123504/",
+   "as_of": "2026-12-08",
+   "confidence": "medium"
+  },
+  {
+   "id": "business-corporate",
+   "name": "Business and corporate-liable lines",
+   "att_offer": "Corporate-liable lines are employer-paid; AT&T Business fiber offer: $40/mo bundle discount + $50/mo more with eligible business unlimited wireless (ends 12/31/26).",
+   "att_value_monthly": null,
+   "best_alternatives": [],
+   "verdict": "Neutral. Employer-paid lines cost you nothing, but they are no reason to keep personal lines on AT&T. Small-business bundles not modeled.",
+   "source": "https://www.business.att.com/modals/save-65-mo",
+   "as_of": "2026-12-08",
+   "confidence": "low"
+  },
+  {
+   "id": "autopay",
+   "name": "AutoPay discount (payment method)",
+   "att_offer": "Since Apr 24, 2025: $10/line with bank (ACH), $5 with debit, $0 with most credit cards (AT&T Points Plus Citi card the exception). A 4-line family paying by credit card pays $40/mo above advertised prices.",
+   "att_value_monthly": -10,
+   "best_alternatives": [
+    {
+     "brand": "Visible",
+     "offer": "Single price, no AutoPay condition, taxes included",
+     "price": "$25/line",
+     "source": "https://www.visible.com/plans"
+    },
+    {
+     "brand": "US Mobile",
+     "offer": "Single price, taxes included",
+     "price": "$25/line",
+     "source": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/"
+    }
+   ],
+   "verdict": "Hidden cost of staying: card payers lose $5-10/line versus AT&T's advertised price.",
+   "source": "https://www.droid-life.com/2025/04/10/att-drops-autopay-discount-from-10-to-5-with-debit-cards/ ; https://att.com/support/article/my-account/000095109",
+   "as_of": "2026-12-08",
+   "confidence": "high"
+  }
+ ]
+}
