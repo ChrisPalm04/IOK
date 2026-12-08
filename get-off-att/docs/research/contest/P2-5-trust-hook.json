@@ -1,0 +1,678 @@
+{
+ "cluster": "trust",
+ "as_of": "2026-12-08",
+ "verified_key": "verified=true: figure confirmed by at least one named source (phase-1 docs or a 2026-12-08 search excerpt); primary pages were not opened from this container. verified=false: unconfirmed, do not publish without checking.",
+ "hook_rules": "Every word must hold for any AT&T customer who lands on the page, whatever their state or line count. The proof line quotes AT&T's own prices, not the visitor's bill.",
+ "cards": [
+  {
+   "id": "T1-loyalty",
+   "reason": "I've always been with AT&T.",
+   "who_its_true_for": "Long-tenure customers, especially on retired or grandfathered unlimited plans, whose number, family lines and habits all live at AT&T. Tenure is real: about 45% of AT&T customers report 4+ years with the carrier (SurveyMonkey, survey date unconfirmed).",
+   "counter_headline": "Your loyalty got you price hikes, not a discount.",
+   "counter_body": "In April 2026 AT&T raised retired unlimited plans $10 for one line, $20 per multi-line account, then hit more plans in August. Its 'Admin & Regulatory' fee went from $3.49 to $4.99 a line in under a year. Long-time customers aren't rewarded. They're the ones AT&T counts on never to check.",
+   "proof": [
+    {
+     "claim": "Legacy/retired unlimited plans rose $10/mo (1 line) and $20/mo per multi-line account",
+     "figure": "+$10 / +$20 per month",
+     "source": "https://www.phonearena.com/news/grandfathered-at-t-customers-will-pay-more-for-wireless-service_id179072",
+     "as_of": "2026-04",
+     "verified": true
+    },
+    {
+     "claim": "A further increase hit plans activated Jul 24 to Nov 1, 2025",
+     "figure": "August 2026 increase",
+     "source": "https://androidauthority.com/att-price-hike-august-2026-3689162",
+     "as_of": "2026-08",
+     "verified": true
+    },
+    {
+     "claim": "Admin & Regulatory Cost Recovery Fee rose $3.49 to $3.99 (Dec 1, 2025) then to $4.99 (Aug 5, 2026)",
+     "figure": "$3.49 -> $4.99 per line",
+     "source": "https://www.att.com/legal/terms.otherWirelessFeeSchedule.html",
+     "as_of": "2026-08",
+     "verified": true,
+     "note": "Dec 2025 step from PhoneArena; Aug 2026 step from AT&T's fee schedule (data/att_fees.json)"
+    },
+    {
+     "claim": "The admin fee started at $0.61 a line in 2013",
+     "figure": "$0.61 (2013)",
+     "source": "https://phonearena.com/news/AT-T-adds-61-cents-to-its-monthly-wireless-bills_id43324",
+     "as_of": "2013-05",
+     "verified": true
+    }
+   ],
+   "concession": "If you're on an old plan that is still cheap for what you use, staying can be the right call. Price it after the 2026 increases before you decide.",
+   "personalize": "If the visitor's bill is above AT&T's own current price for their line count, show the gap: 'You pay $BILL. AT&T sells the same lines to new customers for $ATT_OWN. That gap is the loyalty penalty.'",
+   "placement": "Results, directly under the 'your bill vs AT&T's own price' bar; learn.html#loyalty",
+   "calc": "Fee growth Dec 2025 -> Aug 2026: $4.99 - $3.49 = $1.50/line (+43%). 2 lines: $1.50 x 2 x 12 = $36.00/yr more, before tax. Since 2013: $4.99 / $0.61 = 8.2x."
+  },
+  {
+   "id": "T2-all-the-same",
+   "reason": "They're all the same.",
+   "who_its_true_for": "Half true. There are only three national networks (AT&T, Verizon, T-Mobile), and the big three's own plans are priced close to each other. About 15% of people say carriers are all the same (survey source unconfirmed, R5).",
+   "counter_headline": "Same three networks. Wildly different bills.",
+   "counter_body": "Right: there are only three big networks, and dozens of brands rent them. That's the point. Visible runs on Verizon's network for $25 a line, taxes in. AT&T's cheapest unlimited line costs about $71 out the door. Both slow down first on a jammed tower (AT&T's after 5GB). Different logo, different bill.",
+   "proof": [
+    {
+     "claim": "Visible base plan, 1 line, taxes and fees included",
+     "figure": "$25/mo",
+     "source": "https://www.visible.com/plans",
+     "as_of": "2026-12-07",
+     "verified": true,
+     "note": "data/plans.json"
+    },
+    {
+     "claim": "AT&T Unlimited Value 2.0, 1 line, with $10 AutoPay+paperless, plus $4.99 fee, plus 28.81% national-average tax",
+     "figure": "$70.83/mo",
+     "source": "https://www.att.com/support/article/wireless/000123504/",
+     "as_of": "2026-12-07",
+     "verified": true,
+     "note": "data/plans.json + data/taxes.json"
+    },
+    {
+     "claim": "AT&T Value 2.0 gets QCI 8 for the first 5GB, then QCI 9; Visible base is QCI 9 (the lowest tier) on Verizon",
+     "figure": "QCI 8->9 vs QCI 9",
+     "source": "https://www.bestphoneplans.net/news/data-priority",
+     "as_of": "2026-12-08",
+     "verified": true,
+     "note": "Third-party QCI testing; carriers don't publish QCI (R3)"
+    }
+   ],
+   "concession": "AT&T, Verizon and T-Mobile's own plans really are similar to each other. The difference is between them and the brands that rent their networks. And the cheapest brands do get slowed first on a packed tower.",
+   "personalize": "Use the visitor's line count and state: 'AT&T's cheapest unlimited for N lines in STATE: $X. Same kind of plan on Verizon's network: $Y.'",
+   "placement": "'Why you're overpaying' panel under the hero; first-number card subline",
+   "calc": "AT&T 1 line: ($50 + $4.99) x 1.2881 = $70.83. Visible: $25. Gap $45.83/mo = $549.96/yr. 2 lines: ($90 + $9.98) x 1.2881 = $128.78 vs $50; gap $78.78/mo = $945.36/yr."
+  },
+  {
+   "id": "T3-satisfaction",
+   "reason": "A big company like AT&T must treat customers better.",
+   "who_its_true_for": "Nobody, on the 2026 survey evidence; AT&T does lead the Brand Keys loyalty index (17th year), which measures brand attachment, not satisfaction.",
+   "counter_headline": "AT&T's own customers rank it at or near dead last.",
+   "counter_body": "In the 2026 American Customer Satisfaction Index, AT&T scored 76, tied for last among national carriers. Consumer Cellular scored 84, Straight Talk 80, Mint 79. In J.D. Power's 2026 postpaid study AT&T came third of three. Cheaper brands keep their customers happier.",
+   "proof": [
+    {
+     "claim": "ACSI 2026 wireless: AT&T 76, tied last among national carriers with Verizon; T-Mobile 78",
+     "figure": "76 vs 78",
+     "source": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+     "as_of": "2026-05-19",
+     "verified": true
+    },
+    {
+     "claim": "ACSI 2026 MVNOs: Consumer Cellular 84 (industry leader), Straight Talk 80, Mint 79, Tracfone/Metro 78",
+     "figure": "84 / 80 / 79",
+     "source": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+     "as_of": "2026-05-19",
+     "verified": true
+    },
+    {
+     "claim": "J.D. Power 2026 Vol. 1 postpaid MNO: AT&T 587, last; T-Mobile 631, Verizon 593",
+     "figure": "587 (3rd of 3)",
+     "source": "https://www.jdpower.com/business/press-releases/2026-us-wireless-carrier-satisfaction-study-volume-1",
+     "as_of": "2026-01",
+     "verified": true
+    }
+   ],
+   "concession": "Surveys are averages. If you personally get great service from AT&T, the only question left is price.",
+   "personalize": "Show each result card's ACSI score chip where the brand was rated (AT&T 76 shown alongside).",
+   "placement": "'What's the catch?' panel; result-card chips; learn.html#satisfaction",
+   "calc": "Consumer Cellular 84 - AT&T 76 = 8 points on ACSI's 100-point scale. J.D. Power: T-Mobile 631 - AT&T 587 = 44 points."
+  },
+  {
+   "id": "T4-cricket-beats-parent",
+   "reason": "A cheaper brand must mean worse service.",
+   "who_its_true_for": "Partly true for data priority: cheaper plans are usually first to slow on a congested tower.",
+   "counter_headline": "AT&T's own cheap brand scores higher than AT&T.",
+   "counter_body": "Cricket is owned by AT&T and runs on AT&T's towers. In J.D. Power's mid-2026 study it scored 652 among value brands, above the 626 industry average. Earlier in 2026, AT&T's postpaid side scored 587, last of three. Same company, same towers, lower price, happier customers.",
+   "proof": [
+    {
+     "claim": "J.D. Power 2026 Vol. 2: Cricket (AT&T-owned) and Straight Talk tie for 3rd among value MVNOs; industry average 626",
+     "figure": "652 vs 626 avg",
+     "source": "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-carrier-satisfaction-study-volume-2/",
+     "as_of": "2026-07-30",
+     "verified": true
+    },
+    {
+     "claim": "J.D. Power 2026 Vol. 1: AT&T postpaid 587, last of three; AT&T prepaid 604",
+     "figure": "587 / 604",
+     "source": "https://www.jdpower.com/business/press-releases/2026-us-wireless-carrier-satisfaction-study-volume-1",
+     "as_of": "2026-01",
+     "verified": true,
+     "note": "The two J.D. Power scores come from different volumes and segments; don't present 652 vs 587 as a head-to-head."
+    }
+   ],
+   "concession": "Cricket's base plans sit in the lowest data-priority tier, so on a packed tower AT&T postpaid can be faster. Cricket More reaches the same tier as AT&T Premium/Extra (R3).",
+   "personalize": "Show when the address coverage verdict favors AT&T: 'AT&T's network is strongest here. Cricket uses it too.' Needs Cricket in plans.json (see data gap).",
+   "placement": "Result card when AT&T network wins at the address; learn.html#cricket",
+   "calc": "Cricket 652 - industry average 626 = +26. AT&T prepaid 604 - AT&T postpaid 587 = +17 (same study, Vol. 1)."
+  },
+  {
+   "id": "T5-ads-and-fees",
+   "reason": "You get what you pay for with a big carrier.",
+   "who_its_true_for": "True if you use what the premium funds: stores you actually visit, phone deals you actually take, the top priority tier.",
+   "counter_headline": "You're paying for AT&T's ads, stores and invented fees.",
+   "counter_body": "AT&T spent roughly $3.1 billion on advertising in 2025. It charges a $4.99-a-line 'Admin & Regulatory' fee that its own fee schedule says is not a government tax. Brands that rent the same networks skip most of that, and their price is the price.",
+   "proof": [
+    {
+     "claim": "AT&T advertising expense FY2025 (S&P Global Market Intelligence, via StockAnalysis)",
+     "figure": "about $3.1B (FY2024 about $2.5B)",
+     "source": "https://stockanalysis.com/quote/bvl/T/financials",
+     "as_of": "2025",
+     "verified": false,
+     "note": "Not yet checked against the 10-K notes. Do not publish until confirmed in the filing."
+    },
+    {
+     "claim": "AT&T's fee schedule: $4.99/line Admin & Regulatory Cost Recovery Fee from Aug 5, 2026, stated not to be a government-required tax",
+     "figure": "$4.99/line/mo",
+     "source": "https://www.att.com/legal/terms.otherWirelessFeeSchedule.html",
+     "as_of": "2026-08",
+     "verified": true,
+     "note": "data/att_fees.json"
+    },
+    {
+     "claim": "Visible's price includes taxes and fees",
+     "figure": "$25/line all-in",
+     "source": "https://www.visible.com/plans",
+     "as_of": "2026-12-07",
+     "verified": true
+    }
+   ],
+   "concession": "Stores and ads aren't worthless to everyone. If you walk into an AT&T store every few months, you're getting something for the money. See T8 for cheaper brands with stores.",
+   "personalize": "Fee line with the visitor's line count: 'AT&T's own fee alone costs you $(lines x 4.99 x 12) a year.'",
+   "placement": "'Why you're overpaying' panel; the Option C teaser under the hero",
+   "calc": "Fee per year: 2 lines x $4.99 x 12 = $119.76 (before tax); 4 lines = $239.52."
+  },
+  {
+   "id": "T6-breaches",
+   "reason": "It's a big, trustworthy company. My data is safe there.",
+   "who_its_true_for": "No carrier is a safe harbor; T-Mobile has a long breach record too. Size is not protection.",
+   "counter_headline": "AT&T lost call records for nearly every customer.",
+   "counter_body": "In 2024 AT&T said hackers took call and text records from about 109 million accounts, nearly every wireless customer. Months earlier it confirmed data on 73 million current and former accounts, Social Security numbers included, was on the dark web. The FCC fined it $13 million over another breach. Big isn't safe.",
+   "proof": [
+    {
+     "claim": "Snowflake breach disclosed July 2024: call and text records of about 109 million customer accounts ('nearly all' wireless customers), May to Oct 2022",
+     "figure": "~109M accounts",
+     "source": "https://www.cbsnews.com/news/att-to-pay-13-million-customer-data-breach",
+     "as_of": "2024-07",
+     "verified": true,
+     "note": "Confirmed in search coverage this session; AT&T 8-K is the primary to cite."
+    },
+    {
+     "claim": "Data on about 73M current and former accounts (7.6M current, 65.4M former) found on the dark web; included SSNs; data from 2019 or earlier",
+     "figure": "73M",
+     "source": "https://abc7.com/data-from-73m-current-former-customers-leaked-on-dark-web-at-t-co/14595893/",
+     "as_of": "2024-03-30",
+     "verified": true
+    },
+    {
+     "claim": "FCC settlement over a January 2023 vendor breach (about 9M wireless accounts)",
+     "figure": "$13M",
+     "source": "https://www.bleepingcomputer.com/news/security/atandt-pays-13-million-fcc-settlement-over-2023-data-breach/",
+     "as_of": "2024-09-17",
+     "verified": true
+    },
+    {
+     "claim": "Class-action settlement for both 2024 breaches",
+     "figure": "$177M",
+     "source": "https://abc7.com/post/att-data-breach-177-million-settlement-how-consumers-claim-money/18156733/",
+     "as_of": "2025",
+     "verified": true,
+     "note": "Payout status not confirmed"
+    },
+    {
+     "claim": "FCC fine for failing to protect customer location data",
+     "figure": "$57M",
+     "source": "https://www.cbsnews.com/news/att-to-pay-13-million-customer-data-breach",
+     "as_of": "2024-04",
+     "verified": false,
+     "note": "Seen only as a side mention in CBS coverage; confirm on fcc.gov before publishing."
+    }
+   ],
+   "concession": "Switching carriers won't make your data safe; every big carrier has been breached. The point is narrower: 'big and established' is not a reason to pay more.",
+   "personalize": "None by default. Optional line for anyone who was an AT&T wireless customer in 2022: 'Your call records were likely in the 2024 breach.'",
+   "placement": "learn.html#trust; M10 myth card; never in the hero",
+   "calc": "No arithmetic. Totals: $13M (FCC, 2024) + $177M (class settlement) = $190M in breach settlements, excluding the unconfirmed $57M location fine."
+  },
+  {
+   "id": "T7-outage",
+   "reason": "AT&T is reliable. It just works.",
+   "who_its_true_for": "Largely true day to day: AT&T tests well (RootMetrics 1H 2026 near-tie for first, 98.3 vs Verizon 98.4; Opensignal Time on Network winner).",
+   "counter_headline": "AT&T's 12-hour outage blocked 25,000 911 calls. Apology: $5.",
+   "counter_body": "On Feb 22, 2024, a bad network change knocked AT&T out for at least 12 hours. It blocked over 92 million calls, including more than 25,000 to 911. AT&T's apology was a $5 credit. Its 'Guarantee' now pays a day's service only if 8+ towers fail for an hour, and says it is not a warranty.",
+   "proof": [
+    {
+     "claim": "FCC report on the Feb 22, 2024 outage: 92M+ calls blocked, 25,000+ 911 attempts blocked, 125M+ devices, at least 12 hours",
+     "figure": "92M / 25,000 / 12h",
+     "source": "https://www.fierce-network.com/wireless/fcc-reports-atts-nationwide-outage-february",
+     "as_of": "2024-07",
+     "verified": true
+    },
+    {
+     "claim": "AT&T's automatic credit for the outage (excluded Business, prepaid and Cricket)",
+     "figure": "$5",
+     "source": "https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage",
+     "as_of": "2024-02-26",
+     "verified": true
+    },
+    {
+     "claim": "AT&T Guarantee wireless credit requires 8+ towers out 60+ minutes from one incident; terms say it is not a warranty of service",
+     "figure": "8 towers / 60 min",
+     "source": "https://www.att.com/legal/terms.GuaranteeTermsandConditions.html",
+     "as_of": "2026",
+     "verified": true
+    },
+    {
+     "claim": "RootMetrics 1H 2026: AT&T 98.3 vs Verizon 98.4, shared Overall award",
+     "figure": "98.3",
+     "source": "https://broadbandbreakfast.com/ookla-at-t-standout-performer-in-2026/",
+     "as_of": "2026",
+     "verified": true
+    }
+   ],
+   "concession": "One outage doesn't make a network bad; AT&T's network tests well. And Cricket and other AT&T-network brands went down too, with no credit. If AT&T's coverage is why you stay, see T12.",
+   "personalize": "None.",
+   "placement": "learn.html#trust; under the 'AT&T Guarantee' myth if a visitor cites it",
+   "calc": "$5 credit vs a 1-line Value 2.0 bill of $70.83 out the door: 5 / 70.83 = 7% of one month. AT&T called it 'essentially a full day of service'."
+  },
+  {
+   "id": "T8-stores",
+   "reason": "I need a store I can walk into.",
+   "who_its_true_for": "True for people who need hands-on help with setup, a broken phone or billing. Visible, Mint, US Mobile, Google Fi and Tello have no stores.",
+   "counter_headline": "Cheaper brands have stores too. Thousands of them.",
+   "counter_body": "Cricket, which AT&T owns, has about 4,400 stores. Metro by T-Mobile has about 5,700. Boost has stores. Consumer Cellular has about 100 of its own. Xfinity and Spectrum sell mobile in their cable stores. If walking in matters, you can still pay less.",
+   "proof": [
+    {
+     "claim": "Cricket Wireless US locations (location tracker, not company figure)",
+     "figure": "4,404",
+     "source": "https://www.scrapehero.com/location-reports/Cricket%20Wireless-USA/",
+     "as_of": "2026-06-30",
+     "verified": false,
+     "note": "Third-party tracker; April 2026 snapshot said 4,732. Say 'about 4,400'."
+    },
+    {
+     "claim": "Metro by T-Mobile US locations (location tracker)",
+     "figure": "5,662",
+     "source": "https://www.scrapehero.com/location-reports/Metro%20by%20T-Mobile-USA/",
+     "as_of": "2026-07-28",
+     "verified": false,
+     "note": "May 2026 snapshot said 5,987; say 'about 5,700'."
+    },
+    {
+     "claim": "Boost Mobile has retail stores",
+     "figure": "stores",
+     "source": "https://www.boostmobile.com/locations/bd/boost-mobile-ks-kansas-city-7640-state-ave-66112",
+     "as_of": "2026-12-08",
+     "verified": true,
+     "note": "data/plan_features.json support field"
+    },
+    {
+     "claim": "Consumer Cellular opened its 100th store; targets 120 by end of 2026",
+     "figure": "~100",
+     "source": "https://chainstoreage.com/consumer-cellular-opens-100th-store-more-locations-come",
+     "as_of": "2026",
+     "verified": false,
+     "note": "From search summary; Target in-store support is in doubt in 2026 (Target pulled back on wireless)"
+    },
+    {
+     "claim": "Xfinity and Spectrum sell mobile in their own retail stores",
+     "figure": "n/a",
+     "source": "general knowledge",
+     "as_of": "2026-12-08",
+     "verified": false,
+     "note": "Not sourced in phase 1; confirm before publishing."
+    }
+   ],
+   "concession": "Online-only brands are the cheapest. If you need face-to-face help, pick a store brand and expect to pay a bit more than the cheapest option. That's still usually less than AT&T.",
+   "personalize": "Needs-picker chip 'In-store help' filters to plans whose support includes 'stores'. Data gap: plan_features.json support is null for all but Boost.",
+   "placement": "Needs picker chip; M7 myth card; T10 for older visitors",
+   "calc": "None (counts only)."
+  },
+  {
+   "id": "T9-support-billing",
+   "reason": "AT&T support takes care of me.",
+   "who_its_true_for": "Some AT&T customers get good help, especially in person. The billing side is AT&T's weak spot.",
+   "counter_headline": "AT&T's bills confuse customers more than T-Mobile's or Verizon's.",
+   "counter_body": "Recon Analytics, from about 1.47 million survey responses, gives AT&T a bill-clarity score of +5.5, behind Verizon's +7.1 and T-Mobile's +17.7. Customers with billing problems are more than twice as likely to plan to leave. Taxes-included brands like Visible and US Mobile have no surprise line items.",
+   "proof": [
+    {
+     "claim": "Recon Analytics bill-clarity NPS: AT&T +5.5, Verizon +7.1, T-Mobile +17.7 (Q3 2022 to Q4 2025, about 1.47M responses)",
+     "figure": "+5.5",
+     "source": "https://www.reconanalytics.com/category/mvnos/",
+     "as_of": "2025-Q4",
+     "verified": false,
+     "note": "Search excerpt of Recon's MVNO category page only; confirm before publishing."
+    },
+    {
+     "claim": "Churn intent: 32.5% with billing problems vs 13.2% without",
+     "figure": "32.5% vs 13.2%",
+     "source": "https://www.reconanalytics.com/category/mvnos/",
+     "as_of": "2025-Q4",
+     "verified": false,
+     "note": "Same excerpt"
+    },
+    {
+     "claim": "AT&T expanded its Guarantee in Oct 2026 promising faster support and fewer transfers",
+     "figure": "Oct 15, 2026",
+     "source": "https://www.att.com/es-us/sdabout/story/2026/att-expands-americas-best-guarantee.html",
+     "as_of": "2026-10-15",
+     "verified": true
+    }
+   ],
+   "concession": "If you've built a relationship with an AT&T rep or store, that's worth something. Brands with US-based phone support and stores exist (Consumer Cellular, Cricket), but online-only brands do ask you to use chat.",
+   "personalize": "If the visitor's bill is far above AT&T's own price for their lines, add: 'Can't explain the gap? Neither can most AT&T customers.'",
+   "placement": "Results, next to the receipt; learn.html#support",
+   "calc": "32.5% / 13.2% = 2.5x churn intent with billing problems."
+  },
+  {
+   "id": "T10-older",
+   "reason": "I'm older, and AT&T is easy.",
+   "who_its_true_for": "Real for people who rely on a store or a familiar routine. Older customers are much more likely to stay put (YouGov); 43% of Boomers have 10+ years with their carrier (KPMG 2024).",
+   "counter_headline": "America's top-rated carrier runs on AT&T's own towers.",
+   "counter_body": "Consumer Cellular, popular with people over 50, topped the 2026 ACSI survey at 84; AT&T scored 76. New Consumer Cellular lines use AT&T's network, so your coverage stays put. It has phone support and about 100 stores. Even AT&T's 55+ plan costs about $103 for two lines, out the door.",
+   "proof": [
+    {
+     "claim": "ACSI 2026: Consumer Cellular 84 (industry leader) vs AT&T 76",
+     "figure": "84 vs 76",
+     "source": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+     "as_of": "2026-05-19",
+     "verified": true
+    },
+    {
+     "claim": "J.D. Power 2026 Vol. 2 postpaid MVNO: Consumer Cellular 721",
+     "figure": "721",
+     "source": "https://www.aol.com/articles/america-favorite-cell-carriers-2026-153000750.html",
+     "as_of": "2026-07-30",
+     "verified": true
+    },
+    {
+     "claim": "New Consumer Cellular customers use AT&T's network (some legacy accounts on T-Mobile)",
+     "figure": "AT&T network",
+     "source": "https://www.atlantanewsfirst.com/2026/02/20/do-they-work-att-verizon-or-t-mobile/",
+     "as_of": "2026-02-20",
+     "verified": true
+    },
+    {
+     "claim": "Consumer Cellular about 100 own stores; Target support uncertain in 2026",
+     "figure": "~100",
+     "source": "https://chainstoreage.com/consumer-cellular-opens-100th-store-more-locations-come",
+     "as_of": "2026",
+     "verified": false
+    },
+    {
+     "claim": "AT&T Unlimited 55+: $35/line for 2 lines with AutoPay+paperless, max 2 lines; taxes and fees extra",
+     "figure": "$70 + $9.98 fees",
+     "source": "https://about.att.com/story/2025/55-plus.html",
+     "as_of": "2025-06-03",
+     "verified": true,
+     "note": "R4"
+    }
+   ],
+   "concession": "If an AT&T store sets up your phones and you'd be lost without that, paying for it is a fair choice. Consumer Cellular prices aren't in our data yet, so we can't promise how much it saves; Visible is $50 for two lines but has no stores.",
+   "personalize": "If the visitor ticks 'keep it simple' or 'in-store help': show Consumer Cellular and Cricket first, then the cheapest online option, with a 'have a family member help with the one-time switch' note.",
+   "placement": "Needs picker 'Keep it simple' chip; learn.html#older; result note when lines <= 2",
+   "calc": "AT&T 55+, 2 lines: $70 + 2 x $4.99 = $79.98 before tax; x 1.2881 (national avg 28.81%) = $103.02. Visible 2 lines: $50 taxes in. Gap $53.02/mo = $636.24/yr."
+  },
+  {
+   "id": "T11-inertia",
+   "reason": "It works fine. Switching isn't worth the bother.",
+   "who_its_true_for": "True if you're already on a cheap plan. Our tool will say so when nothing beats your bill.",
+   "counter_headline": "Most people never check. Most who switch save money.",
+   "counter_body": "Only 42% of wireless customers are satisfied with their provider, yet 81% aren't even thinking of switching (Market Force, 2026). Consumer Reports found 56% of recent switchers saved money. A UK study of 60,000 phone users found that staying put cost about £186 a year, even after people were shown a better plan.",
+   "proof": [
+    {
+     "claim": "Market Force 2026 Wireless Panel (n=1,647): 42% satisfied overall; 81% not considering switching",
+     "figure": "42% / 81%",
+     "source": "https://www.marketforce.com/2026-us-wireless-benchmark-study",
+     "as_of": "2026",
+     "verified": true
+    },
+    {
+     "claim": "Consumer Reports: 56% of recent switchers saved money",
+     "figure": "56%",
+     "source": "https://www.consumerreports.org/cell-phone-service-providers/best-cell-phone-companies-is-bigger-better/",
+     "as_of": "2026",
+     "verified": true,
+     "note": "Paywalled; figure from search excerpt"
+    },
+    {
+     "claim": "Genakos, Roumanias and Valletti: forgone savings from inertia, about 60,000 UK mobile users",
+     "figure": "about £186/yr",
+     "source": "https://cepr.org/voxeu/columns/loss-aversion-and-consumer-inertia-new-evidence-phone-subscriptions",
+     "as_of": "2010-2012 data",
+     "verified": true
+    }
+   ],
+   "concession": "Switching takes some effort: an account number, a transfer PIN, maybe an unlock. If you'd save only a few dollars, stay. The tool shows the honest number either way.",
+   "personalize": "Lead with the visitor's own yearly figure; if it's under $60/yr, say 'Honestly? Stay.'",
+   "placement": "First-number card subline; checklist header",
+   "calc": "None beyond quoted figures."
+  },
+  {
+   "id": "T12-same-towers",
+   "reason": "AT&T is the only one that works where I live.",
+   "who_its_true_for": "True in some places: coverage is the top non-price reason people stay (J.D. Power: 39% choose on network quality).",
+   "counter_headline": "Love AT&T's coverage? Cricket and Consumer Cellular use the same towers.",
+   "counter_body": "If AT&T is the only signal at your house, you don't need AT&T's bill to keep it. Cricket is AT&T's own brand, and new Consumer Cellular lines run on AT&T too. Same towers, lower price. The catch: Cricket's cheaper plans get lower priority when a tower is jammed.",
+   "proof": [
+    {
+     "claim": "Cricket is AT&T-owned and runs on AT&T's network; Cricket More gets the same QCI 8 tier as AT&T Premium/Extra, base plans QCI 9",
+     "figure": "QCI 8 / 9",
+     "source": "https://www.bestphoneplans.net/news/data-priority",
+     "as_of": "2026-12-08",
+     "verified": true,
+     "note": "R3"
+    },
+    {
+     "claim": "New Consumer Cellular customers use AT&T's network",
+     "figure": "AT&T network",
+     "source": "https://www.atlantanewsfirst.com/2026/02/20/do-they-work-att-verizon-or-t-mobile/",
+     "as_of": "2026-02-20",
+     "verified": true
+    }
+   ],
+   "concession": "Visible, Mint and Google Fi are NOT on AT&T's towers. If only AT&T works for you, only AT&T-network brands keep your coverage. Test with a free eSIM trial before switching networks.",
+   "personalize": "Trigger when the address coverage verdict says 'AT&T claims more'. Data gap: plans.json excludes AT&T-network MVNOs (Cricket, Consumer Cellular, H2O, Red Pocket), so the site can't price them yet.",
+   "placement": "Coverage section and result card when AT&T wins at the address; M1",
+   "calc": "None (no Cricket or Consumer Cellular prices in data/plans.json)."
+  }
+ ],
+ "hooks": [
+  {
+   "id": "A",
+   "name": "The dollar gap",
+   "recommended": true,
+   "headline": "You're paying AT&T extra for the logo.",
+   "subhead": "Cheaper brands rent the same three big networks, AT&T's included. Enter your bill and ZIP to see what you'd keep, taxes in.",
+   "button": "Show my savings",
+   "proof_line": "AT&T's cheapest unlimited, 2 lines: $128.78 a month out the door. Visible, on Verizon's network: $50, taxes in. That's $945 a year.",
+   "proof_calc": "plans.json att[0] Unlimited Value 2.0 t[1] = $90; fee 4.99 x 2 = $9.98; taxable $99.98; national average tax 28.81% (taxes.json avg) = $28.80; total $128.78. Visible t[1] = $50, tax:true so +$0. Gap $78.78 x 12 = $945.36. Same formula as app.js otd(): plan + fee*lines + (tax ? 0 : (plan+fees)*rate/100). With a known state, swap the rate (Alabama 27.12% -> $127.09).",
+   "universal_check": "Across all 51 rates in taxes.json and 1-5 lines, Visible is at most 60.7% of AT&T Value 2.0 (4-5 lines, Idaho) and at least $39.77/mo cheaper (1 line, Idaho). So 'extra' is true everywhere; 'about half' (C1's draft) is not true at 3+ lines.",
+   "polite": {
+    "headline": "You may be paying AT&T for the name.",
+    "subhead": "Cheaper brands use the same three big networks, AT&T's included. Enter your bill and ZIP to see what you could save, taxes in.",
+    "button": "Show my savings",
+    "proof_line": "AT&T's cheapest unlimited, 2 lines: $128.78 a month with taxes and fees. Visible, on Verizon's network: $50, taxes included. About $945 a year apart."
+   }
+  },
+  {
+   "id": "B",
+   "name": "The question",
+   "recommended": false,
+   "headline": "How much extra are you paying AT&T?",
+   "subhead": "Put in your bill. In 60 seconds: every cheaper plan on the big networks, your state's taxes in, and how to keep your number.",
+   "button": "Find out",
+   "proof_line": "In every state, AT&T's cheapest unlimited line costs at least $64.77 a month out the door. Visible's is $25, taxes in.",
+   "proof_calc": "AT&T Value 2.0 t[0] = $50 + $4.99 fee = $54.99; lowest state rate in taxes.json is Idaho 17.78%: $54.99 x 1.1778 = $64.77. Highest: Illinois 39.41% -> $76.66. National average -> $70.83. Visible t[0] = $25, tax included.",
+   "universal_check": "Floor holds for all states because Idaho is the minimum rate. Good fallback when no ZIP is known.",
+   "polite": {
+    "headline": "How much could you save leaving AT&T?",
+    "subhead": "Enter your bill. In 60 seconds you'll see cheaper plans on the same big networks, with your state's taxes, and how to keep your number.",
+    "button": "Find out",
+    "proof_line": "In every state, AT&T's lowest-priced unlimited line costs at least $64.77 a month with taxes and fees. Visible's is $25, taxes included."
+   }
+  },
+  {
+   "id": "C",
+   "name": "The receipt",
+   "recommended": false,
+   "headline": "AT&T is ripping you off. Here's the receipt.",
+   "subhead": "AT&T charges $4.99 a line for a fee its own fee schedule says isn't a government tax. See your bill next to every cheaper plan.",
+   "button": "Show me the receipt",
+   "proof_line": "Two lines pay AT&T $119.76 a year in that one fee, before tax. Visible charges no fees at all.",
+   "proof_calc": "plans.json att[].fee = 4.99 (att_fees.json: $4.99/line since Aug 5, 2026). 2 x $4.99 x 12 = $119.76. Visible fee = 0, tax:true. Optional with-tax version using the site's formula: $119.76 x 1.2881 = $154.26.",
+   "universal_check": "The fee applies to consumer postpaid lines. Prepaid AT&T customers pay a different $2.63-per-payment fee, so the subhead is not literally true for them; for prepaid visitors swap to Option A.",
+   "polite": {
+    "headline": "Here's what AT&T really charges you.",
+    "subhead": "AT&T adds a $4.99-a-line fee that its own fee schedule says isn't a government tax. See your bill next to every cheaper plan.",
+    "button": "Show me the receipt",
+    "proof_line": "Two lines pay AT&T $119.76 a year in that one fee, before tax. Visible charges no extra fees."
+   }
+  }
+ ],
+ "myths": [
+  {
+   "slot": "M1",
+   "slug": "coverage",
+   "myth": "Cheaper carriers have worse coverage.",
+   "truth": "Cheaper brands don't build towers; they rent AT&T's, Verizon's or T-Mobile's. If that network covers your address, the brand does too. Test first: Verizon and T-Mobile offer free 30-day eSIM trials.",
+   "when_true": "Indoors at the edge of a network, or where a brand lacks roaming partners. Test at home before porting.",
+   "proof_link": "learn.html#coverage",
+   "source": "https://www.verizon.com/plans/free-trial",
+   "also": [
+    "https://www.t-mobile.com/support/coverage/t-mobile-trial"
+   ],
+   "unverified": false,
+   "flag_note": null
+  },
+  {
+   "slot": "M2",
+   "slug": "deprioritization",
+   "myth": "Cheap plans are slow.",
+   "truth": "Only on a jammed tower. Measured MVNO speeds run roughly 15-25% below the host network's on average, mostly at peak spots. AT&T's own Value plan drops to the lowest priority tier after 5GB.",
+   "when_true": "Stadiums, festivals, rush-hour downtown. Pick a priority plan (Visible+, US Mobile Premium) if that's you.",
+   "proof_link": "learn.html#deprioritization",
+   "source": "https://www.compareinternet.com/blog/can-you-trust-mvno-internet-and-wireless-providers/",
+   "also": [
+    "https://www.fierce-network.com/wireless/mvno-speeds-are-23-worse-than-those-from-host-operator-report-says",
+    "https://www.bestphoneplans.net/news/data-priority"
+   ],
+   "unverified": true,
+   "flag_note": "The 15% (Ookla 2025) figure is second-hand and unconfirmed; Tutela's 23% is 2018 data. Publish only as 'roughly', or cite QCI tiers alone."
+  },
+  {
+   "slot": "M3",
+   "slug": "number",
+   "myth": "Switching is a nightmare and I'll lose my number.",
+   "truth": "Your number is yours by federal rule. Simple ports must finish within one business day, and AT&T can't refuse even if you owe money. Just don't cancel AT&T first; the port does that.",
+   "when_true": "If you cancel AT&T before the port, the number can be lost.",
+   "proof_link": "learn.html#number",
+   "source": "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+   "also": [
+    "https://www.law.cornell.edu/cfr/text/47/52.35"
+   ],
+   "unverified": false,
+   "flag_note": null
+  },
+  {
+   "slot": "M4",
+   "slug": "payoff",
+   "myth": "I'm stuck until my phone is paid off.",
+   "truth": "You owe that balance either way; leaving makes it due now, not bigger. T-Mobile's Keep & Switch pays back up to $800 a line. Promo credits do stop, so check what's left first.",
+   "when_true": "On a '$0 phone' with years of credits left, leaving can cost hundreds. Do the math.",
+   "proof_link": "learn.html#payoff",
+   "source": "https://www.att.com/support/article/wireless/KM1395721",
+   "also": [
+    "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch"
+   ],
+   "unverified": false,
+   "flag_note": "Keep & Switch line cap conflicts across T-Mobile pages (4-8 lines); don't quote a cap."
+  },
+  {
+   "slot": "M5",
+   "slug": "bundle",
+   "myth": "My fiber bundle makes AT&T cheaper.",
+   "truth": "Usually not. The bundle discount runs about $15-25 a month; moving phones to Visible saves about $20-40. Real exception: AT&T OneConnect with gig fiber at 1-2 lines, or 6-10 lines.",
+   "when_true": "OneConnect $90/$120/$225 taxes-included tiers (R4).",
+   "proof_link": "learn.html#bundle",
+   "source": "docs/research/why-att/R4-segments.md",
+   "also": [],
+   "unverified": true,
+   "flag_note": "The exact consumer bundle discount after the June 2026 fiber relaunch is UNCONFIRMED (R2). Use the visitor's own bill-vs-price gap instead of a fixed figure where possible."
+  },
+  {
+   "slot": "M6",
+   "slug": "speed",
+   "myth": "AT&T's network is the fastest.",
+   "truth": "Not in crowdsourced tests: T-Mobile won Ookla's best network for H1 2026, and AT&T placed third. AT&T does well in RootMetrics drive tests, near-tied with Verizon. Good, not uniquely fast.",
+   "when_true": "In some places AT&T is fastest; check the coverage map for your address.",
+   "proof_link": "learn.html#speed",
+   "source": "https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/",
+   "also": [
+    "https://broadbandbreakfast.com/ookla-at-t-standout-performer-in-2026/"
+   ],
+   "unverified": false,
+   "flag_note": null
+  },
+  {
+   "slot": "M7",
+   "slug": "support",
+   "myth": "Cheap brands have no stores or support.",
+   "truth": "Cricket has about 4,400 stores and Metro about 5,700. Consumer Cellular, America's top-rated carrier in the 2026 ACSI survey, has about 100. Online-only brands like Visible are cheapest. You choose.",
+   "when_true": "Visible, Mint, US Mobile, Google Fi and Tello are online-only.",
+   "proof_link": "learn.html#support",
+   "source": "https://www.scrapehero.com/location-reports/Cricket%20Wireless-USA/",
+   "also": [
+    "https://www.scrapehero.com/location-reports/Metro%20by%20T-Mobile-USA/",
+    "https://chainstoreage.com/consumer-cellular-opens-100th-store-more-locations-come",
+    "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   ],
+   "unverified": true,
+   "flag_note": "Store counts come from third-party location trackers, not the companies. Keep 'about'."
+  },
+  {
+   "slot": "M8",
+   "slug": "international",
+   "myth": "I travel, so I need AT&T.",
+   "truth": "AT&T's International Day Pass costs $12 a day, capped at $120 a line per bill. Google Fi Unlimited Standard ($50) includes international data. Canada and Mexico on AT&T's plans is a genuine perk.",
+   "when_true": "Frequent Canada/Mexico or Latin America (Premium 2.0) travelers.",
+   "proof_link": "learn.html#international",
+   "source": "https://www.att.com/support/article/wireless/KM1175103",
+   "also": [
+    "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/"
+   ],
+   "unverified": false,
+   "flag_note": null
+  },
+  {
+   "slot": "M9",
+   "slug": "work-discount",
+   "myth": "My work discount makes AT&T worth it.",
+   "truth": "AT&T's employer (Signature) discount applies only to its $90 Premium plan. Premium-data lines on Visible+ Pro or US Mobile cost $44-45, taxes in. Real exception: on-duty first responders who need FirstNet priority.",
+   "when_true": "FirstNet for public-safety users; employer-paid (corporate) lines cost you nothing.",
+   "proof_link": "learn.html#work-discount",
+   "source": "https://www.att.com/signatureprog",
+   "also": [
+    "https://www.visible.com/plans",
+    "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/"
+   ],
+   "unverified": false,
+   "flag_note": "AT&T pages conflict on $10/line vs 20% Signature discount (segments.json, medium confidence)."
+  },
+  {
+   "slot": "M10",
+   "slug": "trust",
+   "myth": "AT&T is a big, safe company.",
+   "truth": "In 2024 AT&T lost call records for nearly every wireless customer, confirmed a 73-million-account leak, and paid the FCC $13 million over another breach. Its 12-hour outage blocked 25,000 911 calls. Credit: $5.",
+   "when_true": "Every big carrier has been breached; switching doesn't make data safe. It just isn't a reason to pay more.",
+   "proof_link": "learn.html#trust",
+   "source": "https://www.cbsnews.com/news/att-to-pay-13-million-customer-data-breach",
+   "also": [
+    "https://abc7.com/data-from-73m-current-former-customers-leaked-on-dark-web-at-t-co/14595893/",
+    "https://www.bleepingcomputer.com/news/security/atandt-pays-13-million-fcc-settlement-over-2023-data-breach/",
+    "https://www.fierce-network.com/wireless/fcc-reports-atts-nationwide-outage-february",
+    "https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage"
+   ],
+   "unverified": false,
+   "flag_note": null
+  }
+ ]
+}

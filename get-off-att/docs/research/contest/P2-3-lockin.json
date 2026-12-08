@@ -1,0 +1,720 @@
+{
+ "cluster": "lockin",
+ "cards": [
+  {
+   "id": "L1-owe-balance",
+   "reason": "My phone isn't paid off.",
+   "who_its_true_for": "Anyone with an AT&T installment balance. The money is real: the whole balance lands on the final bill. It is a cash-flow problem, not an extra cost, because the plan is 0% APR and there is no early termination fee on installment agreements.",
+   "counter_headline": "Leaving adds nothing to your phone cost. It moves the due date.",
+   "counter_body": "AT&T phones are financed at 0% over 36 months. Leave, and the rest of the balance is due on your last bill; stay, and you pay the same total in pieces. There is no early-termination fee on installment plans. The only question is whether you can cover the balance now, and whether someone else will pay it back.",
+   "proof": [
+    {
+     "claim": "AT&T phone financing is a 36-month, 0% APR installment plan",
+     "figure": "36 months, 0% APR",
+     "source": "https://www.att.com/ecms/campaigns/consumer/upperfunnel/next/faq/default/_jcr_content.content.html",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "Remaining balance is due immediately on cancel and appears on the final bill; no ETF on installment agreements",
+     "figure": "balance due at once, $0 ETF",
+     "source": "https://www.att.com/support/article/wireless/KM1395721",
+     "as_of": "2026-12-08",
+     "verified": true
+    }
+   ],
+   "concession": "If you can't cover the balance this month, the timing problem is real. A rival payback (T-Mobile) still makes you front the cash, and a US Mobile/PayPal advance is a loan you repay. If your phone is on a promo, leaving also ends the credits (see L3).",
+   "personalize": "Show when owe > 0. Insert the user's balance: 'You owe {usd(owe)}. Leaving now: {usd(owe)} due on your last AT&T bill. Staying: the same {usd(owe)}, spread over the months left.' If calculator months-left is known, add '{usd(owe/n)} a month'.",
+   "placement": "Results, phone card note (replaces today's owe note in app.js phone()); myth slot M4 in C1; learn.html#phone-balance",
+   "calc": "Opens the When-should-I-leave calculator prefilled with B = owe. Uses cash_upfront output."
+  },
+  {
+   "id": "L2-payoff-offers",
+   "reason": "I can't afford to pay off my phone to leave.",
+   "who_its_true_for": "People without the balance in savings. Every payback program pays after you switch, and T-Mobile's pays by prepaid card, not cash.",
+   "counter_headline": "T-Mobile pays back up to $800 a line. You front it first.",
+   "counter_body": "T-Mobile's Keep & Switch reimburses up to $800 per line on a virtual prepaid Mastercard, including on its cheaper Essentials plans. You pay AT&T first, switch, then upload AT&T's final bill. The card arrives about 15 days later. No cash on hand? US Mobile offers a 0% PayPal advance up to $1,000.",
+   "proof": [
+    {
+     "claim": "T-Mobile Keep & Switch: up to $800 per line by virtual prepaid Mastercard, any eligible plan including Essentials",
+     "figure": "$800/line",
+     "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+     "as_of": "2026-05 (T-Mobile page, undated; re-check)",
+     "verified": true
+    },
+    {
+     "claim": "Card typically issued after 'Day 15'; no cash access; expires end of month 6",
+     "figure": "~15 days; 6-month expiry",
+     "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+     "as_of": "2026-05",
+     "verified": true
+    },
+    {
+     "claim": "Line cap differs across T-Mobile pages",
+     "figure": "4 or 8 lines",
+     "source": "https://www.t-mobile.com/switch/keep-phone-switch-from-verizon-or-att",
+     "as_of": "2026-12-08",
+     "verified": false
+    },
+    {
+     "claim": "US Mobile 'Free Your Phone': 0% PayPal advance, $1,000 lifetime per person, must be repaid",
+     "figure": "$1,000",
+     "source": "https://www.usmobile.com/help/docs/getting-started/free-your-phone",
+     "as_of": "2026-12-08",
+     "verified": true
+    }
+   ],
+   "concession": "The card is not cash, expires in 6 months, and only covers what AT&T's final bill documents. It ties you to T-Mobile, whose cheapest plan may cost more than Visible or Mint. Over 17-22 months the cheaper plan can beat the payback (see worked examples). Verizon's payback terms for Dec 2026 are unverified.",
+   "personalize": "Show when owe > 0. Per-phone cap: 'Of your {usd(owe)}, T-Mobile would pay back up to {usd(sum(min(B_j,800)))}' (requires per-phone balances; with only a total, show 'up to $800 a phone' rather than app.js's owe/lines split). Show breakeven months vs cheapest plan from calculator.",
+   "placement": "Results phone card (top plan or the payback plan row); checklist step payoff-plan",
+   "calc": "Payback program model in calculator (programs[]), breakeven_vs_cheapest output."
+  },
+  {
+   "id": "L3-promo-credits",
+   "reason": "I'd lose my promo credits.",
+   "who_its_true_for": "Anyone on a 'free' or discounted phone deal. Leaving early does forfeit every remaining credit. Waiting is the right call only when your monthly credit is bigger than what switching saves you each month.",
+   "counter_headline": "Your credit is about $30 a month. Does switching save more?",
+   "counter_body": "Promo credits stop when you leave, so each month you stay 'earns' one credit. Each month you stay also costs the gap between AT&T and the cheaper plan. If that gap is bigger than your credit, leaving now wins. For most people on unlimited plans, it is. Our calculator does the month-by-month math.",
+   "proof": [
+    {
+     "claim": "Cancel service and 'credits stop and device balance is due'",
+     "figure": "credits end on cancel",
+     "source": "https://about.att.com/story/2026/google-pixel-11.html",
+     "as_of": "2026",
+     "verified": true
+    },
+    {
+     "claim": "$1,100 iPhone 17 Pro deal paid as 36 monthly credits",
+     "figure": "$30.56/month",
+     "source": "https://about.att.com/story/2025/apple-holiday-deals.html",
+     "as_of": "2025-11",
+     "verified": true
+    },
+    {
+     "claim": "Single line: AT&T Unlimited Premium 2.0 vs Visible, out the door (national avg tax 28.81%)",
+     "figure": "$122.36 vs $25.00: gap $97.36 > $30.56 credit",
+     "source": "data/plans.json + data/taxes.json (computed by us)",
+     "as_of": "2026-12-07",
+     "verified": true
+    }
+   ],
+   "concession": "If the only plan you'd accept saves less than your credit (for example a premium plan that never slows down), waiting until the credits end really is cheaper. The calculator will say 'wait' and give you the month. Credits can also stop if you downgrade or pay off early while you stay.",
+   "personalize": "Show when the user ticks 'I'm on a free-phone deal' or enters a monthly credit. Fill: 'Your credit: {usd(C)}. What switching saves: {usd(A-R)} a month. Verdict: {leave now | wait N months}.'",
+   "placement": "Results, below the savings headline when credits > 0; calculator header; learn.html#promo-credits",
+   "calc": "Core: marginal_cost_of_waiting = (A - R) - sum(C_j active) - dP. Verdict and wait_months from calculator."
+  },
+  {
+   "id": "L4-free-phone",
+   "reason": "My phone was free, so I'd be throwing that away.",
+   "who_its_true_for": "Nobody gets a free phone outright; the discount exists only if you stay 36 months. People within a few months of the end lose little.",
+   "counter_headline": "It wasn't free. It was a 36-month loan with a stay bonus.",
+   "counter_body": "AT&T's 'free' iPhone was sold at full price on a 36-month plan, and the discount arrives as 36 bill credits. At month 12 of a $1,100 deal, walking away costs $733.33; at month 24, $366.67. AT&T built it so every month you stay makes leaving look costlier. Price the months ahead, not the deal behind you.",
+   "proof": [
+    {
+     "claim": "'Req's $1100 for phone ... on 0% APR 36-mo. installment plans' with 36 monthly credits and eligible trade-in",
+     "figure": "$1,100 / 36 credits",
+     "source": "https://about.att.com/story/2025/apple-holiday-deals.html",
+     "as_of": "2025-11",
+     "verified": true
+    },
+    {
+     "claim": "Walk-away cost of the $1,100 deal",
+     "figure": "$733.33 at month 12; $366.67 at month 24",
+     "source": "docs/research/why-att/R2-lock-in.md",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "AT&T says free-phone deals are 'fulfilled through monthly bill credits'",
+     "figure": "36 credits",
+     "source": "https://www.att.com/deals/holiday-gift-guide",
+     "as_of": "2026",
+     "verified": true
+    }
+   ],
+   "concession": "Your traded-in phone is gone, and its value was paid as credits too. If you're 3-4 months from the end, the credits left are small and waiting is cheap; the calculator shows it.",
+   "personalize": "If calculator has k (credits left) and C: 'You've had {36-k} credits; {k} are left, worth {usd(k*C)}.'",
+   "placement": "learn.html#free-phone; 'What's the catch?' panel when credits > 0",
+   "calc": "forfeited_credits_now = sum(C_j * k_j)."
+  },
+  {
+   "id": "L5-locked",
+   "reason": "My phone is locked to AT&T.",
+   "who_its_true_for": "True for every AT&T phone that isn't paid off or is under 60 days old. AT&T won't unlock a phone with any balance (deployed military excepted).",
+   "counter_headline": "Paid off means unlockable. AT&T can't keep it locked after that.",
+   "counter_body": "AT&T unlocks postpaid phones once the balance is $0, the phone is over 60 days old, and the account isn't past due. Pay off, wait 48 hours, request at att.com/deviceunlock; approval usually takes minutes. Many Apple, Samsung and Google phones unlock on their own. Check: iPhone Settings > General > About > Carrier Lock.",
+   "proof": [
+    {
+     "claim": "Postpaid unlock: balance $0, bought 60+ days ago, not past due",
+     "figure": "$0 balance, 60 days",
+     "source": "https://www.att.com/support/article/wireless/KM1008728/",
+     "as_of": "2026-06-29",
+     "verified": true
+    },
+    {
+     "claim": "After an early payoff, wait 48 hours before requesting",
+     "figure": "48 hours",
+     "source": "https://www.att.com/support/article/wireless/KM1008728/",
+     "as_of": "2026-06-29",
+     "verified": true
+    },
+    {
+     "claim": "Verizon phones bought on/after 2026-01-27 stay locked until paid off",
+     "figure": "locked until paid",
+     "source": "https://www.verizon.com/about/consumer-safety/device-unlocking-policies",
+     "as_of": "2026-01",
+     "verified": true
+    },
+    {
+     "claim": "No federal 60-day unlock rule; FCC WT Docket 24-186 still open",
+     "figure": "no final rule",
+     "source": "https://docs.fcc.gov/public/attachments/DA-26-43A1.pdf",
+     "as_of": "2026-06",
+     "verified": true
+    }
+   ],
+   "concession": "Unlocking costs the full balance, so for a promo phone it means losing the rest of the credits. Don't pay off a promo phone just to test another network: if you then stay, the credits are gone. Buying a new phone from Verizon locks you again; bring your own phone where you can.",
+   "personalize": "owe > 0: 'Your phone will unlock after you pay {usd(owe)}.' owe = 0: 'Your phone is probably already unlocked; check Carrier Lock.' If credits > 0, add the don't-pay-off-to-test warning.",
+   "placement": "Checklist step check-lock / payoff-unlock; glossary 'unlock'; learn.html#unlock",
+   "calc": "None directly; calculator's cash_upfront is the unlock price."
+  },
+  {
+   "id": "L6-number",
+   "reason": "I'll lose my phone number.",
+   "who_its_true_for": "Only people who cancel AT&T before the new carrier finishes the port, or whose number is disconnected first. Owing money does not let AT&T keep the number.",
+   "counter_headline": "Your number is yours by federal rule. Just don't cancel first.",
+   "counter_body": "Federal rules let you take your number to any carrier, and simple ports must finish within one business day; wireless ports usually take minutes to hours. AT&T charges nothing to port out and can't refuse because you owe money. The new carrier starts the port. The port itself closes your AT&T line.",
+   "proof": [
+    {
+     "claim": "Simple ports must complete within one business day",
+     "figure": "1 business day",
+     "source": "https://www.law.cornell.edu/cfr/text/47/52.35",
+     "as_of": "2009 rule, checked 2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "Old carrier can't refuse a port even if you owe money; don't end old service first",
+     "figure": "",
+     "source": "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "AT&T charges no port-out fee",
+     "figure": "$0",
+     "source": "https://www.att.com/support/article/wireless/KM1447526/",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "AT&T: canceling with your old provider cancels the number transfer",
+     "figure": "",
+     "source": "https://att.com/wireless/transfer-your-number",
+     "as_of": "2026-12-08",
+     "verified": true
+    }
+   ],
+   "concession": "It can go wrong: cancel AT&T first, leave Wireless Account Lock on, or let the 4-day PIN expire, and the port fails or the number can be lost. Landline (AT&T Phone) ports are slower.",
+   "personalize": "lines > 1: 'One transfer PIN covers all {lines} numbers; port them in one sitting.' Bundle/internet: 'Keep an AT&T Phone landline active until the new provider ports it.'",
+   "placement": "Next to 'Start my switch checklist' CTA (C1 slot M3); checklist steps pin/port",
+   "calc": null
+  },
+  {
+   "id": "L7-hassle",
+   "reason": "Switching is a hassle.",
+   "who_its_true_for": "Partly true for families with financed phones plus AT&T internet: there are 10-15 steps and a gateway to return. For a single paid-off phone it is closer to half an hour.",
+   "counter_headline": "About 30 minutes for a paid-off phone. The port does the cancelling.",
+   "counter_body": "Get your account number and transfer PIN, sign up with the new carrier, and it moves your number. AT&T closes the line automatically, with no call to retention. Our checklist shows only the steps that apply to you, in order. People who actually switched report it was easier than they expected.",
+   "proof": [
+    {
+     "claim": "Wireless-to-wireless ports often finish in minutes to hours",
+     "figure": "minutes to hours",
+     "source": "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "A port-out closes the AT&T line automatically",
+     "figure": "",
+     "source": "https://forums.att.com/conversations/wireless-account/ported-to-tmobile/5defd080bad5f2f606db1798",
+     "as_of": "forum, anecdotal",
+     "verified": false
+    },
+    {
+     "claim": "Non-switchers who think it's too much effort vs switchers who found it 'very easy' (New Zealand survey)",
+     "figure": "27% of non-switchers",
+     "source": "https://www.consumer.org.nz/articles/is-it-time-to-switch-mobile-providers",
+     "as_of": "undated",
+     "verified": false
+    }
+   ],
+   "concession": "Financed phones add payoff, unlock and claim steps; AT&T internet adds a gateway return within 21 days ($150 if missed). The hassle is front-loaded, but it isn't zero.",
+   "personalize": "Show the personalized checklist count and time: '{n} steps, about {t} for you.' (sum of step times from switching.json for the steps the rules select).",
+   "placement": "Checklist header and C1 slot M3",
+   "calc": null
+  },
+  {
+   "id": "L8-family",
+   "reason": "Moving the whole family is too complicated.",
+   "who_its_true_for": "Real when one person holds the account and others won't cooperate, or when only some lines move: AT&T hasn't published how it reprices lines left behind.",
+   "counter_headline": "One PIN moves every line on the account in one sitting.",
+   "counter_body": "AT&T gives one Number Transfer PIN per account, and it covers every number. The account holder gets it, the new carrier ports all lines in the same session, and each AT&T line closes as it ports. Phones with balances can each be paid off and reimbursed per line.",
+   "proof": [
+    {
+     "claim": "'The PIN will be the same for all numbers on the account'; expires in 4 days",
+     "figure": "1 PIN, 4 days",
+     "source": "https://www.att.com/support/article/wireless/KM1447526/",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "Only users with primary online access can request the PIN",
+     "figure": "account holder",
+     "source": "https://www.business.att.com/support/articles/000107835",
+     "as_of": "2026-08-21",
+     "verified": true
+    },
+    {
+     "claim": "Retired multi-line plans rose up to $20 per account in April 2026; repricing after a partial port undocumented",
+     "figure": "+$20/account",
+     "source": "https://www.att.com/support/article/wireless/000118790/",
+     "as_of": "2026-03",
+     "verified": false
+    }
+   ],
+   "concession": "Splitting the family (some lines stay) can raise the price of the lines left at AT&T, and nobody has documented by how much. Get AT&T's new price in writing first, or move everyone.",
+   "personalize": "lines > 1 only. If per-phone balances differ, show which phones owe and the per-phone payback.",
+   "placement": "Results when lines > 1; checklist steps pin/port/verify",
+   "calc": "Per-phone mode of the calculator (phones[])."
+  },
+  {
+   "id": "L9-timing",
+   "reason": "The timing is never right; I'll do it later.",
+   "who_its_true_for": "True only when your monthly promo credit is bigger than your monthly savings (then waiting until the credits end is cheaper), or when you can't cover the balance this month.",
+   "counter_headline": "Every month you wait costs you the gap. Here's your number.",
+   "counter_body": "For a single line moving from AT&T Unlimited Premium to Visible, each month you wait costs about $97 before any phone credit, or $67 after a $30.56 credit. There is no 'right season': the right day is 3-5 days before your AT&T bill closes, in whichever month the calculator picks.",
+   "proof": [
+    {
+     "claim": "Single line, AT&T Unlimited Premium 2.0 out the door vs Visible",
+     "figure": "$122.36 vs $25.00",
+     "source": "data/plans.json + data/taxes.json (computed by us)",
+     "as_of": "2026-12-07",
+     "verified": true
+    },
+    {
+     "claim": "AT&T has no price lock on postpaid plans",
+     "figure": "no price lock",
+     "source": "https://www.reconanalytics.com/promises-versus-prices-five-carriers-one-question/",
+     "as_of": "2026-01",
+     "verified": false
+    },
+    {
+     "claim": "AT&T admin fee raised to $4.99/line",
+     "figure": "$4.99/line from 2026-08-05",
+     "source": "https://www.att.com/legal/terms.otherWirelessFeeSchedule.html",
+     "as_of": "2026-08",
+     "verified": true
+    }
+   ],
+   "concession": "If the calculator says 'wait', we mean it: we'll show the month and you can set a reminder. Also wait if you're mid-trip abroad or a port would land on a day you need your phone for two-factor codes.",
+   "personalize": "Always computable from bill and best plan: 'Waiting costs you {usd(max(0, A-R-sum C))} a month.' With calculator verdict 'wait N', swap headline to 'Wait {N} months. Then go.'",
+   "placement": "Results headline sub-line; checklist step time-port; exit-intent/'Remind me later' button",
+   "calc": "marginal_cost_of_waiting and verdict outputs."
+  },
+  {
+   "id": "L10-pay-twice",
+   "reason": "I'll pay twice the month I switch.",
+   "who_its_true_for": "True if you port early in the AT&T cycle: AT&T doesn't prorate, so the rest of the cycle is wasted. Nearly false if you port 3-5 days before the cycle closes.",
+   "counter_headline": "Port 3-5 days before your bill closes and the overlap is tiny.",
+   "counter_body": "AT&T charges the whole bill period no matter when you leave. So the date matters, not the month. Port on day 2 of a 30-day cycle and you waste 28 days of AT&T; port on day 26 and you waste 4. Your cycle dates are at the top right of page 1 of your bill.",
+   "proof": [
+    {
+     "claim": "Mid-period cancellations are not prorated: 'you're responsible for the entire period'",
+     "figure": "full cycle",
+     "source": "https://www.att.com/support/article/my-account/KM1008472/",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "Wasted AT&T days on a $96.59 bill: port day 2 vs day 26 of 30",
+     "figure": "$90.15 vs $12.88",
+     "source": "data/plans.json + data/taxes.json (computed by us)",
+     "as_of": "2026-12-07",
+     "verified": true
+    }
+   ],
+   "concession": "If the port slips past the close, AT&T bills another full cycle. That's why we say 3-5 days early, not the last day. SCRA-covered servicemembers may get proration.",
+   "personalize": "If user enters cycle close day: 'Port between {close-5} and {close-3}.' Waste = A*(D-d)/D.",
+   "placement": "Checklist step time-port; calculator 'leave date' output",
+   "calc": "cycle_waste = A * (D - d) / D; slip_risk = A."
+  },
+  {
+   "id": "L11-test-first",
+   "reason": "What if the new carrier doesn't work at my house and I'm stuck?",
+   "who_its_true_for": "A fair worry where coverage is uneven. Trials need an unlocked phone, so people with a balance can't test on their own phone without paying off.",
+   "counter_headline": "Test it free for 15-30 days before you move anything.",
+   "counter_body": "Verizon and T-Mobile offer free 30-day trial eSIMs, and Visible offers 15 days. Your AT&T number stays on, and the trial runs as a second line. Test home, work and your commute. Nothing ports until you decide.",
+   "proof": [
+    {
+     "claim": "Verizon free trial eSIM, no credit card",
+     "figure": "30 days",
+     "source": "https://www.verizon.com/plans/free-trial",
+     "as_of": "2026-12-08",
+     "verified": true
+    },
+    {
+     "claim": "T-Mobile Trial via T-Life app (replaced 90-day Network Pass)",
+     "figure": "30 days",
+     "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+     "as_of": "2025-07",
+     "verified": true
+    },
+    {
+     "claim": "Visible free eSIM trial (2023 terms)",
+     "figure": "15 days",
+     "source": "https://www.androidcentral.com/phones/carriers/visible-extends-esim-free-trial-android",
+     "as_of": "2023",
+     "verified": false
+    }
+   ],
+   "concession": "The phone must be unlocked and support eSIM; trials are once per 12 months. If you owe on a promo phone, borrow an unlocked phone for the trial instead of paying off early.",
+   "personalize": "Trial brand follows the chosen plan's network (V: Verizon/Visible trial; T: T-Mobile trial). owe > 0 with credits: show 'borrow a phone' variant.",
+   "placement": "Results card next to coverage verdict; checklist step trial",
+   "calc": null
+  }
+ ],
+ "calculator": {
+  "name": "When should I leave?",
+  "purpose": "Compare leaving at the end of this AT&T bill cycle with leaving after w more cycles (w = 1..W), for each alternative plan, and report the cheapest month with net dollars and cash needed.",
+  "inputs": [
+   {
+    "id": "bill",
+    "label": "Your AT&T bill each month",
+    "type": "usd",
+    "default": "S.bill from wizard",
+    "note": "Total you pay including phone payments and after credits. Toggle bill_excludes_phones if the user entered service only."
+   },
+   {
+    "id": "bill_excludes_phones",
+    "type": "bool",
+    "default": false
+   },
+   {
+    "id": "phones",
+    "label": "Phones you still owe on",
+    "type": "array",
+    "default": "one phone with B = S.owe (simple mode)",
+    "item": {
+     "B": "payoff balance shown on bill/app (usd)",
+     "k": "credits left (months, 0 if no promo)",
+     "C": "monthly promo credit (usd, 0 if none; default B/k when user ticks 'free-phone deal')",
+     "n": "installments left (months; default k if k>0 else ask, fallback 18)"
+    }
+   },
+   {
+    "id": "alt_plans",
+    "label": "Best alternative price(s)",
+    "type": "array",
+    "default": "from results rows for S.lines: (a) cheapest row b.month; (b) cheapest row whose carrier has a payback program",
+    "item": {
+     "name": "string",
+     "R": "monthly out-the-door for all lines (usd)",
+     "program": "program id or null",
+     "one_time": "activation/SIM fees (usd, default from plans.json act*lines)"
+    }
+   },
+   {
+    "id": "programs",
+    "label": "Rival payoff offers",
+    "type": "array",
+    "default": "from data/switching.json payoff_programs",
+    "item": {
+     "id": "string",
+     "form": "card | bill_credits | advance",
+     "cap_line": "usd per line",
+     "line_cap": "lines",
+     "delay_days": "days from claim to money (T-Mobile ~15)",
+     "expiry_months": "card expiry (T-Mobile 6)",
+     "months": "for bill_credits: months spread",
+     "verified": "bool"
+    }
+   },
+   {
+    "id": "cycle",
+    "label": "AT&T bill cycle",
+    "type": "object",
+    "default": {
+     "D": 30,
+     "d": "D-4"
+    },
+    "note": "D = cycle length; d = day of cycle the port completes. From 'cycle dates' on bill page 1."
+   },
+   {
+    "id": "final_cycle_credit",
+    "type": "bool",
+    "default": false,
+    "note": "Conservative default: the credit for the cycle you port in is lost. Unconfirmed how AT&T treats it."
+   },
+   {
+    "id": "horizon_T",
+    "type": "int",
+    "default": "max over phones of max(k_j, n_j) + 12, minimum 12"
+   },
+   {
+    "id": "cash_now",
+    "label": "Cash you can spend on a payoff now (optional)",
+    "type": "usd",
+    "default": null
+   },
+   {
+    "id": "tie_margin",
+    "type": "usd",
+    "default": 25
+   }
+  ],
+  "derived": {
+   "I_j": "B_j / n_j  (monthly installment; 0% APR so installments net out of totals)",
+   "A": "service-only AT&T monthly = bill - sum_j I_j + sum_j C_j   (or = bill if bill_excludes_phones)",
+   "B_j(w)": "max(0, B_j - I_j * w)  (balance due if you port at the end of cycle w; w=0 is the current cycle)",
+   "credits_received(w)": "sum_j C_j * min(w + f, k_j), f = 1 if final_cycle_credit else 0",
+   "P_o(w)": "card programs: sum over the line_cap largest B_j(w) of min(B_j(w), cap_line); advance: 0; bill_credits: 0 here, folded into R_eff = R - total/months for min(T-w, months) months (re-lock warning); no program: 0",
+   "cycle_waste": "A * (D - d) / D  (same in every scenario, shown separately)"
+  },
+  "formulas": {
+   "cost_o(w)": "w*A + (T - w)*R_o + sum_j B_j - credits_received(w) - P_o(w) + one_time_o   for 0 <= w < T",
+   "cost_stay(T)": "T*A + sum_j B_j - credits_received(T)",
+   "note_on_installments": "Total installments + final balance always equal sum_j B_j, so the phone itself costs the same in every scenario; only credits, payback and the monthly price gap change the answer.",
+   "marginal_cost_of_waiting(w)": "cost_o(w+1) - cost_o(w) = (A - R_o) - sum_{j: w+f < k_j} C_j + sum_{j in paid lines: B_j(w+1) <= cap_line} min(I_j, B_j(w))   [last term = payback lost because the balance shrank under the cap]",
+   "rule_of_thumb": "No payback: wait iff sum of active credits C > A - R. With payback and balance > cap: waiting is cheaper only while (A - R) < sum C, and only until the balance falls to the cap.",
+   "optimum": "For each option o, w*_o = argmin_{w in 0..W} cost_o(w), W = max_j k_j (searching past the last credit never helps). Best = option and w with lowest cost; if cost(0) - cost(w*) < tie_margin, recommend leave now.",
+   "cash_upfront(w)": "sum_j B_j(w) + R_o first month (+ one_time_o). Paid before porting because AT&T won't unlock with a balance.",
+   "money_back(w)": "P_o(w), arriving about delay_days after the claim (T-Mobile: ~day 15 after activation, card, no cash access, expires end of month expiry_months)",
+   "net_upfront(w)": "cash_upfront(w) - P_o(w)",
+   "breakeven_vs_cheapest": "if option o has payback and cheapest c does not: months = (P_o(0) - one-time diff) / (R_o - R_c); show 'the cheaper plan catches up after N months'",
+   "leave_date": "end of cycle w, porting on day d = D-5..D-3",
+   "slip_risk": "if the port completes after the cycle closes: + A (one more full AT&T cycle)"
+  },
+  "outputs": [
+   "verdict: 'Leave now' | 'Wait N months' (with the calendar month of leave_date)",
+   "net_dollars: cost(0) - cost(w*) and cost_stay(T) - cost(best)",
+   "forfeited_credits: sum_j C_j*(k_j - min(w+f,k_j))",
+   "cash_upfront, money_back (form, date, expiry), net_upfront",
+   "marginal_cost_of_waiting at w=0 ('each month you wait costs $X')",
+   "breakeven_vs_cheapest for payback plans",
+   "cycle_waste at the chosen d and slip_risk",
+   "if cash_now < cash_upfront(0): suggest US Mobile 0% advance or the wait verdict for cash reasons, labeled 'cash, not cost'"
+  ],
+  "edge_cases": [
+   "Paid-off phones: phones = []; cost difference is w*(A - R) and verdict is leave now whenever R < A.",
+   "Balance > cap: payback covers only cap_line; marginal waiting cost drops by I_j until B_j(w) <= cap.",
+   "More financed phones than line_cap: pay back the largest balances first.",
+   "Partial-credit promos (C < I, e.g. Galaxy 'from $5.99'): handled, since installments cancel.",
+   "Partial-family split (some lines stay): not computed; AT&T repricing unknown. Show a note.",
+   "Next Up Anytime ($10/line): included in bill; if verdict is stay/wait, tell user to cancel it and recompute A - 10.",
+   "Bundle discount loss (if user keeps AT&T Fiber): add bundle_loss to R (about $20/mo, unconfirmed).",
+   "Verizon payback terms unverified for Dec 2026: show as 'check current offer', not in best option by default.",
+   "Do not use app.js's covered = min(owe/lines, kp)*lines: it spreads one balance over all lines and ignores line caps."
+  ],
+  "worked_examples": [
+   {
+    "name": "Single line, '$0' iPhone 17 Pro, month 10 of 36 credits",
+    "assumptions": [
+     "$1,100 phone, 36 credits of $30.56 (AT&T 2025 holiday terms)",
+     "10 payments made: B = $794.44, k = n = 26, I = C = $30.56",
+     "AT&T Unlimited Premium 2.0, 1 line: $90 + $4.99 fee, 28.81% avg tax = $122.36 (bill entered: $122.36, since installment and credit cancel)",
+     "Options: Visible $25 taxes in, no payback; T-Mobile Essentials Saver $50 + $5.49 fee + tax = $71.48, Keep & Switch up to $800",
+     "T = 26 + 12 = 38 months; final_cycle_credit = false; one-time fees ignored"
+    ],
+    "A": 122.36,
+    "results": {
+     "visible_leave_now": 1744.44,
+     "visible_wait_26": 3481.36,
+     "tmobile_leave_now": 2716.24,
+     "stay_38": 4649.68,
+     "marginal_cost_of_waiting_visible": 66.8,
+     "marginal_cost_of_waiting_tmobile": 50.88,
+     "verdict": "Leave now for Visible: $1,736.92 less than waiting for the last credit, $2,905.24 less than staying 38 months",
+     "cash_upfront": 794.44,
+     "forfeited_credits": 794.44,
+     "tmobile_note": "T-Mobile pays back the full $794.44 (net upfront $0) but costs $46.48/mo more than Visible; Visible catches up after 17.1 months"
+    }
+   },
+   {
+    "name": "Family of 4, two financed phones",
+    "assumptions": [
+     "AT&T Unlimited Extra 2.0, 4 lines: $160 + 4 x $4.99, 28.81% tax = $231.81 service",
+     "Phone 1: '$0' iPhone 17 Pro, month 6: B = $916.67, k = n = 30, C = I = $30.56",
+     "Phone 2: iPhone 17 $929.99, no promo, month 18: B = $465.00, n = 18, I = $25.83, C = 0",
+     "Bill entered = 231.81 + 30.56 - 30.56 + 25.83 = $257.64; derived A = $231.81",
+     "Options: Visible 4 lines $100 taxes in; T-Mobile Essentials 4 lines $100 + 4 x $5.49 + tax = $157.10, payback min(B,800) per phone = $800 + $465 = $1,265",
+     "T = 30 + 12 = 42"
+    ],
+    "A": 231.81,
+    "results": {
+     "visible_leave_now": 5581.67,
+     "visible_wait_30": 8619.3,
+     "tmobile_leave_now": 6714.87,
+     "stay_42": 10201.02,
+     "marginal_cost_of_waiting_visible": 101.25,
+     "verdict": "Leave now for Visible: $3,037.63 less than waiting for phone 1's last credit, $4,619.35 less than staying 42 months",
+     "cash_upfront": 1381.67,
+     "forfeited_credits": 916.67,
+     "tmobile_note": "T-Mobile: pay $1,381.67, get $1,265 back on a card (~day 15, expires month 6), net $116.67; but $57.10/mo more than Visible, which catches up after 22.2 months. The app's current owe/lines formula would show $1,381.67 covered; the per-phone cap gives $1,265.",
+     "sensitivity": "If the plan the family would accept saved only $25/mo (R = $206.81) and had no payback, waiting until phone 1's credits end (30 months) saves $166.67 (30 x $5.56). With T-Mobile-style payback at the same price, leaving now still wins by $1,098.33."
+    }
+   },
+   {
+    "name": "Paid-off phone, single line",
+    "assumptions": [
+     "AT&T Unlimited Extra 2.0, 1 line: $70 + $4.99, 28.81% tax = $96.59",
+     "phones = []",
+     "Visible $25",
+     "T = 12; cycle D = 30"
+    ],
+    "A": 96.59,
+    "results": {
+     "visible_leave_now": 300.0,
+     "stay_12": 1159.08,
+     "marginal_cost_of_waiting": 71.59,
+     "verdict": "Leave now: $859.08 a year; each month waiting costs $71.59",
+     "cash_upfront": 25.0,
+     "cycle_waste": {
+      "port_day_2": 90.15,
+      "port_day_26": 12.88,
+      "slip_past_close": 96.59
+     }
+    }
+   }
+  ]
+ },
+ "checklist_rules": [
+  {
+   "if": "always (svc in w,b)",
+   "show": [
+    "account-number",
+    "check-lock",
+    "compat",
+    "account-lock",
+    "time-port",
+    "pin",
+    "port",
+    "verify",
+    "final-bill"
+   ]
+  },
+  {
+   "if": "svc in w,b AND owe == 0",
+   "show": [
+    "trial"
+   ],
+   "note": "Phone likely unlocked; trial on own phone."
+  },
+  {
+   "if": "owe > 0",
+   "show": [
+    "save-bill",
+    "payoff-plan",
+    "payoff-unlock"
+   ],
+   "order": [
+    "save-bill",
+    "payoff-plan",
+    "payoff-unlock",
+    "pin",
+    "port"
+   ],
+   "emphasis": "Payoff order trap: save-bill must be ticked before payoff-unlock can be ticked; red line: 'Download the bill that shows your payoff amount BEFORE you pay. Payback programs need it.'"
+  },
+  {
+   "if": "owe > 0 AND chosen plan's carrier has a card payback program",
+   "show": [
+    "claim-payoff"
+   ],
+   "extra": "Insert per-phone payback = min(B_j, cap) and card timing/expiry; remind to file within the program's deadline (unconfirmed)."
+  },
+  {
+   "if": "owe > 0 AND credits > 0 (calculator) ",
+   "show": [
+    "trial"
+   ],
+   "variant": "Trial on a borrowed unlocked phone. Red line: 'Don't pay off a promo phone just to test: if you stay, the credits are gone.'"
+  },
+  {
+   "if": "owe > 0 AND credits == 0",
+   "show": [
+    "trial"
+   ],
+   "variant": "Trial after payoff-unlock, before port."
+  },
+  {
+   "if": "owe > 0 AND cash_now < cash_upfront",
+   "show": [
+    "payoff-plan"
+   ],
+   "variant": "Show US Mobile 0% PayPal advance as funding option (advance, must be repaid)."
+  },
+  {
+   "if": "calculator verdict == wait N",
+   "show": [],
+   "proposed_new_steps": [
+    "Set a reminder for leave_date (local .ics download, no account)",
+    "Don't pay off early or drop below the offer's minimum plan while you wait (AT&T KM1406013)",
+    "Cancel Next Up Anytime if enrolled ($10/line, never pays down the phone)"
+   ],
+   "hide_until_leave_date": [
+    "pin",
+    "port"
+   ]
+  },
+  {
+   "if": "lines > 1",
+   "show": [],
+   "extra": "On pin/port: 'One PIN covers all {lines} numbers; expires in 4 days; port all in one session.' If the account holder is not the user: add 'Ask {account holder} for the PIN.'"
+  },
+  {
+   "if": "lines > 1 AND user moves only some lines",
+   "show": [],
+   "extra": "Before port: 'Get AT&T's new price for the lines that stay, in writing.' (A3 partial-family note)"
+  },
+  {
+   "if": "svc in i,b (has AT&T internet)",
+   "show": [
+    "internet-install",
+    "internet-cancel",
+    "equipment"
+   ],
+   "order": [
+    "internet-install",
+    "internet-cancel",
+    "equipment"
+   ],
+   "emphasis": "Gateway return within 21 days at The UPS Store / FedEx Office, keep receipt ($150 gateway, $65 per extender)."
+  },
+  {
+   "if": "svc == b AND user keeps AT&T internet but moves wireless",
+   "show": [],
+   "extra": "Note bundle discount loss (about $20/mo, unconfirmed) and add it to R in the calculator."
+  },
+  {
+   "if": "has AT&T Phone landline (new optional question)",
+   "show": [
+    "internet-install"
+   ],
+   "extra": "Let the new provider port the landline before cancelling; a scheduled-to-disconnect number may become unportable."
+  },
+  {
+   "if": "cycle dates known",
+   "show": [
+    "time-port"
+   ],
+   "extra": "Insert window: 'Port between day {D-5} and {D-3} of your cycle ({dates}).'"
+  },
+  {
+   "if": "chosen plan network",
+   "show": [
+    "trial"
+   ],
+   "extra": "V -> Verizon 30-day trial (or Visible 15-day); T -> T-Mobile 30-day trial; VT -> either."
+  }
+ ]
+}
