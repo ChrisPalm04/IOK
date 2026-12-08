@@ -1,0 +1,565 @@
+{
+ "checked": "2026-12-08",
+ "claims": [
+  {
+   "id": "att-installment-36mo",
+   "claim": "AT&T phone installment term",
+   "ours": "36 months, 0% APR; remaining balance due immediately on cancelling the line (incl. port-out); no ETF",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/support/article/wireless/KM1106686",
+    "https://www.att.com/support/article/wireless/KM1395721"
+   ],
+   "note": "AT&T support pages via search excerpt (installment FAQ last updated 2026-08-21). att.com cannot be fetched; open once in a browser."
+  },
+  {
+   "id": "att-next-up-anytime",
+   "claim": "Next Up Anytime terms",
+   "ours": "$10/mo, not applied to the balance; upgrade after 1 payment; max 3 upgrades per rolling 12 months; turn-in required",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/plans/next-up-anytime/",
+    "https://www.att.com/support/article/wireless/KM1106686/",
+    "https://www.business.att.com/modals/att-next-up-anytime-terms"
+   ],
+   "note": "AT&T also states paid Next Up Anytime charges are not refunded once removed. Deal eligibility after 12 payments / 33% is worded inconsistently across AT&T pages ('one-third of cost')."
+  },
+  {
+   "id": "att-unlock-postpaid",
+   "claim": "AT&T postpaid unlock rules",
+   "ours": "Bought >60 days ago, balance $0, not lost/stolen, not active on another AT&T account, not past due; 48h wait after early payoff",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/support/article/wireless/KM1008728/",
+    "https://www.droid-life.com/2026/01/21/device-unlock-policy-t-mobile-verizon-att/"
+   ],
+   "note": "No 2026 change found. The 48-hour wait comes from an earlier excerpt and was not re-seen in this pass; it is plausible but was not re-confirmed."
+  },
+  {
+   "id": "att-unlock-prepaid",
+   "claim": "AT&T prepaid unlock requirement",
+   "ours": "6 months of paid service (possibly 12; conflict)",
+   "verdict": "UNVERIFIABLE",
+   "correct": "AT&T's own help page KM1008728 currently reads '12 months of paid AT&T service'; only Droid Life (Jan 2026) says 6. Publish '12 months (AT&T help page)' or 'up to 12 months'.",
+   "sources": [
+    "https://www.att.com/support/article/wireless/KM1008728/",
+    "https://www.att.com/prepaiddeviceunlock",
+    "https://www.droid-life.com/2026/01/21/device-unlock-policy-t-mobile-verizon-att/"
+   ],
+   "note": "Lean to 12 months: it is AT&T's own wording. Do not publish 6 months."
+  },
+  {
+   "id": "att-autopay",
+   "claim": "AT&T AutoPay + paperless discount",
+   "ours": "$10/line with bank (ACH) or AT&T Points Plus Citi card; $5 debit; $0 other credit cards",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/support/article/my-account/000095109",
+    "https://att.com/deals/autopay-discount",
+    "https://www.droid-life.com/2025/04/10/att-drops-autopay-discount-from-10-to-5-with-debit-cards/"
+   ],
+   "note": "The Citi card rose to $10 on 2026-02-12 (AT&T page 'last updated Feb 12, 2026'), so R4's 'UNCONFIRMED' flag on Citi can be lifted. Caveat: Internet Air discount with Citi card is $5. Discount starts within 2 bills."
+  },
+  {
+   "id": "att-admin-fee",
+   "claim": "AT&T Administrative & Regulatory Cost Recovery Fee",
+   "ours": "$4.99/line/mo since 2026-08-05",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/shopmobile/legal/terms.otherWirelessFeeSchedule.html",
+    "https://www.droid-life.com/2026/06/23/your-att-bill-is-going-up/",
+    "https://www.androidauthority.com/att-price-hike-august-2026-3689162/"
+   ],
+   "note": "Rose from $3.99 to $4.99 per postpaid consumer line. Also: AT&T Prepaid added a separate $2.63 fee per payment from 2026-06-22. Business fee rose to ~$3.49."
+  },
+  {
+   "id": "att-no-price-lock",
+   "claim": "AT&T postpaid has no price lock",
+   "ours": "No price lock on postpaid; prepaid only",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.reconanalytics.com/promises-versus-prices-five-carriers-one-question/",
+    "https://www.whistleout.com/CellPhones/Guides/price-lock-vs-price-guarantee",
+    "https://www.droid-life.com/2026/01/08/your-carriers-price-lock-guarantee-is-meaningless/"
+   ],
+   "note": "The Oct 15, 2026 Guarantee expansion added support commitments (live expert in 5 min or callback), not a price lock."
+  },
+  {
+   "id": "att-guarantee",
+   "claim": "AT&T Guarantee outage threshold and history",
+   "ours": "Wireless: 8+ towers, 60+ min, a day's credit capped at the monthly rate; fiber 20+ min; expanded 2026-03-05",
+   "verdict": "OUTDATED",
+   "correct": "Thresholds correct (8 towers / 60 min; fiber and Internet Air 20 min). Add: expanded again 2026-10-15 ('America's Best Guarantee': live expert within 5 minutes or a callback, single tech expert for fiber+wireless customers).",
+   "sources": [
+    "https://www.att.com/support/smallbusiness/article/smb-my-account/000107635",
+    "https://about.att.com/story/2026/att-expands-the-att-guarantee.html",
+    "https://about.att.com/story/2026/att-expands-americas-best-guarantee.html",
+    "https://www.mobileworldlive.com/att/att-expands-guarantee-offer-to-cut-wait-times-transfers/"
+   ],
+   "note": "The 10-tower figure in early 2025 press is superseded. AT&T decides 'in its sole discretion' whether an outage qualifies."
+  },
+  {
+   "id": "att-signature-fan",
+   "claim": "Signature / FAN employer discount amount",
+   "ours": "Conflict: $10/line vs 20% off; Premium 2.0 only",
+   "verdict": "CORRECTED",
+   "correct": "'Up to 20%' off AT&T Premium 2.0 smartphone lines, amount set by the employer agreement, applied after AutoPay/multi-line discounts. The $10/line (lines 1-5) figure belongs to legacy Unlimited Premium, not Premium 2.0.",
+   "sources": [
+    "https://www.att.com/wireless/what-is-att-signature-program/",
+    "https://www.att.com/support/article/my-account/KM1009244/",
+    "https://www.att.com/signature/employee-discounts/microsoft/"
+   ],
+   "note": "R4's stay-cost table should use 'up to 20%' and drop the $10 row (or label it legacy). Because the discount is applied after AutoPay, 20% of $90 = $18, so Premium 2.0 1 line = $72 + $4.99 = $76.99 (matches R4)."
+  },
+  {
+   "id": "att-military-hero",
+   "claim": "AT&T hero discount (military/veterans/teachers/retired responders)",
+   "ours": "20% Premium 2.0 / 15% Extra 2.0 / 10% Value 2.0",
+   "verdict": "CORRECTED",
+   "correct": "Only '20% on Premium 2.0' (and 'up to 20%') is confirmed by AT&T pages. The 15% Extra 2.0 and 10% Value 2.0 tiers were not found in any source this pass. Publish 'up to 20% (Premium 2.0)' only.",
+   "sources": [
+    "https://www.att.com/support/article/wireless/KM1436361",
+    "https://www.att.com/offers/discount-program/appreciation/"
+   ],
+   "note": "Treat the Extra/Value military stay-cost rows in R4 ($64.49, $49.99 etc.) as unconfirmed. Some AT&T marketing still says 25% for educators/responder families (likely legacy, ends 2026-12-31 per third-party)."
+  },
+  {
+   "id": "att-55plus",
+   "claim": "AT&T Unlimited 55+",
+   "ours": "$40 for 1 line, $35/line for 2 ($70), max 2 lines, AutoPay+paperless, nationwide since June 2025",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://about.att.com/story/2025/55-plus.html",
+    "https://www.att.com/support/article/wireless/KM1374311",
+    "https://www.seniorliving.org/cell-phone/att/reviews/"
+   ],
+   "note": "One 2026 review and AT&T's legacy terms page still describe a Florida-only plan; AT&T's June 2025 release says nationwide. Keep 'nationwide' but cite the AT&T release."
+  },
+  {
+   "id": "att-firstnet-price",
+   "claim": "FirstNet Mobile-Unlimited price",
+   "ours": "$47.99/mo (Aug 2026 sheet); new plans May 28, 2026 unconfirmed",
+   "verdict": "OUTDATED",
+   "correct": "Legacy FirstNet agency page: Unlimited Standard $42.99, Unlimited Enhanced (with hotspot) $47.99. FirstNet relaunched as 'FirstNet Value 2.0' / 'Extra 2.0' in May 2026 (rate sheet v.052026); third-party prices $45 (Value 2.0) and $59.50 (Extra 2.0) for 1 line with AutoPay, falling to ~$27/line at 4 lines. The 2.0 prices are UNVERIFIED (only one review source).",
+   "sources": [
+    "https://www.firstnet.com/agency-plans",
+    "https://tmo.report/2026/05/att-is-refreshing-their-firstnet-plans/",
+    "https://esim.holafly.com/reviews/firstnet-postpaid-plans/"
+   ],
+   "note": "Recommend 'about $45-$48 a line' wording until firstnet.com rate sheet v.052026 is read."
+  },
+  {
+   "id": "att-oneconnect",
+   "claim": "AT&T OneConnect",
+   "ours": "Individual $90, Duo $120, Family $225 (up to 10 lines); 1 Gig fiber; taxes and fees included; AutoPay",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://akastage-www.att.com/oneconnect",
+    "https://www.androidauthority.com/att-oneconnect-plan-3653551/"
+   ],
+   "note": "Prices confirmed from an AT&T staging page excerpt ('includes taxes and fees', AutoPay). The 'up to 10 lines' cap was not re-seen this pass; Family is described as '3+ people'."
+  },
+  {
+   "id": "att-fiber-june2026",
+   "claim": "AT&T Fiber lineup since June 7, 2026 (alone / with AT&T postpaid wireless)",
+   "ours": "300: $50/$35; 500: $65/$50; 1 Gig: $80/$60; 5 Gig: $125/$100; incl. $10 AutoPay",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://about.att.com/story/2026/new-att-fiber-plans.html",
+    "https://www.phonearena.com/news/at-t-new-fiber-wireless-plans_id180883",
+    "https://www.androidauthority.com/att-fiber-internet-plans-shake-up-3674040/",
+    "https://www.att.com/Internet/fiber/"
+   ],
+   "note": "Announced 2026-06-03, effective 2026-06-07. Two independent outlets give the identical 8 prices; att.com fiber page says '$35/mo ... with an eligible wireless plan'. No price guarantee; some aggregators still describe $35 as a 12-month promo."
+  },
+  {
+   "id": "isp-att-fiber300",
+   "claim": "data/isp_plans.json: AT&T Fiber 300 = $35, 'new-customer price 12 mo', price_after $60",
+   "ours": "$35 for 12 months then $60",
+   "verdict": "CORRECTED",
+   "correct": "$50/mo standalone (with AutoPay & paperless); $35/mo only with eligible AT&T postpaid wireless. No 12-month intro structure in the June 2026 lineup; price_after $60 is not supported. Same issue: Fiber 500 is $65 alone ($50 bundled), 1 Gig is $80 alone ($60 bundled), not $50/$60 with $75/$90 after.",
+   "sources": [
+    "https://about.att.com/story/2026/new-att-fiber-plans.html",
+    "https://www.phonearena.com/news/at-t-new-fiber-wireless-plans_id180883",
+    "https://www.androidauthority.com/att-fiber-internet-plans-shake-up-3674040/",
+    "https://shophighspeed.com/guides/att-fiber-plans/"
+   ],
+   "note": "Confidence medium-high. A minority of aggregators show '$35 for 12 months, then $50', which still means $50 for someone leaving AT&T wireless. A site comparing AT&T Fiber for a switcher must use $50 for 300 Mbps."
+  },
+  {
+   "id": "att-bundle-discount",
+   "claim": "AT&T wireless+fiber bundle saving",
+   "ours": "About $20/mo (unconfirmed); 20% off fiber (older)",
+   "verdict": "OUTDATED",
+   "correct": "Since 2026-06-07 the saving is tier-based: $15 (300 and 500), $20 (1 Gig), $25 (5 Gig) per month. AT&T's 'save up to $420/yr' = 5 Gig $25 + $10 AutoPay x 12. The 20%-off-fiber structure is the pre-June offer.",
+   "sources": [
+    "https://about.att.com/story/2026/new-att-fiber-plans.html",
+    "https://www.phonearena.com/news/at-t-new-fiber-wireless-plans_id180883"
+   ],
+   "note": "R2 section 6 and lockin.json should use $15-$25."
+  },
+  {
+   "id": "att-gateway-return",
+   "claim": "AT&T Internet equipment return window and fee",
+   "ours": "Return within 21 days; $150 gateway (A3) vs $150-$200 (R2); $65 per extender",
+   "verdict": "CORRECTED",
+   "correct": "21 days confirmed. Fee: $150 for the Wi-Fi Gateway; $200 for an All-Fi Hub; $65 per Wi-Fi extender / All-Fi booster. A3's '$150 for the Wi-Fi Gateway or All-Fi Hub' is wrong for the All-Fi Hub.",
+   "sources": [
+    "https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html",
+    "https://www.att.com/support/article/my-account/KM1009508/",
+    "https://www.cabletv.com/att/hidden-costs",
+    "https://mailboxplusohio.com/articles/att-equipment-return-guide/"
+   ],
+   "note": "The $200/All-Fi split rests on consistent third-party readings of AT&T's fee table (att.com could not be fetched). The 6-month automatic refund rests on a single third-party source; mark it unconfirmed."
+  },
+  {
+   "id": "att-port-pin",
+   "claim": "AT&T Number Transfer PIN",
+   "ours": "*PORT or app; one PIN for all lines; expires 4 days (14 business); no port-out fee",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/support/article/wireless/KM1447526/",
+    "https://www.business.att.com/support/articles/000107835"
+   ],
+   "note": "Wireless Account Lock blocks transfers."
+  },
+  {
+   "id": "tmo-keep-switch",
+   "claim": "T-Mobile Keep & Switch",
+   "ours": "Up to $800/line; virtual prepaid Mastercard, expires in 6 months; line cap conflicts (4 most cited); existing accounts excluded since 2026-07-08",
+   "verdict": "CORRECTED",
+   "correct": "Up to $800 per line, max 4 lines per account. Add eligibility: the old-carrier device plan must have been active at least 90 days with at least 3 payments made. Existing voice accounts were excluded from July 9, 2026 (tmo.report/PhoneArena), not July 8. Allow ~15 days after requirements are met.",
+   "sources": [
+    "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+    "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
+    "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720",
+    "https://blog.ecoatm.com/which-carriers-will-pay-off-your-phone-if-you-switch/"
+   ],
+   "note": "The 90-day/3-payment rule matters: someone who financed a phone recently cannot use it. ecoATM (2026-11-19) says the offer is still live. Use '4 lines'; drop 5/8."
+  },
+  {
+   "id": "vzw-payoff",
+   "claim": "Verizon switcher payoff",
+   "ours": "Up to $800 (community post) or up to $650/line minus trade-in (iClarified, 2026-05-30); BYOD credits $400-$540",
+   "verdict": "UNVERIFIABLE",
+   "correct": "No current official Verizon terms found. ecoATM (2026-11-19) reports Verizon's switch page showed a free trial and no phone payoff. Do not publish a Verizon payoff figure; say 'Verizon runs periodic switcher offers; check current terms.'",
+   "sources": [
+    "https://blog.ecoatm.com/which-carriers-will-pay-off-your-phone-if-you-switch/",
+    "https://community.verizon.com/discussion/1795224/new-year-new-savings",
+    "https://www.iclarified.com/53169/verizon-offers-to-pay-switchers-up-to-650-per-line-2gbmonth-of-bonus-data-for-life"
+   ],
+   "note": "Past offers needed a new Verizon phone on device payments plus a trade-in, and premium plans."
+  },
+  {
+   "id": "spectrum-payoff",
+   "claim": "Spectrum Mobile buyout",
+   "ours": "Up to $2,500 (reported, undated; unconfirmed for 2026)",
+   "verdict": "CORRECTED",
+   "correct": "$500 per line, up to 5 lines (= $2,500 max per account), minimum 2 lines, paid as a Visa Reward Card; Spectrum Internet required; ETFs, leases and interest excluded; one-time offer.",
+   "sources": [
+    "https://www.spectrum.com/mobile/switch",
+    "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program",
+    "https://nexttv.com/news/charter-offering-dollar2500-for-switching-to-spectrum-mobile"
+   ],
+   "note": "'Up to $2,500' without 'per account / $500 a line' is misleading for a 1-line switcher."
+  },
+  {
+   "id": "boost-payoff",
+   "claim": "Boost Mobile Switch 2 Boost",
+   "ours": "Up to $500 reward card; details not captured",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.boostmobile.com/contract_buyout/terms_and_conditions"
+   ],
+   "note": "Add details: Mastercard reward card up to $500 per line based on payoff or ETF owed; port from AT&T, Verizon, T-Mobile, Spectrum or Xfinity postpaid; line active 60+ days; repay the full card if you cancel or move to an ineligible plan within 12 months. Single (official) source."
+  },
+  {
+   "id": "usm-free-your-phone",
+   "claim": "US Mobile 'Free Your Phone'",
+   "ours": "Up to $1,000 PayPal 0% advance (a loan, not a gift)",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Not re-checked this pass (usmobile.com cannot be fetched; search budget prioritised). Keep the 'advance, not a gift' framing.",
+   "sources": [
+    "https://www.usmobile.com/help/docs/getting-started/free-your-phone"
+   ],
+   "note": "Low publication risk if labelled as a loan."
+  },
+  {
+   "id": "trial-verizon",
+   "claim": "Verizon free trial",
+   "ours": "30 days, $0, no credit card, eSIM on unlocked phone",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.verizon.com/plans/free-trial",
+    "https://www.mobileworldlive.com/featured-content/top-three/verizon-seeks-subscriber-boost-with-esim-trial/"
+   ],
+   "note": "Some phones ineligible."
+  },
+  {
+   "id": "trial-tmobile",
+   "claim": "T-Mobile Trial",
+   "ours": "30 days, $0, unlocked eSIM phone, T-Life app, 1 per 12 months",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+    "https://www.phonearena.com/news/t-mobile-killed-network-pass-but-it-has-new-way-to-hook-you_id172621"
+   ],
+   "note": "No credit check or card. Older 90-day 'Network Pass' figures are outdated."
+  },
+  {
+   "id": "trial-usmobile",
+   "claim": "US Mobile free trial",
+   "ours": "30 days, 30GB, card on file; pages conflict on whether a port-in is required; listed as a dual-SIM test before porting",
+   "verdict": "CORRECTED",
+   "correct": "30 days / 30GB, but you must port an existing number INTO US Mobile to start it. The port cancels that line at AT&T, so it is not a test-before-you-leave trial. It auto-converts to a paid plan at day 30 unless cancelled.",
+   "sources": [
+    "https://www.usmobile.com/blog/free-esim-trial/",
+    "https://www.reviews.org/mobile/us-mobile-free-trial/",
+    "https://shopcellplans.com/cell-phone-service-trials/"
+   ],
+   "note": "A3 step 5 and the timeline in section 7 should drop US Mobile from the 'test on a second eSIM' list, or say 'needs a port-in (a spare number, e.g. a Google Voice number, may not qualify)'."
+  },
+  {
+   "id": "trial-visible",
+   "claim": "Visible free trial",
+   "ours": "15 days, $0, no card (2023 terms, re-verify)",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.visible.com/help/free-trial",
+    "https://www.visible.com/legal/free-trial-terms",
+    "https://www.reviews.org/mobile/visible-free-trial/"
+   ],
+   "note": "Visible help page updated 2026-09-16: 15 days, no card, not a member or trial user in the last 12 months, eSIM-compatible phone. Now also confirmed for Android (Pixel/Galaxy)."
+  },
+  {
+   "id": "fcc-port-1day",
+   "claim": "FCC one-business-day porting rule",
+   "ours": "'Wireline, wireless and interconnected VoIP providers must complete simple ports within one business day (47 CFR 52.35)'",
+   "verdict": "CORRECTED",
+   "correct": "47 CFR 52.35(a) requires one business day for simple wireline-to-wireline and simple intermodal (wireline<->wireless) ports. Wireless-to-wireless ports, i.e. AT&T wireless to T-Mobile/Verizon, are not covered by that rule; they follow a voluntary industry standard of about 2.5 hours (FCC 2009 Porting Interval Order). Port requests after 1 p.m. count as the next business day.",
+   "sources": [
+    "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-52/subpart-C/section-52.35",
+    "https://docs.fcc.gov/public/attachments/FCC-09-41A1_Rcd.pdf",
+    "https://www.govinfo.gov/content/pkg/FR-2009-07-02/pdf/E9-15132.pdf"
+   ],
+   "note": "Do not tell mobile switchers 'the FCC requires one business day'. Say 'wireless ports usually finish in minutes to hours; the FCC one-day rule covers landline and landline-to-mobile ports'. The rule's applicability to interconnected VoIP is correct."
+  },
+  {
+   "id": "fcc-unlock-status",
+   "claim": "FCC unlocking rule status (WT Docket 24-186)",
+   "ours": "2024 NPRM for a 60-day rule; no final rule; Verizon 60-day obligation waived 2026-01-12 (DA 26-43); Appalachian Wireless order 2026-06-05",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://docs.fcc.gov/public/attachments/DA-26-43A1.pdf",
+    "https://docs.fcc.gov/public/attachments/DA-26-554A1.pdf",
+    "https://www.nelsonmullins.com/insights/alerts/fcc-download/all/a-bellwether-waiver-order-signals-potential-fcc-direction-on-device-unlocking",
+    "https://broadbandbreakfast.com/fcc-grants-verizons-request-for-unlocking-waiver/"
+   ],
+   "note": "No Report and Order found through Dec 2026 searches. Say 'as of our last check'."
+  },
+  {
+   "id": "vzw-unlock",
+   "claim": "Verizon unlock policy",
+   "ours": "Devices bought on/after 2026-01-27 locked until paid off; unlock 35 days after online payoff, immediately at a Verizon store",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.verizon.com/about/consumer-safety/device-unlocking-policies",
+    "https://community.verizon.com/kb/articles/1832989-device-unlocking-policies-update",
+    "https://www.androidauthority.com/verizon-unlock-paid-phone-policy-change-3641163/"
+   ],
+   "note": "Verizon said on 2026-02-18 it is working to support immediate unlocks for all payment methods; the 35-day delay may since have changed. Add 'as of Feb 2026'."
+  },
+  {
+   "id": "rm-1h2025",
+   "claim": "RootMetrics US 1H 2025",
+   "ours": "AT&T overall winner 97.7 (V 97.5, T 95.9); 35 state awards (V 32, T 2); 4 outright + ties for Data and Text",
+   "verdict": "VERIFIED",
+   "correct": "AT&T overall winner, 35 states vs V 32 vs T 2, verified. The RootScore values 97.7/97.5/95.9 were NOT found in any source; drop the scores or mark them unconfirmed.",
+   "sources": [
+    "https://www.phonearena.com/news/att-t-mobile-verizon-rootmetrics-h1-2025_id172438",
+    "https://www.tomsguide.com/phones/network-carriers/new-report-card-for-big-three-us-carriers-is-in-and-theres-a-surprise-winner",
+    "https://about.att.com/story/2025/ookla-rootmetrics-awards.html"
+   ],
+   "note": "Method: RootMetrics (owned by Ookla) drive and walk tests with identical phones on top postpaid plans. Not sponsored by a carrier, though carriers license and advertise the awards."
+  },
+  {
+   "id": "rm-1h2026",
+   "claim": "RootMetrics US 1H 2026",
+   "ours": "V 98.4, AT&T 98.3, T 97.3; AT&T shared Overall, Reliability, Speed; won Call outright; medians T 392, A 228.7 Mbps",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.techrepublic.com/article/news-us-mobile-speeds-rootmetrics/",
+    "https://itcblogs.currentanalysis.com/2026/07/21/att-t-mobile-and-verizon-trade-wins-in-h1-2026-as-5g-sa-and-mid-band-shape-real-world-performance/",
+    "https://www.lightreading.com/5g/us-mobile-speeds-surged-in-first-half-of-2026-rootmetrics"
+   ],
+   "note": "Method: Jan-Jun 2026, 243,000+ drive miles, 6,900+ indoor tests, all 50 states and 125 metros. Reliability tied 98.8/98.8. Verizon led state (321) and metro (756) awards."
+  },
+  {
+   "id": "os-jul2026",
+   "claim": "Opensignal US Mobile Network Experience, July 2026",
+   "ours": "T 12/16 awards; download T 192.5, A 96.0 (2nd), V 89.4; AT&T won Time on Network 99.6%; V Coverage 9.7/10",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://insights.opensignal.com/reports/2026/07/usa/mobile-network-experience",
+    "https://www.mobileworldlive.com/att/t-mobile-us-dominates-opensignals-july-network-awards/",
+    "https://www.lightreading.com/5g/t-mobile-outranks-verizon-at-t-in-network-experience-report"
+   ],
+   "note": "Data 1 Apr-29 Jun 2026. Method: crowdsourced from users' phones (all plans incl. prepaid/MVNO mix is plan-dependent). Opensignal sells analytics to operators; the report is not carrier-sponsored."
+  },
+  {
+   "id": "os-jul2026-reliability",
+   "claim": "Opensignal Jul 2026 Reliability scores",
+   "ours": "AT&T 939 vs T 942, V 932 [unconfirmed]",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Not found in any secondary source. Do not publish the scores; publishing 'T-Mobile won Reliability' is safe.",
+   "sources": [
+    "https://insights.opensignal.com/reports/2026/07/usa/mobile-network-experience"
+   ],
+   "note": "opensignal.com not fetchable."
+  },
+  {
+   "id": "ookla-h1-2025",
+   "claim": "Ookla Speedtest Connectivity US H1 2025",
+   "ours": "T 79.95, V 75.49, AT&T 72.47 (3rd); median download T 245.48, V 116.34, A 115.09",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.fierce-network.com/wireless/t-mobile-takes-top-honors-new-ookla-report",
+    "https://www.phonearena.com/news/t-mobile-best-us-carrier-first-half-2025-says-ookla_id172561",
+    "https://9to5mac.com/2025/07/24/t-mobile-the-fastest-mobile-network-att-best-for-broadband/"
+   ],
+   "note": "Method: crowdsourced Speedtest app results (background + user-initiated). Ookla also sells data to operators and licenses award use."
+  },
+  {
+   "id": "ookla-h1-2026",
+   "claim": "Ookla Speedtest Connectivity US H1 2026",
+   "ours": "T 80.12 (Best Mobile + Best 5G), V 74.12, AT&T 72.82 (3rd); AT&T Fiber fastest fixed ISP 374.75 Mbps",
+   "verdict": "VERIFIED",
+   "correct": "Scores and awards verified. The AT&T Fiber '374.75 Mbps' figure was not found; AT&T Fiber being Fastest Fixed Network and Best Internet is verified (95.2% consistency). Note AT&T was 2nd on mobile median download (159.3 Mbps vs T 275.55) and 3rd on Speed Score (65.21 vs V 65.33).",
+   "sources": [
+    "https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/",
+    "https://techblog.comsoc.org/2026/07/23/highlights-from-ooklas-u-s-speedtest-connectivity-report-mobile-fixed-networks/",
+    "https://clark.com/cell-phones/fastest-cell-phone-and-internet-service-providers/",
+    "https://www.fierce-network.com/wireless/ookla-opensignal-give-t-mobile-more-network-ammo"
+   ],
+   "note": "Drop '374.75' or mark unconfirmed. 'AT&T 3rd' is correct for the Connectivity Score but AT&T is 2nd on median download; say which metric."
+  },
+  {
+   "id": "pcmag",
+   "claim": "PCMag Fastest/Best Mobile Networks 2025/2026 and 'Mobile Network Index' T 6.84, A 4.81, V 4.75",
+   "ours": "Not verified; index undated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "No 2025 or 2026 PCMag US result could be confirmed; an Oct 2025 roundup says PCMag found Verizon narrowly fastest, while an undated Digital Trends piece says T-Mobile won twice in a row. Do not publish any PCMag result or the 6.84/4.81/4.75 index.",
+   "sources": [
+    "https://www.htmlgoodies.com/?p=9147",
+    "https://www.digitaltrends.com/?p=3109997"
+   ],
+   "note": "Method (historical): drive test of ~30 cities + 6 rural regions, speed 60% / reliability 40%. pcmag.com not fetchable."
+  },
+  {
+   "id": "qci-att",
+   "claim": "AT&T network priority tiers",
+   "ours": "FirstNet QCI 6; Turbo/Elite QCI 7; Premium/Extra/Value 2.0 QCI 8 (Extra first 100GB, Value first 5GB); Cricket More QCI 8; Cricket Core/most MVNOs QCI 9",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://coveragecritic.com/mobile-phone-service/qci-qos-class-identifiers-explained",
+    "https://coveragecritic.com/mobile-phone-service/atts-data-prioritization-and-deprioritization/",
+    "https://www.bestphoneplans.net/news/data-priority",
+    "https://broadbandmap.com/priority/"
+   ],
+   "note": "All third-party measurement/inference; AT&T publishes no QCI. Coverage Critic tested Unlimited More (old Cricket) at QCI 9 in 2021, so label 'as measured by Coverage Critic, 2025-26'. Value 2.0 premium-data allowance (5GB) is reported inconsistently."
+  },
+  {
+   "id": "qci-vzw-brands",
+   "claim": "Verizon-side brands: Visible QCI 9, Visible+ QCI 8, US Mobile Warp Premium QCI 8",
+   "ours": "as stated",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://coveragecritic.com/verizons-premium-network-access-explained/",
+    "https://www.bestphoneplans.net/news/data-priority",
+    "https://www.usmobile.com/blog/?p=10610"
+   ],
+   "note": "Third-party except US Mobile's own blog."
+  },
+  {
+   "id": "qci-tmo-brands",
+   "claim": "T-Mobile-side brands: Google Fi QCI 6, Mint QCI 7, Metro QCI 7, US Mobile Light Speed QCI 7",
+   "ours": "as stated",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://coveragecritic.com/mobile-phone-service/qci-qos-class-identifiers-explained",
+    "https://www.networkscrutiny.com/guides/mvno-qci-levels-master-list",
+    "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority"
+   ],
+   "note": "Network Scrutiny labels Fi QCI 6 and Mint QCI 7 as inference. Present as 'reported' not 'official'."
+  },
+  {
+   "id": "qci-usmobile",
+   "claim": "US Mobile published mapping",
+   "ours": "Dark Star Premium QCI 8; Starter/Flex QCI 9; Warp Premium QCI 8; Light Speed QCI 7",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+    "https://www.usmobile.com/blog/?p=10610"
+   ],
+   "note": "Official (US Mobile). Multi-network secondary lines get QCI 9 on Dark Star/Warp. A QCI 7 tier on Dark Star is in beta for some customers."
+  },
+  {
+   "id": "qci-contested",
+   "claim": "Boost (AT&T roaming), Straight Talk, Xfinity non-Premium, Spectrum plan",
+   "ours": "marked [contested]/[inference]",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Leave flagged; do not publish as fact.",
+   "sources": [
+    "https://www.networkscrutiny.com/guides/mvno-qci-levels-master-list"
+   ],
+   "note": "No new evidence this pass."
+  },
+  {
+   "id": "tmo-military",
+   "claim": "T-Mobile Experience More with Military Savings",
+   "ours": "$70 / $100 / $140 with AutoPay ($75 / $110 / $160 regular)",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-military-savings-plan",
+    "https://www.whistleout.com/CellPhones/Carriers/T-Mobile/Personal/T-Mobile-Experience-More-Military-Plan"
+   ],
+   "note": "Taxes and fees extra (+$5.49/line T-Mobile fee per data/plans.json, not re-checked)."
+  },
+  {
+   "id": "att-2.0-prices",
+   "claim": "AT&T 2.0 plan prices (with AutoPay)",
+   "ours": "Value $50/$90/$120; Extra $70/$120/$160; Premium $90/$160/$200 (some pages $220 at 4 lines)",
+   "verdict": "VERIFIED",
+   "correct": "",
+   "sources": [
+    "https://www.att.com/support/article/wireless/000123504/",
+    "https://about.att.com/ecms/dam/snrdocs/pdf/2026/get-more-with-unlimited-your-way.pdf"
+   ],
+   "note": "AT&T support table: Premium 2.0 4 lines $200 with AutoPay ($240 without); the $220 figure appears only in CNET coverage. Use $200. Value 2.0 4-line $120 is supported only by third-party comparisons."
+  }
+ ]
+}
