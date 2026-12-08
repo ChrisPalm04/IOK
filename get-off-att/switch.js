@@ -293,9 +293,9 @@
         "<p>Your bill already includes the discount, so the calculator above uses your real bill.</p></div>");
     }
     if (S.disc.indexOf("military") >= 0) {
-      var mil = {1: 70, 2: 100, 4: 140}[n], tfee = (row("T-Mobile", "Experience More") || {p: {fee: 5.49}}).p.fee;
+      var mil = {3: 130}[n], tfee = (row("T-Mobile", "T-Mix More") || {p: {fee: 5.49}}).p.fee;
       h.push('<div class="opt"><h3>Military and veterans</h3><p>AT&amp;T\'s military discount is up to 20%, on Unlimited Premium 2.0. ' + src("https://www.att.com/support/article/wireless/KM1436361", "att.com") + "</p>" +
-        (mil ? "<p>T-Mobile Experience More with Military Savings is $" + mil + " for " + n + " line" + (n > 1 ? "s" : "") + " with AutoPay, " + usd(otd(mil, tfee)) + " out the door. " + src("https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-military-savings-plan", "t-mobile.com") + "</p>" : "") +
+        (mil ? "<p>T-Mobile T-Mix More with Military Savings is $" + mil + " for " + n + " line" + (n > 1 ? "s" : "") + " with AutoPay (sale price; T-Mobile's page shows only the 3-line price), " + usd(otd(mil, tfee)) + " out the door. " + src("https://www.t-mobile.com/cell-phone-plans", "t-mobile.com") + "</p>" : "") +
         (c ? "<p>No verification needed: " + esc(label(c.p)) + " is " + usd(c.m) + " for " + n + " line" + (n > 1 ? "s" : "") + ". " + src(c.p.src) + "</p>" : "") + "</div>");
     }
     if (S.disc.indexOf("55") >= 0) {

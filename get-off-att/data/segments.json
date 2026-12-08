@@ -39,9 +39,9 @@
    "best_alternatives": [
     {
      "brand": "T-Mobile",
-     "offer": "Experience More with Military Savings, AutoPay, + $5.49/line fee",
-     "price": "$75.49/$110.98/$161.96 (1/2/4 lines; $70/$100/$140 before fee)",
-     "source": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-military-savings-plan"
+     "offer": "T-Mix More w/ Military Savings, AutoPay, + $5.49/line fee and taxes",
+     "price": "$130 for 3 lines (sale price, $160 regular); other line counts not shown on the page",
+     "source": "https://www.t-mobile.com/cell-phone-plans"
     },
     {
      "brand": "Verizon",
@@ -56,7 +56,7 @@
      "source": "https://www.visible.com/plans"
     }
    ],
-   "verdict": "Appears to win, doesn't. T-Mobile military is $1.50 cheaper at 1 line, $27 at 2 and $18 at 4; Visible is about $80/mo cheaper for a 4-line family.",
+   "verdict": "Appears to win, doesn't. Visible is about $80/mo cheaper for a 4-line family than AT&T Premium 2.0 with the full 20% off, and needs no verification.",
    "source": "https://www.att.com/support/article/wireless/KM1436361 ; https://www.att.com/offers/discount-program/appreciation/",
    "as_of": "2026-12-08",
    "confidence": "medium"
@@ -75,9 +75,9 @@
     },
     {
      "brand": "T-Mobile",
-     "offer": "Essentials First Responder (2025 launch price, current unconfirmed)",
-     "price": "$45 for 1 line",
-     "source": "https://www.t-mobile.com/news/offers/essentials-first-responder-essentials-military"
+     "offer": "T-Mix plans w/ First Responder Savings (prices on T-Mobile's plan page; not confirmed here)",
+     "price": "not confirmed",
+     "source": "https://www.t-mobile.com/cell-phone-plans"
     },
     {
      "brand": "Visible",
@@ -129,12 +129,12 @@
     },
     {
      "brand": "T-Mobile",
-     "offer": "Essentials Choice 55 2.0 (taxes and fees extra)",
-     "price": "$50 regular 1 line; about $70 for 2 lines (medium confidence)",
-     "source": "https://www.kiplinger.com/personal-finance/gadgets/t-mobile-discounts-55-military-veterans-first-responders"
+     "offer": "T-Mix plans w/ 55+ Savings (prices on T-Mobile's plan page; not confirmed here)",
+     "price": "not confirmed",
+     "source": "https://www.t-mobile.com/cell-phone-plans"
     }
    ],
-   "verdict": "Appears to win, doesn't against MVNOs. Fair vs T-Mobile 55, but Visible saves a 2-line couple about $30/mo (~$360/yr).",
+   "verdict": "Appears to win, doesn't against MVNOs. Visible saves a 2-line couple about $30/mo (~$360/yr).",
    "source": "https://about.att.com/story/2025/55-plus.html ; https://www.att.com/plans/unlimited-data-plans/55-plus-discount/",
    "as_of": "2026-12-08",
    "confidence": "medium"
@@ -150,12 +150,6 @@
      "offer": "Keep AT&T Fiber 300 at $50, move phones to Visible",
      "price": "$75/$100/$150",
      "source": "https://about.att.com/story/2026/new-att-fiber-plans.html ; https://www.visible.com/plans"
-    },
-    {
-     "brand": "T-Mobile",
-     "offer": "Essentials + 5G Home Internet Rely ($35 with voice line), + fees",
-     "price": "$100.49/$135.98/$156.96",
-     "source": "https://www.t-mobile.com/home-internet/plans"
     },
     {
      "brand": "Xfinity",
@@ -249,8 +243,8 @@
     },
     {
      "brand": "T-Mobile",
-     "offer": "Essentials 5 lines + $5.49/line fee",
-     "price": "$152.45",
+     "offer": "T-Mix Standard 5 lines with AutoPay + $5.49/line fee (taxes extra)",
+     "price": "$157.45",
      "source": "https://www.t-mobile.com/cell-phone-plans"
     },
     {
