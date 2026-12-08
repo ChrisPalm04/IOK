@@ -161,3 +161,12 @@ Sites that blocked automated fetches were checked in a normal browser with the p
 - **Consumer Cellular:** 18-49 unlimited $60/$80/$100 (4+ lines by phone); 50+ $35/$60; 35GB high-speed on 1 line, 50GB a line on 2+.
 - **Boost Unlimited Premium:** no separate hotspot cap (pulls from plan data); the 50GB is premium data.
 - **Verizon:** Plus/Ultimate live on /plans/unlimited/myplan; neither page says all data is priority, so priority is now "not confirmed". No old-phone payoff offer found. A new "Simplicity Plan" ($30 for 1 line, $100 for 4 with AutoPay and a switch discount) was seen but not added: 2-, 3- and 5-line prices aren't shown.
+
+## Browser check 2, 2026-12-08
+
+- **Verizon Simplicity Plan added** (flagged): $30/$60/$80/$100/$130 for 1-5 lines with the $15 switch discount (port-in or uploaded bill within 45 days) and $10 AutoPay (bank account or Verizon Visa). 3 lines include a $10/mo account credit, 4+ lines $20/mo; credits end after 36 months. Fees not named. 10GB hotspot then 1 Mbps; 5G Ultra Wideband; Mexico/Canada 2GB then 3G. All lines must move; up to 12 lines.
+- **Boost Unlimited Premium:** multi-line pricing $60/$110/$150/$180/$220 (was $60 x lines). $65 without AutoPay. Up to 3 lines at first checkout. Boost Unlimited $25 confirmed, no multi-line discount.
+- **Spectrum Unlimited Plus Premium:** $50 per added line confirmed; single-line price not printed ($60 used: $40 Unlimited + $20 upgrade).
+- **T-Mix Saver:** $45/$80 confirmed, 2-line max. The $30/$65 "sale" is $540 in 36 monthly bill credits for a new account porting in (not counted).
+- **Consumer Cellular:** $10 activation per line; $5.52/line monthly fees plus taxes. The site doesn't name the network.
+- **Red Pocket GSMA Premium:** no activation fee; $1.75/line fees plus USF/TRS and taxes; no multi-line discount; 10GB hotspot confirmed on its Broadband Facts label.

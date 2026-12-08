@@ -1412,7 +1412,7 @@
   "Red Pocket|Premium Unlimited (GSMA)": {
    "priority_gb": 50,
    "priority_after": null,
-   "hotspot_gb": null,
+   "hotspot_gb": 10,
    "hotspot_after": null,
    "video": null,
    "g5": null,
@@ -1428,7 +1428,8 @@
    "src": {
     "priority_gb": "https://www.redpocket.com/plans-gsma",
     "throttle": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA",
-    "prepaid": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA"
+    "prepaid": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA",
+    "hotspot_gb": "https://www.redpocket.com/plans-gsma"
    },
    "as_of": "2026-12-08",
    "notes": {
@@ -1443,8 +1444,7 @@
     "byod": "not found in sources searched 2026-12-08",
     "term": "not found in sources searched 2026-12-08",
     "perks": "not found in sources searched 2026-12-08",
-    "support": "not found in sources searched 2026-12-08",
-    "hotspot_gb": "not stated on redpocket.com plans or GSMA pages (2026-12-08)"
+    "support": "not found in sources searched 2026-12-08"
    }
   },
   "T-Mobile|T-Mix Saver": {
@@ -1921,6 +1921,51 @@
     "support": "not found in sources searched 2026-12-08",
     "priority_gb": "35GB high-speed on a single line; 50GB a line on multi-line plans (consumercellular.com, 2026-12-08)",
     "video": "not stated by Consumer Cellular (2026-12-08)"
+   }
+  },
+  "Verizon|Simplicity Plan": {
+   "priority_gb": null,
+   "priority_after": null,
+   "hotspot_gb": 10,
+   "hotspot_after": "1 Mbps",
+   "video": null,
+   "g5": "5g_midband",
+   "intl": {
+    "ca_mx": "2GB high-speed data, then unlimited at 3G speeds in Mexico & Canada; unlimited calling from the US to Mexico and Canada",
+    "other": "not stated on the Simplicity page"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": null,
+   "term": null,
+   "perks": null,
+   "throttle": "Verizon may prioritize data behind other traffic 'on certain plans' (not named); domestic roaming data at 2G speeds",
+   "support": [
+    "phone",
+    "chat",
+    "stores",
+    "online"
+   ],
+   "src": {
+    "hotspot_gb": "https://www.verizon.com/plans/unlimited/",
+    "hotspot_after": "https://www.verizon.com/plans/unlimited/",
+    "g5": "https://www.verizon.com/plans/unlimited/",
+    "intl": "https://www.verizon.com/plans/unlimited/",
+    "byod": "https://www.verizon.com/plans/unlimited/",
+    "throttle": "https://www.verizon.com/plans/unlimited/",
+    "wifi_calling": "https://www.verizon.com/support/wifi-calling-legal/",
+    "esim": "https://www.verizon.com/support/esim-activation-instructions/",
+    "support": "https://www.verizon.com/support/contact-us"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "Verizon's Simplicity page has no premium or priority data wording (2026-12-08)",
+    "priority_after": "not stated",
+    "video": "not stated on the Simplicity page",
+    "prepaid": "page doesn't say; listed apart from Verizon Prepaid",
+    "perks": "not checked",
+    "term": "no contract mentioned"
    }
   }
  }

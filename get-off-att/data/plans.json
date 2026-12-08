@@ -303,8 +303,8 @@
    "u": "https://www.boostmobile.com/plans",
    "cov": "https://www.boostmobile.com/coverage-map",
    "src": "https://www.boostmobile.com/plans",
-   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K; Boost keeps its own 5G core, T-Mobile roaming in some areas). $25 a line with Auto Pay ($30 without), 30 GB high-speed data, taxes extra. Price verified 2026-12-07 on boostmobile.com plans page and help center (price for life).",
-   "checked": "2026-12-07"
+   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K; Boost keeps its own 5G core, T-Mobile roaming in some areas). $25 a line with Auto Pay ($30 without), 30 GB high-speed data, taxes extra. Price verified 2026-12-07 on boostmobile.com plans page and help center (price for life). AutoPay included ($30 without). No multi-line discount on this plan. New customers: $5/mo for 3 months (promo, not counted).",
+   "checked": "2026-12-08"
   },
   {
    "c": "Boost Mobile",
@@ -315,20 +315,19 @@
    "via_src": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926108968/sats-20251231xars.pdf",
    "t": [
     60,
-    120,
+    110,
+    150,
     180,
-    240,
-    300
+    220
    ],
    "tax": false,
    "fee": 0,
    "act": 0,
    "u": "https://www.boostmobile.com/plans",
    "cov": "https://www.boostmobile.com/coverage-map",
-   "src": "https://help.boostmobile.com/docs/unlimited-premium-terms",
-   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K). With Auto Pay. 50GB high-speed data, hotspot, North America Connect. Multi-line discounts not confirmed, so 2-5 lines are 1-line price x lines.",
-   "checked": "2026-12-08",
-   "flag": 1
+   "src": "https://www.boostmobile.com/plans/multiline",
+   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K). With AutoPay ($65 for 1 line without). Multi-line: $60, $55, $50, $45 a line, $44 for 5+. Taxes and fees extra. Up to 3 lines at first checkout. 50GB premium data, then 512 kbps.",
+   "checked": "2026-12-08"
   },
   {
    "c": "Spectrum Mobile",
@@ -416,7 +415,7 @@
    "act": 0,
    "u": "https://www.spectrum.com/mobile/plans",
    "cov": "https://www.spectrum.com/mobile/coverage-map",
-   "n": "Needs Spectrum Internet and AutoPay. The plan card shows $50/mo a line; the price for a single line isn't stated, so we use $60 for one line (earlier Spectrum page) and $50 a line with 2+ lines. Priority data with no slowdown threshold; 50GB hotspot; 4K video. Promo: first line $20/mo for 1 year (not counted).",
+   "n": "Needs Spectrum Internet and AutoPay. $50 per added line (Spectrum FAQ). One line on its own isn't priced; we use $60, i.e. the $40 Unlimited line plus the $20 Spectrum charges to upgrade it. Priority data with no slowdown threshold; 50GB hotspot; 4K video. Promo: first line $20/mo for 1 year (not counted).",
    "src": "https://www.spectrum.com/mobile/plans",
    "checked": "2026-12-08",
    "bund": 1,
@@ -497,8 +496,7 @@
     null,
     null
    ],
-   "flag": 1,
-   "n": "With $10/line AutoPay discount (eligible payment method). Plan label: $55 (1 line), $100 (2 lines) before AutoPay; 2-line maximum. The plan card also shows a $30 (1 line) / $65 (2 lines) sale price that the page does not explain, so the label minus AutoPay is used. 50GB premium data, no Picks."
+   "n": "With $10/line AutoPay ($55 / $100 without). 2-line maximum. 50GB premium data, no Picks. The $30/$65 sale price is $540 back as 36 monthly bill credits on one line, for new accounts that port a number in with qualifying credit; credits stop if you cancel or change plans (not counted)."
   },
   {
    "c": "T-Mobile",
@@ -604,6 +602,27 @@
     "checked": "2026-12-08"
    },
    "n": "With $10/line AutoPay discount (eligible payment method). Plan label before AutoPay: $105/$180/$230/$280/$330 for 1-5 lines. Unlimited premium data, 250GB hotspot, up to 4K video, the most Picks."
+  },
+  {
+   "c": "Verizon",
+   "p": "Simplicity Plan",
+   "net": "V",
+   "tax": false,
+   "fee": null,
+   "act": null,
+   "u": "https://www.verizon.com/plans/unlimited/",
+   "cov": "https://www.verizon.com/coverage-map/",
+   "src": "https://www.verizon.com/plans/unlimited/",
+   "t": [
+    30,
+    60,
+    80,
+    100,
+    130
+   ],
+   "flag": 1,
+   "checked": "2026-12-08",
+   "n": "For switchers: includes a $15/mo switch discount (needs a smartphone number ported in, or an uploaded bill from another carrier dated within 45 days) and $10/mo AutoPay + paper-free (bank account or Verizon Visa only). 3 lines include a $10/mo account credit, 4+ lines $20/mo; those credits end after 36 months. How long the switch discount lasts isn't stated. Taxes and fees extra (amounts unknown; Verizon names no per-line fee for this plan). 10GB hotspot, then 1 Mbps. All lines on the account must move to this plan. Up to 12 lines."
   },
   {
    "c": "Verizon",
@@ -812,12 +831,12 @@
     null
    ],
    "tax": false,
-   "fee": null,
-   "act": null,
+   "fee": 5.52,
+   "act": 10,
    "u": "https://www.consumercellular.com/shopping/choose/plan",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
    "src": "https://www.consumercellular.com/shopping/choose/plan",
-   "n": "Account holder must be 50+. With the $5 AutoPay & eBilling credit. Taxes and fees extra (amounts unknown). 35GB high-speed data on 1 line, 50GB a line on 2+. Runs on AT&T or T-Mobile: ask for an AT&T SIM.",
+   "n": "Account holder must be 50+. With the $5 AutoPay & eBilling credit. Plus fees of $5.52 for each line ($4.49 operational compliance, $1.02 federal USF, $0.01 FCC regulatory) and taxes; $10 activation a line. 35GB high-speed data on 1 line, 50GB a line on 2+. Runs on AT&T or T-Mobile; the site doesn't say which you'll get, so ask for an AT&T SIM.",
    "checked": "2026-12-08",
    "flag": 1
   },
@@ -835,12 +854,12 @@
     null
    ],
    "tax": false,
-   "fee": null,
-   "act": null,
+   "fee": 5.52,
+   "act": 10,
    "u": "https://www.consumercellular.com/shopping/choose/plan",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
    "src": "https://www.consumercellular.com/shopping/choose/plan",
-   "n": "Ages 18-49. With the $5 AutoPay & eBilling credit. Taxes and fees extra (amounts unknown). 35GB high-speed data on 1 line, 50GB a line on 2+. 4+ lines by phone only. Runs on AT&T or T-Mobile: ask for an AT&T SIM.",
+   "n": "Ages 18-49. With the $5 AutoPay & eBilling credit. Plus fees of $5.52 for each line ($4.49 operational compliance, $1.02 federal USF, $0.01 FCC regulatory) and taxes; $10 activation a line. 35GB high-speed data on 1 line, 50GB a line on 2+. 4+ lines by phone only. Runs on AT&T or T-Mobile; the site doesn't say which you'll get, so ask for an AT&T SIM.",
    "checked": "2026-12-08",
    "flag": 1
   },
@@ -858,14 +877,13 @@
     150
    ],
    "tax": false,
-   "fee": null,
-   "act": null,
+   "fee": 1.75,
+   "act": 0,
    "u": "https://www.redpocket.com/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
    "src": "https://www.redpocket.com/plans-gsma",
-   "n": "GSMA = AT&T network. $30/mo month to month ($360 a year paid upfront). 50GB high-speed data, then slower. Hotspot not stated by Red Pocket. Taxes and fees extra (amounts unknown). No multi-line discount found, so 2-5 lines are the 1-line price x lines.",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "GSMA = AT&T network. $30/mo month to month ($360 a year paid upfront). 50GB high-speed data, then slower; 10GB hotspot. Plus fees of $1.75 for each line ($1.00 regulatory recovery, $0.75 admin), federal USF/TRS fees that vary by state, and taxes. No activation fee. No multi-line discount.",
+   "checked": "2026-12-08"
   }
  ],
  "att": [
