@@ -158,7 +158,7 @@ async function owing(page, lines, owe, { bund = false } = {}) {
 const bal = (page, p) => page.locator("#r-plans .opt").filter({ has: page.locator("h3", { hasText: new RegExp(`^${p.c}\\s*${p.p}$`) }) }).locator("table tr").filter({ hasText: /Phone balance/ });
 
 test("the payoff deal pays per line up to its cap, on at most max_lines lines, capped per account", async ({ page }) => {
-  const tm = PLANS.find(p => p.c === "T-Mobile" && p.p === "Experience More"), po = tm.payoff;
+  const tm = PLANS.find(p => p.c === "T-Mobile" && p.p === "T-Mix More"), po = tm.payoff;
   // 5 lines owing $5,000: $800 a line on at most 4 lines; per_account null means 4 x $800
   await owing(page, 5, 5000);
   const cap = po.per_account ?? po.per_line * po.max_lines;

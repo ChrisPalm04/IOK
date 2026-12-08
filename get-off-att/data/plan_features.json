@@ -67,8 +67,8 @@
    }
   },
   "Visible|Visible+": {
-   "priority_gb": 50,
-   "priority_after": "below postpaid",
+   "priority_gb": "unlimited",
+   "priority_after": null,
    "hotspot_gb": "unlimited",
    "hotspot_after": "capped at 10 Mbps",
    "video": "1080p",
@@ -91,7 +91,7 @@
     "online"
    ],
    "src": {
-    "priority_gb": "https://www.visible.com/plans/",
+    "priority_gb": "https://www.visible.com/plans",
     "hotspot_gb": "https://www.visible.com/plans/",
     "hotspot_after": "https://www.visible.com/plans/",
     "intl": "https://www.visible.com/globalpass",
@@ -100,7 +100,7 @@
     "esim": "https://www.visible.com/m/help/your-account/compatible",
     "byod": "https://www.visible.com/m/help/your-account/compatible",
     "support": "https://www.visible.com/m/help/contact-us",
-    "priority_after": "https://www.visible.com/plans/plus",
+    "priority_after": "https://www.visible.com/plans",
     "video": "https://www.visible.com/plans/",
     "g5": "https://www.visible.com/plans/",
     "perks": "https://www.visible.com/globalpass",
@@ -108,9 +108,9 @@
    },
    "as_of": "2026-12-08",
    "notes": {
-    "priority_gb": "50GB premium on 5G/4G LTE confirmed on visible.com/plans/plus; 5G Ultra Wideband data not counted toward it",
+    "priority_gb": "CORRECTED from 50: visible.com/plans says 'Visible+ and Visible+ Pro give you unlimited premium data' when 5G Ultra Wideband is unavailable",
     "term": "not found in carrier sources searched 2026-12-08",
-    "priority_after": "Visible: 'may be temporarily slower than other traffic' after 50GB",
+    "priority_after": "n/a: all data is premium",
     "video": "1080p on 5G UW; 720p on 5G/LTE",
     "intl": "corrected: was '2GB data there'; it is 2GB/day high-speed then 3G",
     "perks": "smartwatch line: Visible pages conflict ($10/mo add-on vs included); not recorded",
@@ -169,7 +169,7 @@
   "US Mobile|Unlimited Starter": {
    "priority_gb": 0,
    "priority_after": "below postpaid",
-   "hotspot_gb": 20,
+   "hotspot_gb": 10,
    "hotspot_after": null,
    "video": null,
    "g5": null,
@@ -192,7 +192,7 @@
    "src": {
     "priority_gb": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
     "priority_after": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
-    "hotspot_gb": "https://www.usmobile.com/blog/best-unlimited-data-plan/",
+    "hotspot_gb": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
     "intl": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
     "wifi_calling": "https://www.usmobile.com/plans",
     "esim": "https://www.usmobile.com/get-started-unlimited",
@@ -204,7 +204,7 @@
    "as_of": "2026-12-08",
    "notes": {
     "priority_gb": "Standard priority: QCI 9 on Dark Star/Warp (host postpaid is QCI 8); QCI 7 on Light Speed. Paid priority add-on exists",
-    "hotspot_gb": "usmobile.com help table also shows 10GB in one place; 20GB per current blog and plan table",
+    "hotspot_gb": "CORRECTED from 20: usmobile.com plan table shows 10 GB hotspot on the Warp and Light Speed networks (20 GB is Dark Star)",
     "hotspot_after": "not stated in usmobile.com sources searched 2026-12-08",
     "video": "usmobile.com gives no resolution for Starter; Broadband Facts says SD unless upgraded but not plan-specific; third-party lists differ by network (720p Warp, 4K Dark Star)",
     "g5": "not stated per plan in usmobile.com sources searched 2026-12-08",
@@ -217,8 +217,8 @@
   "US Mobile|Unlimited Premium": {
    "priority_gb": "unlimited",
    "priority_after": null,
-   "hotspot_gb": 100,
-   "hotspot_after": "8 Mbps for the next 100GB, then 600 kbps",
+   "hotspot_gb": 50,
+   "hotspot_after": null,
    "video": null,
    "g5": null,
    "intl": {
@@ -255,13 +255,14 @@
    "notes": {
     "priority_gb": "Help page lists data priority 'High' with no GB cap: QCI 8 on Dark Star/Warp (= host postpaid QCI), QCI 7 on Light Speed",
     "priority_after": "n/a: all data is priority",
-    "hotspot_gb": "Help page: 100GB high-speed then 100GB at 8 Mbps then 600 kbps (Dark Star); a Nov 2026 usmobile.com blog says unlimited hotspot on one network",
+    "hotspot_gb": "CORRECTED from 100: usmobile.com plan table shows 50 GB hotspot on the Warp and Light Speed networks (Dark Star: 100 GB high-speed)",
     "video": "usmobile.com says 'full-speed HD streaming' (old Dark Star post); 4K only from third-party reviews",
     "g5": "not stated per plan in usmobile.com sources searched 2026-12-08",
     "term": "not found in carrier sources searched 2026-12-08",
     "throttle": "not found in carrier sources searched 2026-12-08",
     "support": "Chat 24/7 in app/web; phone 9am-9pm ET; email; no physical stores found",
-    "_network": "Plan offered on Dark Star (AT&T), Warp (Verizon) or Light Speed (T-Mobile)"
+    "_network": "Plan offered on Dark Star (AT&T), Warp (Verizon) or Light Speed (T-Mobile)",
+    "hotspot_after": "speed after 50 GB not stated for Warp/Light Speed"
    }
   },
   "Mint Mobile|Unlimited": {
@@ -468,8 +469,8 @@
    "video": "720p",
    "g5": "5g_midband",
    "intl": {
-    "ca_mx": "Roaming in Canada & Mexico (part of 140+ countries); unlimited calling to/from Mexico",
-    "other": "Roaming in 140+ countries (10GB roaming data allotment); calling to 85+ countries, texting to 200+"
+    "ca_mx": "Roaming in Canada & Mexico (part of 140+ countries); calling to and from Mexico",
+    "other": "Roaming in 140+ countries (10GB roaming data allotment); calling to 200+ countries, texting to 200+ destinations"
    },
    "wifi_calling": true,
    "esim": true,
@@ -491,7 +492,7 @@
     "hotspot_gb": "https://support.totalwireless.com/en/topics/general-information/about-total-wireless/what-plans-does-total-wireless-offer/",
     "video": "https://www.totalwireless.com/m/plans/smartphone",
     "g5": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
-    "intl": "https://support.totalwireless.com/en/topics/general-information/about-total-wireless/what-plans-does-total-wireless-offer/",
+    "intl": "https://www.totalwireless.com/m/plans/smartphone",
     "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
     "esim": "https://www.totalwireless.com/m/byop",
     "byod": "https://www.totalwireless.com/kyop",
@@ -506,7 +507,7 @@
     "hotspot_gb": "Current pages say unlimited; one older Total FAQ says 10GB",
     "hotspot_after": "Total pages conflict: up to 5 Mbps vs up to 10 Mbps",
     "g5": "5G Ultra Wideband included with MAX 5G (Total switch page; 163-622 Mbps on 5G UW on plan page)",
-    "intl": "Roaming country count conflicts across Total pages (140+ vs older 30+ for legacy plans)",
+    "intl": "CORRECTED calling reach from 85+ to 200+ countries per Total plan table; 10GB roaming allotment per totalwireless.com/international-roaming",
     "term": "not found in carrier sources searched 2026-12-08",
     "perks": "BYO version also lists 5-year price guarantee; Disney+ free for life only on ALL ACCESS",
     "throttle": "not found in carrier sources searched 2026-12-08",
@@ -616,7 +617,7 @@
    }
   },
   "Metro by T-Mobile|Flex Unlimited": {
-   "priority_gb": 35,
+   "priority_gb": 50,
    "priority_after": "lowest",
    "hotspot_gb": 8,
    "hotspot_after": null,
@@ -632,10 +633,10 @@
    "prepaid": true,
    "term": "month to month; 5-year price guarantee on talk, text and data",
    "perks": null,
-   "throttle": "Over 35GB/mo may notice slower speeds when network is busy; video SD",
+   "throttle": "Over 50GB/mo may notice slower speeds when the network is busy; video SD",
    "support": null,
    "src": {
-    "priority_gb": "https://www.metrobyt-mobile.com/shop/plans",
+    "priority_gb": "https://www.metrobyt-mobile.com/phone-plans",
     "priority_after": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
     "hotspot_gb": "https://www.bestphoneplans.net/plans/metro-flex-unlimited",
     "video": "https://www.metrobyt-mobile.com/shop/plans",
@@ -645,11 +646,11 @@
     "esim": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
     "prepaid": "https://www.businesswire.com/news/home/20240513051301/en/America%E2%80%99s-Biggest-and-Best-Prepaid-Brand-Metro-by-T-Mobile-Takes-On-the-Industry%E2%80%99s-Biggest-Gotcha-with-New-Metro-Flex-Plans",
     "term": "https://www.metropcs.com/shop/plans",
-    "throttle": "https://www.metrobyt-mobile.com/shop/plans"
+    "throttle": "https://www.metrobyt-mobile.com/phone-plans"
    },
    "as_of": "2026-12-08",
    "notes": {
-    "priority_gb": "Metro plan page shows 35GB 'may notice slower speeds' for Flex Unlimited; some third parties say 50GB premium - conflicting, recheck",
+    "priority_gb": "CORRECTED from 35: Metro's plan page says slower speeds may be noticed after 50GB/mo on the $50/mo plan (35GB is the $40 Period plan)",
     "priority_after": "T-Mobile policy: most T-Mobile-branded plans prioritized before Essentials and Metro; heavy users slowed further",
     "hotspot_gb": "8GB per third parties (BestPhonePlans, Yournavi); not on Metro's page in results; UpPhone broadband label shows none - conflicting",
     "g5": "third-party feature list says 5G; mid-band access not confirmed",
@@ -1017,221 +1018,6 @@
     "_requires": "Xfinity Internet required"
    }
   },
-  "T-Mobile|Essentials Saver": {
-   "priority_gb": 50,
-   "priority_after": "lowest",
-   "hotspot_gb": "unlimited",
-   "hotspot_after": "max 3G speeds",
-   "video": "480p",
-   "g5": "5g_midband",
-   "intl": {
-    "ca_mx": "Free calling and texting to and in Canada and Mexico; unlimited roaming data at 2G speeds (128 kbps)",
-    "other": "Free texting in 215+ countries; calls $0.50/min; no included data (passes extra)"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": false,
-   "term": null,
-   "perks": [],
-   "throttle": "Essentials data may be slower than other T-Mobile customers during congestion; further reduced after 50GB/mo; video optimized at 480p",
-   "support": [
-    "stores",
-    "phone",
-    "chat",
-    "online"
-   ],
-   "src": {
-    "g5": "https://www.t-mobile.com/coverage/coverage-map",
-    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
-    "esim": "https://www.t-mobile.com/SIM",
-    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
-    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
-    "priority_gb": "https://www.t-mobile.com/cell-phone-plans",
-    "priority_after": "https://www.t-mobile.com/cell-phone-plans",
-    "hotspot_gb": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/essentials-saver",
-    "hotspot_after": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/essentials-saver",
-    "video": "https://www.phonearena.com/news/t-mobile-essentials-saver-2.0-review-the-cheap-plan-verizon-and-at-t-should-worry-about_id183082",
-    "intl": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/essentials-saver",
-    "perks": "https://www.phonearena.com/news/t-mobile-essentials-saver-2.0-review-the-cheap-plan-verizon-and-at-t-should-worry-about_id183082",
-    "throttle": "https://www.t-mobile.com/cell-phone-plans"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
-    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
-    "term": "postpaid month-to-month not explicitly confirmed in sources read",
-    "hotspot_gb": "Magenta Pulse: 'unlimited mobile hotspot data at max 3G speeds' (no high-speed allowance); some third parties say 600 kbps",
-    "video": "480p per business Essentials Saver page and PhoneArena (Essentials Saver 2.0 review); T-Mobile consumer comparison lists Essentials at 480p",
-    "intl": "other: T-Mobile international-roaming page (Essentials family); Pay-in-advance plans excluded",
-    "perks": "PhoneArena: no perks; T-Satellite is a $10 add-on",
-    "priority_after": "T-Mobile footnote: Essentials users above 50GB may see reduced speeds due to data prioritization",
-    "_all": "Essentials Saver 2.0 (Aug 2026) is max 2 lines per PhoneArena; plans.json says single line"
-   }
-  },
-  "T-Mobile|Essentials": {
-   "priority_gb": 50,
-   "priority_after": "lowest",
-   "hotspot_gb": "unlimited",
-   "hotspot_after": "max 3G speeds",
-   "video": "480p",
-   "g5": "5g_midband",
-   "intl": {
-    "ca_mx": "Free calling and texting; unlimited data up to 128 kbps (2G) at no extra cost",
-    "other": "Free texting in 215+ countries; calls $0.50/min; no included data (International Pass extra)"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": false,
-   "term": null,
-   "perks": null,
-   "throttle": "All data may be slower than other customers in congestion; further reduced after 50GB/mo",
-   "support": [
-    "stores",
-    "phone",
-    "chat",
-    "online"
-   ],
-   "src": {
-    "g5": "https://www.t-mobile.com/coverage/coverage-map",
-    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
-    "esim": "https://www.t-mobile.com/SIM",
-    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
-    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
-    "priority_gb": "https://www.t-mobile.com/cell-phone-plans/essentials",
-    "priority_after": "https://www.t-mobile.com/cell-phone-plans/essentials",
-    "hotspot_gb": "https://www.t-mobile.com/cell-phone-plans",
-    "hotspot_after": "https://www.t-mobile.com/cell-phone-plans",
-    "video": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/plan-and-feature-support/consumer-plan-comparisons",
-    "intl": "https://www.t-mobile.com/cell-phone-plans/international-roaming-plans",
-    "throttle": "https://www.t-mobile.com/cell-phone-plans/essentials"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
-    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
-    "term": "postpaid month-to-month not explicitly confirmed in sources read",
-    "priority_after": "T-Mobile: speeds lower than other customers during congestion, further reduction past 50GB",
-    "hotspot_gb": "CORRECTED from 50: T-Mobile plan footnote says Essentials 'Tethering at max 3G speeds'; the 50GB is premium phone data, not high-speed hotspot",
-    "hotspot_after": "CORRECTED from '3G speeds' with 50GB cap: hotspot is unlimited but always at max 3G speeds",
-    "video": "refined from 'SD': T-Mobile comparison guide says 'Optimized at 480p' (footnote: up to 2.5 Mbps SD)",
-    "perks": "not found in sources searched 2026-12-08 (Essentials 2.0 perks not confirmed)"
-   }
-  },
-  "T-Mobile|Experience More": {
-   "priority_gb": "unlimited",
-   "priority_after": null,
-   "hotspot_gb": 60,
-   "hotspot_after": "max 3G speeds",
-   "video": "4K",
-   "g5": "5g_midband",
-   "intl": {
-    "ca_mx": "15GB high-speed data, then reduced speed (256 kbps per third party); talk and text included",
-    "other": "Up to 5GB high-speed data in 215+ countries, then up to 256 kbps; texting included"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": false,
-   "term": null,
-   "perks": [
-    "Netflix Standard with ads",
-    "Apple TV+ for $3/mo"
-   ],
-   "throttle": "None on phone data; hotspot slowed to max 3G speeds after 60GB; 4K video must be activated",
-   "support": [
-    "stores",
-    "phone",
-    "chat",
-    "online"
-   ],
-   "src": {
-    "g5": "https://www.t-mobile.com/coverage/coverage-map",
-    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
-    "esim": "https://www.t-mobile.com/SIM",
-    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
-    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
-    "priority_gb": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "hotspot_gb": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-plan",
-    "hotspot_after": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-plan",
-    "video": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/plan-and-feature-support/consumer-plan-comparisons",
-    "intl": "https://www.t-mobile.com/travel-abroad-with-simple-global",
-    "perks": "https://thestreamable.com/cellular-providers/t-mobile",
-    "throttle": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-plan"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
-    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
-    "term": "postpaid month-to-month not explicitly confirmed in sources read",
-    "priority_after": "n/a: all data is premium (same as T-Mobile top postpaid)",
-    "intl": "ca_mx 15GB from third parties (rvmobileinternet, Android Authority) 'same as Go5G Plus'; other 5GB/256kbps from T-Mobile Simple Global page, not plan-specific",
-    "perks": "Netflix opt-in via T-Life; Hulu listed by one source but comparison tables exclude it; T-Satellite inclusion conflicting, omitted",
-    "_all": "T-Mix plans (launched Nov 2026) reportedly replace Experience plans for new customers; confirm Experience More is still sold"
-   }
-  },
-  "T-Mobile|Experience Beyond": {
-   "priority_gb": "unlimited",
-   "priority_after": null,
-   "hotspot_gb": 250,
-   "hotspot_after": "600 kbps",
-   "video": "4K",
-   "g5": "5g_midband",
-   "intl": {
-    "ca_mx": "30GB high-speed data, then unlimited at reduced speed (256 kbps)",
-    "other": "15GB high-speed data in 215+ countries and destinations, then up to 256 kbps"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": false,
-   "term": null,
-   "perks": [
-    "Netflix Standard with ads",
-    "Hulu with ads",
-    "MLB.TV",
-    "T-Satellite",
-    "Apple TV for $3/mo"
-   ],
-   "throttle": "None on phone data; hotspot 600 kbps after 250GB; 4K video must be activated",
-   "support": [
-    "stores",
-    "phone",
-    "chat",
-    "online"
-   ],
-   "src": {
-    "g5": "https://www.t-mobile.com/coverage/coverage-map",
-    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
-    "esim": "https://www.t-mobile.com/SIM",
-    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
-    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
-    "priority_gb": "https://www.t-mobile.com/Cell-Phone-Plans",
-    "hotspot_gb": "https://www.rvmobileinternet.com/t-mobile-announces-new-experience-plans-including-up-to-250-gb-of-mobile-hotspot-data-but-taxes-and-fees-are-now-extra/",
-    "hotspot_after": "https://www.rvmobileinternet.com/t-mobile-announces-new-experience-plans-including-up-to-250-gb-of-mobile-hotspot-data-but-taxes-and-fees-are-now-extra/",
-    "video": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/plan-and-feature-support/consumer-plan-comparisons",
-    "intl": "https://www.t-mobile.com/cell-phone-plans/international-roaming-plans",
-    "perks": "https://www.phonearena.com/news/t-mobile-experience-beyond-2.0_id183125",
-    "throttle": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/plan-and-feature-support/consumer-plan-comparisons"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
-    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
-    "term": "postpaid month-to-month not explicitly confirmed in sources read",
-    "priority_after": "n/a: all data is premium (same as T-Mobile top postpaid)",
-    "hotspot_gb": "250GB confirmed by several third parties (MacRumors, RV Mobile Internet, WhistleOut); t-mobile.com page not readable",
-    "hotspot_after": "600 kbps per third party; T-Mobile Experience More page says 'max 3G speeds' for the same policy",
-    "intl": "ca_mx: magentapulse Experience Beyond page; other: t-mobile.com international roaming page",
-    "perks": "Experience Beyond 2.0 (Aug 2026) per PhoneArena/Android Authority: Hulu, Netflix and MLB.TV on Us, T-Satellite, Apple TV $3/mo",
-    "_all": "T-Mix plans (launched Nov 2026) reportedly replace Experience plans for new customers; confirm Experience Beyond is still sold"
-   }
-  },
   "Verizon|Unlimited Welcome": {
    "priority_gb": 0,
    "priority_after": "below postpaid",
@@ -1583,7 +1369,7 @@
    "video": "SD",
    "g5": null,
    "intl": {
-    "ca_mx": "Calling/texting to Mexico & Canada; roaming data there conflicts across Cricket pages",
+    "ca_mx": "Unlimited calls and texts from the U.S. to Mexico and Canada; usage while in Mexico or Canada unavailable",
     "other": null
    },
    "wifi_calling": null,
@@ -1600,13 +1386,13 @@
     "video": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
     "prepaid": "https://www.cricketwireless.com/cell-phone-plans",
     "throttle": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
-    "intl": "https://www.cricketwireless.com/international",
+    "intl": "https://www.cricketwireless.com/cell-phone-plans",
     "priority_gb": "https://www.bestphoneplans.net/news/data-priority"
    },
    "as_of": "2026-12-08",
    "notes": {
     "priority_after": "QCI 9 per third-party table; AT&T postpaid Extra/Premium are QCI 8",
-    "intl": "Cricket pages conflict on Mexico/Canada data for Select",
+    "intl": "cricketwireless.com Select plan card, 2026-12-08",
     "video": "SD default (1.5-2 Mbps); can be changed in Stream More settings",
     "hotspot_after": "not found in sources searched 2026-12-08",
     "g5": "not found in sources searched 2026-12-08",
@@ -1792,7 +1578,7 @@
    }
   },
   "Consumer Cellular|Unlimited (50+)": {
-   "priority_gb": 50,
+   "priority_gb": 35,
    "priority_after": null,
    "hotspot_gb": null,
    "hotspot_after": null,
@@ -1805,18 +1591,18 @@
    "prepaid": false,
    "term": null,
    "perks": null,
-   "throttle": "512 Kbps after high-speed allowance (35-50GB)",
+   "throttle": "Reduced speed after 35GB (1 line) or 50GB (multi-line) per month",
    "support": null,
    "src": {
-    "priority_gb": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+    "priority_gb": "https://www.consumercellular.com/shopping/choose/plan",
     "video": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
     "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
-    "throttle": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines"
+    "throttle": "https://www.consumercellular.com/shopping/choose/plan"
    },
    "as_of": "2026-12-08",
    "notes": {
     "priority_after": "conflicting: QCI 8 per some lists, deprioritized (QCI 9) per a plan listing",
-    "priority_gb": "high-speed allowance 35-50GB, sources vary",
+    "priority_gb": "consumercellular.com: high-speed data reduced after 35GB on single-line unlimited plans, after 50GB per line on multi-line plans",
     "hotspot_gb": "not found in sources searched 2026-12-08",
     "hotspot_after": "not found in sources searched 2026-12-08",
     "g5": "not found in sources searched 2026-12-08",
@@ -1902,6 +1688,196 @@
     "term": "not found in sources searched 2026-12-08",
     "perks": "not found in sources searched 2026-12-08",
     "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "T-Mobile|T-Mix Saver": {
+   "priority_gb": 50,
+   "priority_after": null,
+   "hotspot_gb": null,
+   "hotspot_after": null,
+   "video": "SD",
+   "g5": "5g_midband",
+   "intl": null,
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": false,
+   "term": null,
+   "perks": null,
+   "throttle": "T-Mobile: reduced speeds during congestion after the monthly premium data allotment, due to data prioritization; video typically SD",
+   "support": [
+    "stores",
+    "phone",
+    "chat",
+    "online"
+   ],
+   "src": {
+    "g5": "https://www.t-mobile.com/coverage/coverage-map",
+    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+    "esim": "https://www.t-mobile.com/SIM",
+    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
+    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
+    "priority_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "video": "https://www.t-mobile.com/cell-phone-plans",
+    "throttle": "https://www.t-mobile.com/cell-phone-plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
+    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
+    "term": "postpaid month-to-month not explicitly confirmed in sources read",
+    "priority_after": "page says only 'reduced speeds during congestion ... after monthly premium data allotment'",
+    "hotspot_gb": "not stated on t-mobile.com plan page 2026-12-08",
+    "intl": "not stated on t-mobile.com plan page 2026-12-08",
+    "perks": "no Picks on Saver",
+    "hotspot_after": "not stated on t-mobile.com plan page 2026-12-08"
+   }
+  },
+  "T-Mobile|T-Mix Standard": {
+   "priority_gb": 50,
+   "priority_after": null,
+   "hotspot_gb": "unlimited",
+   "hotspot_after": "max 3G speeds",
+   "video": "480p",
+   "g5": "5g_midband",
+   "intl": null,
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": false,
+   "term": null,
+   "perks": [
+    "Picks: choose from T-Mobile's benefit list (3 Picks with 3 lines; varies by lines)"
+   ],
+   "throttle": "T-Mobile: reduced speeds during congestion after the monthly premium data allotment, due to data prioritization",
+   "support": [
+    "stores",
+    "phone",
+    "chat",
+    "online"
+   ],
+   "src": {
+    "g5": "https://www.t-mobile.com/coverage/coverage-map",
+    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+    "esim": "https://www.t-mobile.com/SIM",
+    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
+    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
+    "priority_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "hotspot_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "video": "https://www.t-mobile.com/cell-phone-plans",
+    "throttle": "https://www.t-mobile.com/cell-phone-plans",
+    "perks": "https://www.t-mobile.com/cell-phone-plans",
+    "hotspot_after": "https://www.t-mobile.com/cell-phone-plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
+    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
+    "term": "postpaid month-to-month not explicitly confirmed in sources read",
+    "priority_after": "page says only 'reduced speeds during congestion ... after monthly premium data allotment'",
+    "hotspot_gb": "t-mobile.com: 'Hotspot: unlimited 3G on Standard'",
+    "video": "t-mobile.com: 'Video streaming: 480p on Standard' (legal text: typically SD)",
+    "intl": "not stated on t-mobile.com plan page 2026-12-08"
+   }
+  },
+  "T-Mobile|T-Mix More": {
+   "priority_gb": "unlimited",
+   "priority_after": null,
+   "hotspot_gb": 60,
+   "hotspot_after": null,
+   "video": "4K",
+   "g5": "5g_midband",
+   "intl": {
+    "ca_mx": "Unlimited text, 15GB high-speed data in Canada & Mexico, then up to 256 kbps",
+    "other": "Unlimited text, 5GB high-speed data in 215+ countries & destinations, then up to 256 kbps"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": false,
+   "term": null,
+   "perks": [
+    "Picks: choose from T-Mobile's benefit list (6 Picks with 3 lines; varies by lines)"
+   ],
+   "throttle": "None on phone data; 4K video must be activated",
+   "support": [
+    "stores",
+    "phone",
+    "chat",
+    "online"
+   ],
+   "src": {
+    "g5": "https://www.t-mobile.com/coverage/coverage-map",
+    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+    "esim": "https://www.t-mobile.com/SIM",
+    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
+    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
+    "priority_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "hotspot_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "video": "https://www.t-mobile.com/cell-phone-plans",
+    "throttle": "https://www.t-mobile.com/cell-phone-plans",
+    "perks": "https://www.t-mobile.com/cell-phone-plans",
+    "intl": "https://www.t-mobile.com/cell-phone-plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
+    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
+    "term": "postpaid month-to-month not explicitly confirmed in sources read",
+    "priority_after": "n/a: all data is premium",
+    "hotspot_after": "speed after 60GB not stated on the plan page"
+   }
+  },
+  "T-Mobile|T-Mix Loaded": {
+   "priority_gb": "unlimited",
+   "priority_after": null,
+   "hotspot_gb": 250,
+   "hotspot_after": null,
+   "video": "4K",
+   "g5": "5g_midband",
+   "intl": {
+    "ca_mx": "Unlimited text, 30GB high-speed data in Canada & Mexico, then up to 256 kbps",
+    "other": "Unlimited text, 15GB high-speed data in 215+ countries & destinations, then up to 256 kbps"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": false,
+   "term": null,
+   "perks": [
+    "Picks: choose from T-Mobile's benefit list (9 Picks with 3 lines; varies by lines)"
+   ],
+   "throttle": "None on phone data; 4K video must be activated",
+   "support": [
+    "stores",
+    "phone",
+    "chat",
+    "online"
+   ],
+   "src": {
+    "g5": "https://www.t-mobile.com/coverage/coverage-map",
+    "wifi_calling": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+    "esim": "https://www.t-mobile.com/SIM",
+    "byod": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+    "prepaid": "https://www.t-mobile.com/Cell-Phone-Plans",
+    "support": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
+    "priority_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "hotspot_gb": "https://www.t-mobile.com/cell-phone-plans",
+    "video": "https://www.t-mobile.com/cell-phone-plans",
+    "throttle": "https://www.t-mobile.com/cell-phone-plans",
+    "perks": "https://www.t-mobile.com/cell-phone-plans",
+    "intl": "https://www.t-mobile.com/cell-phone-plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "g5": "T-Mobile plans include 5G Ultra Capacity where available; 'all plans include 5G UC' wording seen only in third-party guides, first-party plan page not readable from container",
+    "support": "third-party (Android Authority): 24/7 phone and live chat plus stores; T-Mobile contact page not reachable",
+    "term": "postpaid month-to-month not explicitly confirmed in sources read",
+    "priority_after": "n/a: all data is premium",
+    "hotspot_after": "speed after 250GB not stated on the plan page"
    }
   }
  }

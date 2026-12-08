@@ -193,14 +193,14 @@
     105,
     135
    ],
-   "tax": false,
+   "tax": true,
    "fee": 0,
    "act": 0,
-   "u": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+   "u": "https://www.totalwireless.com/m/plans/smartphone",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "With $5 Auto Pay discount. Taxes counted on top to be safe. Verified 2026-12-07: totalwireless.com plan comparison table lists $50/$80/$95/$105/$135 for 1-5 lines with Auto Pay; plan page confirms $50 for 1 line.",
-   "src": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
-   "checked": "2026-12-07"
+   "n": "With $5 Auto Pay discount. totalwireless.com plan table lists $50/$80/$95/$105/$135 for 1-5 lines with Auto Pay; Total's switch page says 'One line $50/mo with Auto Pay (taxes & Fees Included)'.",
+   "src": "https://www.totalwireless.com/m/plans/smartphone",
+   "checked": "2026-12-08"
   },
   {
    "c": "Total Wireless",
@@ -218,7 +218,7 @@
    "act": 0,
    "u": "https://www.totalwireless.com/plans/base-5g-unlimited",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "1-line price from the plan page ($20 shown as a bring-your-phone promo). Multi-line prices not confirmed. 5GB hotspot, 480p video.",
+   "n": "1-line price from the plan page ($20 shown as a bring-your-phone promo). Multi-line prices not confirmed. 5GB hotspot, 480p video. Not in Total's current plan table on 2026-12-08 (STARTER, MAX 5G BYO, MAX 5G, ALL ACCESS); may no longer be sold to new customers.",
    "src": "https://www.totalwireless.com/plans/base-5g-unlimited",
    "checked": "2026-12-08",
    "flag": 1
@@ -239,7 +239,7 @@
    "act": 0,
    "u": "https://www.totalwireless.com/kyop",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "1 line: $65, or $60 with Auto Pay (used). 4 lines: $30 per line ($120) per Total's bring-your-phone page, not combinable with Auto Pay. 2, 3 and 5 lines not confirmed.",
+   "n": "1 line: $65, or $60 with Auto Pay (used). 4 lines: $30 per line ($120) per Total's bring-your-phone page, not combinable with Auto Pay. 2, 3 and 5 lines not confirmed. Not in Total's current plan table on 2026-12-08 (STARTER, MAX 5G BYO, MAX 5G, ALL ACCESS); may no longer be sold to new customers.",
    "src": "https://www.totalwireless.com/kyop",
    "checked": "2026-12-08",
    "flag": 1
@@ -260,10 +260,10 @@
    "act": 0,
    "u": "https://www.metrobyt-mobile.com/phone-plans",
    "cov": "https://www.metrobyt-mobile.com/coverage/coverage-map",
-   "n": "With Auto Pay. Metro now includes sales tax and regulatory fees in the price. Only 1-line ($50) and 4-line ($30 a line) prices confirmed on metrobyt-mobile.com; 2-, 3- and 5-line prices not published in sources found 2026-12-07.",
+   "n": "With Auto Pay ($55 for 1 line without). Metro includes sales tax and regulatory fees in the price. metrobyt-mobile.com shows $50 for 1 line with AutoPay; its plan label lists $55/$85/$115/$125 for 1-4 lines before AutoPay, without saying how AutoPay applies per line. 4-line $120 ($30 a line) from earlier Metro pages; 2, 3 and 5 lines not confirmed. 50GB before slowdowns.",
    "src": "https://www.metrobyt-mobile.com/phone-plans",
    "flag": 1,
-   "checked": "2026-12-07"
+   "checked": "2026-12-08"
   },
   {
    "c": "Boost Mobile",
@@ -466,83 +466,45 @@
   },
   {
    "c": "T-Mobile",
-   "p": "Essentials Saver",
-   "maxl": 1,
    "net": "T",
    "tax": false,
    "fee": 5.49,
    "act": 35,
    "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08",
+   "p": "T-Mix Saver",
+   "maxl": 2,
    "t": [
-    50,
-    null,
+    45,
+    80,
     null,
     null,
     null
    ],
-   "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5 Auto Pay discount ($55 without). Single line only. Not eligible for Keep & Switch. Verified 2026-12-07: t-mobile.com plan and support pages list $50 with AutoPay.",
-   "src": "https://www.t-mobile.com/cell-phone-plans",
-   "checked": "2026-12-07"
-  },
-  {
-   "c": "T-Mobile",
-   "p": "Essentials",
-   "net": "T",
-   "tax": false,
-   "fee": 5.49,
-   "act": 35,
-   "cov": "https://www.t-mobile.com/coverage/coverage-map",
-   "t": [
-    60,
-    90,
-    90,
-    100,
-    125
-   ],
-   "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount. 2 lines $90 and 3 lines $90 ($30 a line, 3rd-line-free credit) per t-mobile.com; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data. The 1-line $60 price was not confirmed on 2026-12-07. Keep & Switch pays off up to $800 a phone (prepaid card, up to 4 lines).",
-   "src": "https://www.t-mobile.com/cell-phone-plans",
    "flag": 1,
-   "checked": "2026-12-07",
-   "kp": 800,
-   "payoff": {
-    "name": "Keep & Switch",
-    "per_line": 800,
-    "max_lines": 4,
-    "min_lines": 1,
-    "per_account": null,
-    "form": "Virtual prepaid Mastercard; expires after 6 months",
-    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
-    "new_accounts_only": true,
-    "src": [
-     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
-     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
-     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
-    ],
-    "checked": "2026-12-08"
-   }
+   "n": "With $10/line AutoPay discount (eligible payment method). Plan label: $55 (1 line), $100 (2 lines) before AutoPay; 2-line maximum. The plan card also shows a $30 (1 line) / $65 (2 lines) sale price that the page does not explain, so the label minus AutoPay is used. 50GB premium data, no Picks."
   },
   {
    "c": "T-Mobile",
-   "p": "Experience More",
    "net": "T",
    "tax": false,
    "fee": 5.49,
    "act": 35,
    "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08",
+   "p": "T-Mix Standard",
    "t": [
+    55,
     85,
-    140,
-    140,
-    170,
-    200
+    100,
+    115,
+    130
    ],
-   "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Keep & Switch pays off up to $800 a phone (prepaid card, up to 4 lines).",
    "kp": 800,
-   "src": "https://www.t-mobile.com/cell-phone-plans",
-   "checked": "2026-12-07",
    "payoff": {
     "name": "Keep & Switch",
     "per_line": 800,
@@ -550,36 +512,34 @@
     "min_lines": 1,
     "per_account": null,
     "form": "Virtual prepaid Mastercard; expires after 6 months",
-    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
+    "terms": "Port from a postpaid carrier (not prepaid). The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only. The card comes about 15 days after the requirements are met. The Keep & Switch page does not list eligible plans; confirm your T-Mix plan qualifies before you port.",
     "new_accounts_only": true,
     "src": [
-     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
-     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
-     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch"
     ],
     "checked": "2026-12-08"
-   }
+   },
+   "n": "With $10/line AutoPay discount (eligible payment method). Plan label before AutoPay: $65/$105/$130/$155/$180 for 1-5 lines. A '4 for $25/line' offer shows $100 for 4 lines and $115 for 5 (not used). 50GB premium data, unlimited 3G hotspot, 480p video, Picks."
   },
   {
    "c": "T-Mobile",
-   "p": "Experience Beyond",
    "net": "T",
    "tax": false,
    "fee": 5.49,
    "act": 35,
    "cov": "https://www.t-mobile.com/coverage/coverage-map",
-   "t": [
-    100,
-    170,
-    170,
-    215,
-    260
-   ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Adds satellite texting and streaming. Keep & Switch up to $800 a phone (up to 4 lines). Verified 2026-12-07: t-mobile.com lists $105/$180/$230/$280 for 1-4 lines before AutoPay and $56.67 a line for 3 lines with AutoPay; 5 lines at the same per-line step.",
-   "kp": 800,
    "src": "https://www.t-mobile.com/cell-phone-plans",
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
+   "p": "T-Mix More",
+   "t": [
+    75,
+    130,
+    155,
+    180,
+    205
+   ],
+   "kp": 800,
    "payoff": {
     "name": "Keep & Switch",
     "per_line": 800,
@@ -587,15 +547,49 @@
     "min_lines": 1,
     "per_account": null,
     "form": "Virtual prepaid Mastercard; expires after 6 months",
-    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
+    "terms": "Port from a postpaid carrier (not prepaid). The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only. The card comes about 15 days after the requirements are met. The Keep & Switch page does not list eligible plans; confirm your T-Mix plan qualifies before you port.",
     "new_accounts_only": true,
     "src": [
-     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
-     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
-     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch"
     ],
     "checked": "2026-12-08"
-   }
+   },
+   "n": "With $10/line AutoPay discount (eligible payment method). Plan label before AutoPay: $85/$150/$185/$220/$255 for 1-5 lines. Unlimited premium data, 60GB hotspot, up to 4K video, Picks."
+  },
+  {
+   "c": "T-Mobile",
+   "net": "T",
+   "tax": false,
+   "fee": 5.49,
+   "act": 35,
+   "cov": "https://www.t-mobile.com/coverage/coverage-map",
+   "u": "https://www.t-mobile.com/cell-phone-plans",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08",
+   "p": "T-Mix Loaded",
+   "t": [
+    95,
+    160,
+    200,
+    240,
+    280
+   ],
+   "kp": 800,
+   "payoff": {
+    "name": "Keep & Switch",
+    "per_line": 800,
+    "max_lines": 4,
+    "min_lines": 1,
+    "per_account": null,
+    "form": "Virtual prepaid Mastercard; expires after 6 months",
+    "terms": "Port from a postpaid carrier (not prepaid). The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only. The card comes about 15 days after the requirements are met. The Keep & Switch page does not list eligible plans; confirm your T-Mix plan qualifies before you port.",
+    "new_accounts_only": true,
+    "src": [
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch"
+    ],
+    "checked": "2026-12-08"
+   },
+   "n": "With $10/line AutoPay discount (eligible payment method). Plan label before AutoPay: $105/$180/$230/$280/$330 for 1-5 lines. Unlimited premium data, 250GB hotspot, up to 4K video, the most Picks."
   },
   {
    "c": "Verizon",
@@ -642,21 +636,20 @@
    "p": "Unlimited Ultimate",
    "net": "V",
    "t": [
-    90,
-    160,
-    195,
-    220,
-    275
+    95,
+    170,
+    210,
+    240,
+    300
    ],
    "tax": false,
    "fee": 4.69,
    "act": 35,
    "u": "https://www.verizon.com/plans/unlimited/",
    "cov": "https://www.verizon.com/coverage-map/",
-   "n": "With Auto Pay + paper-free billing. Verizon plan-page snapshots disagree: $90/$80/$65/$55 per line (used here, same price generation as the Welcome and Plus entries) vs $95/$85/$70/$60 (would add $5/line). 5 lines at the 4+ line rate. Plan updated 5/7/26 (Ultimate 1.0 retired).",
-   "src": "https://www.verizon.com/plans/unlimited/",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "With Auto Pay + paper-free billing ($10/line more without). verizon.com myPlan page, standard rates: $95 (1 line), $85/line (2), $70/line (3), $60/line (4+); 5 lines at the 4+ line rate. Plan updated 5/7/26 (Ultimate 1.0 retired).",
+   "src": "https://www.verizon.com/plans/unlimited/myplan/",
+   "checked": "2026-12-08"
   },
   {
    "c": "Tello",
@@ -699,9 +692,8 @@
    "u": "https://www.cricketwireless.com/cell-phone-plans",
    "cov": "https://www.cricketwireless.com/map",
    "src": "https://www.cricketwireless.com/support/plans-and-features/family-plans",
-   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (per account, from the 2nd month). New lines only. No hotspot. Lower data priority than AT&T's main plans (third-party tests). $25 per line activation only in Cricket stores. 1-line price conflicts ($35 with Auto Pay vs $40 on some Cricket pages, the no-Auto Pay price); 2-5 line totals from Cricket's family page and third-party extracts.",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (per account, from the 2nd month; $40 for 1 line without it). 1-5 line totals from Cricket's family-plan table. New lines only. No hotspot (add-on available). Calls and texts from the U.S. to Mexico and Canada, but no usage while there. Lower data priority than AT&T's main plans (third-party tests). $25 per line activation only in Cricket stores.",
+   "checked": "2026-12-08"
   },
   {
    "c": "Cricket Wireless",
@@ -722,10 +714,9 @@
    "act": 0,
    "u": "https://www.cricketwireless.com/cell-phone-plans",
    "cov": "https://www.cricketwireless.com/map",
-   "src": "https://www.bestphoneplans.net/plans/cricket-smart-unlimited-5-lines",
-   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). 15GB hotspot, Mexico/Canada roaming. Lower data priority than AT&T's main plans (third-party tests). 2-line $75 on Cricket's multi-line page; 3-5 line totals from third-party extracts. Store activation $25 per line.",
-   "checked": "2026-12-08",
-   "flag": 1
+   "src": "https://www.cricketwireless.com/support/plans-and-features/family-plans",
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). 1-5 line totals from Cricket's family-plan table. 15GB hotspot, Mexico/Canada roaming. Lower data priority than AT&T's main plans (third-party tests). Store activation $25 per line.",
+   "checked": "2026-12-08"
   },
   {
    "c": "Cricket Wireless",
@@ -746,8 +737,8 @@
    "act": 0,
    "u": "https://www.cricketwireless.com/cell-phone-plans",
    "cov": "https://www.cricketwireless.com/map",
-   "src": "https://www.bestphoneplans.net/plans/cricket-supreme-unlimited-5-lines",
-   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). Unlimited priority data, 50GB hotspot, HBO Max Basic with ads, Mexico/Canada roaming. Same priority class as AT&T Extra/Premium per a third-party table. 2-line $90 from Cricket's multi-line page; 3-5 line totals from third-party extracts. Store activation $25 per line.",
+   "src": "https://www.cricketwireless.com/support/plans-and-features/family-plans",
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). 1-5 line totals from Cricket's family-plan table. Unlimited priority data, 50GB hotspot, HBO Max Basic with ads, Mexico/Canada roaming. Same priority class as AT&T Extra/Premium per a third-party table. Store activation $25 per line.",
    "checked": "2026-12-08"
   },
   {
@@ -915,7 +906,6 @@
    "u": "https://www.att.com/plans/unlimited-data-plans/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
    "src": "https://www.att.com/support/article/wireless/000123504/",
-   "flag": 1,
    "t": [
     90,
     160,
@@ -923,9 +913,71 @@
     200,
     250
    ],
-   "n": "With $10/line Auto Pay + paperless discount. 1-3 lines ($90/$160/$195) confirmed by AT&T's support page and brochure. 4+ lines use $50 a line (support page, att.com plans page); AT&T's brochure and newer AT&T pages say $55, which would make AT&T cost $20-25 more and savings bigger.",
-   "checked": "2026-12-07"
+   "n": "With $10/line Auto Pay + paperless discount. AT&T plan-change support page lists $90/$160/$195/$200/$250 for 1-5 lines ($100/$180/$225/$240/$300 without); att.com plans page also shows $50 a line for 4 lines, so the brochure's $55 is not used.",
+   "checked": "2026-12-08"
   }
  ],
- "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) and the Internet Archive (archive.org, web.archive.org) were NOT reachable from this container; prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery Fee $5.49/voice line since Oct 12, 2026 (was $4.49 from 1/21/26; t-mobile.com disclosures and multiple news reports agree); AT&T Administrative & Regulatory Cost Recovery Fee $4.99/line since Aug 5, 2026 (was $3.99; AT&T fee schedule and multiple news reports agree). AT&T-network brands (Cricket, owned by AT&T; Boost; US Mobile Dark Star; Consumer Cellular; Red Pocket GSMA) are in the alternatives list with net 'A', a 'via' label and its 'via_src'; owned_by names the parent where known (Cricket: AT&T). Excluded: H2O (sources disagree on price); Straight Talk (network assigned by device/SIM; AT&T SIM kits no longer offered); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry). Payoff deals: 'payoff' = {name, per_line, max_lines, min_lines, per_account (null = per_line x max_lines), form, terms, new_accounts_only, src[], checked}; 'kp' mirrors payoff.per_line for older code, only where min_lines is 1. fee/act null = unknown (flagged plans only)."
+ "notes": "Price check 2026-12-08: carrier pages were fetched directly with pipeline/price_snapshot.py (saved text in pipeline/snapshots/, verdicts in docs/research/contest/price-verify.json); some carrier sites refuse automated requests (Mint, Tello, Red Pocket, Spectrum, Xfinity plans) and keep their earlier search-extract sources. Entries with flag:1 have conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery Fee $5.49/voice line since Oct 12, 2026 (was $4.49 from 1/21/26; t-mobile.com disclosures and multiple news reports agree); AT&T Administrative & Regulatory Cost Recovery Fee $4.99/line since Aug 5, 2026 (was $3.99; AT&T fee schedule and multiple news reports agree). AT&T-network brands (Cricket, owned by AT&T; Boost; US Mobile Dark Star; Consumer Cellular; Red Pocket GSMA) are in the alternatives list with net 'A', a 'via' label and its 'via_src'; owned_by names the parent where known (Cricket: AT&T). Excluded: H2O (sources disagree on price); Straight Talk (network assigned by device/SIM; AT&T SIM kits no longer offered); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry). Payoff deals: 'payoff' = {name, per_line, max_lines, min_lines, per_account (null = per_line x max_lines), form, terms, new_accounts_only, src[], checked}; 'kp' mirrors payoff.per_line for older code, only where min_lines is 1. fee/act null = unknown (flagged plans only). retired: plans no longer sold to new customers (T-Mobile Essentials and Experience, replaced by T-Mix on 2026-12-08), kept for reference with their last prices (last_t); the site does not show them.",
+ "retired": [
+  {
+   "c": "T-Mobile",
+   "p": "Essentials Saver",
+   "replaced_by": "T-Mix Saver",
+   "last_t": [
+    50,
+    null,
+    null,
+    null,
+    null
+   ],
+   "note": "Not on T-Mobile's plan page on 2026-12-08: it sells only T-Mix (Saver, Standard, More, Loaded). Existing customers may keep the plan.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Essentials",
+   "replaced_by": "T-Mix Standard",
+   "last_t": [
+    60,
+    90,
+    90,
+    100,
+    125
+   ],
+   "note": "Not on T-Mobile's plan page on 2026-12-08: it sells only T-Mix (Saver, Standard, More, Loaded). Existing customers may keep the plan.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Experience More",
+   "replaced_by": "T-Mix More",
+   "last_t": [
+    85,
+    140,
+    140,
+    170,
+    200
+   ],
+   "note": "Not on T-Mobile's plan page on 2026-12-08: it sells only T-Mix (Saver, Standard, More, Loaded). Existing customers may keep the plan.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "T-Mobile",
+   "p": "Experience Beyond",
+   "replaced_by": "T-Mix Loaded",
+   "last_t": [
+    100,
+    170,
+    170,
+    215,
+    260
+   ],
+   "note": "Not on T-Mobile's plan page on 2026-12-08: it sells only T-Mix (Saver, Standard, More, Loaded). Existing customers may keep the plan.",
+   "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08"
+  }
+ ]
 }

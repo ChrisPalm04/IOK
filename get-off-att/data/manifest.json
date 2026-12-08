@@ -66,13 +66,13 @@
    "id": "plans",
    "title": "Wireless plan prices (alternatives and AT&T)",
    "path": "data/plans.json",
-   "source": "Carriers' own plan pages, read through search-engine extracts (carrier sites unreachable from the build machine)",
+   "source": "Carriers' own plan pages, fetched directly 2026-12-08 (pipeline/price_snapshot.py) where the carrier allows it; search-engine extracts for sites that refuse automated requests",
    "source_url": null,
    "as_of": "2026-12-07",
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "36 alternative plans from 15 brands on Verizon, T-Mobile and AT&T networks (10 AT&T-network plans, each labelled with via; Cricket is owned by AT&T); 3 AT&T plans.",
-   "notes": "Each plan cites its own src. Switcher payoff terms in each plan's payoff object (fact-check 2026-12-08). 15 of 39 plans are flagged for re-check in a browser (AT&T Value 2.0 and Premium 2.0 among them); AT&T Extra 2.0, Total MAX 5G and Boost Unlimited verified 2026-12-07 (docs/audits/data-fixes.md). Prices with AutoPay discounts."
+   "notes": "Each plan cites its own src. Switcher payoff terms in each plan's payoff object (fact-check 2026-12-08). 11 of 39 plans are flagged for re-check in a browser. Price check of 2026-12-08: docs/research/contest/price-verify.md (T-Mobile Experience/Essentials replaced by T-Mix; retired plans kept in plans.json retired). Prices with AutoPay discounts."
   },
   {
    "id": "taxes",
@@ -96,7 +96,7 @@
    "built": "2026-12-07",
    "checked": "2026-12-07",
    "coverage": "66 providers, 166 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
-   "notes": "16 plans come from third-party sites. Promotional prices whose regular price was not found carry price_after_unknown: true (price_after null); see docs/audits/data-fixes.md. AT&T Fiber uses the June 7, 2026 standalone prices (price_bundle = with AT&T wireless), fact-check 2026-12-08."
+   "notes": "16 plans come from third-party sites. Promotional prices whose regular price was not found carry price_after_unknown: true (price_after null); see docs/audits/data-fixes.md. AT&T Fiber uses the regular AutoPay prices from att.com/internet/fiber (2026-12-08); price_bundle (with AT&T wireless) is from the June 2026 announcement and could not be re-confirmed: att.com now shows the same figures as a sign-up price for a year."
   },
   {
    "id": "future",

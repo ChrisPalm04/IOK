@@ -236,19 +236,19 @@ test("keyboard only: stepper and Back are reachable with Tab", async ({ page }) 
 });
 
 /* ---------- plan math ---------- */
-test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans (T-Mobile Essentials, 2 lines, AL)", async ({ page }) => {
+test("plan math: out the door = t[lines-1] + fee*lines + tax for tax:false plans (T-Mobile T-Mix Standard, 2 lines, AL)", async ({ page }) => {
   const lines = 2, bill = 200, rate = TAX.AL;
-  const p = PLANS.find(x => x.c === "T-Mobile" && x.p === "Essentials");
+  const p = PLANS.find(x => x.c === "T-Mobile" && x.p === "T-Mix Standard");
   expect(p.tax).toBe(false);
   const plan = p.t[lines - 1], fees = p.fee * lines, tax = (plan + fees) * rate / 100, month = plan + fees + tax;
-  // Known case, pinned so a data change is noticed: $90 + $10.98 + 27.12% = $128.37
-  expect([plan, fees.toFixed(2), rate, month.toFixed(2)]).toEqual([90, "10.98", 27.12, "128.37"]);
+  // Known case, pinned so a data change is noticed: $85 + $10.98 + 27.12% = $122.01
+  expect([plan, fees.toFixed(2), rate, month.toFixed(2)]).toEqual([85, "10.98", 27.12, "122.01"]);
 
   await gotoHome(page, { keepWizard: true });
   await wirelessToLoc(page, { bill: String(bill), lines });
   await page.locator("#w-zip").fill("35805");
   await next(page); await next(page);
-  const row = page.locator("#resIn .opt").filter({ has: page.locator("h3", { hasText: /^T-Mobile Essentials$/ }) });
+  const row = page.locator("#resIn .opt").filter({ has: page.locator("h3", { hasText: /^T-Mobile T-Mix Standard$/ }) });
   await expect(row).toHaveCount(1);
   await expect(row.locator(".opt-top > .num").first()).toHaveText(`${usd(month)}/mo`);
   await expect(row.locator(".sv")).toHaveText(`Save ${usd((bill - month) * 12, 0)}/yr`);

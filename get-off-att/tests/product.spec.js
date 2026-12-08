@@ -205,13 +205,17 @@ test("a plan sold only up to maxl lines is 'not offered', never 'unconfirmed'", 
   await gotoHome(page, { keepWizard: true });
   await page.locator("#wn").click();
   await page.locator("#w-bill").fill("200");
-  await page.locator("#wn").click(); await page.locator("#wn").click(); await page.locator("#wn").click();
+  await page.locator("#wn").click();
+  await page.locator("#w-lp").click();
+  await expect(page.locator("#w-lines")).toHaveText("3");
+  await page.locator("#wn").click(); await page.locator("#wn").click();
   await page.locator("#w-zip").fill("35805");
   await page.locator("#wn").click(); await page.locator("#wn").click();
   const res = page.locator("#resIn");
-  await expect(res).toContainText("Not offered for 2 lines: T-Mobile Essentials Saver (single line only).");
-  await expect(res.locator("p", { hasText: "doesn't publish that price" })).not.toContainText("Essentials Saver");
-  await expect(res.locator(".opt", { hasText: "Essentials Saver" })).toHaveCount(0);
+  await expect(res).toContainText("T-Mobile T-Mix Saver (up to 2 lines)");
+  await expect(res.locator("p", { hasText: /^Not offered for 3 lines:/ })).toContainText("T-Mix Saver");
+  await expect(res.locator("p", { hasText: "doesn't publish that price" })).not.toContainText("T-Mix Saver");
+  await expect(res.locator(".opt", { hasText: "T-Mix Saver" })).toHaveCount(0);
 });
 
 test("if plans.json fails, phone results say so instead of using old prices", async ({ page, allowErrors }) => {

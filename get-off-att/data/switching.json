@@ -52,7 +52,7 @@
    "detail": "Keep AT&T on line 1 and add a free trial eSIM (Verizon 30 days, T-Mobile 30 days, Visible 15 days). Test home, work, commute and indoors. US Mobile's 30-day trial is not a test-before-you-leave trial: it starts only when you port a number in, which cancels that line at AT&T.",
    "time": "1-4 weeks",
    "cost": "$0",
-   "pitfall": "Trials require an unlocked phone and are limited to one per 12 months.",
+   "pitfall": "Trials require an unlocked phone. T-Mobile allows one trial per 6 months; Verizon and Visible one per 12 months.",
    "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial ; https://www.verizon.com/plans/free-trial ; https://www.visible.com/help/free-trial ; https://www.usmobile.com/blog/free-esim-trial/",
    "as_of": "2026-12-08"
   },
@@ -251,7 +251,7 @@
    "max": "$800 per line, up to 4 lines",
    "per_line_max": 800,
    "method": "Virtual prepaid Mastercard, about 15 days after the requirements are met; expires after 6 months",
-   "conditions": "Port from a postpaid carrier (not prepaid) on an eligible plan incl. Essentials. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). Upload the final bill or financing screenshots per number.",
+   "conditions": "Port from a postpaid carrier (not prepaid). The Keep & Switch page does not list eligible plans; confirm your T-Mix plan qualifies. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only (existing T-Mobile voice accounts excluded). Upload the final bill or financing screenshots per number.",
    "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch ; https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/ ; https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720",
    "as_of": "2026-12-08",
    "max_lines": 4,
