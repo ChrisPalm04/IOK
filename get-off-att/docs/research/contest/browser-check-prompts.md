@@ -115,3 +115,61 @@ Paste each answer into the Claude Code chat. Claude will:
 - remove the "unconfirmed" mark from figures you confirmed;
 - record each result, with its quote, in `price-verify.json` alongside the automated check;
 - rerun data validation and all the browser tests, then update the preview.
+
+---
+
+## Prompt 5: Verizon Simplicity Plan
+
+```
+I'm fact-checking a free consumer website that compares phone plans. Read only: don't log in, sign up, enter personal details, or add anything to a cart. Use ZIP 35805 if asked. Open the plan's details, fine print, footnotes and the "Broadband Facts" label if there is one.
+
+Page: https://www.verizon.com/plans/unlimited/ (the "Simplicity Plan")
+
+For every line, answer in exactly this format:
+FIELD | WHAT THE PAGE SAYS (short quote) | MATCHES OUR NOTE? (yes / no / not shown) | URL
+
+Our note so far: "$30 for 1 line, $100 for 4 lines ($25/line), after AutoPay and a $15/mo switch discount."
+
+1. Monthly price for 1, 2, 3, 4 and 5 lines: with AutoPay and the switch discount, and without them. Use the line-count selector if there is one.
+2. Which discounts are included in the headline price: AutoPay (how much, and does it need a bank account or debit card?), paper-free billing, and the switch discount.
+3. The switch discount: how much it is, who qualifies (new customers only? must port a number from another carrier?), and how long it lasts (months, or while you keep the plan?). What's the price after it ends?
+4. Is there a price lock or guarantee, and for how long?
+5. Taxes and fees: included or extra? Is there an "Administrative and Telco Recovery Charge" or similar per-line fee, and how much? Activation or connection charge per line?
+6. Data: is any data "premium" or "priority"? Is there a point (GB) after which speeds may slow or data is deprioritized? Quote the network management wording.
+7. Hotspot: included? How many GB, and what speed after?
+8. Video quality (SD/480p/720p/HD).
+9. 5G: does it include 5G Ultra Wideband, or only regular 5G/4G LTE?
+10. Canada/Mexico: talk, text and data included?
+11. Can you bring your own phone? Is it prepaid or postpaid?
+12. Anything else in the fine print a customer should know (contract, credit check, new-line requirement, limits on number of lines).
+```
+
+## Prompt 6: last unconfirmed figures (optional, about 10 minutes)
+
+```
+I'm fact-checking a free consumer website that compares phone plans. Read only: don't log in, sign up, enter personal details, or add anything to a cart. Use ZIP 35805 if asked. Check line-count selectors, plan details and fine print.
+
+For every line, answer in exactly this format:
+CARRIER | PLAN | FIELD | OUR FIGURE | MATCH / DIFFERENT / NOT SHOWN | WHAT THE PAGE SAYS (short quote) | URL
+
+1) Boost Mobile: https://www.boostmobile.com/plans
+   a) Unlimited Premium: our prices are $60 / $120 / $180 / $240 / $300 for 1-5 lines with AutoPay (no multi-line discount assumed). Give the real price for 1-5 lines, with and without AutoPay. Are taxes and fees included?
+   b) Unlimited (the cheaper plan): our prices are $25 / $50 / $75 / $100 / $125. Same questions.
+   c) Any activation fee per line?
+
+2) Spectrum Mobile: https://www.spectrum.com/mobile/plans (open the FAQ)
+   Unlimited Plus Premium: the card shows $50/mo. What is the price for 1 line on its own, and for each added line? We assume $60 for 1 line and $50 a line with 2 or more.
+
+3) T-Mobile: https://www.t-mobile.com/cell-phone-plans
+   T-Mix Saver: we show $45 for 1 line and $80 for 2 lines with AutoPay ($55 / $100 before AutoPay), 2 lines maximum. The plan card also shows a sale price of $30 (1 line) / $65 (2 lines). What is that sale price: who gets it, how long does it last, and what are the conditions? Is the 2-line maximum correct?
+
+4) Consumer Cellular: https://www.consumercellular.com/shopping/choose/plan
+   a) Is there an activation or connection fee per line? How much?
+   b) What monthly taxes or fees are added (any named per-line fee)?
+   c) Does the site say which network you get (AT&T or T-Mobile), or let you choose?
+
+5) Red Pocket: https://www.redpocket.com/plans-gsma
+   a) Is there an activation fee or SIM fee? How much?
+   b) Taxes and fees: added at checkout? Any named per-line fee?
+   c) Is there a multi-line or family discount for the $30 Premium (GSMA) plan?
+```
