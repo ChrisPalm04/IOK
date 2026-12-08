@@ -466,7 +466,7 @@
    "priority_gb": "unlimited",
    "priority_after": null,
    "hotspot_gb": "unlimited",
-   "hotspot_after": null,
+   "hotspot_after": "up to 5 Mbps",
    "video": "720p",
    "g5": "5g_midband",
    "intl": {
@@ -490,8 +490,8 @@
    ],
    "src": {
     "priority_gb": "https://www.totalwireless.com/m/switch",
-    "hotspot_gb": "https://support.totalwireless.com/en/topics/general-information/about-total-wireless/what-plans-does-total-wireless-offer/",
-    "video": "https://www.totalwireless.com/m/plans/smartphone",
+    "hotspot_gb": "https://www.totalwireless.com/plans",
+    "video": "https://www.totalwireless.com/plans",
     "g5": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
     "intl": "https://www.totalwireless.com/m/plans/smartphone",
     "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
@@ -499,7 +499,8 @@
     "byod": "https://www.totalwireless.com/kyop",
     "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
     "perks": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
-    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st"
+    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st",
+    "hotspot_after": "https://www.totalwireless.com/plans"
    },
    "as_of": "2026-12-08",
    "notes": {
@@ -513,156 +514,6 @@
     "perks": "BYO version also lists 5-year price guarantee; Disney+ free for life only on ALL ACCESS",
     "throttle": "not found in carrier sources searched 2026-12-08",
     "support": "Phone 844-828-4968 and Total Wireless stores; live chat not confirmed"
-   }
-  },
-  "Total Wireless|Total Base 5G Unlimited": {
-   "priority_gb": 0,
-   "priority_after": "below postpaid",
-   "hotspot_gb": 5,
-   "hotspot_after": null,
-   "video": "480p",
-   "g5": null,
-   "intl": {
-    "ca_mx": "Roaming in Canada & Mexico included",
-    "other": "Calling to 85+ destinations; no other roaming listed"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": true,
-   "term": null,
-   "perks": [
-    "5-year price guarantee"
-   ],
-   "throttle": null,
-   "support": [
-    "stores",
-    "phone",
-    "online"
-   ],
-   "src": {
-    "priority_gb": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "priority_after": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "hotspot_gb": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "video": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "intl": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
-    "esim": "https://www.totalwireless.com/m/byop",
-    "byod": "https://www.totalwireless.com/kyop",
-    "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
-    "perks": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "priority_gb": "Base page: during congestion, traffic on this plan may be slowed relative to other traffic",
-    "hotspot_gb": "limited to one device",
-    "hotspot_after": "not stated in totalwireless.com sources searched 2026-12-08",
-    "g5": "5G UW is listed only for Total 5G and 5G+ plans; Base 5G level not confirmed",
-    "intl": "Base page has internal inconsistencies; confirm",
-    "term": "not found in carrier sources searched 2026-12-08",
-    "throttle": "not found in carrier sources searched 2026-12-08",
-    "support": "Phone and Total Wireless stores; chat not confirmed",
-    "_legacy": "Total says existing Base/Total 5G/5G+ customers must move to a current plan (ALL ACCESS, MAX 5G, STARTER) when adding a line"
-   }
-  },
-  "Total Wireless|Total 5G+ Unlimited": {
-   "priority_gb": null,
-   "priority_after": null,
-   "hotspot_gb": "unlimited",
-   "hotspot_after": "up to 5 Mbps",
-   "video": "720p",
-   "g5": "5g_midband",
-   "intl": {
-    "ca_mx": "Roaming in Canada and Mexico",
-    "other": "Roaming in 30 countries; $10 long-distance credit to 120+ countries"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": true,
-   "prepaid": true,
-   "term": null,
-   "perks": [
-    "5-year price guarantee"
-   ],
-   "throttle": null,
-   "support": [
-    "stores",
-    "phone",
-    "online"
-   ],
-   "src": {
-    "hotspot_gb": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "hotspot_after": "https://www.totalwireless.com/m/plan-upgrade/total-by-verizon",
-    "video": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "g5": "https://www.totalwireless.com/m/plan-upgrade/total-by-verizon",
-    "intl": "https://www.totalwireless.com/international-roaming/",
-    "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
-    "esim": "https://www.totalwireless.com/m/byop",
-    "byod": "https://www.totalwireless.com/kyop",
-    "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
-    "perks": "https://www.totalwireless.com/plans/base-5g-unlimited",
-    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "priority_gb": "'No deprioritization' was found only for Total 5G Unlimited / MAX 5G, not confirmed for 5G+",
-    "priority_after": "not confirmed for 5G+",
-    "hotspot_after": "Older Total page: unlimited hotspot up to 5 Mbps (10 Mbps on ALL ACCESS)",
-    "g5": "Total: '5G Ultra Wideband access included with Total 5G Unlimited and Total 5G+ Unlimited' (corrects earlier note)",
-    "intl": "src changed to Total's international roaming page (older; lists 30+ countries for 5G/5G+)",
-    "term": "not found in carrier sources searched 2026-12-08",
-    "throttle": "not found in carrier sources searched 2026-12-08",
-    "support": "Phone and Total Wireless stores; chat not confirmed",
-    "_legacy": "Legacy plan: Total requires moving to a current plan when adding a line"
-   }
-  },
-  "Metro by T-Mobile|Flex Unlimited": {
-   "priority_gb": 50,
-   "priority_after": "lowest",
-   "hotspot_gb": 8,
-   "hotspot_after": null,
-   "video": "SD",
-   "g5": "5g",
-   "intl": {
-    "ca_mx": "Not included; Canada/Mexico roaming add-on ($5/mo for 5GB per third party)",
-    "other": "Not included; international calling add-on ($10/mo per third party)"
-   },
-   "wifi_calling": true,
-   "esim": true,
-   "byod": null,
-   "prepaid": true,
-   "term": "month to month; 5-year price guarantee on talk, text and data",
-   "perks": null,
-   "throttle": "Over 50GB/mo may notice slower speeds when the network is busy; video SD",
-   "support": null,
-   "src": {
-    "priority_gb": "https://www.metrobyt-mobile.com/phone-plans",
-    "priority_after": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
-    "hotspot_gb": "https://www.bestphoneplans.net/plans/metro-flex-unlimited",
-    "video": "https://www.metrobyt-mobile.com/shop/plans",
-    "g5": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
-    "intl": "https://www.bestphoneplans.net/add-ons/metro-by-t-mobile-mexico-and-canada-unlimited",
-    "wifi_calling": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
-    "esim": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
-    "prepaid": "https://www.businesswire.com/news/home/20240513051301/en/America%E2%80%99s-Biggest-and-Best-Prepaid-Brand-Metro-by-T-Mobile-Takes-On-the-Industry%E2%80%99s-Biggest-Gotcha-with-New-Metro-Flex-Plans",
-    "term": "https://www.metropcs.com/shop/plans",
-    "throttle": "https://www.metrobyt-mobile.com/phone-plans"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "priority_gb": "CORRECTED from 35: Metro's plan page says slower speeds may be noticed after 50GB/mo on the $50/mo plan (35GB is the $40 Period plan)",
-    "priority_after": "T-Mobile policy: most T-Mobile-branded plans prioritized before Essentials and Metro; heavy users slowed further",
-    "hotspot_gb": "8GB per third parties (BestPhonePlans, Yournavi); not on Metro's page in results; UpPhone broadband label shows none - conflicting",
-    "g5": "third-party feature list says 5G; mid-band access not confirmed",
-    "wifi_calling": "third-party feature list (bestmvno)",
-    "esim": "third-party feature list (bestmvno)",
-    "byod": "not found in sources searched 2026-12-08",
-    "intl": "third-party only",
-    "perks": "100GB Google One listed for Flex Unlimited by Yournavi but Metro snippets attach it to Flex Up - conflicting",
-    "support": "not found in sources searched 2026-12-08",
-    "hotspot_after": "not found in sources searched 2026-12-08",
-    "_all": "earlier note 'search budget ran out' resolved; Metro pages could not be fetched directly"
    }
   },
   "Boost Mobile|Unlimited": {
@@ -717,7 +568,7 @@
   "Boost Mobile|Unlimited Premium": {
    "priority_gb": 50,
    "priority_after": null,
-   "hotspot_gb": 50,
+   "hotspot_gb": null,
    "hotspot_after": null,
    "video": null,
    "g5": "5g",
@@ -738,8 +589,7 @@
     "chat"
    ],
    "src": {
-    "priority_gb": "https://help.boostmobile.com/docs/unlimited-premium-terms",
-    "hotspot_gb": "https://help.boostmobile.com/docs/unlimited-premium-terms",
+    "priority_gb": "https://www.boostmobile.com/plans",
     "g5": "https://help.boostmobile.com/docs/unlimited-plans",
     "intl": "https://help.boostmobile.com/docs/unlimited-premium-terms",
     "wifi_calling": "https://help.boostmobile.com/docs/set-up-wi-fi-calling",
@@ -752,7 +602,7 @@
    "as_of": "2026-12-08",
    "notes": {
     "priority_after": "not disclosed in boostmobile.com sources searched 2026-12-08",
-    "hotspot_gb": "hotspot draws from the 50GB high-speed allotment",
+    "hotspot_gb": "Boost: hotspot 'pulls from your monthly unlimited data package'; no separate cap stated (2026-12-08)",
     "hotspot_after": "not stated; slows with phone data after 50GB",
     "video": "not found in current boostmobile.com sources",
     "g5": "Premium data = 'high-speed 5G and 4G LTE'; midband level not stated",
@@ -1016,7 +866,7 @@
    }
   },
   "Verizon|Unlimited Plus": {
-   "priority_gb": "unlimited",
+   "priority_gb": null,
    "priority_after": null,
    "hotspot_gb": 30,
    "hotspot_after": "3 Mbps on 5G UW, 600 kbps on 5G/LTE",
@@ -1049,7 +899,6 @@
     "esim": "https://www.verizon.com/support/esim-activation-instructions/",
     "byod": "https://www.verizon.com/support/esim-activation-instructions/",
     "support": "https://www.verizon.com/support/contact-us",
-    "priority_gb": "https://www.verizon.com/plans/unlimited/",
     "intl": "https://www.verizon.com/support/travelpass-faqs/",
     "perks": "https://www.verizon.com/support/unlimited-plus-faqs/",
     "throttle": "https://www.verizon.com/plans/unlimited/"
@@ -1057,14 +906,14 @@
    "as_of": "2026-12-08",
    "notes": {
     "video": "4K only on 5G Ultra Wideband (must be switched on); 720p on 5G/LTE",
-    "priority_after": "n/a: all data is premium",
+    "priority_after": "not stated",
     "term": "not found in carrier sources searched 2026-12-08",
-    "priority_gb": "Verizon plans compare table lists unlimited premium data as included for Plus; an older note saw a 200GB figure elsewhere",
+    "priority_gb": "Verizon's myPlan page doesn't say all data is priority data; its network management page says it may prioritize data behind other traffic 'on certain plans' without naming them (2026-12-08)",
     "perks": "no included perks; myPlan perks are optional $10/mo add-ons (e.g., 3 TravelPass days, 100GB hotspot)"
    }
   },
   "Verizon|Unlimited Ultimate": {
-   "priority_gb": "unlimited",
+   "priority_gb": null,
    "priority_after": null,
    "hotspot_gb": 200,
    "hotspot_after": "6 Mbps",
@@ -1101,16 +950,16 @@
     "esim": "https://www.verizon.com/support/esim-activation-instructions/",
     "byod": "https://www.verizon.com/support/esim-activation-instructions/",
     "support": "https://www.verizon.com/support/contact-us",
-    "priority_gb": "https://www.verizon.com/plans/unlimited/",
     "perks": "https://www.verizon.com/support/unlimited-ultimate-2-faqs/",
     "throttle": "https://www.verizon.com/plans/unlimited/"
    },
    "as_of": "2026-12-08",
    "notes": {
-    "priority_after": "n/a: all data is premium",
+    "priority_after": "not stated",
     "term": "not found in carrier sources searched 2026-12-08",
     "intl": "corrected: international data was listed as unlimited; high-speed is 15GB/mo then 1.5 Mbps",
-    "perks": "included only for lines added on/after 5/7/26 (Unlimited Ultimate 1.0 retired then); delivered as bill credits"
+    "perks": "included only for lines added on/after 5/7/26 (Unlimited Ultimate 1.0 retired then); delivered as bill credits",
+    "priority_gb": "Verizon's myPlan page doesn't say all data is priority data; its network management page says it may prioritize data behind other traffic 'on certain plans' without naming them (2026-12-08)"
    }
   },
   "Tello|Unlimited": {
@@ -1527,7 +1376,7 @@
    "priority_after": null,
    "hotspot_gb": null,
    "hotspot_after": null,
-   "video": "480p",
+   "video": null,
    "g5": null,
    "intl": null,
    "wifi_calling": null,
@@ -1540,14 +1389,13 @@
    "support": null,
    "src": {
     "priority_gb": "https://www.consumercellular.com/shopping/choose/plan",
-    "video": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
     "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
     "throttle": "https://www.consumercellular.com/shopping/choose/plan"
    },
    "as_of": "2026-12-08",
    "notes": {
     "priority_after": "conflicting: QCI 8 per some lists, deprioritized (QCI 9) per a plan listing",
-    "priority_gb": "consumercellular.com: high-speed data reduced after 35GB on single-line unlimited plans, after 50GB per line on multi-line plans",
+    "priority_gb": "35GB high-speed on a single line; 50GB a line on multi-line plans (consumercellular.com, 2026-12-08)",
     "hotspot_gb": "not found in sources searched 2026-12-08",
     "hotspot_after": "not found in sources searched 2026-12-08",
     "g5": "not found in sources searched 2026-12-08",
@@ -1557,44 +1405,8 @@
     "byod": "not found in sources searched 2026-12-08",
     "term": "not found in sources searched 2026-12-08",
     "perks": "not found in sources searched 2026-12-08",
-    "support": "not found in sources searched 2026-12-08"
-   }
-  },
-  "Consumer Cellular|Unlimited (18+)": {
-   "priority_gb": 50,
-   "priority_after": null,
-   "hotspot_gb": null,
-   "hotspot_after": null,
-   "video": "480p",
-   "g5": null,
-   "intl": null,
-   "wifi_calling": null,
-   "esim": null,
-   "byod": null,
-   "prepaid": false,
-   "term": null,
-   "perks": null,
-   "throttle": "512 Kbps after ~50GB",
-   "support": null,
-   "src": {
-    "priority_gb": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
-    "video": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
-    "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
-    "throttle": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines"
-   },
-   "as_of": "2026-12-08",
-   "notes": {
-    "priority_after": "conflicting QCI 8 vs 9 reports",
-    "hotspot_gb": "not found in sources searched 2026-12-08",
-    "hotspot_after": "not found in sources searched 2026-12-08",
-    "g5": "not found in sources searched 2026-12-08",
-    "intl": "not found in sources searched 2026-12-08",
-    "wifi_calling": "not found in sources searched 2026-12-08",
-    "esim": "not found in sources searched 2026-12-08",
-    "byod": "not found in sources searched 2026-12-08",
-    "term": "not found in sources searched 2026-12-08",
-    "perks": "not found in sources searched 2026-12-08",
-    "support": "not found in sources searched 2026-12-08"
+    "support": "not found in sources searched 2026-12-08",
+    "video": "not stated by Consumer Cellular (2026-12-08)"
    }
   },
   "Red Pocket|Premium Unlimited (GSMA)": {
@@ -1877,6 +1689,238 @@
     "throttle": "CORRECTED: old value (slow after 50GB) conflicts with current disclosures",
     "support": "24/7 phone and live chat; Spectrum stores",
     "_requires": "Spectrum Internet account required"
+   }
+  },
+  "Total Wireless|Total STARTER": {
+   "priority_gb": null,
+   "priority_after": null,
+   "hotspot_gb": null,
+   "hotspot_after": null,
+   "video": "480p",
+   "g5": null,
+   "intl": {
+    "ca_mx": "Roaming in Canada & Mexico (part of 140+ countries); calling to and from Mexico",
+    "other": "Roaming in 140+ countries (10GB roaming data allotment); calling to 200+ countries, texting to 200+ destinations"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": null,
+   "support": [
+    "stores",
+    "phone",
+    "online"
+   ],
+   "src": {
+    "video": "https://www.totalwireless.com/plans",
+    "intl": "https://www.totalwireless.com/m/plans/smartphone",
+    "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
+    "esim": "https://www.totalwireless.com/m/byop",
+    "byod": "https://www.totalwireless.com/kyop",
+    "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
+    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "not stated for STARTER on the plan page",
+    "priority_after": "n/a per Total's no-deprioritization claim",
+    "hotspot_gb": "Total's plan card says 10GB hotspot; its footnote says unlimited hotspot at up to 5 Mbps (2026-12-08)",
+    "hotspot_after": "see hotspot_gb note",
+    "g5": "not checked for STARTER",
+    "intl": "CORRECTED calling reach from 85+ to 200+ countries per Total plan table; 10GB roaming allotment per totalwireless.com/international-roaming",
+    "term": "not found in carrier sources searched 2026-12-08",
+    "perks": "not checked for STARTER",
+    "throttle": "not found in carrier sources searched 2026-12-08",
+    "support": "Phone 844-828-4968 and Total Wireless stores; live chat not confirmed"
+   }
+  },
+  "Total Wireless|Total MAX 5G BYO": {
+   "priority_gb": "unlimited",
+   "priority_after": null,
+   "hotspot_gb": "unlimited",
+   "hotspot_after": "up to 5 Mbps",
+   "video": "720p",
+   "g5": "5g_midband",
+   "intl": {
+    "ca_mx": "Roaming in Canada & Mexico (part of 140+ countries); calling to and from Mexico",
+    "other": "Roaming in 140+ countries (10GB roaming data allotment); calling to 200+ countries, texting to 200+ destinations"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": true,
+   "term": null,
+   "perks": [
+    "100GB cloud storage",
+    "Disney+ Premium 6-month promo (then paid)"
+   ],
+   "throttle": null,
+   "support": [
+    "stores",
+    "phone",
+    "online"
+   ],
+   "src": {
+    "priority_gb": "https://www.totalwireless.com/m/switch",
+    "hotspot_gb": "https://www.totalwireless.com/plans",
+    "video": "https://www.totalwireless.com/plans",
+    "g5": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+    "intl": "https://www.totalwireless.com/m/plans/smartphone",
+    "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
+    "esim": "https://www.totalwireless.com/m/byop",
+    "byod": "https://www.totalwireless.com/kyop",
+    "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
+    "perks": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st",
+    "hotspot_after": "https://www.totalwireless.com/plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "Total comparison table: 'no network deprioritization or throttling' (Total marketing claim; congestion class not disclosed)",
+    "priority_after": "n/a per Total's no-deprioritization claim",
+    "hotspot_gb": "Current pages say unlimited; one older Total FAQ says 10GB",
+    "hotspot_after": "Total pages conflict: up to 5 Mbps vs up to 10 Mbps",
+    "g5": "5G Ultra Wideband included with MAX 5G (Total switch page; 163-622 Mbps on 5G UW on plan page)",
+    "intl": "CORRECTED calling reach from 85+ to 200+ countries per Total plan table; 10GB roaming allotment per totalwireless.com/international-roaming",
+    "term": "not found in carrier sources searched 2026-12-08",
+    "perks": "BYO version also lists 5-year price guarantee; Disney+ free for life only on ALL ACCESS",
+    "throttle": "not found in carrier sources searched 2026-12-08",
+    "support": "Phone 844-828-4968 and Total Wireless stores; live chat not confirmed"
+   }
+  },
+  "Total Wireless|Total ALL ACCESS": {
+   "priority_gb": "unlimited",
+   "priority_after": null,
+   "hotspot_gb": "unlimited",
+   "hotspot_after": "up to 10 Mbps",
+   "video": null,
+   "g5": "5g_midband",
+   "intl": {
+    "ca_mx": "Roaming in Canada & Mexico (part of 140+ countries); calling to and from Mexico",
+    "other": "Roaming in 140+ countries (10GB roaming data allotment); calling to 200+ countries, texting to 200+ destinations"
+   },
+   "wifi_calling": true,
+   "esim": true,
+   "byod": true,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": null,
+   "support": [
+    "stores",
+    "phone",
+    "online"
+   ],
+   "src": {
+    "priority_gb": "https://www.totalwireless.com/m/switch",
+    "hotspot_gb": "https://www.totalwireless.com/plans",
+    "g5": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+    "intl": "https://www.totalwireless.com/m/plans/smartphone",
+    "wifi_calling": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
+    "esim": "https://www.totalwireless.com/m/byop",
+    "byod": "https://www.totalwireless.com/kyop",
+    "prepaid": "https://www.totalwireless.com/m/plans/smartphone",
+    "support": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st",
+    "hotspot_after": "https://www.totalwireless.com/plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "Total comparison table: 'no network deprioritization or throttling' (Total marketing claim; congestion class not disclosed)",
+    "priority_after": "n/a per Total's no-deprioritization claim",
+    "hotspot_gb": "Current pages say unlimited; one older Total FAQ says 10GB",
+    "hotspot_after": "Total pages conflict: up to 5 Mbps vs up to 10 Mbps",
+    "g5": "5G Ultra Wideband included with MAX 5G (Total switch page; 163-622 Mbps on 5G UW on plan page)",
+    "intl": "CORRECTED calling reach from 85+ to 200+ countries per Total plan table; 10GB roaming allotment per totalwireless.com/international-roaming",
+    "term": "not found in carrier sources searched 2026-12-08",
+    "perks": "not checked for ALL ACCESS",
+    "throttle": "not found in carrier sources searched 2026-12-08",
+    "support": "Phone 844-828-4968 and Total Wireless stores; live chat not confirmed",
+    "video": "not stated for ALL ACCESS on the plan page (2026-12-08)"
+   }
+  },
+  "Metro by T-Mobile|Unlimited 5G Data": {
+   "priority_gb": 50,
+   "priority_after": "lowest",
+   "hotspot_gb": 8,
+   "hotspot_after": null,
+   "video": "SD",
+   "g5": "5g",
+   "intl": null,
+   "wifi_calling": true,
+   "esim": true,
+   "byod": null,
+   "prepaid": true,
+   "term": "month to month; 5-year price guarantee on talk, text and data",
+   "perks": null,
+   "throttle": "Over 50GB/mo may notice slower speeds when the network is busy; video SD",
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.metrobyt-mobile.com/phone-plans",
+    "priority_after": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
+    "hotspot_gb": "https://www.metrobyt-mobile.com/phone-plans",
+    "video": "https://www.metrobyt-mobile.com/shop/plans",
+    "g5": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
+    "wifi_calling": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
+    "esim": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
+    "prepaid": "https://www.businesswire.com/news/home/20240513051301/en/America%E2%80%99s-Biggest-and-Best-Prepaid-Brand-Metro-by-T-Mobile-Takes-On-the-Industry%E2%80%99s-Biggest-Gotcha-with-New-Metro-Flex-Plans",
+    "term": "https://www.metropcs.com/shop/plans",
+    "throttle": "https://www.metrobyt-mobile.com/phone-plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "CORRECTED from 35: Metro's plan page says slower speeds may be noticed after 50GB/mo on the $50/mo plan (35GB is the $40 Period plan)",
+    "priority_after": "T-Mobile policy: most T-Mobile-branded plans prioritized before Essentials and Metro; heavy users slowed further",
+    "hotspot_gb": "8GB per third parties (BestPhonePlans, Yournavi); not on Metro's page in results; UpPhone broadband label shows none - conflicting",
+    "g5": "third-party feature list says 5G; mid-band access not confirmed",
+    "wifi_calling": "third-party feature list (bestmvno)",
+    "esim": "third-party feature list (bestmvno)",
+    "byod": "not found in sources searched 2026-12-08",
+    "intl": "Metro's plan page doesn't mention Mexico or Canada for this plan (2026-12-08)",
+    "perks": "100GB Google One listed for Flex Unlimited by Yournavi but Metro snippets attach it to Flex Up - conflicting",
+    "support": "not found in sources searched 2026-12-08",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "_all": "earlier note 'search budget ran out' resolved; Metro pages could not be fetched directly"
+   }
+  },
+  "Consumer Cellular|Unlimited (18-49)": {
+   "priority_gb": 35,
+   "priority_after": null,
+   "hotspot_gb": null,
+   "hotspot_after": null,
+   "video": null,
+   "g5": null,
+   "intl": null,
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": false,
+   "term": null,
+   "perks": null,
+   "throttle": "512 Kbps after ~50GB",
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.consumercellular.com/shopping/choose/plan",
+    "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
+    "throttle": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "conflicting QCI 8 vs 9 reports",
+    "hotspot_gb": "not found in sources searched 2026-12-08",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "intl": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08",
+    "priority_gb": "35GB high-speed on a single line; 50GB a line on multi-line plans (consumercellular.com, 2026-12-08)",
+    "video": "not stated by Consumer Cellular (2026-12-08)"
    }
   }
  }

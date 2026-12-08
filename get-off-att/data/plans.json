@@ -196,62 +196,80 @@
    "tax": true,
    "fee": 0,
    "act": 0,
-   "u": "https://www.totalwireless.com/m/plans/smartphone",
+   "u": "https://www.totalwireless.com/plans",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "With $5 Auto Pay discount. totalwireless.com plan table lists $50/$80/$95/$105/$135 for 1-5 lines with Auto Pay; Total's switch page says 'One line $50/mo with Auto Pay (taxes & Fees Included)'.",
-   "src": "https://www.totalwireless.com/m/plans/smartphone",
+   "n": "With the $5 Auto Pay discount (one per account). All taxes and fees included. $55 the first month. Unlimited hotspot at up to 5 Mbps; 720p video.",
+   "src": "https://www.totalwireless.com/plans",
    "checked": "2026-12-08"
   },
   {
    "c": "Total Wireless",
-   "p": "Total Base 5G Unlimited",
+   "p": "Total STARTER",
    "net": "V",
    "t": [
-    40,
-    null,
-    null,
-    null,
-    null
+    35,
+    75,
+    85,
+    95,
+    125
    ],
-   "tax": false,
+   "tax": true,
    "fee": 0,
    "act": 0,
-   "u": "https://www.totalwireless.com/plans/base-5g-unlimited",
+   "u": "https://www.totalwireless.com/plans",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "1-line price from the plan page ($20 shown as a bring-your-phone promo). Multi-line prices not confirmed. 5GB hotspot, 480p video. Not in Total's current plan table on 2026-12-08 (STARTER, MAX 5G BYO, MAX 5G, ALL ACCESS); may no longer be sold to new customers.",
-   "src": "https://www.totalwireless.com/plans/base-5g-unlimited",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "With the $5 Auto Pay discount (one per account). All taxes and fees included. $40 the first month. 480p video. Hotspot: the plan card says 10GB, the footnote says unlimited at up to 5 Mbps.",
+   "src": "https://www.totalwireless.com/plans",
+   "checked": "2026-12-08"
   },
   {
    "c": "Total Wireless",
-   "p": "Total 5G+ Unlimited",
+   "p": "Total MAX 5G BYO",
+   "net": "V",
+   "t": [
+    25,
+    55,
+    85,
+    105,
+    135
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.totalwireless.com/plans",
+   "cov": "https://www.totalwireless.com/coverage-map",
+   "n": "Bring your own phone. With the $5 Auto Pay discount (one per account). All taxes and fees included. New customers: $20 for 1 line with Auto Pay (promo, not counted). Unlimited hotspot at up to 5 Mbps; 720p video.",
+   "src": "https://www.totalwireless.com/plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total ALL ACCESS",
    "net": "V",
    "t": [
     60,
-    null,
-    null,
-    120,
-    null
+    90,
+    105,
+    115,
+    145
    ],
-   "tax": false,
+   "tax": true,
    "fee": 0,
    "act": 0,
-   "u": "https://www.totalwireless.com/kyop",
+   "u": "https://www.totalwireless.com/plans",
    "cov": "https://www.totalwireless.com/coverage-map",
-   "n": "1 line: $65, or $60 with Auto Pay (used). 4 lines: $30 per line ($120) per Total's bring-your-phone page, not combinable with Auto Pay. 2, 3 and 5 lines not confirmed. Not in Total's current plan table on 2026-12-08 (STARTER, MAX 5G BYO, MAX 5G, ALL ACCESS); may no longer be sold to new customers.",
-   "src": "https://www.totalwireless.com/kyop",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "With the $5 Auto Pay discount (one per account). All taxes and fees included. $65 the first month. Premium unlimited hotspot at up to 10 Mbps.",
+   "src": "https://www.totalwireless.com/plans",
+   "checked": "2026-12-08"
   },
   {
    "c": "Metro by T-Mobile",
-   "p": "Flex Unlimited",
+   "p": "Unlimited 5G Data",
    "net": "T",
    "t": [
     50,
-    null,
-    null,
+    80,
+    110,
     120,
     null
    ],
@@ -260,10 +278,10 @@
    "act": 0,
    "u": "https://www.metrobyt-mobile.com/phone-plans",
    "cov": "https://www.metrobyt-mobile.com/coverage/coverage-map",
-   "n": "With Auto Pay ($55 for 1 line without). Metro includes sales tax and regulatory fees in the price. metrobyt-mobile.com shows $50 for 1 line with AutoPay; its plan label lists $55/$85/$115/$125 for 1-4 lines before AutoPay, without saying how AutoPay applies per line. 4-line $120 ($30 a line) from earlier Metro pages; 2, 3 and 5 lines not confirmed. 50GB before slowdowns.",
+   "n": "With AutoPay ($5 more the first month). Sales tax and regulatory fees included. Up to 4 lines. 8GB hotspot; data may slow after 50GB. Mexico/Canada use not mentioned.",
    "src": "https://www.metrobyt-mobile.com/phone-plans",
-   "flag": 1,
-   "checked": "2026-12-08"
+   "checked": "2026-12-08",
+   "maxl": 4
   },
   {
    "c": "Boost Mobile",
@@ -641,7 +659,7 @@
    "tax": false,
    "fee": 4.69,
    "act": 35,
-   "u": "https://www.verizon.com/plans/unlimited/",
+   "u": "https://www.verizon.com/plans/unlimited/myplan/",
    "cov": "https://www.verizon.com/coverage-map/",
    "n": "With Auto Pay + paper-free billing ($10/line more without). verizon.com myPlan page, standard rates: $95 (1 line), $85/line (2), $70/line (3), $60/line (4+); 5 lines at the 4+ line rate. Plan updated 5/7/26 (Ultimate 1.0 retired).",
    "src": "https://www.verizon.com/plans/unlimited/myplan/",
@@ -796,16 +814,16 @@
    "tax": false,
    "fee": null,
    "act": null,
-   "u": "https://www.consumercellular.com/",
+   "u": "https://www.consumercellular.com/shopping/choose/plan",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://www.budgetseniors.com/telecom-streaming/consumer-cellular-plans-for-seniors/",
-   "n": "For customers 50+. Runs on AT&T or T-Mobile: ask for an AT&T SIM when you sign up, because Consumer Cellular can assign T-Mobile. With Auto Pay + eBilling ($40 for 1 line without). Price cut from $40 to $35 in Feb 2026 per third-party reviews. Taxes and fees extra; a $3.99/line fee and $10/line activation are reported but unconfirmed, so fees are unknown here. 3 lines conflict ($80 vs $85); 4-5 lines not published. Postpaid.",
+   "src": "https://www.consumercellular.com/shopping/choose/plan",
+   "n": "Account holder must be 50+. With the $5 AutoPay & eBilling credit. Taxes and fees extra (amounts unknown). 35GB high-speed data on 1 line, 50GB a line on 2+. Runs on AT&T or T-Mobile: ask for an AT&T SIM.",
    "checked": "2026-12-08",
    "flag": 1
   },
   {
    "c": "Consumer Cellular",
-   "p": "Unlimited (18+)",
+   "p": "Unlimited (18-49)",
    "net": "A",
    "via": "Runs on AT&T or T-Mobile. Ask for an AT&T SIM when you sign up, or you may get T-Mobile.",
    "via_src": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
@@ -813,16 +831,16 @@
     60,
     80,
     100,
-    120,
-    140
+    null,
+    null
    ],
    "tax": false,
    "fee": null,
    "act": null,
-   "u": "https://www.consumercellular.com/",
+   "u": "https://www.consumercellular.com/shopping/choose/plan",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
-   "n": "For customers under 50. Runs on AT&T or T-Mobile: ask for an AT&T SIM when you sign up, because Consumer Cellular can assign T-Mobile. With Auto Pay ($5 more without). Taxes and fees extra (amounts unconfirmed). One review instead reports +$15 per added line. About 50GB high-speed, then 512 kbps; video 480p.",
+   "src": "https://www.consumercellular.com/shopping/choose/plan",
+   "n": "Ages 18-49. With the $5 AutoPay & eBilling credit. Taxes and fees extra (amounts unknown). 35GB high-speed data on 1 line, 50GB a line on 2+. 4+ lines by phone only. Runs on AT&T or T-Mobile: ask for an AT&T SIM.",
    "checked": "2026-12-08",
    "flag": 1
   },
@@ -972,6 +990,36 @@
    ],
    "note": "Not on T-Mobile's plan page on 2026-12-08: it sells only T-Mix (Saver, Standard, More, Loaded). Existing customers may keep the plan.",
    "src": "https://www.t-mobile.com/cell-phone-plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total Base 5G Unlimited",
+   "replaced_by": "Total STARTER",
+   "last_t": [
+    40,
+    null,
+    null,
+    null,
+    null
+   ],
+   "note": "Not on Total's plan page on 2026-12-08 (it sells STARTER, MAX 5G BYO, MAX 5G and ALL ACCESS).",
+   "src": "https://www.totalwireless.com/plans",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total 5G+ Unlimited",
+   "replaced_by": "Total ALL ACCESS",
+   "last_t": [
+    60,
+    null,
+    null,
+    120,
+    null
+   ],
+   "note": "Not on Total's plan page on 2026-12-08 (it sells STARTER, MAX 5G BYO, MAX 5G and ALL ACCESS).",
+   "src": "https://www.totalwireless.com/plans",
    "checked": "2026-12-08"
   }
  ]

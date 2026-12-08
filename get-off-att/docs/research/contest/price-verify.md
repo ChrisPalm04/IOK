@@ -145,3 +145,19 @@ Some pages came back as empty shells (the page builds its prices in the browser)
 | Switching payoff | 6 | 0 | 1 | 4 |
 | Test before you leave | 6 | 0 | 0 | 0 |
 | Plan lineup | 0 | 1 | 0 | 0 |
+
+## Browser check, 2026-12-08 (owner, Claude in Chrome, read-only)
+
+Sites that blocked automated fetches were checked in a normal browser with the prompts in `browser-check-prompts.md`. Changes applied:
+
+- **Mint Unlimited:** $30 first line + $20 each added line ($30/$50/$70/$90/$110) on 3- or 12-month terms; 6-month term is $35/mo; no month-to-month. Video "SD".
+- **Tello:** $25 confirmed; 50GB full speed then reduced (priority not stated); cost recovery fee up to 30¢; video not stated.
+- **Red Pocket GSMA Premium:** $30/mo confirmed, AT&T network confirmed; hotspot not stated (removed 10GB).
+- **Spectrum:** Unlimited is $40 for 1 line, $60 for 2, +$30 a line after; Unlimited Plus $40/line confirmed; "Unlimited Premium" is named Unlimited Plus Premium ($50/mo card price). AutoPay and Spectrum Internet required. Buyout terms confirmed, plus: lines active 1 year, one-time, leased or paid-off phones excluded.
+- **Xfinity:** plans moved to xfinity.com/learn/mobile/plan; Select $30 and Plus $45 per line with Xfinity Internet confirmed; Select 50GB / 15GB hotspot / 720p; Plus 50GB hotspot / 4K.
+- **AT&T Fiber:** $35/$50/$60/$100 is a 12-month discount for any new fiber customer ($15/$15/$20/$25 off), not a wireless bundle price. Regular AutoPay prices are $50/$65/$80/$125. The only published wireless bundle discount is $25/mo on 5 Gig. Up to $99 installation.
+- **Total Wireless:** Base 5G Unlimited and 5G+ Unlimited retired. Current: STARTER $35/$75/$85/$95/$125, MAX 5G BYO $25/$55/$85/$105/$135, MAX 5G $50/$80/$95/$105/$135, ALL ACCESS $60/$90/$105/$115/$145, AutoPay, taxes and fees included.
+- **Metro:** the $50 plan ("Unlimited 5G Data") is $50/$80/$110/$120 for 1-4 lines with AutoPay, taxes included, up to 4 lines; 8GB hotspot; slows after 50GB; Mexico/Canada not mentioned.
+- **Consumer Cellular:** 18-49 unlimited $60/$80/$100 (4+ lines by phone); 50+ $35/$60; 35GB high-speed on 1 line, 50GB a line on 2+.
+- **Boost Unlimited Premium:** no separate hotspot cap (pulls from plan data); the 50GB is premium data.
+- **Verizon:** Plus/Ultimate live on /plans/unlimited/myplan; neither page says all data is priority, so priority is now "not confirmed". No old-phone payoff offer found. A new "Simplicity Plan" ($30 for 1 line, $100 for 4 with AutoPay and a switch discount) was seen but not added: 2-, 3- and 5-line prices aren't shown.
