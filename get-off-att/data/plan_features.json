@@ -1574,6 +1574,335 @@
     "term": "not found in carrier sources searched 2026-12-08",
     "g5": "plans page says every unlimited line gets 5G access; whether 5G+ (C-band/mmWave) is included per plan not confirmed"
    }
+  },
+  "Cricket Wireless|Select Unlimited": {
+   "priority_gb": 0,
+   "priority_after": "lowest",
+   "hotspot_gb": 0,
+   "hotspot_after": null,
+   "video": "SD",
+   "g5": null,
+   "intl": {
+    "ca_mx": "Calling/texting to Mexico & Canada; roaming data there conflicts across Cricket pages",
+    "other": null
+   },
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": "Cricket may slow all data when the network is busy",
+   "support": null,
+   "src": {
+    "priority_after": "https://www.bestphoneplans.net/news/data-priority",
+    "hotspot_gb": "https://www.whistleout.com/CellPhones/Guides/best-cricket-family-plans",
+    "video": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
+    "prepaid": "https://www.cricketwireless.com/cell-phone-plans",
+    "throttle": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
+    "intl": "https://www.cricketwireless.com/international",
+    "priority_gb": "https://www.bestphoneplans.net/news/data-priority"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "QCI 9 per third-party table; AT&T postpaid Extra/Premium are QCI 8",
+    "intl": "Cricket pages conflict on Mexico/Canada data for Select",
+    "video": "SD default (1.5-2 Mbps); can be changed in Stream More settings",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "Cricket Wireless|Smart Unlimited": {
+   "priority_gb": 0,
+   "priority_after": "lowest",
+   "hotspot_gb": 15,
+   "hotspot_after": null,
+   "video": "SD",
+   "g5": null,
+   "intl": {
+    "ca_mx": "Roaming in Mexico and Canada included (Canada use capped at 50% of usage)",
+    "other": null
+   },
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": [
+    "100GB cloud storage"
+   ],
+   "throttle": "Cricket may slow all data when the network is busy",
+   "support": null,
+   "src": {
+    "priority_after": "https://www.bestphoneplans.net/news/data-priority",
+    "hotspot_gb": "https://www.cricketwireless.com/support/mobile-wifi/mobile-hotspot",
+    "video": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
+    "intl": "https://www.cricketwireless.com/mexico-and-canada-roaming-plans",
+    "prepaid": "https://www.cricketwireless.com/cell-phone-plans",
+    "throttle": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
+    "perks": "https://bestmvno.com/cricket-wireless/cricket-wireless-updates-plans-with-more-hotspot-new-names/",
+    "priority_gb": "https://www.bestphoneplans.net/news/data-priority"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "QCI 9 per third-party table",
+    "perks": "third-party source",
+    "video": "SD default; adjustable",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "Cricket Wireless|Supreme Unlimited": {
+   "priority_gb": "unlimited",
+   "priority_after": "same as postpaid",
+   "hotspot_gb": 50,
+   "hotspot_after": "128 Kbps",
+   "video": "SD",
+   "g5": null,
+   "intl": {
+    "ca_mx": "Roaming in Mexico and Canada included (Canada use capped at 50% of usage)",
+    "other": null
+   },
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": [
+    "HBO Max Basic with ads",
+    "150GB cloud storage"
+   ],
+   "throttle": "Premium data won't slow based on usage; Cricket still says it may slow if network busy",
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
+    "priority_after": "https://www.bestphoneplans.net/news/data-priority",
+    "hotspot_gb": "https://www.cricketwireless.com/cell-phone-plans",
+    "hotspot_after": "https://www.cricketwireless.com/cell-phone-plans",
+    "video": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
+    "intl": "https://www.cricketwireless.com/mexico-and-canada-roaming-plans",
+    "prepaid": "https://www.cricketwireless.com/cell-phone-plans",
+    "perks": "https://www.cricketwireless.com/cell-phone-plans",
+    "throttle": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "QCI 8 per bestphoneplans = AT&T Extra/Premium class (below Elite/Turbo QCI 7); WhistleOut: only Cricket plan with unlimited premium data; ShopBack disputes any priority",
+    "video": "SD default; adjustable",
+    "g5": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "US Mobile|Unlimited Starter (Dark Star)": {
+   "priority_gb": 0,
+   "priority_after": "lowest",
+   "hotspot_gb": 20,
+   "hotspot_after": null,
+   "video": null,
+   "g5": null,
+   "intl": {
+    "ca_mx": null,
+    "other": "1GB roaming on annual plan; $15 roaming add-on otherwise"
+   },
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": "No high-speed cap on Dark Star (70GB on other networks)",
+   "support": null,
+   "src": {
+    "priority_after": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+    "hotspot_gb": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
+    "intl": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+    "throttle": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+    "prepaid": "https://www.usmobile.com/plans",
+    "priority_gb": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "QCI 9 on Dark Star unless priority add-on (US Mobile help page)",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "video": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "US Mobile|Unlimited Premium (Dark Star)": {
+   "priority_gb": "unlimited",
+   "priority_after": "same as postpaid",
+   "hotspot_gb": "unlimited",
+   "hotspot_after": null,
+   "video": null,
+   "g5": null,
+   "intl": {
+    "ca_mx": null,
+    "other": "Up to 20GB, 200 min, 250 texts roaming per month"
+   },
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": null,
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+    "priority_after": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+    "hotspot_gb": "https://www.phonearena.com/news/us-mobile-unlimited-data-premium-plan_id167515",
+    "intl": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+    "prepaid": "https://www.usmobile.com/plans"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "QCI 8 on Dark Star (self-published); US Mobile testing QCI 7 for VIP",
+    "hotspot_gb": "unlimited per PhoneArena (was 50GB, possibly promo); Android Authority says 200GB",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "video": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "throttle": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "Consumer Cellular|Unlimited (50+)": {
+   "priority_gb": 50,
+   "priority_after": null,
+   "hotspot_gb": null,
+   "hotspot_after": null,
+   "video": "480p",
+   "g5": null,
+   "intl": null,
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": false,
+   "term": null,
+   "perks": null,
+   "throttle": "512 Kbps after high-speed allowance (35-50GB)",
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+    "video": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+    "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
+    "throttle": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "conflicting: QCI 8 per some lists, deprioritized (QCI 9) per a plan listing",
+    "priority_gb": "high-speed allowance 35-50GB, sources vary",
+    "hotspot_gb": "not found in sources searched 2026-12-08",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "intl": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "Consumer Cellular|Unlimited (18+)": {
+   "priority_gb": 50,
+   "priority_after": null,
+   "hotspot_gb": null,
+   "hotspot_after": null,
+   "video": "480p",
+   "g5": null,
+   "intl": null,
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": false,
+   "term": null,
+   "perks": null,
+   "throttle": "512 Kbps after ~50GB",
+   "support": null,
+   "src": {
+    "priority_gb": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+    "video": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+    "prepaid": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
+    "throttle": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_after": "conflicting QCI 8 vs 9 reports",
+    "hotspot_gb": "not found in sources searched 2026-12-08",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "intl": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
+  },
+  "Red Pocket|Premium Unlimited (GSMA)": {
+   "priority_gb": 50,
+   "priority_after": null,
+   "hotspot_gb": 10,
+   "hotspot_after": null,
+   "video": null,
+   "g5": null,
+   "intl": null,
+   "wifi_calling": null,
+   "esim": null,
+   "byod": null,
+   "prepaid": true,
+   "term": null,
+   "perks": null,
+   "throttle": "slowed after 50GB high-speed",
+   "support": null,
+   "src": {
+    "priority_gb": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+    "hotspot_gb": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+    "throttle": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA",
+    "prepaid": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA"
+   },
+   "as_of": "2026-12-08",
+   "notes": {
+    "priority_gb": "carrierlytics calls it 50GB priority data; UpPhone says 10GB high-speed",
+    "priority_after": "not published",
+    "hotspot_after": "not found in sources searched 2026-12-08",
+    "video": "not found in sources searched 2026-12-08",
+    "g5": "not found in sources searched 2026-12-08",
+    "intl": "not found in sources searched 2026-12-08",
+    "wifi_calling": "not found in sources searched 2026-12-08",
+    "esim": "not found in sources searched 2026-12-08",
+    "byod": "not found in sources searched 2026-12-08",
+    "term": "not found in sources searched 2026-12-08",
+    "perks": "not found in sources searched 2026-12-08",
+    "support": "not found in sources searched 2026-12-08"
+   }
   }
  }
 }
