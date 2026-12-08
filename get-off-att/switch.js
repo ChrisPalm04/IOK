@@ -8,7 +8,7 @@
      2. Discounts and the fiber bundle (P2-4 discount_step and split_bundle).
      3. A personal checklist (P2-3 checklist_rules), ticks saved in localStorage under "goa-switch".
    Where a fact-check (docs/research/contest/factcheck-A/B) corrected a figure in the data files, the
-   corrected value is used here and the override is listed in FIX / PROGRAM_TERMS with the claim id.
+   corrected value is used here and the override is listed in FIX with the reason.
 
    Query parameters (from the home page result): ?lines=1-5 &owe=<total phone balance, $>
    &bill=<monthly AT&T phone bill, $> &svc=w|b|i &st=<state code> &left=<payments left> &credit=<monthly promo credit, $> */
@@ -25,40 +25,33 @@
   // T-Mobile Keep & Switch: data says "4 or 8 lines"; factcheck-B tmo-keep-switch (CORRECTED) says up to 4,
   // after 90+ days and 3+ payments on the old plan, new accounts only. Spectrum is not in switching.json yet:
   // factcheck-B spectrum-payoff (CORRECTED): $500 a line, 2 to 5 lines, needs Spectrum Internet.
-  var PROGRAM_TERMS = {
-    "T-Mobile": {lineCap: 4, minPayments: 3, form: "a virtual prepaid Mastercard, about 15 days after you qualify, that expires in 6 months",
-      rules: "Up to 4 lines. The AT&T phone plan must be at least 90 days old with at least 3 payments made. New T-Mobile accounts only.",
-      src: "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch"},
-    "Spectrum Mobile": {perLine: 500, lineCap: 5, minLines: 2, form: "a Visa Reward Card",
-      rules: "$500 a line, 2 to 5 lines ($2,500 most per account). Needs Spectrum Internet. One-time offer.",
-      src: "https://www.spectrum.com/mobile/switch"}
-  };
+  // Caps (per_line_max, max_lines, min_lines, per_account_max), method and conditions come from
+  // data/switching.json payoff_programs. Only the 3-payment rule is kept here, because the calculator
+  // needs it as a number (it's in T-Mobile's conditions text). Programs without a per-line amount
+  // (Verizon: no confirmed offer; US Mobile: a loan, unverified) are never counted as payback.
+  var MIN_PAYMENTS = {"T-Mobile": 3};
   // Free trials you can run while AT&T stays on (factcheck-B trial-verizon, trial-tmobile, trial-visible: VERIFIED).
   // US Mobile is left out on purpose: its trial starts by porting your number in, which ends that AT&T line
   // (factcheck-B trial-usmobile, CORRECTED).
+  // Fallback only: data/switching.json tests[] (requires_port_in: false) replaces this once loaded.
   var TRIALS = [
     {brand: "Verizon", net: "V", days: 30, note: "free eSIM, no credit card", src: "https://www.verizon.com/plans/free-trial"},
     {brand: "Visible", net: "V", days: 15, note: "free eSIM on Verizon's network, no card", src: "https://www.visible.com/help/free-trial"},
     {brand: "T-Mobile", net: "T", days: 30, note: "free eSIM in the T-Life app", src: "https://www.t-mobile.com/support/coverage/t-mobile-trial"}
   ];
-  // AT&T Fiber since 2026-06-07: alone / with AT&T postpaid wireless, AutoPay included
-  // (factcheck-B att-fiber-june2026, VERIFIED; data/isp_plans.json still shows the old $35 intro price).
+  // AT&T Fiber since 2026-06-07: alone / with AT&T postpaid wireless, AutoPay included (factcheck-B
+  // att-fiber-june2026). Replaced by data/isp_plans.json (AT&T price / price_bundle) once loaded.
   var FIBER = {src: "https://about.att.com/story/2026/new-att-fiber-plans.html",
     tiers: {"300": {name: "Fiber 300", alone: 50, bundled: 35}, "500": {name: "Fiber 500", alone: 65, bundled: 50},
       "1G": {name: "Fiber 1 Gig", alone: 80, bundled: 60}, "5G": {name: "Fiber 5 Gig", alone: 125, bundled: 100}}};
   // Step text the fact-checks corrected (applied over data/switching.json)
   var FIX = {
-    port: {detail: "Sign up with the new carrier and give it the account number, PIN and the name and ZIP on the AT&T account. Port every line in the same session. Mobile-to-mobile ports usually finish within hours under a voluntary industry standard; the FCC's one-business-day rule covers landline ports.",
-      time: "Usually a few hours", why: "factcheck-B fcc-port-1day", src2: "https://docs.fcc.gov/public/attachments/FCC-09-41A1_Rcd.pdf"},
     trial: {detail: "Keep AT&T on your phone and add a free trial eSIM as a second line. Test at home, at work, on your commute and indoors.",
-      why: "factcheck-B trial-usmobile"},
+      why: "the trial list is added per plan below"},
     "payoff-plan": {detail: "Porting ends the line, and AT&T bills the rest of the phone balance on the final bill. There is no early-termination fee on installment plans. Pay it yourself and claim a rival's payback if your new carrier has one, or wait if the calculator says so.",
       why: "factcheck-B usm-free-your-phone (unverifiable, left out)"},
-    equipment: {cost: "$0 if returned. If not: $150 for a Wi-Fi Gateway, $200 for an All-Fi Hub, $65 per extender.",
-      pitfall: "Keep the store receipt. It's your proof if a non-return fee shows up on the final bill.",
-      why: "factcheck-B att-gateway-return", src2: "https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html"},
-    "claim-payoff": {detail: "Upload AT&T's final bill (or financing screenshots) for each number: carrier, phone model, term, phone number and payoff amount.",
-      why: "factcheck-B tmo-keep-switch"}
+    equipment: {pitfall: "Keep the store receipt. It's your proof if a non-return fee shows up on the final bill.",
+      why: "the automatic-refund window is unconfirmed (factcheck-B att-gateway-return)"}
   };
   var ORDER = ["wait-date", "wait-nopay", "wait-nextup", "save-bill", "account-number", "check-lock", "compat", "internet-install",
     "payoff-plan", "trial", "payoff-unlock", "account-lock", "time-port", "pin", "port", "verify",
@@ -66,6 +59,7 @@
 
   /* ---------- helpers ---------- */
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); };
+  var firstUrl = function (u) { return safeUrl(String(u || "").split(/\s*;\s*/)[0]); };
   var safeUrl = function (u) { return /^https:\/\/[^\s"'<>]+$/.test(String(u || "")) ? String(u) : ""; };
   var cents = function (n) { return Math.round(n * 100) / 100; };
   var usd = function (n, d) {
@@ -74,6 +68,8 @@
     return (n < 0 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
   };
   var src = function (u, label) {
+    var list = String(u || "").split(/\s*;\s*/);
+    if (list.length > 1) return list.map(function (x, k) { return src(x, k ? "" : label); }).filter(Boolean).join(" ");
     u = safeUrl(u); if (!u) return "";
     var host = label || u.replace(/^https:\/\/(www\.)?/, "").split("/")[0];
     return '<a class="chip" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">' + esc(host) + "</a>";
@@ -98,7 +94,8 @@
     var bal = phones.filter(function (p) { return !prog.minPayments || (TERM - p.n) + w >= prog.minPayments; })
       .map(function (p) { return Math.max(0, p.B - p.B / p.n * w); })
       .sort(function (a, b) { return b - a; }).slice(0, prog.lineCap || Infinity);
-    return bal.reduce(function (s, b) { return s + Math.min(b, prog.perLine); }, 0);
+    var sum = bal.reduce(function (s, b) { return s + Math.min(b, prog.perLine); }, 0);
+    return prog.accountMax > 0 ? Math.min(sum, prog.accountMax) : sum;
   }
   function calc(inp) {
     var A = inp.A, phones = inp.phones || [], lines = inp.lines || 1, f = inp.f || 0, tie = inp.tie == null ? TIE : inp.tie;
@@ -127,7 +124,7 @@
 
   /* ---------- data ---------- */
   var getJSON = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-  var D = {plans: [], att: [], rates: {}, avg: 28.81, taxSrc: "", steps: [], programs: [], ok: false, sw: false};
+  var D = {plans: [], att: [], rates: {}, avg: 28.81, taxSrc: "", steps: [], programs: [], notTest: [], ok: false, sw: false};
   var cleanPlan = function (p) {
     if (!p || typeof p !== "object" || !Array.isArray(p.t)) return null;
     var n = function (v) { return v == null || !isFinite(+v) ? null : +v; };
@@ -207,14 +204,19 @@
     var loss = S.svc === "b" && S.keep ? tier.alone - tier.bundled : 0;
     var rows = D.plans.map(function (p) { return {p: p, m: price(p, lines, rate)}; }).filter(function (x) { return x.m != null; });
     var cheapest = rows.filter(function (x) { return !x.p.bund; }).sort(function (a, b) { return a.m - b.m; })[0];
-    var tmo = rows.filter(function (x) { return x.p.c === "T-Mobile" && x.p.kp > 0; }).sort(function (a, b) { return a.m - b.m; })[0];
-    var spec = rows.filter(function (x) { return x.p.c === "Spectrum Mobile"; }).sort(function (a, b) { return a.m - b.m; })[0];
-    var tprog = D.programs.filter(function (g) { return g && g.brand === "T-Mobile"; })[0];
     var options = [];
     var opt = function (id, x, prog, label) { options.push({id: id, x: x, label: label, R: cents(x.m + loss), one: x.p.act * lines, prog: prog}); };
     if (cheapest) opt("cheap", cheapest, null, "Cheapest plan");
-    if (phones.length && tmo && tprog && +tprog.per_line_max > 0) opt("tmo", tmo, {perLine: +tprog.per_line_max, lineCap: PROGRAM_TERMS["T-Mobile"].lineCap, minPayments: PROGRAM_TERMS["T-Mobile"].minPayments, brand: "T-Mobile", src: safeUrl(tprog.source)}, "Pays back your phone");
-    if (phones.length && spec && lines >= PROGRAM_TERMS["Spectrum Mobile"].minLines) opt("spec", spec, {perLine: PROGRAM_TERMS["Spectrum Mobile"].perLine, lineCap: PROGRAM_TERMS["Spectrum Mobile"].lineCap, minLines: 2, brand: "Spectrum Mobile", src: PROGRAM_TERMS["Spectrum Mobile"].src}, "Pays back your phone, needs Spectrum Internet");
+    if (phones.length) D.programs.forEach(function (g, k) {
+      var per = g && +g.per_line_max;
+      if (!(per > 0) || typeof g.brand !== "string" || (+g.min_lines > 0 && lines < +g.min_lines)) return;
+      // T-Mobile: only the plans our data marks as Keep & Switch eligible (kp)
+      var x = rows.filter(function (r) { return r.p.c === g.brand && (g.brand !== "T-Mobile" || r.p.kp > 0); }).sort(function (a, b) { return a.m - b.m; })[0];
+      if (!x) return;
+      opt("pay" + k, x, {perLine: per, lineCap: +g.max_lines > 0 ? +g.max_lines : Infinity, minLines: +g.min_lines || 0, accountMax: +g.per_account_max || 0,
+        minPayments: MIN_PAYMENTS[g.brand] || 0, brand: g.brand, method: String(g.method || ""), max: String(g.max || ""), conditions: String(g.conditions || ""), src: String(g.source || "")},
+        "Pays back your phone" + (x.p.bund ? ", needs " + g.brand.replace(/ Mobile$/, "") + " home internet" : ""));
+    });
     var res = A > 0 && options.length ? calc({A: A, phones: phones, options: options, lines: lines}) : null;
     return {rate: rate, lines: lines, phones: phones, I: cents(I), C: cents(C), A: A, Asrc: Asrc, attPlan: attPlan, options: options, res: res, loss: loss, tier: tier, cheapest: cheapest, rows: rows};
   }
@@ -231,7 +233,7 @@
     var h = R.saveVsStay <= 0
       ? '<p class="verdict-h">Staying is cheaper for you.</p><p class="lead">On these numbers, AT&amp;T costs ' + usd(-R.saveVsStay) + " less than " + name(R.pick) + " over the next " + R.T + " months. Keep it, and check again when your plan or phone changes.</p>"
       : R.wait
-      ?'<p class="verdict-h">Wait ' + R.wait + " month" + (R.wait > 1 ? "s" : "") + ". Then go.</p><p class=\"lead\">Leave around <b>" + monthFrom(R.wait) + "</b> for " + name(R.pick) + ". Waiting saves you " + usd(R.saveVsWait) + " compared with leaving now, because your promo credit is bigger than what switching saves each month.</p>"
+      ?'<p class="verdict-h">Wait ' + R.wait + " month" + (R.wait > 1 ? "s" : "") + ". Then go.</p><p class=\"lead\">Leave around <b>" + monthFrom(R.wait) + "</b> for " + name(R.pick) + ". Waiting saves you " + usd(R.saveVsWait) + " compared with leaving now, because your promo credits keep coming while you wait.</p>"
       : '<p class="verdict-h">Leave now.</p><p class="lead">Go to ' + name(R.pick) + ". Over the next " + R.T + " months that costs <b>" + usd(R.saveVsStay) + " less</b> than staying with AT&amp;T" + (R.saveVsWait > 0 ? ", and " + usd(R.saveVsWait) + " less than waiting for your last promo credit" : "") + ".</p>";
     if (!R.wait && best.marginal > 0 && R.saveVsStay > 0) h +="<p>Each month you wait costs you about <b>" + usd(best.marginal) + "</b>.</p>";
     if (R.forfeit > 0) h += "<p>Leaving " + (R.wait ? "then" : "now") + " gives up " + usd(R.forfeit) + " in promo credits. That's already counted above.</p>";
@@ -249,9 +251,9 @@
     var pb = "";
     M.options.forEach(function (m) {
       if (!m.prog) return;
-      var o = byId[m.id], terms = PROGRAM_TERMS[m.prog.brand] || {}, c = byId.cheap;
+      var o = byId[m.id], c = byId.cheap;
       pb += '<div class="opt"><h3>' + esc(m.prog.brand) + " pays back " + usd(o.back) + "</h3>" +
-        "<p>You pay AT&amp;T " + usd(R.sumB) + " first. " + esc(m.prog.brand) + " pays back " + usd(o.back) + " as " + esc(terms.form || "a card") + ". " + esc(terms.rules || "") + " " + src(m.prog.src) + "</p>";
+        "<p>You pay AT&amp;T " + usd(R.sumB) + " first. " + esc(m.prog.brand) + " pays back " + usd(o.back) + (m.prog.method ? " (" + esc(m.prog.method.replace(/;.*$/, "")) + ")" : "") + ". " + esc(m.prog.max) + ". " + esc(m.prog.conditions) + " " + src(m.prog.src) + "</p>";
       if (c && o.R > c.R && o.back > 0) {
         var be = (o.back - (o.one - c.one)) / (o.R - c.R);
         pb += "<p>It costs " + usd(o.R - c.R) + " a month more than " + name("cheap") + (be > 0 ? ", so the cheaper plan catches up after <b>" + be.toFixed(1) + " months</b>." : ", and the payback doesn't cover the difference.") + "</p>";
@@ -332,7 +334,7 @@
         : owe && S.unl !== "yes" ? "<p>Your phone isn't paid off, so it's probably locked. Run the trial after you pay off and unlock, before you port. Or borrow an unlocked phone.</p>"
           : "<p>Your phone needs to be unlocked and support eSIM. Your AT&amp;T line keeps working while you test.</p>");
     $("trialOut").innerHTML = S.svc === "i" ? how : how + '<ul class="facts">' + list.map(function (t) { return "<li><b>" + esc(t.brand) + ": " + t.days + " days</b>, " + esc(t.note) + ". One trial per 12 months. " + src(t.src) + "</li>"; }).join("") +
-      "</ul><p class=\"meta\">Not a test: US Mobile's free trial starts by moving your number to US Mobile, which ends that line at AT&amp;T. " + src("https://www.usmobile.com/blog/free-esim-trial/", "usmobile.com") + "</p>";
+      "</ul>" + (D.notTest.length ? D.notTest : [{brand: "US Mobile", src: "https://www.usmobile.com/blog/free-esim-trial/"}]).map(function (x) { return '<p class="meta">Not a test: ' + esc(x.brand) + "'s free trial starts by moving your number there, which ends that line at AT&amp;T. " + src(x.src) + "</p>"; }).join("");
   }
 
   /* ---------- render: checklist ---------- */
@@ -377,9 +379,9 @@
       if ((id === "pin" || id === "port") && wait) extra.push("Wait until " + monthFrom(R.wait) + ".");
       if (id === "time-port" && M.A > 0) extra.push("AT&T charges the whole bill period. On a " + usd(M.A) + " bill, porting on day 26 of a 30-day cycle wastes about " + usd(M.A * 4 / 30) + "; on day 2, " + usd(M.A * 28 / 30) + ".");
       if (id === "claim-payoff" && prog) {
-        var t = PROGRAM_TERMS[prog.brand] || {};
-        extra.push(prog.brand + " pays back up to " + usd(prog.perLine, 0) + " a phone as " + (t.form || "a card") + ". For you: " + usd(M.res ? (M.res.opts.filter(function (o) { return o.id === pick.id; })[0] || {}).back : 0) + ".");
+        extra.push(prog.brand + " pays back up to " + usd(prog.perLine, 0) + " a phone" + (prog.method ? " (" + prog.method.replace(/;.*$/, "") + ")" : "") + ". For you: " + usd(M.res ? (M.res.opts.filter(function (o) { return o.id === pick.id; })[0] || {}).back : 0) + ".");
         st.source = prog.src || st.source;
+        if (prog.brand !== "T-Mobile") st.detail = "Upload AT&T's final bill (or financing screenshots) for each number: carrier, phone model, term, phone number and payoff amount.";
       }
       if (id === "equipment") extra.push("Return within 21 days to The UPS Store or FedEx Office.");
       st.extra = extra; st.warn = warn;
@@ -438,10 +440,31 @@
   }
 
   function init(data) {
-    var plans = data[0], taxes = data[1], sw = data[2];
+    var plans = data[0], taxes = data[1], sw = data[2], isp = data[3];
     if (plans && Array.isArray(plans.plans)) { D.plans = plans.plans.map(cleanPlan).filter(Boolean); D.att = (plans.att || []).map(cleanPlan).filter(Boolean); D.ok = D.plans.length > 0 && D.att.length > 0; }
     if (taxes && taxes.rates) { Object.keys(taxes.rates).forEach(function (k) { if (/^[A-Z]{2}$/.test(k) && isFinite(+taxes.rates[k])) D.rates[k] = +taxes.rates[k]; }); if (isFinite(+taxes.avg)) D.avg = +taxes.avg; D.taxSrc = safeUrl(taxes.source); }
     if (sw && Array.isArray(sw.steps)) { D.steps = sw.steps; D.programs = Array.isArray(sw.payoff_programs) ? sw.payoff_programs : []; D.sw = true; }
+    if (sw && Array.isArray(sw.tests)) {
+      var NET = {Verizon: "V", Visible: "V", "T-Mobile": "T"}, t = [];
+      sw.tests.forEach(function (x) {
+        if (!x || typeof x.brand !== "string" || !(+x.days > 0) || !/trial/i.test(String(x.offer || ""))) return;
+        if (x.requires_port_in === true) { D.notTest.push({brand: x.brand, src: firstUrl(x.source)}); return; }
+        if (x.requires_port_in !== false) return; // unknown: don't call it a test
+        t.push({brand: x.brand, net: NET[x.brand] || "", days: +x.days, note: String(x.cost || ""), src: firstUrl(x.source)});
+      });
+      if (t.length) TRIALS = t;
+    }
+    var att = isp && isp.providers && Object.keys(isp.providers).map(function (k) { return isp.providers[k]; }).filter(function (p) { return p && p.name === "AT&T"; })[0];
+    if (att && Array.isArray(att.plans)) {
+      var TIER = {300: "300", 500: "500", 1000: "1G", 5000: "5G"};
+      att.plans.forEach(function (p) {
+        var k = p && p.tech === "fiber" && TIER[+p.down];
+        if (k && isFinite(+p.price) && +p.price > 0 && isFinite(+p.price_bundle) && +p.price_bundle > 0) {
+          FIBER.tiers[k] = {name: FIBER.tiers[k].name, alone: +p.price, bundled: +p.price_bundle};
+          if (safeUrl(p.src)) FIBER.src = p.src;
+        }
+      });
+    }
     // Fill the selects
     $("plan").innerHTML = D.att.map(function (p) { return '<option value="' + esc(p.p) + '">' + esc(p.p) + "</option>"; }).join("");
     $("st").innerHTML = '<option value="">National average (' + D.avg.toFixed(2) + "%)</option>" + Object.keys(D.rates).sort().map(function (k) { return '<option value="' + k + '">' + k + " (" + D.rates[k].toFixed(2) + "%)</option>"; }).join("");
@@ -486,8 +509,8 @@
       writeForm(); M = model(); renderCalc(M); renderDisc(M); renderTrials(M); renderChecklist(M);
       $("forgetMsg").textContent = "Your answers and ticks are erased from this browser.";
     });
-    Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.json"), getJSON("data/switching.json")]).then(init);
+    Promise.all([getJSON("data/plans.json"), getJSON("data/taxes.json"), getJSON("data/switching.json"), getJSON("data/isp_plans.json")]).then(init);
   });
 
-  window.goaSwitch = Object.freeze({calc: calc, payback: payback, price: price, PROGRAM_TERMS: PROGRAM_TERMS, FIBER: FIBER, TRIALS: TRIALS});
+  window.goaSwitch = Object.freeze({calc: calc, payback: payback, price: price, FIBER: FIBER, trials: function () { return TRIALS.slice(); }, programs: function () { return D.programs.slice(); }});
 })();

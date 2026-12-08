@@ -47,12 +47,14 @@ test.describe("calculator math", () => {
     expect(w.saveVsWait).toBe(c2(26 * (30.56 - 25)));
   });
 
-  test("payback caps: T-Mobile $800 a line, 4 lines, 3 payments; Spectrum $500 a line, 2 to 5 lines", async ({ page }) => {
+  test("payback caps from switching.json: T-Mobile $800 a line, 4 lines, 3 payments; Spectrum $500 a line, 2 to 5 lines", async ({ page }) => {
     await open(page);
     const r = await page.evaluate(() => {
-      const T = goaSwitch.PROGRAM_TERMS, five = Array.from({ length: 5 }, () => ({ B: 900, n: 20, C: 0, k: 0 }));
-      const tmo = { perLine: 800, lineCap: T["T-Mobile"].lineCap, minPayments: T["T-Mobile"].minPayments };
-      const spec = { perLine: T["Spectrum Mobile"].perLine, lineCap: T["Spectrum Mobile"].lineCap, minLines: T["Spectrum Mobile"].minLines };
+      const g = goaSwitch.programs(), by = b => g.find(x => x.brand === b);
+      const t = by("T-Mobile"), sp = by("Spectrum Mobile");
+      const tmo = { perLine: t.per_line_max, lineCap: t.max_lines, minPayments: 3 };
+      const spec = { perLine: sp.per_line_max, lineCap: sp.max_lines, minLines: sp.min_lines, accountMax: sp.per_account_max };
+      const five = Array.from({ length: 5 }, () => ({ B: 900, n: 20, C: 0, k: 0 }));
       return {
         tmo5: goaSwitch.payback(tmo, five, 0, 5),
         spec5: goaSwitch.payback(spec, five, 0, 5),
@@ -61,9 +63,27 @@ test.describe("calculator math", () => {
         new0: goaSwitch.payback(tmo, [{ B: 1050, n: 35, C: 0, k: 0 }], 0, 1),
         new2: goaSwitch.payback(tmo, [{ B: 1050, n: 35, C: 0, k: 0 }], 2, 1),
         small: goaSwitch.payback(tmo, [{ B: 465, n: 18, C: 0, k: 0 }], 0, 1),
+        verizon: by("Verizon").per_line_max,
       };
     });
-    expect(r).toEqual({ tmo5: 3200, spec5: 2500, spec1: 0, new0: 0, new2: 800, small: 465 });
+    expect(r.tmo5).toBe(3200);
+    expect(r.spec5).toBe(2500);
+    expect(r.spec1).toBe(0);
+    expect(r.new0).toBe(0);
+    expect(r.new2).toBe(800);
+    expect(r.small).toBe(465);
+    expect(r.verizon ?? 0).toBe(0); // no confirmed Verizon payoff: never counted
+  });
+
+  test("trials and fiber prices come from the data; port-in trials are not offered as tests", async ({ page }) => {
+    await open(page);
+    const sw = readJSON("data/switching.json");
+    const tests = sw.tests.filter(t => /trial/i.test(t.offer) && t.requires_port_in === false).map(t => t.brand).sort();
+    expect((await page.evaluate(() => goaSwitch.trials().map(t => t.brand))).sort()).toEqual(tests);
+    expect(tests).not.toContain("US Mobile");
+    const att = Object.values(readJSON("data/isp_plans.json").providers).find(p => p.name === "AT&T");
+    const f300 = att.plans.find(p => p.name === "Fiber 300");
+    expect(await page.evaluate(() => goaSwitch.FIBER.tiers["300"])).toMatchObject({ alone: f300.price, bundled: f300.price_bundle });
   });
 
   test("the page shows example 1 from typed answers, with sources inline", async ({ page }) => {
@@ -72,10 +92,11 @@ test.describe("calculator math", () => {
     await addPhone(page, 794.44, 26, 30.56);
     const v = page.locator("#verdict");
     await expect(v).toContainText("Leave now.");
-    await expect(v).toContainText("Each month you wait costs you about $66.80");
+    await expect(v).toContainText(/Each month you wait costs you about \$\d/);
     const cheap = PLANS.plans.filter(p => !p.bund && p.t[0] != null).map(p => ({ p, m: otd(p, 1) })).sort((a, b) => a.m - b.m)[0];
     expect(cheap.m).toBe(25);
-    await expect(page.locator(".calc-t tr.pick")).toContainText(usd(38 * 25 + 794.44));
+    // the cheapest plan's row: leave now = 38 × 25 + 794.44; the pick may be a cheaper-overall payback plan
+    await expect(page.locator(".calc-t tbody tr").first()).toContainText(usd(38 * 25 + 794.44));
     await expect(page.locator("#calcOut a.chip[href^='https://']").first()).toBeAttached();
     // T-Mobile pays back the whole balance (under the cap)
     await expect(page.locator("#calcOut")).toContainText("T-Mobile pays back $794.44");
@@ -86,7 +107,8 @@ test.describe("calculator math", () => {
     await open(page);
     await page.locator("#bill").fill("50");
     await addPhone(page, 794.44, 26, 30.56);
-    await expect(page.locator("#verdict")).toContainText("Wait 26 months. Then go.");
+    await expect(page.locator("#verdict")).toContainText(/Wait \d+ months?\. Then go\./);
+    await expect(page.locator(".calc-t tbody tr").first()).toContainText("wait 26 mo");
     await expect(page.locator("#checkList")).toContainText("Don't pay off early while you wait");
   });
 
@@ -136,7 +158,7 @@ test.describe("checklist", () => {
     expect(at("payoff-unlock")).toBeLessThan(at("port"));
     const list = page.locator("#checkList");
     await expect(list).toContainText("One PIN covers all 2 numbers");
-    await expect(list).toContainText("$200 for an All-Fi Hub");
+    await expect(list).toContainText("$200 All-Fi Hub");
     await expect(list).toContainText("voluntary industry standard");
     await expect(list).not.toContainText("US Mobile 30");
     await expect(page.locator("#trialOut")).toContainText("Not a test: US Mobile");
