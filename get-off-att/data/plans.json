@@ -77,7 +77,7 @@
    "act": 0,
    "u": "https://www.usmobile.com/",
    "cov": "https://www.usmobile.com/coverage-map",
-   "n": "Taxes and fees included. Pick its Verizon or T-Mobile network, not its AT&T option. $22.50/mo if paid yearly.",
+   "n": "Taxes and fees included. This entry is its Verizon or T-Mobile network; the Dark Star (AT&T) option is listed separately. $22.50/mo if paid yearly.",
    "src": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/",
    "checked": "2026-12-07"
   },
@@ -97,7 +97,7 @@
    "act": 0,
    "u": "https://www.usmobile.com/",
    "cov": "https://www.usmobile.com/coverage-map",
-   "n": "Taxes and fees included. Priority data and hotspot. Pick its Verizon or T-Mobile network. Verified 2026-12-07: usmobile.com Nov-Dec 2026 posts give $44 a line, no multi-line discount ($390/yr if paid yearly).",
+   "n": "Taxes and fees included. Priority data and hotspot. This entry is its Verizon or T-Mobile network; Dark Star (AT&T) is listed separately. Verified 2026-12-07: usmobile.com Nov-Dec 2026 posts give $44 a line, no multi-line discount ($390/yr if paid yearly).",
    "src": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
    "checked": "2026-12-07"
   },
@@ -268,7 +268,10 @@
   {
    "c": "Boost Mobile",
    "p": "Unlimited",
-   "net": "B",
+   "net": "A",
+   "owned_by": "EchoStar",
+   "via": "Runs on AT&T's network since Nov 15, 2025 (Boost keeps its own core; T-Mobile roaming in some areas).",
+   "via_src": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926108968/sats-20251231xars.pdf",
    "t": [
     25,
     50,
@@ -281,14 +284,17 @@
    "act": 0,
    "u": "https://www.boostmobile.com/plans",
    "cov": "https://www.boostmobile.com/coverage-map",
-   "n": "Boost's own 5G core; phones also ride other carriers' towers, which can include AT&T. $25 a line with Auto Pay ($30 without), 30 GB premium data, taxes extra. Verified 2026-12-07: boostmobile.com plans page and help center both give $25 a line with Auto Pay (price for life).",
    "src": "https://www.boostmobile.com/plans",
+   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K; Boost keeps its own 5G core, T-Mobile roaming in some areas). $25 a line with Auto Pay ($30 without), 30 GB high-speed data, taxes extra. Price verified 2026-12-07 on boostmobile.com plans page and help center (price for life).",
    "checked": "2026-12-07"
   },
   {
    "c": "Boost Mobile",
    "p": "Unlimited Premium",
-   "net": "B",
+   "net": "A",
+   "owned_by": "EchoStar",
+   "via": "Runs on AT&T's network since Nov 15, 2025 (Boost keeps its own core; T-Mobile roaming in some areas).",
+   "via_src": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926108968/sats-20251231xars.pdf",
    "t": [
     60,
     120,
@@ -301,8 +307,8 @@
    "act": 0,
    "u": "https://www.boostmobile.com/plans",
    "cov": "https://www.boostmobile.com/coverage-map",
-   "n": "With Auto Pay. 50GB high-speed data, hotspot, North America Connect. Multi-line discounts not confirmed, so 2-5 lines are 1-line price x lines.",
    "src": "https://help.boostmobile.com/docs/unlimited-premium-terms",
+   "n": "Runs on AT&T's network since Nov 15, 2025 (EchoStar 10-K). With Auto Pay. 50GB high-speed data, hotspot, North America Connect. Multi-line discounts not confirmed, so 2-5 lines are 1-line price x lines.",
    "checked": "2026-12-08",
    "flag": 1
   },
@@ -325,7 +331,22 @@
    "n": "Needs Spectrum Internet and Auto Pay. $10 more a line if internet ends. Promo: first line free for 1 year (not counted).",
    "bund": 1,
    "src": "https://www.spectrum.com/mobile/plans",
-   "checked": "2026-12-07"
+   "checked": "2026-12-07",
+   "payoff": {
+    "name": "Phone balance buyout",
+    "per_line": 500,
+    "max_lines": 5,
+    "min_lines": 2,
+    "per_account": 2500,
+    "form": "Visa Reward Card",
+    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "new_accounts_only": null,
+    "src": [
+     "https://www.spectrum.com/mobile/switch",
+     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "Spectrum Mobile",
@@ -347,7 +368,22 @@
    "src": "https://www.spectrum.com/mobile/plans",
    "checked": "2026-12-08",
    "bund": 1,
-   "flag": 1
+   "flag": 1,
+   "payoff": {
+    "name": "Phone balance buyout",
+    "per_line": 500,
+    "max_lines": 5,
+    "min_lines": 2,
+    "per_account": 2500,
+    "form": "Visa Reward Card",
+    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "new_accounts_only": null,
+    "src": [
+     "https://www.spectrum.com/mobile/switch",
+     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "Spectrum Mobile",
@@ -369,7 +405,22 @@
    "src": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
    "checked": "2026-12-08",
    "bund": 1,
-   "flag": 1
+   "flag": 1,
+   "payoff": {
+    "name": "Phone balance buyout",
+    "per_line": 500,
+    "max_lines": 5,
+    "min_lines": 2,
+    "per_account": 2500,
+    "form": "Visa Reward Card",
+    "terms": "Needs Spectrum Internet. At least 2 lines; $500 a line up to 5 lines ($2,500 per account). Early termination fees, leases and interest are not covered. One-time offer.",
+    "new_accounts_only": null,
+    "src": [
+     "https://www.spectrum.com/mobile/switch",
+     "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "Xfinity Mobile",
@@ -450,10 +501,27 @@
     125
    ],
    "u": "https://www.t-mobile.com/cell-phone-plans",
-   "n": "With $5/line Auto Pay discount. 2 lines $90 and 3 lines $90 ($30 a line, 3rd-line-free credit) per t-mobile.com; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data. The 1-line $60 price was not confirmed on 2026-12-07.",
+   "n": "With $5/line Auto Pay discount. 2 lines $90 and 3 lines $90 ($30 a line, 3rd-line-free credit) per t-mobile.com; 4-5 lines use the limited-time $25/line 4+ line offer. 50 GB premium data. The 1-line $60 price was not confirmed on 2026-12-07. Keep & Switch pays off up to $800 a phone (prepaid card, up to 4 lines).",
    "src": "https://www.t-mobile.com/cell-phone-plans",
    "flag": 1,
-   "checked": "2026-12-07"
+   "checked": "2026-12-07",
+   "kp": 800,
+   "payoff": {
+    "name": "Keep & Switch",
+    "per_line": 800,
+    "max_lines": 4,
+    "min_lines": 1,
+    "per_account": null,
+    "form": "Virtual prepaid Mastercard; expires after 6 months",
+    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
+    "new_accounts_only": true,
+    "src": [
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
+     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "T-Mobile",
@@ -474,7 +542,23 @@
    "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Keep & Switch pays off up to $800 a phone (prepaid card, up to 4 lines).",
    "kp": 800,
    "src": "https://www.t-mobile.com/cell-phone-plans",
-   "checked": "2026-12-07"
+   "checked": "2026-12-07",
+   "payoff": {
+    "name": "Keep & Switch",
+    "per_line": 800,
+    "max_lines": 4,
+    "min_lines": 1,
+    "per_account": null,
+    "form": "Virtual prepaid Mastercard; expires after 6 months",
+    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
+    "new_accounts_only": true,
+    "src": [
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
+     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "T-Mobile",
@@ -495,7 +579,23 @@
    "n": "With $5/line Auto Pay discount and the 3rd-line-free credit. Adds satellite texting and streaming. Keep & Switch up to $800 a phone (up to 4 lines). Verified 2026-12-07: t-mobile.com lists $105/$180/$230/$280 for 1-4 lines before AutoPay and $56.67 a line for 3 lines with AutoPay; 5 lines at the same per-line step.",
    "kp": 800,
    "src": "https://www.t-mobile.com/cell-phone-plans",
-   "checked": "2026-12-07"
+   "checked": "2026-12-07",
+   "payoff": {
+    "name": "Keep & Switch",
+    "per_line": 800,
+    "max_lines": 4,
+    "min_lines": 1,
+    "per_account": null,
+    "form": "Virtual prepaid Mastercard; expires after 6 months",
+    "terms": "Port from a postpaid carrier. The old carrier's phone plan must have been active at least 90 days with at least 3 payments made. New T-Mobile accounts only since July 9, 2026 (existing T-Mobile voice accounts excluded). The card comes about 15 days after the requirements are met.",
+    "new_accounts_only": true,
+    "src": [
+     "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+     "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
+     "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720"
+    ],
+    "checked": "2026-12-08"
+   }
   },
   {
    "c": "Verizon",
@@ -578,6 +678,190 @@
    "src": "https://blog.tello.com/news/dive-into-a-better-unlimited-50-gb-for-25/",
    "checked": "2026-12-08",
    "flag": 1
+  },
+  {
+   "c": "Cricket Wireless",
+   "p": "Select Unlimited",
+   "net": "A",
+   "owned_by": "AT&T",
+   "via": "Owned by AT&T. Uses AT&T's network.",
+   "via_src": "https://www.cricketwireless.com/privacy",
+   "t": [
+    35,
+    65,
+    90,
+    100,
+    120
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.cricketwireless.com/cell-phone-plans",
+   "cov": "https://www.cricketwireless.com/map",
+   "src": "https://www.cricketwireless.com/support/plans-and-features/family-plans",
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (per account, from the 2nd month). New lines only. No hotspot. Lower data priority than AT&T's main plans (third-party tests). $25 per line activation only in Cricket stores. 1-line price conflicts ($35 with Auto Pay vs $40 on some Cricket pages, the no-Auto Pay price); 2-5 line totals from Cricket's family page and third-party extracts.",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Cricket Wireless",
+   "p": "Smart Unlimited",
+   "net": "A",
+   "owned_by": "AT&T",
+   "via": "Owned by AT&T. Uses AT&T's network.",
+   "via_src": "https://www.cricketwireless.com/privacy",
+   "t": [
+    45,
+    75,
+    95,
+    110,
+    130
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.cricketwireless.com/cell-phone-plans",
+   "cov": "https://www.cricketwireless.com/map",
+   "src": "https://www.bestphoneplans.net/plans/cricket-smart-unlimited-5-lines",
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). 15GB hotspot, Mexico/Canada roaming. Lower data priority than AT&T's main plans (third-party tests). 2-line $75 on Cricket's multi-line page; 3-5 line totals from third-party extracts. Store activation $25 per line.",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Cricket Wireless",
+   "p": "Supreme Unlimited",
+   "net": "A",
+   "owned_by": "AT&T",
+   "via": "Owned by AT&T. Uses AT&T's network.",
+   "via_src": "https://www.cricketwireless.com/privacy",
+   "t": [
+    55,
+    90,
+    110,
+    130,
+    160
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.cricketwireless.com/cell-phone-plans",
+   "cov": "https://www.cricketwireless.com/map",
+   "src": "https://www.bestphoneplans.net/plans/cricket-supreme-unlimited-5-lines",
+   "n": "Owned by AT&T. Taxes and fees included. With the $5 Auto Pay credit (from the 2nd month). Unlimited priority data, 50GB hotspot, HBO Max Basic with ads, Mexico/Canada roaming. Same priority class as AT&T Extra/Premium per a third-party table. 2-line $90 from Cricket's multi-line page; 3-5 line totals from third-party extracts. Store activation $25 per line.",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "US Mobile",
+   "p": "Unlimited Starter (Dark Star)",
+   "net": "A",
+   "via": "US Mobile's Dark Star network uses AT&T's towers.",
+   "via_src": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+   "t": [
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.usmobile.com/plans",
+   "cov": "https://www.usmobile.com/coverage-map",
+   "src": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+   "n": "Taxes and fees included. Choose the Dark Star (AT&T) network. On Dark Star, high-speed data is not capped (70GB soft cap on other networks), 20GB hotspot, lowest priority (QCI 9) unless priority add-on. $22.50/mo if paid yearly. No multi-line discount; price x lines.",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "US Mobile",
+   "p": "Unlimited Premium (Dark Star)",
+   "net": "A",
+   "via": "US Mobile's Dark Star network uses AT&T's towers.",
+   "via_src": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+   "t": [
+    44,
+    88,
+    132,
+    176,
+    220
+   ],
+   "tax": true,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.usmobile.com/plans",
+   "cov": "https://www.usmobile.com/coverage-map",
+   "src": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
+   "n": "Taxes and fees included. Choose the Dark Star (AT&T) network. Priority data (US Mobile self-published QCI 8, same class as AT&T Extra/Premium). $390/yr if paid yearly. No multi-line discount; price x lines.",
+   "checked": "2026-12-08"
+  },
+  {
+   "c": "Consumer Cellular",
+   "p": "Unlimited (50+)",
+   "net": "A",
+   "via": "Runs on AT&T or T-Mobile. Ask for an AT&T SIM when you sign up, or you may get T-Mobile.",
+   "via_src": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+   "t": [
+    35,
+    60,
+    null,
+    null,
+    null
+   ],
+   "tax": false,
+   "fee": null,
+   "act": null,
+   "u": "https://www.consumercellular.com/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://www.budgetseniors.com/telecom-streaming/consumer-cellular-plans-for-seniors/",
+   "n": "For customers 50+. Runs on AT&T or T-Mobile: ask for an AT&T SIM when you sign up, because Consumer Cellular can assign T-Mobile. With Auto Pay + eBilling ($40 for 1 line without). Price cut from $40 to $35 in Feb 2026 per third-party reviews. Taxes and fees extra; a $3.99/line fee and $10/line activation are reported but unconfirmed, so fees are unknown here. 3 lines conflict ($80 vs $85); 4-5 lines not published. Postpaid.",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Consumer Cellular",
+   "p": "Unlimited (18+)",
+   "net": "A",
+   "via": "Runs on AT&T or T-Mobile. Ask for an AT&T SIM when you sign up, or you may get T-Mobile.",
+   "via_src": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+   "t": [
+    60,
+    80,
+    100,
+    120,
+    140
+   ],
+   "tax": false,
+   "fee": null,
+   "act": null,
+   "u": "https://www.consumercellular.com/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+   "n": "For customers under 50. Runs on AT&T or T-Mobile: ask for an AT&T SIM when you sign up, because Consumer Cellular can assign T-Mobile. With Auto Pay ($5 more without). Taxes and fees extra (amounts unconfirmed). One review instead reports +$15 per added line. About 50GB high-speed, then 512 kbps; video 480p.",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Red Pocket",
+   "p": "Premium Unlimited (GSMA)",
+   "net": "A",
+   "via": "The GSMA plan uses an AT&T SIM.",
+   "via_src": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+   "t": [
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "tax": false,
+   "fee": null,
+   "act": null,
+   "u": "https://www.redpocket.com/",
+   "cov": "https://www.att.com/maps/wireless-coverage.html",
+   "src": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+   "n": "GSMA = AT&T SIM. Priced month to month; $27.50/mo if paid yearly ($330). 50GB high-speed (one source says 10GB), 10GB hotspot. Taxes and fees extra (amounts unconfirmed). No multi-line discount found, so 2-5 lines are 1-line price x lines. Third-party sources only.",
+   "checked": "2026-12-08",
+   "flag": 1
   }
  ],
  "att": [
@@ -643,5 +927,5 @@
    "checked": "2026-12-07"
   }
  ],
- "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) and the Internet Archive (archive.org, web.archive.org) were NOT reachable from this container; prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery Fee $5.49/voice line since Oct 12, 2026 (was $4.49 from 1/21/26; t-mobile.com disclosures and multiple news reports agree); AT&T Administrative & Regulatory Cost Recovery Fee $4.99/line since Aug 5, 2026 (was $3.99; AT&T fee schedule and multiple news reports agree). Excluded: AT&T-network MVNOs (Cricket, H2O, Red Pocket AT&T SIM, Consumer Cellular AT&T SIM); Straight Talk (network assigned by device/SIM, can be AT&T); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry)."
+ "notes": "Carrier websites (visible.com, t-mobile.com, verizon.com, att.com, etc.) and the Internet Archive (archive.org, web.archive.org) were NOT reachable from this container; prices were verified from search-engine extracts of the carriers' own pages (src). Entries with flag:1 had conflicting or incomplete primary-source data and should be re-checked in a browser. Fees: Verizon Administrative & Telco Recovery Charge $4.69/voice line from Nov 15, 2026; T-Mobile Regulatory Programs & Telco Recovery Fee $5.49/voice line since Oct 12, 2026 (was $4.49 from 1/21/26; t-mobile.com disclosures and multiple news reports agree); AT&T Administrative & Regulatory Cost Recovery Fee $4.99/line since Aug 5, 2026 (was $3.99; AT&T fee schedule and multiple news reports agree). AT&T-network brands (Cricket, owned by AT&T; Boost; US Mobile Dark Star; Consumer Cellular; Red Pocket GSMA) are in the alternatives list with net 'A', a 'via' label and its 'via_src'; owned_by names the parent where known (Cricket: AT&T). Excluded: H2O (sources disagree on price); Straight Talk (network assigned by device/SIM; AT&T SIM kits no longer offered); Cox Mobile (Cox pages now show Spectrum Mobile branding/pricing - Cox customers see the Spectrum entry). Payoff deals: 'payoff' = {name, per_line, max_lines, min_lines, per_account (null = per_line x max_lines), form, terms, new_accounts_only, src[], checked}; 'kp' mirrors payoff.per_line for older code, only where min_lines is 1. fee/act null = unknown (flagged plans only)."
 }

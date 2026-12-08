@@ -71,8 +71,8 @@
    "as_of": "2026-12-07",
    "built": "2026-12-07",
    "checked": "2026-12-07",
-   "coverage": "20 alternative plans from 11 brands on Verizon, T-Mobile and Boost networks; 3 AT&T plans.",
-   "notes": "Each plan cites its own src. 7 of 23 plans are flagged for re-check in a browser (AT&T Value 2.0 and Premium 2.0 among them); AT&T Extra 2.0, Total MAX 5G and Boost Unlimited verified 2026-12-07 (docs/audits/data-fixes.md). Prices with AutoPay discounts."
+   "coverage": "36 alternative plans from 15 brands on Verizon, T-Mobile and AT&T networks (10 AT&T-network plans, each labelled with via; Cricket is owned by AT&T); 3 AT&T plans.",
+   "notes": "Each plan cites its own src. Switcher payoff terms in each plan's payoff object (fact-check 2026-12-08). 15 of 39 plans are flagged for re-check in a browser (AT&T Value 2.0 and Premium 2.0 among them); AT&T Extra 2.0, Total MAX 5G and Boost Unlimited verified 2026-12-07 (docs/audits/data-fixes.md). Prices with AutoPay discounts."
   },
   {
    "id": "taxes",
@@ -95,8 +95,8 @@
    "as_of": "2026-12-07",
    "built": "2026-12-07",
    "checked": "2026-12-07",
-   "coverage": "58 providers, 143 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
-   "notes": "18 plans come from third-party sites. Promotional prices whose regular price was not found carry price_after_unknown: true (price_after null); see docs/audits/data-fixes.md."
+   "coverage": "66 providers, 166 plans; covers the largest providers by FCC locations, but 5 Puerto Rico providers are never shown (no PR data) and many regional providers have no prices.",
+   "notes": "16 plans come from third-party sites. Promotional prices whose regular price was not found carry price_after_unknown: true (price_after null); see docs/audits/data-fixes.md. AT&T Fiber uses the June 7, 2026 standalone prices (price_bundle = with AT&T wireless), fact-check 2026-12-08."
   },
   {
    "id": "future",
