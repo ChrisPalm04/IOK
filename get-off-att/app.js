@@ -469,6 +469,7 @@ function sumBody(S, sum, A, phoneOn){
 }
 
 async function render(S){
+  SW = S;
   const my = ++tok; settled = false; await Promise.all([dataReady, manifestReady, featReady]); if (my !== tok) return;
   const A = !!S.geo, g = S.geo, h = [], phoneOn = S.sv !== "i" && S.bill > 0, sum = {};
   if (!A && S.zip && window.goaMap) { try { await goaMap.lookups(); } catch (e) { /* ZIP lookups unavailable: state-level results */ } if (my !== tok) return; }
@@ -909,7 +910,7 @@ function quote(S){
 }
 const andJoin = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 // Plans section state, so the needs picker can re-rank in place
-let PH = null, sumHook = null;
+let PH = null, sumHook = null, SW = null;
 const PLANS_SHOWN = 5;
 function phone(S, cx, zipMode, sum = {}){
   PH = {S, cx, zipMode, sum};
@@ -1035,7 +1036,26 @@ document.addEventListener("click", e => {
 });
 
 $("footExit").addEventListener("click", showExit);
-$("forget").addEventListener("click", () => { try { localStorage.removeItem("goa"); } catch (e) { /* storage blocked */ } sess.clear(); $("h-rem").checked = $("w-rem").checked = false; $("forgetMsg").textContent = "Your saved answers and address are erased from this browser."; });
+/* Links to the switch checklist carry what the visitor already told us, so their plan comes pre-filled:
+   switch.html?svc=&lines=&bill=&owe=&st= (all optional). Set just before the link is used. */
+const swURL = () => {
+  const S = SW, q = new URLSearchParams();
+  if (!S) return "switch.html";
+  if (/^[wbi]$/.test(S.sv)) q.set("svc", S.sv);
+  if (S.sv !== "i") {
+    if (S.lines >= 1 && S.lines <= 5) q.set("lines", String(S.lines));
+    if (S.bill > 0) q.set("bill", String(Math.round(S.bill * 100) / 100));
+    if (S.owe > 0) q.set("owe", String(Math.round(S.owe * 100) / 100));
+  }
+  if (NAMES[S.st]) q.set("st", S.st);
+  const t = q.toString();
+  return t ? `switch.html?${t}` : "switch.html";
+};
+["focusin", "mousedown", "touchstart", "click"].forEach(ev => document.addEventListener(ev, e => {
+  const a = e.target && e.target.closest && e.target.closest('a[href^="switch.html"]');
+  if (a) a.setAttribute("href", swURL());
+}, {passive: true}));
+$("forget").addEventListener("click", () => { SW = null; try { localStorage.removeItem("goa"); } catch (e) { /* storage blocked */ } sess.clear(); $("h-rem").checked = $("w-rem").checked = false; $("forgetMsg").textContent = "Your saved answers and address are erased from this browser."; });
 $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("msg").textContent); $("copyMsg").textContent = "Copied."; } catch(e) { $("copyMsg").textContent = "Select the text and copy it."; } };
 
 /* ======== the hero estimate (C1 3.2, steps 0-1): bill, lines and ZIP give a dollar figure at once, with no

@@ -200,3 +200,16 @@ test("the coverage section says brands on the same towers cover you the same, an
   }
   expect(Object.keys(REL.providers).length).toBeGreaterThan(0);
 });
+
+test("switch checklist links carry the answers so the checklist comes pre-filled", async ({ page }) => {
+  await gotoHome(page);
+  await expect(page.locator(".nav a[href^='switch.html']").first()).toBeAttached();
+  await expect(page.locator("#exit a[href^='switch.html']")).toHaveCount(1);
+  await estimate(page, { bill: "185.5", lines: "3", zip: "35805" });
+  const a = page.locator("#estOut a[href^='switch.html']");
+  await a.focus();
+  const q = new URL(await a.getAttribute("href"), "https://x/").searchParams;
+  expect(Object.fromEntries(q)).toEqual({ svc: "w", lines: "3", bill: "185.5", st: "AL" });
+  await a.click();
+  await expect(page).toHaveURL(/switch\.html\?svc=w&lines=3&bill=185\.5&st=AL$/);
+});
