@@ -1,0 +1,705 @@
+{
+ "checked": "2026-12-08",
+ "claims": [
+  {
+   "id": "S1",
+   "claim": "ACSI 2026 wireless: AT&T score and rank",
+   "ours": "AT&T 76, tied last of the 3 national carriers with Verizon; T-Mobile 78",
+   "verdict": "VERIFIED",
+   "correct": "AT&T 76, Verizon 76, T-Mobile 78; wireless industry 77 (all-time high). Published 2026-05-19; 26,963 surveys, April 2025-March 2026",
+   "sources": [
+    "https://www.businesswire.com/news/home/20260519245340/en/",
+    "https://www.isemag.com/industry-trends-and-research/reports/news/55378638/wireless-carriers-and-isps-see-customer-satisfaction-gains-in-acsi-2026-study",
+    "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   ],
+   "note": "Confirmed via search excerpts of the ACSI/Business Wire release; theacsi.com and businesswire.com not fetchable. Say 'tied for lowest among the three national carriers', not 'last in the industry' (MVNOs such as Google Fi reportedly scored lower)."
+  },
+  {
+   "id": "S2",
+   "claim": "ACSI 2026 MVNO scores",
+   "ours": "Consumer Cellular 84, Straight Talk 80, Mint 79, Tracfone/Metro 78",
+   "verdict": "VERIFIED",
+   "correct": "Consumer Cellular 84 (highest of all wireless providers), Straight Talk 80, Mint 79, Tracfone 78",
+   "sources": [
+    "https://theacsi.com/industries/telecommunications/wireless-phone-service/",
+    "https://clark.com/technology/verizon-att-t-mobile-sprint-best-customer-service/"
+   ],
+   "note": "Metro 78 not separately confirmed; name Tracfone only."
+  },
+  {
+   "id": "S3",
+   "claim": "ACSI 2026 Spectrum Mobile 78 and Google Fi 75",
+   "ours": "Spectrum 78, Google Fi 75 (Clark.com)",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://clark.com/technology/verizon-att-t-mobile-sprint-best-customer-service/"
+   ],
+   "note": "Only Clark.com table; not confirmed against ACSI. Don't publish."
+  },
+  {
+   "id": "S4",
+   "claim": "Cricket vs AT&T on ACSI 2026",
+   "ours": "Implied: Cricket (AT&T-owned) satisfies more than AT&T",
+   "verdict": "CORRECTED",
+   "correct": "ACSI 2026 Cricket Wireless = 76 (full-service MVNO), the SAME as AT&T's 76. ACSI does not show Cricket beating AT&T.",
+   "sources": [
+    "https://clark.com/technology/verizon-att-t-mobile-sprint-best-customer-service/",
+    "https://theacsi.com/industries/telecommunications/wireless-phone-service/"
+   ],
+   "note": "HEADLINE RISK. Cricket 76 is from Clark.com/ACSI-page excerpts. Do not claim on ACSI that Cricket beats AT&T."
+  },
+  {
+   "id": "S5",
+   "claim": "J.D. Power 2026 Wireless Carrier Satisfaction Vol. 1, postpaid MNO",
+   "ours": "AT&T 587, 3rd of 3; T-Mobile 631; Verizon 593",
+   "verdict": "VERIFIED",
+   "correct": "T-Mobile 631, Verizon 593, AT&T 587 (1,000-pt scale). Released 2026-01-29; fieldwork June-Nov 2025",
+   "sources": [
+    "https://www.jdpower.com/business/press-releases/2026-us-wireless-carrier-satisfaction-study-volume-1",
+    "https://fox40.com/news/national-and-world-news/these-are-americas-favorite-cell-carriers-for-2026-study-finds/amp/",
+    "https://www.aol.com/articles/america-favorite-cell-carriers-2026-153000750.html"
+   ],
+   "note": "Scores from Nexstar/FOX40/AOL syndication; jdpower.com not fetchable. Vol. 2 (July 2026) supersedes Vol. 1 for 'latest' claims; AT&T's Vol. 2 postpaid score not found."
+  },
+  {
+   "id": "S6",
+   "claim": "J.D. Power 2026 Vol. 1 prepaid MNO",
+   "ours": "AT&T 604 (2nd); T-Mobile/Metro 629; Verizon 602",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Conflicting: AOL gives T-Mobile 629, AT&T 604, Verizon 602; SlashGear says T-Mobile 637 and beat Verizon and AT&T by 22-23 pts (implying ~614-615).",
+   "sources": [
+    "https://www.aol.com/articles/america-favorite-cell-carriers-2026-153000750.html",
+    "https://www.slashgear.com/2255039/jd-power-best-wireless-phone-carrier-2026/"
+   ],
+   "note": "Sources conflict. Also: this segment is 'AT&T' prepaid, NOT Cricket; R1's '(Cricket)' label is wrong."
+  },
+  {
+   "id": "S7",
+   "claim": "AT&T prepaid (604) beats AT&T postpaid (587): 'same network costs less and satisfies more'",
+   "ours": "604 > 587",
+   "verdict": "CORRECTED",
+   "correct": "Don't publish. 604 is unconfirmed (S6), and J.D. Power scores separate segments (postpaid vs prepaid) that are rated on different experiences; a cross-segment comparison is not one J.D. Power makes.",
+   "sources": [
+    "https://www.aol.com/articles/america-favorite-cell-carriers-2026-153000750.html",
+    "https://www.slashgear.com/2255039/jd-power-best-wireless-phone-carrier-2026/"
+   ],
+   "note": "HEADLINE RISK: cross-segment comparison plus a disputed figure."
+  },
+  {
+   "id": "S8",
+   "claim": "J.D. Power 2026 Vol. 2 value/prepaid MVNO: Cricket",
+   "ours": "Cricket and Straight Talk 652, tied 3rd; Mint #1 711 (or 715); Visible 708; industry avg 626",
+   "verdict": "CORRECTED",
+   "correct": "Vol. 2 (2026-07-30, n=57,339): Mint 711, Visible 708, Cricket and Straight Talk 652 (tied 3rd); industry avg 626 (+10 vs Vol. 1). The 715 figure is Mint's Vol. 1 score (Vol. 1: Mint 715, Visible 702, Cricket/Straight Talk 647).",
+   "sources": [
+    "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-carrier-satisfaction-study-volume-2/",
+    "https://www.businesswire.com/news/home/20260730408516/en/",
+    "https://www.aol.com/articles/america-favorite-cell-carriers-2026-153000750.html"
+   ],
+   "note": "Drop 'another excerpt gives 715'. Cricket 652 is in a different segment from AT&T postpaid 587; if contrasted, label the segments and studies clearly (Cricket Vol. 2 vs AT&T Vol. 1)."
+  },
+  {
+   "id": "S9",
+   "claim": "J.D. Power Network Quality 2026 Vol. 2: AT&T first in no region; SlashGear 'the only exception ... is AT&T'",
+   "ours": "First in no region; 2nd tie North Central (7 PP100) and Southeast (8 PP100); SlashGear quote",
+   "verdict": "CORRECTED",
+   "correct": "The SlashGear 'only exception being AT&T' line is about the Vol. 1 study (Jan 2026), not Vol. 2. Vol. 2 (2026-07-16; n=19,535; Dec 2025-May 2026): industry 8 PP100; Verizon/T-Mobile lead the regions found (Mid-Atlantic, North Central, Northeast, West), but a full 6-region table with AT&T positions was not found.",
+   "sources": [
+    "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-network-quality-performance-study-volume-2/",
+    "https://www.isemag.com/industry-trends-and-research/reports/news/55392330/wireless-network-quality-hits-record-levels-jd-power-study-finds",
+    "https://www.slashgear.com/2081860/t-mobile-wireless-network-quality-the-best-according-to-jd-power",
+    "https://www.phonearena.com/news/at-t-t-mobile-verizon-jd-power-2026_id181910"
+   ],
+   "note": "'First in no region (Vol. 2)' and AT&T's 7/8 PP100 ties: UNVERIFIABLE until the J.D. Power table is read. Attribute the SlashGear quote to Vol. 1."
+  },
+  {
+   "id": "S10",
+   "claim": "J.D. Power NQ 2026 Vol. 2: why customers choose a carrier",
+   "ours": "Network quality 39%, reputation 38%, price 24%",
+   "verdict": "VERIFIED",
+   "correct": "39% / 38% / 24%",
+   "sources": [
+    "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-network-quality-performance-study-volume-2/",
+    "https://secure.businesswire.com/news/home/20260716078823/en/Wireless-Network-Quality-Returns-to-Record-High-JD-Power-Finds"
+   ],
+   "note": ""
+  },
+  {
+   "id": "S11",
+   "claim": "ACSI 2026 AT&T Fiber",
+   "ours": "79 (up 1%), #1 fiber ISP 4th straight year",
+   "verdict": "VERIFIED",
+   "correct": "AT&T Fiber 79 (2025: 78), tied at top of ISPs with Verizon 5G Home 79; #1 among fiber providers 4 years running",
+   "sources": [
+    "https://about.att.com/story/2026/att-fiber-acsi-award.html",
+    "https://www.isemag.com/industry-trends-and-research/reports/news/55378638/wireless-carriers-and-isps-see-customer-satisfaction-gains-in-acsi-2026-study",
+    "https://bgr.com/2146659/internet-provider-ranks-highest-customer-satisfaction-at-t"
+   ],
+   "note": "This is favorable to AT&T; fairness suggests acknowledging it if the site discusses AT&T internet."
+  },
+  {
+   "id": "S12",
+   "claim": "Brand Keys 2026 CLEI",
+   "ours": "AT&T tops wireless loyalty for 17th straight year (R5); details unconfirmed (R1)",
+   "verdict": "VERIFIED",
+   "correct": "AT&T #1 wireless brand, 17th consecutive year; 2026 CLEI, 80,826 consumers aged 16-65, published March 2026",
+   "sources": [
+    "https://www.phonearena.com/news/at-t-best-brand-keys-2026-customer-loyalty-engagement-index_id178933",
+    "https://www.androidauthority.com/att-tops-brand-keys-loyalty-ranking-2026-3649271",
+    "https://www.fool.com/investing/2026/03/14/america-favorite-wireless-service-att-verizon-tmus/"
+   ],
+   "note": "Favorable to AT&T; publishing satisfaction 'last' claims while omitting this could look one-sided."
+  },
+  {
+   "id": "S13",
+   "claim": "Consumer Reports 2026: AT&T score; U.S. Mobile top",
+   "ours": "AT&T score unconfirmed; U.S. Mobile top 2nd year",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://bgr.com/2163887/best-phone-plan-providers-according-consumer-reports-2026/"
+   ],
+   "note": "Not re-checked this pass (CR paywalled)."
+  },
+  {
+   "id": "C1",
+   "claim": "AT&T Q3 2025 postpaid phone churn and net adds",
+   "ours": "0.92%, up from 0.78%; 405,000 net adds",
+   "verdict": "VERIFIED",
+   "correct": "0.92% vs 0.78%; 405,000 net adds (403,000 a year earlier). Released 2025-10-22",
+   "sources": [
+    "https://about.att.com/story/2025/3q-earnings.html",
+    "https://www.benzinga.com/node/48350710",
+    "https://www.phonearena.com/news/hidden-in-its-q3-report-is-news-that-could-lead-to-big-problems-at-at-t_id175350"
+   ],
+   "note": "Zacks' 1.07% is all-postpaid churn; don't mix."
+  },
+  {
+   "id": "C2",
+   "claim": "AT&T Q4 2025 postpaid phone churn, net adds, prepaid churn",
+   "ours": "0.98% (0.85% yr ago); 421,000 (482,000); prepaid churn 2.89%; FY >1.5M 5th year",
+   "verdict": "VERIFIED",
+   "correct": "All confirmed; also postpaid phone ARPU $56.57 (-0.3%). Released 2026-01-28",
+   "sources": [
+    "https://about.att.com/story/2026/4q-earnings-2025.html",
+    "https://www.phonearena.com/news/at-t-had-better-than-expected-quarter_id177767",
+    "https://www.nasdaq.com/press-release/att-reports-strong-fourth-quarter-and-full-year-2025-financial-performance-driven"
+   ],
+   "note": "Prepaid churn 2.89% vs 2.73% a year earlier."
+  },
+  {
+   "id": "C3",
+   "claim": "AT&T Q1 2026 churn and year-ago comparison",
+   "ours": "0.89%; year-ago disputed (0.87% PhoneArena vs 0.83%)",
+   "verdict": "CORRECTED",
+   "correct": "Q1 2026 0.89% vs 0.83% in Q1 2025. 0.87% was Q2 2025.",
+   "sources": [
+    "https://about.att.com/story/2026/1q-earnings.html",
+    "https://finance.yahoo.com/markets/stocks/articles/t-hopes-latest-strategy-slow-170700426.html",
+    "https://www.phonearena.com/news/at-t-adds-more-postpaid-phone-subscribers-during-q2_id182058"
+   ],
+   "note": "294,000 net adds confirmed."
+  },
+  {
+   "id": "C4",
+   "claim": "AT&T Q2 2026 net adds and churn",
+   "ours": "432,000 (consensus 341,000); 0.86% (0.87% yr ago)",
+   "verdict": "VERIFIED",
+   "correct": "432,000; 0.86% vs 0.87% a year ago and 0.89% in Q1. Released 2026-07-22",
+   "sources": [
+    "https://about.att.com/story/2026/2q-earnings.html",
+    "https://www.fierce-network.com/wireless/att-beats-q2-expectations-finishes-strong-wireless",
+    "https://www.phonearena.com/news/at-t-adds-more-postpaid-phone-subscribers-during-q2_id182058"
+   ],
+   "note": "Consensus varies by outlet (338,500 / 341,000 / 325,264); omit or attribute."
+  },
+  {
+   "id": "C5",
+   "claim": "AT&T Q3 2026 net adds and churn",
+   "ours": "379,000 (405,000 yr ago; consensus ~387,000); 0.92% flat",
+   "verdict": "VERIFIED",
+   "correct": "379,000; 0.92% flat YoY; released 2026-10-21",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/0000732717/000073271726000370/t-3q2026exhibit991.htm",
+    "https://finviz.com/news/405039/att-delivers-strong-third-quarter-2026-results-with-its-best-consolidated-service-revenue-growth-in-more-than-four-years",
+    "https://www.benzinga.com/node/62499297"
+   ],
+   "note": "SEC 8-K exhibit exists (not fetchable here)."
+  },
+  {
+   "id": "C6",
+   "claim": "AT&T postpaid phone ARPU Q1 2026 $55.57 / Q2 2026 $58.01 / Q3 2026 +~4%",
+   "ours": "As stated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Q4 2025 ARPU was $56.57 (AT&T). Q2 $58.01 appears only in Fierce; Q1 and Q3 figures not confirmed.",
+   "sources": [
+    "https://www.fierce-network.com/wireless/att-beats-q2-expectations-finishes-strong-wireless"
+   ],
+   "note": "Segment restatement in 2026; don't publish an ARPU trend."
+  },
+  {
+   "id": "C7",
+   "claim": "Q3 2026 rival churn/net adds (Verizon 0.94%, T-Mobile est. 0.98%, Verizon 406,000)",
+   "ours": "As stated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://thedesk.net/2026/10/verizon-q3-2026-earnings-report/"
+   ],
+   "note": "Not re-checked this pass."
+  },
+  {
+   "id": "M1",
+   "claim": "Share of postpaid phone gross adds Q4 2025 (MoffettNathanson)",
+   "ours": "T-Mobile 31.7%, Verizon 30.8%, AT&T 23.1%, cable 14.5%",
+   "verdict": "VERIFIED",
+   "correct": "Same",
+   "sources": [
+    "https://www.lightreading.com/5g/us-cable-mobile-net-adds-hold-steady-again-in-q4"
+   ],
+   "note": "Single secondary source (Light Reading on MoffettNathanson); attribute to MoffettNathanson via Light Reading. Cable share of net adds ~33% Q4 2025 also corroborated by a summary."
+  },
+  {
+   "id": "M2",
+   "claim": "MVNOs took 93% of North American net adds Q1 2026 (Dataxis)",
+   "ours": "93% (903,000 of 967,000)",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://www.itedgenews.africa/mvnos-dominate-north-americas-mobile-growth-but-nigerias-virtual-operators-remain-stuck/"
+   ],
+   "note": "No corroboration found. Don't publish."
+  },
+  {
+   "id": "M3",
+   "claim": "AT&T tenure: share with 4+ years at carrier",
+   "ours": "AT&T ~45%, Verizon 69%, T-Mobile 43%",
+   "verdict": "VERIFIED",
+   "correct": "AT&T 45%, Verizon 69%, T-Mobile 43%",
+   "sources": [
+    "https://www.surveymonkey.com/curiosity/mrx-pulse-telecom/"
+   ],
+   "note": "Survey date and sample unknown; add 'SurveyMonkey poll, date not stated'."
+  },
+  {
+   "id": "M4",
+   "claim": "Share of AT&T customers who have never switched",
+   "ours": "No figure",
+   "verdict": "UNVERIFIABLE",
+   "correct": "No source exists in this research. Do not publish any 'never switch' figure for AT&T.",
+   "sources": [],
+   "note": "HEADLINE: closest proxies are industry-wide: Market Force 81% not thinking about switching (M5); Android Authority reader poll 6 in 10 haven't switched in 5+ years (M7)."
+  },
+  {
+   "id": "M5",
+   "claim": "Market Force 2026 Wireless study",
+   "ours": "42% satisfied overall; 81% not thinking about switching; 37% satisfied with price; n=1,647",
+   "verdict": "VERIFIED",
+   "correct": "42% and 81%, n=1,647 confirmed on Market Force page",
+   "sources": [
+    "https://www.marketforce.com/2026-us-wireless-benchmark-study",
+    "https://www.phonearena.com/news/this-mvno-beats-the-big-three_id184255"
+   ],
+   "note": "All carriers, not AT&T-specific. 37% not re-checked."
+  },
+  {
+   "id": "M6",
+   "claim": "Market Force: 27% of AT&T customers considering switching (vs 22% Verizon); AT&T below 25th percentile",
+   "ours": "27% / 22%",
+   "verdict": "UNVERIFIABLE",
+   "correct": "PhoneArena also reports 27% for AT&T; briefglance gives AT&T loyalty index 3.90 vs 4.08 benchmark. Not confirmed in the gated report.",
+   "sources": [
+    "https://www.telecomstechnews.com/news/consumer-cellular-wireless-loyalty-study-verizon-and-att-trail/",
+    "https://www.phonearena.com/news/this-mvno-beats-the-big-three_id184255"
+   ],
+   "note": "Secondary only."
+  },
+  {
+   "id": "M7",
+   "claim": "Android Authority reader poll: 6 in 10 haven't switched carriers in 5+ years",
+   "ours": "6 in 10",
+   "verdict": "VERIFIED",
+   "correct": "Six in ten; ~6,000 votes; 42.6% last switched >10 years ago; published 2025-08-08",
+   "sources": [
+    "https://www.androidauthority.com/switch-carriers-survey-results-3585243/"
+   ],
+   "note": "Self-selected readers, all carriers. Label as reader poll."
+  },
+  {
+   "id": "M8",
+   "claim": "Consumer Reports: only 7% switched in prior year; 56% of switchers saved",
+   "ours": "7%; 56%",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Figures exist on CR page but survey year not identifiable (a 2016 CR survey gave 6%).",
+   "sources": [
+    "https://www.consumerreports.org/cell-phone-service-providers/best-cell-phone-companies-is-bigger-better/"
+   ],
+   "note": "Likely dated; don't present as current."
+  },
+  {
+   "id": "M9",
+   "claim": "YouGov: 49% of Americans put off by inconvenience of switching (37% Britain); ~1/3 would switch for better deal",
+   "ours": "49%/37%; 34-35%",
+   "verdict": "VERIFIED",
+   "correct": "49% vs 37%; 34% (vs GB 45%) and 35% in separate YouGov pieces",
+   "sources": [
+    "https://yougov.com/en-us/articles/46143-americans-willing-to-switch-phone-carrier-for-better-deal",
+    "https://business.yougov.com/content/7624-americans-willing-to-switch-phone-carrier-for-better-deal"
+   ],
+   "note": "Survey date not stated; cite as YouGov analysis, year from article."
+  },
+  {
+   "id": "M10",
+   "claim": "KPMG 2024: 38% would like to switch but bundles keep them",
+   "ours": "38%",
+   "verdict": "VERIFIED",
+   "correct": "38%",
+   "sources": [
+    "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2024/carriers-embrace-genai-wireless-customers-share-what-really-matters.pdf"
+   ],
+   "note": "Industry-wide, 2024."
+  },
+  {
+   "id": "M11",
+   "claim": "Recon Analytics: billing problems -> 32.5% churn intent vs 13.2%; AT&T bill-clarity NPS +5.5 vs T-Mobile +17.7, Verizon +7.1",
+   "ours": "As stated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://www.reconanalytics.com/category/mvnos/"
+   ],
+   "note": "Not found in any search. Don't publish."
+  },
+  {
+   "id": "M12",
+   "claim": "TransUnion: 54% of intending switchers felt unvalued, 44% distrust carrier",
+   "ours": "54% / 44%",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://www.transunion.com/lp/wireless-brand-loyalty-report"
+   ],
+   "note": "Excerpt only; not re-checked."
+  },
+  {
+   "id": "M13",
+   "claim": "PhoneArena poll on AT&T legacy hike: ~77% would leave",
+   "ours": "77% of 372",
+   "verdict": "VERIFIED",
+   "correct": "76.61% of 372 votes; ~18% no legacy plan; ~5% hotspot would keep them",
+   "sources": [
+    "https://www.phonearena.com/news/grandfathered-at-t-customers-will-pay-more-for-wireless-service_id179072"
+   ],
+   "note": "Self-selected online poll; stated intent, not behavior."
+  },
+  {
+   "id": "M14",
+   "claim": "Genakos/Roumanias/Valletti: 62% with personalized advice still inert; forgone savings ~GBP186/yr",
+   "ours": "62%; GBP186",
+   "verdict": "CORRECTED",
+   "correct": "VoxEU summary: ~60,000 UK users; 'nearly two-thirds' do not act on savings information. GBP186 not found.",
+   "sources": [
+    "https://cepr.org/voxeu/columns/loss-aversion-and-consumer-inertia-new-evidence-phone-subscriptions",
+    "https://researchonline.lse.ac.uk/id/eprint/121294"
+   ],
+   "note": "Use 'nearly two-thirds'; drop GBP186 unless read in the JEBO paper."
+  },
+  {
+   "id": "M15",
+   "claim": "Deloitte 37% coverage; OXIO 46.4%/33.4%; Consumer NZ 27%; '15% say carriers all the same'; '35% fear losing coverage'",
+   "ours": "As stated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://www.businesswire.com/news/home/20250121004352/en"
+   ],
+   "note": "Not re-checked; R5 itself flags the 15% and 35% as unsourced. Don't publish those two."
+  },
+  {
+   "id": "P1",
+   "claim": "Legacy unlimited price increase April 2026",
+   "ours": "+$10/mo single line; +$20/mo per multi-line account",
+   "verdict": "VERIFIED",
+   "correct": "+$10/mo one line; +$20/mo total for multi-line accounts (not per line); plans active before 2025-07-24. Unlimited Your Way lines reportedly +$5/line instead.",
+   "sources": [
+    "https://www.att.com/support/article/wireless/000118790/",
+    "https://www.phonearena.com/news/grandfathered-at-t-customers-will-pay-more-for-wireless-service_id179072",
+    "https://9to5mac.com/2026/04/01/psa-legacy-att-unlimited-plans-face-price-hikes-and-its-a-mess/"
+   ],
+   "note": "Say 'per account', not per line."
+  },
+  {
+   "id": "P2",
+   "claim": "Hotspot data added to soften hike",
+   "ours": "20GB",
+   "verdict": "CORRECTED",
+   "correct": "20GB for older retired unlimited lines; 10GB for Unlimited Your Way lines (RV Mobile Internet; CNET reported 10GB)",
+   "sources": [
+    "https://www.att.com/support/article/wireless/000118790/",
+    "https://www.rvmobileinternet.com/att-and-t-mobile-set-to-increase-prices-att-on-legacy-and-retired-smartphone-plans-and-t-mobile-on-activation-fees/"
+   ],
+   "note": "Say 'up to 20GB'."
+  },
+  {
+   "id": "P3",
+   "claim": "August 2026 increase for plans activated 2025-07-24 to 2025-11-01",
+   "ours": "As stated",
+   "verdict": "VERIFIED",
+   "correct": "Same, per AT&T support page",
+   "sources": [
+    "https://www.att.com/support/article/wireless/000118790/",
+    "https://androidauthority.com/att-price-hike-august-2026-3689162"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P4",
+   "claim": "Home internet +$5/mo from 2025-12-01",
+   "ours": "$5, Dec 1 2025",
+   "verdict": "VERIFIED",
+   "correct": "+$5/mo for AT&T Fiber and AT&T Internet from 2025-12-01; exempt: fixed wireless (Internet Air), customers who joined in last year, $30 low-income plan. Second straight annual $5 hike.",
+   "sources": [
+    "https://www.att.com/internetpricechange",
+    "https://9to5mac.com/2025/10/17/att-announces-price-increase-for-every-home-internet-plan/",
+    "https://www.engadget.com/big-tech/atts-home-internet-is-getting-a-5-price-hike-130010486.html"
+   ],
+   "note": ""
+  },
+  {
+   "id": "P5",
+   "claim": "AutoPay discount cut 2025",
+   "ours": "Debit-card AutoPay discount $10 -> $5",
+   "verdict": "VERIFIED",
+   "correct": "Effective 2025-04-24: debit card $10 -> $5 per line; credit card $5 -> $0 (except AT&T Points Plus card); bank account stays $10",
+   "sources": [
+    "https://att.com/support/article/wireless/000095109",
+    "https://www.droid-life.com/2025/04/10/att-drops-autopay-discount-from-10-to-5-with-debit-cards/"
+   ],
+   "note": "PhoneArena's link of the Q3 2025 churn rise to this cut is PhoneArena's opinion; AT&T's CFO cited 'seasonal patterns'."
+  },
+  {
+   "id": "P6",
+   "claim": "Administrative fee since 2013 ($0.61/line); Vianu v. AT&T Mobility",
+   "ours": "As stated",
+   "verdict": "UNVERIFIABLE",
+   "correct": "",
+   "sources": [
+    "https://www.classaction.org/news/atandt-hit-with-class-action-over-alleged-bait-and-switch-wireless-service-administrative-fee"
+   ],
+   "note": "Not re-checked. LEGAL: lawsuit allegations only; describe as 'alleged' and report the outcome before publishing."
+  },
+  {
+   "id": "Q1",
+   "claim": "Stankey (Q4 2025 call): converged customers are 'the most valuable', churn less, stay longer",
+   "ours": "Paraphrase",
+   "verdict": "VERIFIED",
+   "correct": "Paraphrase confirmed (Fierce; transcript summary). Convergence rate 42%.",
+   "sources": [
+    "https://www.fierce-network.com/wireless/att-lauds-convergence-trump-admin-and-fresh-spectrum-buffet",
+    "https://investors.att.com/~/media/Files/A/ATT-IR-V2/financial-reports/t-usq-transcript-2026-01-28.pdf"
+   ],
+   "note": "Use as paraphrase, not quotation marks."
+  },
+  {
+   "id": "Q2",
+   "claim": "Stankey (Q1 2026 call): convergence is 'the best way for us to manage churn'",
+   "ours": "Direct quote",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Exact words not found. A confirmed Q1 quote: '...a greater portion of our customers purchase their wireless and Internet connectivity from AT&T will demonstrate improved trends in churn.'",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/t-hopes-latest-strategy-slow-170700426.html",
+    "https://www.fool.com/earnings/call-transcripts/2026/04/22/att-t-q1-2026-earnings-call-transcript/"
+   ],
+   "note": "Don't put in quotation marks."
+  },
+  {
+   "id": "Q3",
+   "claim": "Stankey (Q1 2026): expected 'a little bit of the accelerated churn dynamic to continue'",
+   "ours": "Direct quote",
+   "verdict": "UNVERIFIABLE",
+   "correct": "Single secondary (Yahoo/TheStreet) context; exact phrasing unconfirmed.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/t-hopes-latest-strategy-slow-170700426.html"
+   ],
+   "note": "Check transcript before quoting."
+  },
+  {
+   "id": "Q4",
+   "claim": "Stankey (Q2 2026 call): 'we see lower churn, strong brand affinity, higher lifetime values'",
+   "ours": "'strong brand affinity'",
+   "verdict": "CORRECTED",
+   "correct": "'...we see lower churn, outstanding brand affinity, higher lifetime values.'",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/t-hopes-latest-strategy-slow-170700426.html",
+    "https://investors.att.com/2q26-earnings-prepared-remarks"
+   ],
+   "note": "Wording from search excerpt; confirm against prepared remarks."
+  },
+  {
+   "id": "Q5",
+   "claim": "CFO blamed Q3 2025 churn rise on 'seasonal patterns'",
+   "ours": "'seasonal patterns'",
+   "verdict": "VERIFIED",
+   "correct": "Same",
+   "sources": [
+    "https://www.phonearena.com/news/hidden-in-its-q3-report-is-news-that-could-lead-to-big-problems-at-at-t_id175350"
+   ],
+   "note": "Secondary report of call."
+  },
+  {
+   "id": "B1",
+   "claim": "March 30 2024: data set on dark web",
+   "ours": "~73M current+former accounts (7.6M current, 65.4M former), SSNs for many, traced to 2019",
+   "verdict": "CORRECTED",
+   "correct": "~73M accounts (7.6M current, 65.4M former); data 'appears to be from 2019 or earlier'; may have included SSNs, DOB, account numbers and passcodes. AT&T said it had NOT determined whether the data came from AT&T or a vendor.",
+   "sources": [
+    "https://abcnews.com/Business/att-data-leak-dark-web/story?id=108686296",
+    "https://www.aljazeera.com/amp/news/2024/3/31/us-firm-att-says-data-of-73-million-customers-leaked-on-dark-web",
+    "https://www.malwarebytes.com/press/2024/03/30/att-says-personal-information-data-from-73-million-accounts-leaked-onto-dark-web"
+   ],
+   "note": "Replace 'SSNs for many' (unquantified) with 'may have included Social Security numbers'. LEGAL: don't state AT&T's own systems were hacked in this incident."
+  },
+  {
+   "id": "B2",
+   "claim": "July 12 2024: Snowflake breach",
+   "ours": "Call/text records of 'nearly all' wireless customers (~110M), May-Oct 2022",
+   "verdict": "VERIFIED",
+   "correct": "'Nearly all' AT&T wireless customers (plus MVNO customers on its network); ~110M; May 1-Oct 31 2022 plus Jan 2 2023; no call content. Disclosed in SEC 8-K 2024-07-12.",
+   "sources": [
+    "https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach",
+    "https://krebsonsecurity.com/2024/07/hackers-steal-phone-sms-records-for-nearly-all-att-customers/",
+    "https://www.cybersecuritydive.com/news/att-cyberattack-snowflake-environment/721235/"
+   ],
+   "note": "Say 'AT&T's workspace on the Snowflake cloud platform'; Snowflake says its platform was not breached. No FCC penalty for this incident found."
+  },
+  {
+   "id": "B3",
+   "claim": "FCC $13M settlement Sept 2024 over 2023 vendor cloud breach",
+   "ours": "$13M",
+   "verdict": "VERIFIED",
+   "correct": "$13M settlement/consent decree announced 2024-09-17; January 2023 breach at a vendor; ~8.9M AT&T Mobility customers; data mostly line counts/billing info 2015-2017 that should have been deleted",
+   "sources": [
+    "https://www.cbsnews.com/news/att-to-pay-13-million-customer-data-breach",
+    "https://www.inc.com/reuters/att-to-pay-13-million-over-2023-customer-data-breach.html",
+    "https://www.bloomberg.com/news/articles/2024-09-17/at-t-agrees-to-pay-13-million-fcc-fine-for-cloud-data-leak"
+   ],
+   "note": "LEGAL: AT&T said its own systems were not compromised; the FCC faulted vendor oversight/data retention. Don't link the $13M to the 73M or Snowflake breaches."
+  },
+  {
+   "id": "B4",
+   "claim": "FCC 911-outage enforcement (Aug 2023 outage)",
+   "ours": "~$950K consent decree, 2024",
+   "verdict": "VERIFIED",
+   "correct": "$950,000 civil penalty plus 3-year compliance plan (FCC DA 24-842, Aug 2024); Aug 22 2023 outage, ~1 hour, ~400 failed 911 calls, IL/KS/TX/WI",
+   "sources": [
+    "https://www.fcc.gov/document/fcc-eb-settles-att-2023-911-outage-violations-950000",
+    "https://docs.fcc.gov/public/attachments/DA-24-842A1_Rcd.pdf",
+    "https://www.telecompetitor.com/att-to-pay-950000-settlement-related-to-outage-and-911-notification/",
+    "https://www.theregister.com/2024/08/28/att_fcc_outage/"
+   ],
+   "note": "Not about the Feb 2024 outage. Consent decree; settlement, not adjudicated finding."
+  },
+  {
+   "id": "B5",
+   "claim": "$177M class settlement for 2024 breaches",
+   "ours": "$177M ($149M + $28M); up to $5,000/$2,500, $7,500 combined; deadline 2025-12-18; final approval hearing 2026-01-15; payouts unconfirmed",
+   "verdict": "OUTDATED",
+   "correct": "Final approval GRANTED by Judge Sidney Fitzwater (N.D. Tex.), reported 2026-10-09, overruling objectors. Estimated payouts: ~$39-40 (March breach, SSN exposed), ~$7.50-8.10 (other March), ~$6.50-7.10 (July). Payments projected Dec 2026-early 2027 if no appeal. Deadline Dec 18 2025 (no late claims).",
+   "sources": [
+    "https://www.wcax.com/2026/10/09/att-data-breach-settlement-gets-final-approval-see-how-much-customers-could-receive/",
+    "https://news.bgov.com/business-and-practice/at-ts-177-million-data-breach-deal-gets-final-nod-of-approval",
+    "https://www.fox5ny.com/news/att-2024-data-breach-settlement-payout-details"
+   ],
+   "note": "Check telecomdatasettlement.com for payment status before publishing. LEGAL: class settlements typically involve no admission of wrongdoing; say so."
+  },
+  {
+   "id": "O1",
+   "claim": "Feb 22 2024 outage scale",
+   "ours": "92M+ calls blocked; 25,000+ 911 attempts blocked; 125M+ devices; at least 12 hours; config change",
+   "verdict": "VERIFIED",
+   "correct": "FCC report (2024-07-22): >92M voice calls blocked, >25,000 attempts to reach 911 blocked, >125M devices, at least 12 hours; caused by an equipment configuration error during a network change; referred to Enforcement Bureau",
+   "sources": [
+    "https://www.fcc.gov/document/fcc-issues-report-nationwide-att-mobility-outage",
+    "https://www.fierce-network.com/wireless/fcc-reports-atts-nationwide-outage-february",
+    "https://datacenterdynamics.com/en/news/fcc-details-damage-of-atts-february-network-outage-92-million-calls-were-blocked",
+    "https://wccftech.com/reason-behind-atts-massive-network-outage-revealed-that-blocked-25000-emergency-call-and-impacted-125-million-devices/"
+   ],
+   "note": "No FCC penalty for this outage found in search; don't say AT&T was fined for it."
+  },
+  {
+   "id": "O2",
+   "claim": "Outage credit",
+   "ours": "Automatic $5 credit ('essentially a full day of service'); excludes Business, prepaid, Cricket",
+   "verdict": "CORRECTED",
+   "correct": "$5 per ACCOUNT (not per line), described as the average cost of a full day of service; excluded AT&T Business, AT&T Prepaid and Cricket (AT&T said those customers would have 'options').",
+   "sources": [
+    "https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage",
+    "https://www.cbsnews.com/news/at-t-outage-credit-how-to-get-it",
+    "https://www.macrumors.com/2024/02/25/att-crediting-customers-for-network-outage/"
+   ],
+   "note": "Add 'per account'. Verify exact quote wording in CBS/NPR before using quotation marks."
+  },
+  {
+   "id": "O3",
+   "claim": "R5 framing: 'AT&T set the price of a 12-hour nationwide outage that blocked 25,000 emergency calls at five dollars'",
+   "ours": "Editorial line",
+   "verdict": "CORRECTED",
+   "correct": "Rephrase as opinion with facts: 'AT&T offered a $5 per-account credit for an outage the FCC says blocked more than 25,000 attempts to reach 911.'",
+   "sources": [
+    "https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage",
+    "https://www.fcc.gov/document/fcc-issues-report-nationwide-att-mobility-outage"
+   ],
+   "note": "LEGAL: as written it implies AT&T valued emergency calls at $5. Frame as commentary."
+  },
+  {
+   "id": "N1",
+   "claim": "Number porting: simple ports must complete within one business day (47 CFR 52.35)",
+   "ours": "One business day",
+   "verdict": "VERIFIED",
+   "correct": "47 CFR 52.35(a), from FCC 09-41 (2009): simple wireline and simple intermodal ports in one business day unless a longer period is requested",
+   "sources": [
+    "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-52/subpart-C/section-52.35",
+    "https://docs.fcc.gov/public/attachments/FCC-09-41A1_Rcd.pdf",
+    "https://www.govinfo.gov/content/pkg/FR-2009-07-02/pdf/E9-15132.pdf"
+   ],
+   "note": "Applies to 'simple' ports; complex/multi-line business ports can take longer."
+  },
+  {
+   "id": "N2",
+   "claim": "FCC consumer guide: wireless-to-wireless ports 'within a few hours'",
+   "ours": "Quoted from current FCC guide",
+   "verdict": "CORRECTED",
+   "correct": "The 'within a few hours' wording appears in an older, archived FCC consumer fact sheet, not confirmed in the current guide.",
+   "sources": [
+    "https://webarchive.library.unt.edu/web/20120927224702/http://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+    "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers"
+   ],
+   "note": "Say 'wireless ports often complete within hours' without quoting the FCC, or cite the rule (N1)."
+  },
+  {
+   "id": "N3",
+   "claim": "AT&T unlock rules: $0 balance and 60 days; auto-unlock for Apple/Samsung/Google",
+   "ours": "$0 balance; 60 days of service",
+   "verdict": "VERIFIED",
+   "correct": "Device paid in full and 'purchased more than 60 days ago'; not lost/stolen; account not past due; eligible Apple/Samsung/Google devices unlock automatically (page updated 2026-06-29)",
+   "sources": [
+    "https://www.att.com/deviceunlock/",
+    "https://www.att.com/support/article/wireless/KM1008728/1000/"
+   ],
+   "note": "Use AT&T's wording ('purchased more than 60 days ago')."
+  },
+  {
+   "id": "N4",
+   "claim": "FCC 2024 unlocking NPRM (WT 24-186) not confirmed final",
+   "ours": "Unconfirmed",
+   "verdict": "VERIFIED",
+   "correct": "Still no final order found. Separately, the FCC waived Verizon's 60-day unlock obligation (release 2026-01-12).",
+   "sources": [
+    "https://www.govinfo.gov/content/pkg/FR-2024-08-08/html/2024-16642.htm",
+    "https://www.fierce-network.com/wireless/verizon-wins-fcc-waiver-unlocked-phones"
+   ],
+   "note": ""
+  }
+ ]
+}
