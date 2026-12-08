@@ -270,7 +270,7 @@
    "priority_after": "lowest",
    "hotspot_gb": 20,
    "hotspot_after": null,
-   "video": "480p",
+   "video": "SD",
    "g5": "5g_midband",
    "intl": {
     "ca_mx": "Free calls from US to Mexico and Canada; in Canada free unlimited talk/text and 3GB high-speed data; Mexico roaming needs a paid pass",
@@ -299,7 +299,7 @@
     "priority_gb": "https://www.mintmobile.com/plans",
     "priority_after": "https://www.mintmobile.com/plans",
     "hotspot_gb": "https://www.mintmobile.com/plans",
-    "video": "https://www.mintmobile.com/plans",
+    "video": "https://www.mintmobile.com/plans/",
     "term": "https://www.mintmobile.com/phone-plans/12-month-plans/",
     "throttle": "https://www.mintmobile.com/plans"
    },
@@ -311,7 +311,8 @@
     "perks": "not found in sources searched 2026-12-08",
     "priority_gb": "Mint plans page: over 50GB/mo may notice reduced speeds; third parties say even the first 50GB is prioritized below T-Mobile's main postpaid plans",
     "hotspot_gb": "Mint plans page: 'up to 20GB hotspot' (older reviews say 5-10GB)",
-    "hotspot_after": "not found in sources searched 2026-12-08 (hotspot counts toward the 50GB pool)"
+    "hotspot_after": "not found in sources searched 2026-12-08 (hotspot counts toward the 50GB pool)",
+    "video": "Mint says \"Video streams in SD\" (no resolution given), checked 2026-12-08"
    }
   },
   "Google Fi|Unlimited Essentials": {
@@ -1167,11 +1168,11 @@
    }
   },
   "Tello|Unlimited": {
-   "priority_gb": 0,
-   "priority_after": "below postpaid",
+   "priority_gb": null,
+   "priority_after": null,
    "hotspot_gb": 10,
    "hotspot_after": null,
-   "video": "480p",
+   "video": null,
    "g5": "5g",
    "intl": {
     "ca_mx": "Calls from US included; roaming in Canada/Mexico pay-per-use from Pay As You Go balance",
@@ -1183,35 +1184,33 @@
    "prepaid": true,
    "term": null,
    "perks": null,
-   "throttle": "50GB high-speed data, then slowed for the rest of the cycle (128 kbps / 2G per third parties)",
+   "throttle": "50GB at full 5G speed, then reduced for the rest of the cycle",
    "support": [
     "online"
    ],
    "src": {
-    "priority_gb": "https://www.bestphoneplans.net/plans/tello-20gb",
-    "priority_after": "https://www.bestphoneplans.net/plans/tello-20gb",
     "hotspot_gb": "https://tello.com/help_center/plans-pricing/what-s-included-in-my-tello-plan",
-    "video": "https://www.bestphoneplans.net/plans/tello-unlimited",
     "g5": "https://tello.com/help_center/plans-pricing/what-s-included-in-my-tello-plan",
     "intl": "https://tello.com/help_center/plans-pricing/what-s-included-in-my-tello-plan",
     "wifi_calling": "https://tello.com/help_center/service-issues-troubleshooting/wi-fi-calling-is-not-working-what-can-i-do",
     "esim": "https://tello.com/help_center",
     "byod": "https://tello.com/help_center/what-kind-of-devices-will-work-with-tello",
     "prepaid": "https://tello.com/buy/custom_plans?plan=unlimited",
-    "throttle": "https://tello.com/help_center/plans-pricing/how-much-is-the-unlimited-plan",
+    "throttle": "https://tello.com/buy/custom_plans",
     "support": "https://tello.com/help_center"
    },
    "as_of": "2026-12-08",
    "notes": {
-    "priority_after": "deprioritized on T-Mobile per bestphoneplans.net (third-party)",
+    "priority_after": "not stated by Tello",
     "hotspot_gb": "Tello help center: 10GB hotspot on Unlimited (an older help version says 5GB); pulls from data balance",
     "hotspot_after": "not found in sources searched 2026-12-08",
-    "video": "480p per third parties, unconfirmed by Tello",
+    "video": "not stated on tello.com plan page or broadband label (2026-12-08)",
     "g5": "Tello: 5G for any plan with 5G phone in coverage; mid-band not stated",
     "intl": "third party lists CA/MX roaming at ~$0.05/min, $0.02/text, $40/GB (may be outdated)",
     "term": "not found in sources searched 2026-12-08 (monthly prepaid; no contract stated)",
     "perks": "not found in sources searched 2026-12-08",
-    "support": "help center, email and a 24/7 AI chat assistant; live human chat/phone not confirmed"
+    "support": "help center, email and a 24/7 AI chat assistant; live human chat/phone not confirmed",
+    "priority_gb": "Tello states 50GB at full 5G speed, then reduced; data priority is not stated (tello.com, 2026-12-08)"
    }
   },
   "AT&T|Unlimited Value 2.0": {
@@ -1655,7 +1654,7 @@
   "Red Pocket|Premium Unlimited (GSMA)": {
    "priority_gb": 50,
    "priority_after": null,
-   "hotspot_gb": 10,
+   "hotspot_gb": null,
    "hotspot_after": null,
    "video": null,
    "g5": null,
@@ -1669,8 +1668,7 @@
    "throttle": "slowed after 50GB high-speed",
    "support": null,
    "src": {
-    "priority_gb": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
-    "hotspot_gb": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+    "priority_gb": "https://www.redpocket.com/plans-gsma",
     "throttle": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA",
     "prepaid": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA"
    },
@@ -1687,7 +1685,8 @@
     "byod": "not found in sources searched 2026-12-08",
     "term": "not found in sources searched 2026-12-08",
     "perks": "not found in sources searched 2026-12-08",
-    "support": "not found in sources searched 2026-12-08"
+    "support": "not found in sources searched 2026-12-08",
+    "hotspot_gb": "not stated on redpocket.com plans or GSMA pages (2026-12-08)"
    }
   },
   "T-Mobile|T-Mix Saver": {

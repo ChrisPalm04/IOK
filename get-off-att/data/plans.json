@@ -107,20 +107,20 @@
    "net": "T",
    "t": [
     30,
-    60,
+    50,
+    70,
     90,
-    120,
-    150
+    110
    ],
    "tax": false,
    "fee": 0,
    "act": 0,
    "u": "https://www.mintmobile.com/plans/",
    "cov": "https://www.mintmobile.com/coverage-map/",
-   "n": "Priced at the 12-month renewal rate ($360 a line paid upfront). New customers pay $15 a line for the first term. Taxes extra.",
+   "n": "Regular price: $30/mo for the first line and $20/mo for each added line, paid upfront on a 3- or 12-month term (6-month term is $35/mo). No month-to-month option. New customers pay $15 a line for the first term only. Taxes extra.",
    "pre": 360,
-   "src": "https://www.mintmobile.com/plans/",
-   "checked": "2026-12-07"
+   "src": "https://www.mintmobile.com/family-phone-plans/",
+   "checked": "2026-12-08"
   },
   {
    "c": "Google Fi",
@@ -663,14 +663,13 @@
     125
    ],
    "tax": false,
-   "fee": 0,
+   "fee": 0.3,
    "act": 0,
    "u": "https://tello.com/buy/custom_plans",
    "cov": "https://tello.com/coverage",
-   "n": "Per-line price, no multi-line discount assumed. 50GB high-speed data, then slower; 10GB hotspot (Tello blog). Whether taxes are included is unconfirmed; treated as extra.",
-   "src": "https://blog.tello.com/news/dive-into-a-better-unlimited-50-gb-for-25/",
-   "checked": "2026-12-08",
-   "flag": 1
+   "n": "Per-line price, no multi-line discount. 50GB at full 5G speed, then reduced; 10GB hotspot. Taxes vary by location; plus a cost recovery fee of up to 30 cents a line. New lines get $15/mo for the first 3 months (promo, not counted).",
+   "src": "https://tello.com/buy/custom_plans",
+   "checked": "2026-12-08"
   },
   {
    "c": "Cricket Wireless",
@@ -836,7 +835,7 @@
    "p": "Premium Unlimited (GSMA)",
    "net": "A",
    "via": "The GSMA plan uses an AT&T SIM.",
-   "via_src": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+   "via_src": "https://help.redpocket.com/what-networks-does-red-pocket-mobile-offer",
    "t": [
     30,
     60,
@@ -849,8 +848,8 @@
    "act": null,
    "u": "https://www.redpocket.com/",
    "cov": "https://www.att.com/maps/wireless-coverage.html",
-   "src": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
-   "n": "GSMA = AT&T SIM. Priced month to month; $27.50/mo if paid yearly ($330). 50GB high-speed (one source says 10GB), 10GB hotspot. Taxes and fees extra (amounts unconfirmed). No multi-line discount found, so 2-5 lines are 1-line price x lines. Third-party sources only.",
+   "src": "https://www.redpocket.com/plans-gsma",
+   "n": "GSMA = AT&T network. $30/mo month to month ($360 a year paid upfront). 50GB high-speed data, then slower. Hotspot not stated by Red Pocket. Taxes and fees extra (amounts unknown). No multi-line discount found, so 2-5 lines are the 1-line price x lines.",
    "checked": "2026-12-08",
    "flag": 1
   }
