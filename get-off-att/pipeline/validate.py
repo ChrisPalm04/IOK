@@ -917,6 +917,60 @@ def check_ookla(R, root, counties, sbox):
     R.flush()
 
 
+# ----------------------------------------------------------------------------------------------- data/perf
+def check_perf(R, root, counties):
+    """data/perf/counties.json: FCC on-the-ground mobile test and challenge outcomes per county and carrier
+    (pipeline/build_perf.py, format in pipeline/README_perf.md). Optional: skipped when the folder is absent."""
+    p = os.path.join(root, "data", "perf", "counties.json")
+    if not os.path.exists(p): return
+    R.sec("perf/counties.json (FCC measured mobile outcomes)")
+    d = load(R, p)
+    if not isinstance(d, dict): return
+    meta = d.get("_meta") or {}
+    mh = meta.get("min_hex")
+    if not (isinstance(mh, int) and mh >= 1): R.err("perf-meta", f"_meta.min_hex must be a positive int, got {mh!r}")
+    per = meta.get("period")
+    if not (isinstance(per, list) and len(per) == 2 and all(is_date(x) for x in per) and per[0] <= per[1]):
+        R.err("perf-meta", f"_meta.period must be [first, last] dates, got {per!r}")
+    for k in ("source", "license", "built"):
+        if not meta.get(k): R.err("perf-meta", f"_meta.{k} missing")
+    if not https(meta.get("source_url")): R.err("perf-meta", "_meta.source_url must be https")
+    size = os.path.getsize(p)
+    if size > 500_000: R.warn("perf-size", f"{size} bytes: split by state before the site loads it")
+    hexes = 0
+    for g, v in d.items():
+        if g == "_meta": continue
+        if not re.fullmatch(r"\d{5}", g) or not (g in counties or g[:2] in TERRITORY_FIPS):
+            R.agg("error", "perf-geoid", "key is not a map county or territory county", g); continue
+        if not isinstance(v, dict) or not v or set(v) - {"att", "vz", "tm"}:
+            R.agg("error", "perf-carrier", "carriers must be att/vz/tm and non-empty", g); continue
+        for k, x in v.items():
+            if not isinstance(x, dict) or not x or set(x) - {"g", "c"}:
+                R.agg("error", "perf-shape", "carrier entry must hold g and/or c", f"{g}.{k}"); continue
+            for t, a in (x.get("g") or {}).items():
+                ok = (isinstance(a, list) and len(a) == 6 and all(isinstance(n, int) for n in a[:2])
+                      and is_date(a[3]) and is_date(a[4]) and is_date(a[5]) and a[4] <= a[5])
+                if not ok or not re.fullmatch(r"[45]G( \d+/\d+)?", t):
+                    R.agg("error", "perf-shape", "tier must be [tested, failed, pct|null, vintage, first, last]", f"{g}.{k}.{t}={a}"); continue
+                n, f, pct = a[0], a[1], a[2]
+                if not (n >= 1 and 0 <= f <= n): R.agg("error", "perf-counts", "need tested >= 1 and 0 <= failed <= tested", f"{g}.{k}.{t}={a}")
+                if n < (mh or 1) and pct is not None:
+                    R.agg("error", "perf-minsample", f"pass % published under the {mh}-hexagon minimum", f"{g}.{k}.{t}={a}")
+                if n >= (mh or 1) and not (is_num(pct) and abs(pct - round(100 * (n - f) / n, 1)) < 0.05):
+                    R.agg("error", "perf-pct", "pass % does not match tested/failed", f"{g}.{k}.{t}={a}")
+                if isinstance(per, list) and len(per) == 2 and not (per[0] <= a[4] and a[5] <= per[1]):
+                    R.agg("error", "perf-period", "dates outside _meta.period", f"{g}.{k}.{t}={a}")
+                hexes += n
+            c = x.get("c")
+            if c is not None:
+                if not (isinstance(c, list) and len(c) == 4 and all(isinstance(n, int) and n >= 0 for n in c[:2])
+                        and c[0] + c[1] >= 1 and is_date(c[2]) and is_date(c[3]) and c[2] <= c[3]):
+                    R.agg("error", "perf-shape", "challenges must be [upheld, overturned, first, last]", f"{g}.{k}.c={c}")
+    R.stat("counties", len(d) - 1)
+    R.stat("hexagon verdicts", hexes)
+    R.flush()
+
+
 # ----------------------------------------------------------------------------------------------- zip2county, places
 def check_zip(R, z, counties):
     R.sec("zip2county.json")
@@ -1023,6 +1077,7 @@ def check_donate(R, d):
     R.flush()
 
 
+# ----------------------------------------------------------------------------------------------- isp_reliability.json
 def check_isp_reliability(R, root, isp):
     """Reliability / fine-print data per ISP (docs/research/why-att/A4-isp-reliability.md)."""
     R.sec("isp_reliability.json (ISP reliability and fine print)")
@@ -1078,7 +1133,6 @@ PF_ENUM = {"priority_after": {"same as postpaid", "below postpaid", "lowest"}, "
            "g5": {"5g", "5g_midband"}}
 
 
-
 def check_plan_features(R, root, plans):
     """Wireless plan features: every key a plans.json plan, valid enums, and an https source for every non-null field."""
     R.sec("plan_features.json (wireless plan features)")
@@ -1118,9 +1172,6 @@ def check_plan_features(R, root, plans):
             if not ok(v): R.err("pf-enum", f"{k}: {fld}={v!r} not valid")
     if d["plans"]: R.stat("feature fields non-null", f"{100 * nn / (len(d['plans']) * len(PF_FIELDS)):.0f}%")
     R.flush()
-
-
-# ----------------------------------------------------------------------------------------------- cross-dataset + manifest
 
 
 # ----------------------------------------------------------------------------------------------- cross-dataset + manifest
@@ -1226,6 +1277,7 @@ def main():
     if data["fcc"]: check_fcc_counties(R, data["fcc"], counties)
     check_fcc_tiles(R, root, sbox, a.full)
     check_ookla(R, root, counties, sbox)
+    check_perf(R, root, counties)
     z = load(R, D("zip2county.json"))
     if z: check_zip(R, z, counties)
     p = load(R, D("places.json"))
