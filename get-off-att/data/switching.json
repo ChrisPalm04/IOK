@@ -60,7 +60,7 @@
    "id": "payoff-plan",
    "phase": "before",
    "title": "Decide how the phone balances get paid",
-   "detail": "Porting cancels the line and AT&T bills the remaining installment balance in full on the final bill. Either pay it yourself and claim a rival's payoff card, or use a 0% advance (US Mobile/PayPal, a loan you repay).",
+   "detail": "Porting cancels the line and AT&T bills the remaining installment balance in full on the final bill. Pay it yourself, then claim a new carrier's payoff card if you qualify.",
    "time": "30 min",
    "cost": "Remaining device balance (reimbursable up to program caps)",
    "pitfall": "Rival payoff cards arrive weeks later; you front the money.",
@@ -162,7 +162,7 @@
    "detail": "Take unpacked equipment and account number to The UPS Store or FedEx Office Pack & Ship; they scan it and give a tracking receipt. No drop boxes.",
    "time": "20 min",
    "cost": "$0 if returned; if not: $150 Wi-Fi Gateway, $200 All-Fi Hub, $65 per extender",
-   "pitfall": "Keep the receipt. One third-party source says the fee is refunded automatically if the gear arrives within 6 months (unconfirmed).",
+   "pitfall": "Keep the return receipt and tracking number until the final bill shows no equipment charge.",
    "source": "https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html ; https://www.att.com/support/article/my-account/KM1009508/",
    "as_of": "2026-12-08"
   },
@@ -269,18 +269,6 @@
    "conditions": "A Nov 2026 review of Verizon's switch page found a free trial and no phone payoff.",
    "source": "https://blog.ecoatm.com/which-carriers-will-pay-off-your-phone-if-you-switch/",
    "as_of": "2026-11-19"
-  },
-  {
-   "brand": "US Mobile",
-   "max": "$1,000 lifetime per person (an advance you repay, not a gift)",
-   "per_line_max": null,
-   "method": "0% PayPal advance (Pay in 4 or Pay Monthly up to 24 months); you pay AT&T yourself",
-   "conditions": "Buy eligible US Mobile plan within 6 hours of approval; activate within 60 days of funds",
-   "source": "https://www.usmobile.com/help/docs/getting-started/free-your-phone",
-   "as_of": "2026-12-08",
-   "max_lines": null,
-   "min_lines": null,
-   "per_account_max": 1000
   },
   {
    "brand": "Visible",

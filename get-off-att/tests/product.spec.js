@@ -16,7 +16,7 @@ test.describe("phone width", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test("the Menu button discloses the nav links, and Escape or a link closes it", async ({ page }) => {
-    for (const p of ["index.html", "why.html", "methodology.html", "privacy.html", "terms.html", "donate.html", "styleguide.html", "404.html"]) {
+    for (const p of ["index.html", "why.html", "switch.html", "methodology.html", "privacy.html", "terms.html", "donate.html", "styleguide.html", "404.html"]) {
       await page.goto(p);
       const btn = page.locator(".nav-toggle"), links = page.locator(".nav .links");
       await expect(btn, p).toBeVisible();
@@ -71,7 +71,7 @@ test("at desktop width the links show and there is no Menu button", async ({ pag
 
 /* ---------- launch switches ---------- */
 test("draft banners are on, and one CSS switch hides them all", async ({ page }) => {
-  for (const p of ["why.html", "privacy.html", "terms.html", "methodology.html"]) {
+  for (const p of ["why.html", "switch.html", "privacy.html", "terms.html", "methodology.html"]) {
     await page.goto(p);
     await expect(page.locator(".draft"), p).toBeVisible();
     await page.addStyleTag({ content: ":root{--draft-banners:none}" });

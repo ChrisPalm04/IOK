@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#e4002b">
+<link rel="canonical" href="https://getoffatt.example/switch.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Get Off AT&amp;T">
+<meta property="og:title" content="Your switch plan | Get Off AT&amp;T">
+<meta property="og:description" content="When to leave AT&amp;T, what it costs, and a step-by-step checklist that keeps your number. No address needed.">
+<meta property="og:url" content="https://getoffatt.example/switch.html">
+<meta property="og:image" content="https://getoffatt.example/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get Off AT&amp;T: see who else can wire your home. Compare home internet and phone plans by address.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getoffatt.example/icons/og-image.png">
+<title>Your switch plan | Get Off AT&amp;T</title>
+<meta name="description" content="When to leave AT&amp;T, what it costs, and a step-by-step checklist that keeps your number. No address needed.">
+<link rel="stylesheet" href="theme.css">
+<script defer src="site.js"></script>
+<script defer src="switch.js"></script>
+<style>
+[hidden]{display:none!important}
+.chapter{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s6)}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:var(--s3)}}
+.chapter .side{position:sticky;top:96px;align-self:start}
+@media(max-width:760px){.chapter .side{position:static}}
+.body>*+*{margin-top:var(--s4)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+.qgrid .wide{grid-column:1/-1}
+.svc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+@media(max-width:700px){.svc3{grid-template-columns:1fr}}
+.phone{border-radius:var(--r2);box-shadow:var(--edge);padding:var(--s4);margin-top:var(--s3)}
+.phone legend{font-weight:600;padding:0 4px}
+.phone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:700px){.phone-grid{grid-template-columns:1fr}}
+.phone .rm{margin-top:var(--s3);font-size:14px;min-height:44px;text-decoration:underline}
+.phone .input{min-height:48px}.phone .input input{min-height:46px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--field-edge);cursor:pointer;font-size:15px}
+.chips label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink);background:var(--bg-2)}
+.chips input{width:18px;height:18px;accent-color:var(--red)}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:999px;background:var(--bg-3);color:var(--ink-2);text-decoration:none;vertical-align:baseline;overflow-wrap:anywhere}
+.chip:hover{color:var(--ink)}
+.verdict-h{font:700 clamp(28px,4vw,44px)/1.08 var(--display);letter-spacing:-.03em;color:var(--save);max-width:none}
+.verdict-h.sm{font-size:clamp(22px,3vw,28px)}
+#verdict>*+*{margin-top:var(--s3)}
+.tbl{overflow-x:auto;margin-top:var(--s5)}
+.calc-t{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.calc-t caption{text-align:left;font-size:13px;color:var(--ink-3);padding-bottom:6px}
+.calc-t th,.calc-t td{padding:10px 8px;border-bottom:1px dashed var(--line);text-align:right;vertical-align:top}
+.calc-t th[scope=row],.calc-t thead th:first-child{text-align:left;font-weight:600}
+.calc-t thead th{font-size:13px;color:var(--ink-3);border-bottom-style:solid}
+.calc-t th .meta{display:block;font-weight:400;font-size:13px}
+.calc-t tr.pick th[scope=row]{color:var(--save)}
+.calc-t tr.stay th[scope=row]{color:var(--red-ink)}
+@media(max-width:480px){.calc-t{font-size:14px}.calc-t th,.calc-t td{padding:8px 4px}}
+.ckl{list-style:none;padding:0;margin:0}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.ck>input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--save);cursor:pointer}
+.ck label{font-weight:650;font-size:17px;cursor:pointer;display:block;min-height:28px}
+.ck.done label{color:var(--ink-3);text-decoration:line-through}
+.ckd>*{margin-top:6px}.ckd p{font-size:15px;color:var(--ink-2)}
+.ckd .dont{color:var(--red-ink);font-weight:600}
+.ckd .err:empty{display:none}
+.prog{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between}
+.prog .bar{flex:1 1 200px}
+.bar i{transition:width .2s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.sel{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
+.sel select{min-height:44px;border-radius:var(--r1);border:0;box-shadow:inset 0 0 0 1px var(--field-edge);background:var(--bg);color:var(--ink);font:500 16px var(--text);padding:0 10px;max-width:100%}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e4002b"/><path d="M18 9h-8v14h8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 16H26m-4-4.2 4 4.2-4 4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow" viewBox="0 0 18 18"><path d="M3 9h12m-4.5-4.5L15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol></svg>
+
+<!-- TODO(owner): remove this banner after review. -->
+<aside class="draft" aria-label="Draft notice">Draft for the owner's review. Prices and rules match the data files and fact-checks of December 8, 2026.</aside>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
+  <div class="links"><a href="#calc">When to leave</a><a href="#disc">Discounts</a><a href="#test">Test first</a><a href="#check">Checklist</a></div>
+  <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
+</div></nav>
+
+<span id="newtab" hidden>Opens in a new tab.</span>
+<main id="main">
+<header class="band"><div class="wrap stack-m">
+  <h1>Your switch plan</h1>
+  <p class="lead">When to leave, what it costs you, and every step in the order that keeps your number and avoids paying twice. No address needed. Your answers stay in this browser.</p>
+  <p class="meta" id="fromHome" hidden>We filled in what you told us on the home page. Change anything.</p>
+</div></header>
+
+<section class="band tint" id="you" aria-labelledby="you-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Step 1</span><h2 id="you-h">What you have</h2></div>
+  <div class="body">
+    <p id="nojs" class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>This plan needs JavaScript to do the math. The <a href="index.html">home page</a> works without it.</span></p>
+    <form id="q" novalidate><div id="form" hidden class="qgrid">
+      <fieldset class="wide field"><legend class="label">What do you have with AT&amp;T?</legend>
+        <div class="svc svc3">
+          <label><input type="radio" name="svc" value="w" checked><b>Phone</b><span>Wireless only</span></label>
+          <label><input type="radio" name="svc" value="b"><b>Phone + internet</b><span>Wireless and AT&amp;T Fiber or Internet</span></label>
+          <label><input type="radio" name="svc" value="i"><b>Internet only</b><span>No AT&amp;T phone line</span></label>
+        </div>
+      </fieldset>
+      <div class="field" data-phone><label for="lines">Phone lines on the account</label>
+        <div class="input"><select id="lines"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+      <div class="field" data-phone><label for="bill">AT&amp;T phone bill each month <span class="meta">(optional)</span></label>
+        <div class="input"><b>$</b><input id="bill" inputmode="decimal" autocomplete="off" placeholder="e.g. 185"></div>
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="billInc" checked> This includes my phone payments</label></div>
+      <div class="field" data-phone><label for="plan">No bill handy? Your AT&amp;T plan</label>
+        <div class="input"><select id="plan"></select></div><span class="help">Used only when the bill is blank.</span></div>
+      <div class="field" data-phone><label for="st">State, for taxes</label>
+        <div class="input"><select id="st"><option value="">National average</option></select></div></div>
+      <fieldset class="wide field" data-phone><legend class="label">Phones you still owe AT&amp;T for</legend>
+        <span class="help">On your bill or in the AT&amp;T app under each phone's installment plan. Add a promo credit only if you're on a "free phone" deal.</span>
+        <p class="meta" id="phoneNone">None added: we'll treat your phones as paid off.</p>
+        <div id="phoneRows"></div>
+        <button type="button" class="btn btn-quiet btn-sm" id="addPhone" style="margin-top:var(--s3)">Add a phone I still owe on</button>
+      </fieldset>
+      <fieldset class="field" data-phone><legend class="label">Are your phones unlocked?</legend>
+        <div class="seg" style="--n:3"><label><input type="radio" name="unl" value="yes"><span>Yes</span></label><label><input type="radio" name="unl" value="no"><span>No</span></label><label><input type="radio" name="unl" value="unsure" checked><span>Not sure</span></label></div></fieldset>
+      <fieldset class="field" data-phone><legend class="label">Do you get an AT&amp;T discount?</legend>
+        <div class="chips"><label><input type="checkbox" name="disc" value="employer">Employer</label><label><input type="checkbox" name="disc" value="military">Military or veteran</label><label><input type="checkbox" name="disc" value="55">55+</label><label><input type="checkbox" name="disc" value="responder">First responder</label></div></fieldset>
+      <div class="field" data-net><label for="tier">Your AT&amp;T Fiber speed</label>
+        <div class="input"><select id="tier"><option value="300">Fiber 300</option><option value="500">Fiber 500</option><option value="1G">Fiber 1 Gig</option><option value="5G">Fiber 5 Gig</option></select></div></div>
+      <div class="field" id="keepRow" hidden><span class="label">Your internet</span><label class="chk" style="margin-top:0"><input type="checkbox" id="keepFiber"> I'll keep AT&amp;T Fiber and move only the phones</label></div>
+      <div class="wide"><button type="submit" class="btn btn-primary">Show my plan</button> <span class="meta">It updates as you type.</span></div>
+    </div></form>
+  </div>
+</div></section>
+
+<section class="band" id="calc" aria-labelledby="calc-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Step 2</span><h2 id="calc-h" tabindex="-1">When to leave</h2></div>
+  <div class="body">
+    <div id="verdict" aria-live="polite"><p class="meta">Working it out…</p></div>
+    <div id="calcOut"></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="disc" aria-labelledby="disc-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Step 3</span><h2 id="disc-h">Discounts and bundles</h2></div>
+  <div class="body">
+    <p>Your bill already includes any discount. We never subtract it again. We just show what you'd give up, next to what you'd get.</p>
+    <div id="discOut"></div>
+  </div>
+</div></section>
+
+<section class="band" id="test" aria-labelledby="test-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Step 4</span><h2 id="test-h">Test before you leave</h2></div>
+  <div class="body"><div id="trialOut"></div></div>
+</div></section>
+
+<section class="band tint" id="check" aria-labelledby="check-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Step 5</span><h2 id="check-h">Your checklist</h2></div>
+  <div class="body">
+    <p class="lead" id="checkSum"></p>
+    <div class="sel" data-phone><label for="pick">Plan the steps for</label><select id="pick"></select></div>
+    <div class="prog"><span id="checkProg" aria-live="polite">0 of 0 done</span><div class="bar save" aria-hidden="true"><i id="checkBar" style="width:0"></i></div></div>
+    <ol class="ckl" id="checkList"></ol>
+    <p class="note" id="checkDone" hidden><svg aria-hidden="true"><use href="#info"/></svg><span>You're out. Check the final bill when it comes. If something on it is wrong and AT&amp;T won't fix it, a complaint to the FCC is free.</span></p>
+    <div class="sel"><button type="button" class="btn btn-quiet btn-sm" id="forget">Forget my answers and ticks</button><span class="meta" id="forgetMsg" role="status"></span></div>
+    <p class="meta">Saved only in this browser, under the name <code>goa-switch</code>. Nothing is sent anywhere.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap">
+  <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. or any carrier. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. Other company names are trademarks of their owners, used only to identify them. Not legal or financial advice.</p></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="switch.html">Your switch plan</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
+  <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+</div></footer>
+</body>
+</html>

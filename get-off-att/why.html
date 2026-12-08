@@ -55,6 +55,30 @@ blockquote.mine{border-left-color:var(--ink)}
 .env .bad b{color:var(--red-ink);text-decoration:line-through;text-decoration-thickness:2px}
 .env .good b{color:var(--save)}
 @media(max-width:600px){.env{grid-template-columns:1fr}}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:var(--edge)}
+.cmp div{background:var(--bg);padding:var(--s5)}
+.cmp b{display:block;font:700 clamp(30px,4vw,44px)/1 var(--display);letter-spacing:-.03em;color:var(--red-ink)}
+.cmp .good b{color:var(--save)}
+.cmp span{display:block;margin-top:6px;font-size:14px;color:var(--ink-2)}
+@media(max-width:480px){.cmp{grid-template-columns:1fr}}
+.pts{padding-left:1.2em;display:grid;gap:var(--s3)}
+.pts li{font-size:17px;max-width:66ch}
+.srcs{font-size:13px;color:var(--ink-3)}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:999px;background:var(--bg-3);color:var(--ink-2);text-decoration:none;overflow-wrap:anywhere}
+.chip:hover{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+.cards>*{background:var(--bg);border-radius:var(--r2);box-shadow:var(--edge);padding:var(--s4)}
+.cards>*>*+*{margin-top:var(--s2)}
+.cards p{font-size:15px}
+.myth .when{color:var(--ink-2)}
+.tbl{overflow-x:auto}
+.qt{width:100%;border-collapse:collapse;font-size:15px}
+.qt caption{text-align:left;font-size:13px;color:var(--ink-3);padding-bottom:4px}
+.qt th,.qt td{padding:8px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.qt td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.qt thead th{font-size:13px;color:var(--ink-3);border-bottom-style:solid}
+.qt th[scope=row]{font-weight:500}
 </style>
 </head>
 <body>
@@ -64,10 +88,11 @@ blockquote.mine{border-left-color:var(--ink)}
 <aside class="draft" aria-label="Draft notice">Draft for the founder's review. Every fact below comes from the founder's own records. Edit anything before publishing.</aside>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a>
-  <div class="links"><a href="#customer">As a customer</a><a href="#employee">As an employee</a><a href="#why">Why this site</a><a href="donate.html">Support</a></div>
+  <div class="links"><a href="#customer">As a customer</a><a href="#employee">As an employee</a><a href="#facts">The facts</a><a href="#myths">Myths</a><a href="#why">Why this site</a><a href="donate.html">Support</a></div>
   <a class="btn btn-primary btn-sm" href="index.html">Compare my bill</a>
 </div></nav>
 
+<span id="newtab" hidden>Opens in a new tab.</span>
 <main id="main">
 <header class="band"><div class="wrap hero">
   <div class="stack-m">
@@ -129,6 +154,113 @@ blockquote.mine{border-left-color:var(--ink)}
   </div>
 </div></section>
 
+<section class="band tint" id="facts" aria-labelledby="facts-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">The facts</span><h2 id="facts-h">Why AT&amp;T costs more</h2></div>
+  <div class="body">
+    <p>That's my story. Here's the part that applies to you, in plain words, with a source on every fact. Where something is our opinion, it says <span class="tag">Our view</span>.</p>
+    <div class="cmp" role="img" aria-label="One line, every month, out the door: AT&amp;T Unlimited Extra 2.0 $96.59, Visible $25.00">
+      <div><b class="num">$96.59</b><span>AT&amp;T Unlimited Extra 2.0, one line: $70 + $4.99 line fee + 28.81% average wireless tax</span></div>
+      <div class="good"><b class="num">$25.00</b><span>Visible, one line, taxes and fees included</span></div>
+    </div>
+    <p class="srcs">Computed from <a href="data/plans.json">our plan prices</a> (checked December 7, 2026) and the <a href="https://taxfoundation.org/data/all/state/wireless-taxes-cell-phone-tax-rates-by-state-2026/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Tax Foundation's 2026 national average</a>.</p>
+    <ul class="pts">
+      <li><b>A fee on top of the price.</b> AT&amp;T's "Administrative &amp; Regulatory Cost Recovery Fee" went from $3.99 to $4.99 a line on August 5, 2026. <a class="chip" href="https://www.att.com/shopmobile/legal/terms.otherWirelessFeeSchedule.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></li>
+      <li><b>No price lock.</b> AT&amp;T postpaid plans have none. In April 2026 retired unlimited plans went up $10 a month for one line, and $20 a month per multi-line account. <a class="chip" href="https://www.reconanalytics.com/promises-versus-prices-five-carriers-one-question/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Recon Analytics</a> <a class="chip" href="https://www.att.com/support/article/wireless/000118790/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></li>
+      <li><b>The advertised price assumes AutoPay from a bank account.</b> The $10-a-line discount needs a bank account or AT&amp;T's Citi card. A debit card gets $5. Other credit cards get nothing. <a class="chip" href="https://www.att.com/support/article/my-account/000095109" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></li>
+      <li><b>"Free" phones are paid as 36 monthly bill credits</b>, which stop if you leave. <a class="chip" href="https://about.att.com/story/2025/apple-holiday-deals.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">about.att.com</a></li>
+      <li><span class="tag">Our view</span> The gap pays for AT&amp;T's stores, ads and phone deals, and for the bet that you'll never check. You just did.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="mvno" aria-labelledby="mvno-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">MVNOs</span><h2 id="mvno-h">Same towers, smaller bill</h2></div>
+  <div class="body">
+    <p>An <b>MVNO</b> is a phone brand that rents another company's network instead of building its own. You get that network's towers at a lower price.</p>
+    <ul class="pts">
+      <li><b>Visible</b> runs on Verizon's network. <b>US Mobile</b> lets you pick Verizon's or T-Mobile's. <a class="chip" href="https://coveragecritic.com/verizons-premium-network-access-explained/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Coverage Critic</a> <a class="chip" href="https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">usmobile.com</a></li>
+      <li><b>Mint, Metro and Google Fi</b> run on T-Mobile's network. <a class="chip" href="https://coveragecritic.com/mobile-phone-service/qci-qos-class-identifiers-explained" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Coverage Critic</a></li>
+      <li><b>Cricket</b> runs on AT&amp;T's network and is owned by AT&amp;T.</li>
+      <li><b>Satisfaction:</b> in the 2026 ACSI survey, Consumer Cellular scored 84, the highest of any wireless provider. AT&amp;T and Verizon scored 76, tied for lowest of the three national carriers; T-Mobile scored 78. Cricket, owned by AT&amp;T, also scored 76. <a class="chip" href="https://theacsi.com/industries/telecommunications/wireless-phone-service/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">ACSI</a> <a class="chip" href="https://www.isemag.com/industry-trends-and-research/reports/news/55378638/wireless-carriers-and-isps-see-customer-satisfaction-gains-in-acsi-2026-study" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">ISE</a></li>
+      <li><b>To be fair:</b> Brand Keys ranked AT&amp;T first for wireless loyalty in 2026, for the 17th year running. <a class="chip" href="https://www.androidauthority.com/att-tops-brand-keys-loyalty-ranking-2026-3649271" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Android Authority</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band tint" id="deprioritization" aria-labelledby="dep-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">The catch</span><h2 id="dep-h">Deprioritization</h2></div>
+  <div class="body">
+    <p><b>Deprioritization</b> means that when a tower is busy, the network serves some customers' data first and slows the rest. It only bites when the tower is crowded: a stadium, a festival, downtown at rush hour. The rest of the time, everyone on that tower gets the same signal.</p>
+    <p>Networks rank traffic by a priority class called QCI. Lower number, higher priority. As measured or reported by Coverage Critic and others, 2025–26:</p>
+    <div class="tbl"><table class="qt"><caption>Network priority (QCI), lower is served first</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Network</th><th scope="col">QCI</th></tr></thead><tbody>
+      <tr><th scope="row">FirstNet (first responders)</th><td>AT&amp;T</td><td>6</td></tr>
+      <tr><th scope="row">Google Fi <span class="meta">(reported)</span></th><td>T-Mobile</td><td>6</td></tr>
+      <tr><th scope="row">Mint, Metro <span class="meta">(reported)</span>; US Mobile Light Speed</th><td>T-Mobile</td><td>7</td></tr>
+      <tr><th scope="row">AT&amp;T Unlimited Premium, Extra, Value 2.0 <span class="meta">(Extra for the first 100GB; Value for a smaller amount)</span></th><td>AT&amp;T</td><td>8</td></tr>
+      <tr><th scope="row">Visible+; US Mobile Warp Premium</th><td>Verizon</td><td>8</td></tr>
+      <tr><th scope="row">Visible; Cricket Core; most MVNO base plans</th><td>various</td><td>9</td></tr>
+    </tbody></table></div>
+    <p class="srcs">Sources: <a href="https://coveragecritic.com/mobile-phone-service/qci-qos-class-identifiers-explained" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Coverage Critic</a>, <a href="https://www.bestphoneplans.net/news/data-priority" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Best Phone Plans</a>, <a href="https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">US Mobile</a>. AT&amp;T doesn't publish its classes.</p>
+    <p><span class="tag">Our view</span> If you're often in crowds and need fast data there, pay for a priority plan like Visible+ or US Mobile's premium plans. They still cost less than AT&amp;T.</p>
+  </div>
+</div></section>
+
+<section class="band" id="lockin" aria-labelledby="lock-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Lock-in</span><h2 id="lock-h">What actually holds you</h2></div>
+  <div class="body">
+    <div class="cards">
+      <div class="lk"><h3>The phone balance</h3><p>AT&amp;T phones are 0% over 36 months with no early-termination fee. Leave, and the rest is due on your last bill. Stay, and you pay the same total in pieces. Leaving moves the due date. It doesn't add cost. <a class="chip" href="https://www.att.com/support/article/wireless/KM1395721" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></p></div>
+      <div class="lk"><h3>The "free" phone</h3><p>It's a full-price phone paid back with 36 bill credits that stop when you leave. On a $1,100 deal, walking away at month 12 forfeits $733.33 of credits (24 of 36 left). <span class="tag">Our view</span> Price the months ahead, not the deal behind you. <a class="chip" href="https://about.att.com/story/2025/apple-holiday-deals.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">about.att.com</a></p></div>
+      <div class="lk"><h3>The lock on the phone</h3><p>AT&amp;T unlocks a phone that's paid off, was bought more than 60 days ago, isn't reported lost or stolen, and isn't on a past-due account. Many Apple, Samsung and Google phones unlock by themselves. <a class="chip" href="https://www.att.com/support/article/wireless/KM1008728/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></p></div>
+      <div class="lk"><h3>Your number</h3><p>It moves with you. One transfer PIN covers every line, lasts 4 days, and AT&amp;T charges nothing to port out. The only way to lose it: cancel AT&amp;T before the port. <a class="chip" href="https://www.att.com/support/article/wireless/KM1447526/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a></p></div>
+      <div class="lk"><h3>The bundle</h3><p>AT&amp;T Fiber 300 is $50 alone and $35 with AT&amp;T wireless. The bundle saves $15 a month on 300 and 500, $20 on 1 Gig, $25 on 5 Gig. Moving phones usually saves more. <a class="chip" href="https://about.att.com/story/2026/new-att-fiber-plans.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">about.att.com</a></p></div>
+    </div>
+    <a class="btn btn-red" href="switch.html">Work out my switch plan <svg><use href="#arrow"/></svg></a>
+  </div>
+</div></section>
+
+<section class="band tint" id="myths" aria-labelledby="myths-h"><div class="wrap chapter">
+  <div class="side stack-s"><span class="tag red">Myths</span><h2 id="myths-h">What people believe, and what's true</h2></div>
+  <div class="body">
+    <div class="cards">
+      <article class="myth" id="myth-coverage"><h3>"Cheaper carriers have worse coverage."</h3>
+        <p><b>Not where the network is the same.</b> Visible uses Verizon's towers; Mint uses T-Mobile's. Test free before you move: Verizon and T-Mobile give 30-day trial eSIMs, Visible 15 days, while AT&amp;T stays on your phone.</p>
+        <p class="when"><b>When it's true:</b> where a network is weak at your house. That's what the trial is for.</p>
+        <p class="srcs"><a class="chip" href="https://www.verizon.com/plans/free-trial" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">verizon.com</a> <a class="chip" href="https://www.t-mobile.com/support/coverage/t-mobile-trial" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">t-mobile.com</a> <a class="chip" href="https://www.visible.com/help/free-trial" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">visible.com</a></p></article>
+      <article class="myth" id="myth-slow"><h3>"Cheap plans are slow."</h3>
+        <p><b>Only on a busy tower.</b> Then base plans like Visible (QCI 9) slow before AT&amp;T's own 2.0 plans (QCI 8). Priority plans like Visible+ sit at the same class as AT&amp;T's.</p>
+        <p class="when"><b>When it's true:</b> stadiums, festivals, rush hour downtown. <a href="#deprioritization">How priority works</a>.</p>
+        <p class="srcs"><a class="chip" href="https://coveragecritic.com/mobile-phone-service/qci-qos-class-identifiers-explained" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Coverage Critic</a></p></article>
+      <article class="myth" id="myth-number"><h3>"I'll lose my number."</h3>
+        <p><b>No. Your number moves with you.</b> AT&amp;T charges no port-out fee, and one PIN covers every line. Phone-to-phone ports usually finish within hours.</p>
+        <p class="when"><b>When it's true:</b> if you cancel AT&amp;T before the new carrier finishes the port. So don't. The port closes the line for you.</p>
+        <p class="srcs"><a class="chip" href="https://www.att.com/support/article/wireless/KM1447526/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a> <a class="chip" href="https://docs.fcc.gov/public/attachments/FCC-09-41A1_Rcd.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">FCC</a></p></article>
+      <article class="myth" id="myth-payoff"><h3>"I'm stuck until my phone is paid off."</h3>
+        <p><b>You owe it either way.</b> Leaving makes it due now, not bigger. T-Mobile's Keep &amp; Switch pays back up to $800 a line, up to 4 lines, if the AT&amp;T plan is 90+ days old with 3+ payments made (new accounts only).</p>
+        <p class="when"><b>When it's true:</b> on a "free phone" deal, leaving ends the credits. If the credit is bigger than what switching saves each month, waiting wins. <a href="switch.html#calc">Do the math</a>.</p>
+        <p class="srcs"><a class="chip" href="https://www.att.com/support/article/wireless/KM1395721" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a> <a class="chip" href="https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">t-mobile.com</a></p></article>
+      <article class="myth" id="myth-bundle"><h3>"My fiber bundle makes AT&amp;T cheaper."</h3>
+        <p><b>Usually not.</b> The bundle takes $15–$25 a month off fiber. Moving one Unlimited Extra 2.0 line ($96.59 out the door) to Visible ($25) saves $71.59 a month. You can keep the fiber.</p>
+        <p class="when"><b>When it's true:</b> AT&amp;T OneConnect ($90 one person, $120 two, $225 family, taxes included, 1 Gig fiber) can beat splitting.</p>
+        <p class="srcs"><a class="chip" href="https://about.att.com/story/2026/new-att-fiber-plans.html" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">about.att.com</a> <a class="chip" href="https://www.androidauthority.com/att-oneconnect-plan-3653551/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Android Authority</a> <a class="chip" href="data/plans.json">our prices</a></p></article>
+      <article class="myth" id="myth-speed"><h3>"AT&amp;T's network is the fastest."</h3>
+        <p><b>Not in the big tests.</b> Ookla named T-Mobile Best Mobile Network for the first half of 2026; AT&amp;T was third on Ookla's Connectivity Score. RootMetrics scored Verizon 98.4, AT&amp;T 98.3, T-Mobile 97.3. Good, not uniquely fast.</p>
+        <p class="when"><b>When it's true:</b> in some places, AT&amp;T is the fastest. Test at your address.</p>
+        <p class="srcs"><a class="chip" href="https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">Broadband Breakfast</a> <a class="chip" href="https://www.techrepublic.com/article/news-us-mobile-speeds-rootmetrics/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">TechRepublic</a></p></article>
+      <article class="myth" id="myth-work"><h3>"My work discount makes AT&amp;T worth it."</h3>
+        <p><b>Rarely.</b> AT&amp;T's employer discount is up to 20%, and only on Unlimited Premium 2.0. Even at 20% off, one line is about $99.17 out the door. Visible+ Pro, with unlimited premium data, is $45 with taxes in.</p>
+        <p class="when"><b>When it's true:</b> on-duty first responders who rely on FirstNet priority, and lines your employer pays for.</p>
+        <p class="srcs"><a class="chip" href="https://www.att.com/wireless/what-is-att-signature-program/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">att.com</a> <a class="chip" href="https://www.visible.com/plans" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">visible.com</a> <a class="chip" href="data/plans.json">our prices</a></p></article>
+      <article class="myth" id="myth-trust"><h3>"AT&amp;T is a big, safe company."</h3>
+        <p><b>Big, yes.</b> In 2024 call and text records of nearly all AT&amp;T wireless customers were taken from AT&amp;T's workspace on the Snowflake cloud platform. AT&amp;T agreed to a $13 million FCC settlement over a vendor's 2023 breach. The FCC says AT&amp;T's February 2024 outage blocked more than 25,000 attempts to reach 911. <span class="tag">Our view</span> AT&amp;T's answer to that outage, a $5 credit per account, says a lot.</p>
+        <p class="when"><b>When it's true:</b> every big carrier has had breaches. Switching doesn't make your data safe. It just isn't a reason to pay more.</p>
+        <p class="srcs"><a class="chip" href="https://techcrunch.com/2024/07/12/att-phone-records-stolen-data-breach" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">TechCrunch</a> <a class="chip" href="https://www.cbsnews.com/news/att-to-pay-13-million-customer-data-breach" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">CBS News</a> <a class="chip" href="https://www.fcc.gov/document/fcc-issues-report-nationwide-att-mobility-outage" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">FCC</a> <a class="chip" href="https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">NPR</a></p></article>
+    </div>
+    <p class="meta">Every fact here was checked against its source on December 8, 2026. Settlements are not findings of wrongdoing. <a href="methodology.html#why-facts">How we check</a>.</p>
+  </div>
+</div></section>
+
 <section class="band night" id="why"><div class="wrap chapter">
   <div class="side stack-s"><span class="tag red">Why this site</span><h2>Not for money</h2></div>
   <div class="body">
@@ -143,8 +275,8 @@ blockquote.mine{border-left-color:var(--ink)}
 
 <footer class="band foot"><div class="wrap">
   <div class="stack-s"><a class="logo" href="index.html" style="color:var(--ink)"><svg aria-hidden="true"><use href="#mark"/></svg>Get Off AT&amp;T</a><p>An independent consumer project. Not affiliated with, endorsed by or sponsored by AT&amp;T Inc. AT&amp;T is a registered trademark of AT&amp;T Intellectual Property. This page describes the author's own experience and opinions. Quotations are from AT&amp;T's written correspondence to the author.</p></div>
-  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
-  <div><h2 class="foot-h">Story</h2><ul><li><a href="#customer">As a customer</a></li><li><a href="#employee">As an employee</a></li></ul></div>
+  <div><h2 class="foot-h">Compare</h2><ul><li><a href="index.html">Your address and phone plans</a></li><li><a href="switch.html">Your switch plan</a></li><li><a href="methodology.html">How we get the numbers</a></li></ul></div>
+  <div><h2 class="foot-h">Story</h2><ul><li><a href="#customer">As a customer</a></li><li><a href="#employee">As an employee</a></li><li><a href="#facts">The facts</a></li><li><a href="#myths">Myths</a></li></ul></div>
   <div><h2 class="foot-h">About</h2><ul><li><a href="why.html">Why this exists</a></li><li><a href="donate.html">Support</a></li><li><a href="styleguide.html">Design system</a></li></ul></div>
   <div><h2 class="foot-h">Policies</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
   <p class="fine">Speed data based on our analysis of Speedtest&reg; by Ookla&reg; Global Fixed and Mobile Network Performance Maps for <span data-asof="ookla-counties" data-asof-fmt="q">Q3 2026</span>. Ookla trademarks used under license and reprinted with permission. Ookla data is licensed <a href="methodology.html#speeds">CC BY-NC-SA 4.0</a>.</p>

@@ -72,7 +72,7 @@ test.describe("under the _headers CSP", () => {
     });
   });
 
-  for (const pg of ["index.html", "donate.html", "why.html"]) {
+  for (const pg of ["index.html", "donate.html", "why.html", "switch.html", "methodology.html"]) {
     test(`${pg} runs with no CSP violations`, async ({ page }) => {
       const violations = [];
       await page.exposeFunction("__cspv", v => violations.push(v));
