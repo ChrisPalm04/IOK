@@ -147,22 +147,14 @@
     "year": 2026,
     "brand": "T-Mobile 5G Home Internet"
    },
-   "jdpower": [
-    {
-     "region": "National (wireless ISP)",
-     "rank": 1,
-     "score": 659,
-     "year": 2026
-    }
-   ],
+   "jdpower": [],
    "outages": [],
-   "notes": "Plan terms: 'During congestion, customers on these plans may notice speeds lower than other customers and further reduction if using >1.2TB/mo., due to data prioritization.' Typical speeds vary widely by site (Rely 87-318 Mbps down, 12-55 up). J.D. Power wireless #1 (3rd year) and score 659 come from a secondary write-up, not confirmed on jdpower.com.",
+   "notes": "Plan terms: 'During congestion, customers on these plans may notice speeds lower than other customers and further reduction if using >1.2TB/mo., due to data prioritization.' Typical speeds vary widely by site (Rely 87-318 Mbps down, 12-55 up). J.D. Power wireless #1 (3rd year) and score 659 come from a secondary write-up, not confirmed on jdpower.com. J.D. Power 2026 figure (659) left out: seen only in a secondary write-up, not confirmed on jdpower.com.",
    "src": {
     "price_lock": "https://www.t-mobile.com/home-internet/plans",
     "network_management": "https://www.t-mobile.com/home-internet/plans",
     "speeds": "https://www.t-mobile.com/home-internet/policies/internet-service/network-speed-performance-metrics.html",
-    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
-    "jdpower": "https://signalnewsburlington.com/press-releases/52110/jd-power-internet-provider-satisfaction-now-goes-beyond-network-quality/"
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
    },
    "as_of": "2026-12-08"
   },
