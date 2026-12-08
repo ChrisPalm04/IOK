@@ -1,0 +1,274 @@
+{
+ "checked": "2026-12-08",
+ "steps": [
+  {
+   "id": "save-bill",
+   "phase": "before",
+   "title": "Download your latest AT&T bill PDF",
+   "detail": "Save the bill showing your 12-digit wireless account number, bill cycle dates (top right of page 1) and each phone's remaining installment payoff amount.",
+   "time": "10 min",
+   "cost": "$0",
+   "pitfall": "Payoff programs need a bill that still shows the balance; if you pay off first you may lose your proof.",
+   "source": "https://www.whistleout.com/CellPhones/Guides/t-mobile-keep-and-switch-deal",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "account-number",
+   "phase": "before",
+   "title": "Find your AT&T wireless account number",
+   "detail": "Usually 12 digits; it is not your phone number. On bundled bills the wireless account number is listed separately in the wireless summary.",
+   "time": "5 min",
+   "cost": "$0",
+   "pitfall": "Giving the new carrier the internet or bundle account number makes the port fail.",
+   "source": "https://www.att.com/support/article/wireless/KM1509432",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "check-lock",
+   "phase": "before",
+   "title": "Check whether each phone is unlocked",
+   "detail": "iPhone: Settings > General > About > Carrier Lock. AT&T unlocks postpaid phones bought more than 60 days ago, paid to $0, not lost/stolen, account not past due; eligible Apple/Samsung/Google phones may unlock automatically.",
+   "time": "5 min per phone",
+   "cost": "$0",
+   "pitfall": "A locked phone cannot test or use another carrier's SIM or eSIM.",
+   "source": "https://www.att.com/support/article/wireless/KM1008728/",
+   "as_of": "2026-06-29"
+  },
+  {
+   "id": "compat",
+   "phase": "before",
+   "title": "Run each IMEI through the new carrier's checker",
+   "detail": "Unlocked is not enough: bands (n77 for mid-band 5G) and eSIM support must match. MVNOs use their host network's checker (Visible = Verizon, Mint = T-Mobile).",
+   "time": "10 min",
+   "cost": "$0",
+   "pitfall": "Older or budget Android phones may lack bands; US iPhone 14 and later are eSIM-only.",
+   "source": "https://swappa.com/blog/will-used-phone-work-on-my-carrier/",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "trial",
+   "phase": "before",
+   "title": "Test the new network free on a second eSIM",
+   "detail": "Keep AT&T on line 1 and add a free trial eSIM (Verizon 30 days, T-Mobile 30 days, US Mobile 30 days, Visible 15 days). Test home, work, commute and indoors.",
+   "time": "1-4 weeks",
+   "cost": "$0",
+   "pitfall": "Trials require an unlocked phone and are limited to one per 12 months.",
+   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "payoff-plan",
+   "phase": "before",
+   "title": "Decide how the phone balances get paid",
+   "detail": "Porting cancels the line and AT&T bills the remaining installment balance in full on the final bill. Either pay it yourself and claim a rival's payoff card, or use a 0% advance (US Mobile/PayPal).",
+   "time": "30 min",
+   "cost": "Remaining device balance (reimbursable up to program caps)",
+   "pitfall": "Rival payoff cards arrive weeks later; you front the money.",
+   "source": "https://www.att.com/support/article/wireless/KM1395721",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "payoff-unlock",
+   "phase": "before",
+   "title": "Pay off devices, then request unlocks",
+   "detail": "Pay balance to $0, wait 24-48 hours, request unlock at att.com/deviceunlock. Approval usually takes minutes, up to 48 hours; check status via the link AT&T texts/emails.",
+   "time": "2-3 days",
+   "cost": "Device balance",
+   "pitfall": "Non-customers must click Confirm in AT&T's email or the request is cancelled.",
+   "source": "https://www.att.com/support/article/wireless/KM1008728/",
+   "as_of": "2026-06-29"
+  },
+  {
+   "id": "account-lock",
+   "phase": "before",
+   "title": "Turn off Wireless Account Lock",
+   "detail": "If Wireless Account Lock is on, AT&T will not release your number.",
+   "time": "5 min",
+   "cost": "$0",
+   "pitfall": "A forgotten lock causes a rejected port.",
+   "source": "https://www.att.com/support/article/wireless/KM1447526/",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "time-port",
+   "phase": "before",
+   "title": "Pick a port date 3-5 days before your AT&T cycle closes",
+   "detail": "AT&T charges the entire bill period on cancellation with no proration, so porting late in the cycle minimizes paying twice while leaving slack for delays.",
+   "time": "5 min",
+   "cost": "Saves up to one month of AT&T service",
+   "pitfall": "If the port slips past the cycle close, you pay another full AT&T cycle.",
+   "source": "https://www.att.com/support/article/my-account/KM1008472/",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "pin",
+   "phase": "switch",
+   "title": "Get the Number Transfer PIN",
+   "detail": "Dial *PORT from the AT&T phone (needs account passcode) or AT&T app: profile > Manage or remove account > Settings > Transfer phone number > Request new PIN. One PIN covers every line on the account; expires in 4 days; only users with primary online access can request.",
+   "time": "5 min",
+   "cost": "$0 (AT&T charges no port-out fee)",
+   "pitfall": "Generate it the day you sign up; it expires after 4 days. Never give the new carrier your account passcode.",
+   "source": "https://www.att.com/support/article/wireless/KM1447526/",
+   "as_of": "2026-08-21"
+  },
+  {
+   "id": "port",
+   "phase": "switch",
+   "title": "Start the port with the new carrier, not AT&T",
+   "detail": "Sign up with the new carrier and give it the account number, PIN and matching name/ZIP. Port all family lines in the same session. Simple ports must finish within one business day by FCC rule; wireless ports often take minutes to hours.",
+   "time": "Minutes to 1 business day",
+   "cost": "New plan's first month",
+   "pitfall": "Do NOT call AT&T to cancel; cancelling first can cancel the transfer and lose the number.",
+   "source": "https://www.fcc.gov/guides/portability-keeping-your-phone-number-when-changing-service-providers",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "verify",
+   "phase": "switch",
+   "title": "Verify every line works",
+   "detail": "Make and receive calls and texts on each line, including bank and two-factor codes. The port automatically closes each AT&T line.",
+   "time": "30 min",
+   "cost": "$0",
+   "pitfall": "Partial-family ports: lines left at AT&T may be repriced; get the new price in writing.",
+   "source": "https://forums.att.com/conversations/wireless-account/ported-to-tmobile/5defd080bad5f2f606db1798",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "internet-install",
+   "phase": "before",
+   "title": "Install new home internet before cancelling AT&T",
+   "detail": "Book the new ISP and run it alongside AT&T for a day or two. If you keep an AT&T Phone landline number, let the new provider port it before cancelling.",
+   "time": "1-2 weeks lead time",
+   "cost": "New ISP install fee varies",
+   "pitfall": "A disconnected (or scheduled-to-disconnect) landline number may become unportable.",
+   "source": "https://www.fcc.gov/sites/default/files/porting_-_keeping_your_phone_number_when_you_change_providers.pdf",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "internet-cancel",
+   "phase": "switch",
+   "title": "Cancel AT&T Internet by phone",
+   "detail": "Call during business hours with account number and PIN; current internet plans carry no term commitment or ETF. Note the confirmation number.",
+   "time": "20-40 min",
+   "cost": "$0 ETF on current plans; full bill period still charged",
+   "pitfall": "Legacy term plans can carry an ETF; a promo reward card may be clawed back if cancelled within about 90 days.",
+   "source": "https://www.att.com/support/how-to/cancellation-policy-internet/",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "equipment",
+   "phase": "after",
+   "title": "Return the gateway within 21 days",
+   "detail": "Take unpacked equipment and account number to The UPS Store or FedEx Office Pack & Ship; they scan it and give a tracking receipt. No drop boxes.",
+   "time": "20 min",
+   "cost": "$0 if returned; $150 gateway / $65 per extender if not",
+   "pitfall": "Keep the receipt; the fee auto-refunds only if gear arrives within 6 months.",
+   "source": "https://www.att.com/support/how-to/internet/equipment-return/",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "final-bill",
+   "phase": "after",
+   "title": "Pay the AT&T final bill",
+   "detail": "Final bill includes any remaining device balance and the full last cycle. Pay before online access lapses; otherwise call 800.331.0500.",
+   "time": "15 min",
+   "cost": "Full last cycle + any device balance",
+   "pitfall": "After disconnection you cannot pay the final bill online or in the app.",
+   "source": "https://www.att.com/support/article/my-account/KM1071606",
+   "as_of": "2026-12-08"
+  },
+  {
+   "id": "claim-payoff",
+   "phase": "after",
+   "title": "Submit the payoff claim to the new carrier",
+   "detail": "Upload the final bill or financing screenshots per number (carrier, model, term, phone number, payoff amount). T-Mobile cards typically arrive 24-48 hours after Day 15 and expire after month 6.",
+   "time": "30 min",
+   "cost": "$0",
+   "pitfall": "Card amount is based on the documented payoff; missing documentation delays or voids it.",
+   "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+   "as_of": "2026-12-08"
+  }
+ ],
+ "tests": [
+  {
+   "brand": "Verizon",
+   "offer": "Free Trial eSIM (unlocked eSIM phone, once per 12 months)",
+   "days": 30,
+   "cost": "$0, no credit card",
+   "source": "https://www.verizon.com/plans/free-trial"
+  },
+  {
+   "brand": "T-Mobile",
+   "offer": "T-Mobile Trial eSIM via T-Life app (replaced 90-day Network Pass in July 2025)",
+   "days": 30,
+   "cost": "$0",
+   "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial"
+  },
+  {
+   "brand": "US Mobile",
+   "offer": "Free eSIM trial, 30GB premium data",
+   "days": 30,
+   "cost": "$0 (payment method on file)",
+   "source": "https://www.usmobile.com/blog/free-esim-trial/"
+  },
+  {
+   "brand": "Visible",
+   "offer": "Free eSIM trial (unlocked iPhone, Pixel or Galaxy; terms from 2023, re-verify)",
+   "days": 15,
+   "cost": "$0, no credit card",
+   "source": "https://www.androidcentral.com/phones/carriers/visible-extends-esim-free-trial-android"
+  },
+  {
+   "brand": "Verizon",
+   "offer": "Postpaid device/service return window",
+   "days": 30,
+   "cost": "$50 restocking fee per device",
+   "source": "https://verizon.com/support/return-policy/"
+  },
+  {
+   "brand": "T-Mobile",
+   "offer": "Buyer's remorse return (14 days in store, 20 days if shipped)",
+   "days": 14,
+   "cost": "$25-$75 restocking fee",
+   "source": "https://www.t-mobile.com/responsibility/legal/return-policy"
+  }
+ ],
+ "payoff_programs": [
+  {
+   "brand": "T-Mobile",
+   "max": "$800 per line; 4 or 8 lines (T-Mobile pages conflict)",
+   "per_line_max": 800,
+   "method": "Virtual prepaid Mastercard, typically 24-48h after Day 15; expires end of 6th month",
+   "conditions": "Port from a postpaid carrier (not prepaid) on any eligible plan incl. Essentials; upload final bill or financing screenshots per number; credit may apply",
+   "source": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+   "as_of": "2026-05"
+  },
+  {
+   "brand": "Verizon",
+   "max": "Up to $800 (undated community post) or $650/line less trade-in value, $350 for ETF (May 2026); unverified for Dec 2026",
+   "per_line_max": 650,
+   "method": "Prepaid card",
+   "conditions": "Port in from a non-Verizon carrier; earlier terms required trade-in, new Verizon device on payments, 6 months active",
+   "source": "https://www.iclarified.com/53169/verizon-offers-to-pay-switchers-up-to-650-per-line-2gbmonth-of-bonus-data-for-life",
+   "as_of": "2026-05-30"
+  },
+  {
+   "brand": "US Mobile",
+   "max": "$1,000 lifetime per person (advance, must be repaid)",
+   "per_line_max": null,
+   "method": "0% PayPal advance (Pay in 4 or Pay Monthly up to 24 months); you pay AT&T yourself",
+   "conditions": "Buy eligible US Mobile plan within 6 hours of approval; activate within 60 days of funds",
+   "source": "https://www.usmobile.com/help/docs/getting-started/free-your-phone",
+   "as_of": "2026-12-08"
+  },
+  {
+   "brand": "Visible",
+   "max": "None found",
+   "per_line_max": 0,
+   "method": "n/a",
+   "conditions": "Visible Payback covers only Visible-financed devices; 5OFF5 switcher discount ended 2026-10-29",
+   "source": "https://www.visible.com/help/visible-payback",
+   "as_of": "2026-12-08"
+  }
+ ]
+}
