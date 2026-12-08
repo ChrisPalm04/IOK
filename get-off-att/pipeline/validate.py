@@ -1023,6 +1023,106 @@ def check_donate(R, d):
     R.flush()
 
 
+def check_isp_reliability(R, root, isp):
+    """Reliability / fine-print data per ISP (docs/research/why-att/A4-isp-reliability.md)."""
+    R.sec("isp_reliability.json (ISP reliability and fine print)")
+    d = load(R, os.path.join(root, "data", "isp_reliability.json"), required=False)
+    if d is None: return
+    if not isinstance(d, dict): return R.err("rel-schema", "not an object")
+    if not is_date(d.get("checked")): R.err("rel-date", "checked missing or not YYYY-MM-DD")
+    P = d.get("providers")
+    if not isinstance(P, dict) or not P: return R.err("rel-schema", "providers missing or empty")
+    known = set((isp or {}).get("providers", {})) | {m.get("provider_id") for m in (isp or {}).get("missing", [])}
+    R.stat("providers", len(P))
+    def urls(x, path):
+        if isinstance(x, dict):
+            for k, v in x.items(): yield from urls(v, f"{path}.{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x): yield from urls(v, f"{path}[{i}]")
+        elif isinstance(x, str) and re.match(r"^[a-z][a-z0-9+.-]*://", x, re.I):
+            yield path, x
+    for pid, p in P.items():
+        nm = (p or {}).get("name") or pid
+        if not re.fullmatch(r"\d{6}", pid): R.err("rel-pid", f"{nm}: {pid!r} is not a 6-digit FCC provider_id")
+        elif isp and pid not in known: R.err("rel-pid", f"{nm}: provider_id {pid} is not in isp_plans.json (providers or missing)")
+        if not isinstance(p, dict): R.err("rel-schema", f"{pid}: not an object"); continue
+        if not p.get("name"): R.err("rel-schema", f"{pid}: name missing")
+        if not is_date(p.get("as_of")): R.err("rel-asof", f"{nm}: as_of missing or not YYYY-MM-DD")
+        src = p.get("src")
+        if not isinstance(src, dict) or not src: R.err("rel-src", f"{nm}: src must be a non-empty object of URLs")
+        else:
+            for k, u in src.items():
+                if not https(u): R.err("rel-url", f"{nm}: src.{k} is not an https URL: {u!r}")
+        for path, u in urls({k: v for k, v in p.items() if k != "src"}, pid):
+            if not https(u): R.err("rel-url", f"{path}: non-https URL {u!r}")
+        for o in p.get("outages") or []:
+            if not https(o.get("source")): R.err("rel-url", f"{nm}: outage {o.get('date')} needs an https source")
+        a = p.get("acsi") or {}
+        if a.get("score") is not None and not (is_num(a["score"]) and 0 <= a["score"] <= 100):
+            R.err("rel-acsi", f"{nm}: ACSI score {a.get('score')!r} not 0-100")
+        for j in p.get("jdpower") or []:
+            if not (isinstance(j.get("rank"), int) and j["rank"] >= 1): R.err("rel-jdp", f"{nm}: J.D. Power rank {j.get('rank')!r} not a positive integer")
+            if not j.get("region"): R.err("rel-jdp", f"{nm}: J.D. Power entry without region")
+        m = p.get("mba") or {}
+        pct = m.get("actual_vs_advertised_pct")
+        if pct is not None and not (is_num(pct) and 0 < pct <= 300): R.err("rel-mba", f"{nm}: actual_vs_advertised_pct {pct!r} implausible")
+        lat = m.get("latency_ms")
+        if lat is not None and not (is_num(lat) and 0 < lat < 2000): R.err("rel-mba", f"{nm}: latency_ms {lat!r} implausible")
+    R.flush()
+
+
+# ----------------------------------------------------------------------------------------------- plan_features.json
+PF_FIELDS = ("priority_gb", "priority_after", "hotspot_gb", "hotspot_after", "video", "g5", "intl", "wifi_calling",
+             "esim", "byod", "prepaid", "term", "perks", "throttle", "support")
+PF_ENUM = {"priority_after": {"same as postpaid", "below postpaid", "lowest"}, "video": {"SD", "480p", "720p", "1080p", "4K"},
+           "g5": {"5g", "5g_midband"}}
+
+
+
+def check_plan_features(R, root, plans):
+    """Wireless plan features: every key a plans.json plan, valid enums, and an https source for every non-null field."""
+    R.sec("plan_features.json (wireless plan features)")
+    d = load(R, os.path.join(root, "data", "plan_features.json"), required=False)
+    if d is None: return
+    if not isinstance(d, dict) or not isinstance(d.get("plans"), dict): return R.err("pf-schema", "plans object missing")
+    if not is_date(d.get("checked")): R.err("pf-date", "checked missing or not YYYY-MM-DD")
+    keys = {f"{p.get('c')}|{p.get('p')}" for p in (plans or {}).get("plans", []) + (plans or {}).get("att", [])}
+    R.stat("plans with features", len(d["plans"]))
+    if plans:
+        absent = sorted(keys - set(d["plans"]))
+        if absent: R.warn("pf-missing", f"{len(absent)} plans.json plans have no features", absent)
+    nn = 0
+    for k, f in d["plans"].items():
+        if plans and k not in keys: R.err("pf-key", f"{k}: not a plan in plans.json")
+        if not isinstance(f, dict): R.err("pf-schema", f"{k}: not an object"); continue
+        src, notes = f.get("src") or {}, f.get("notes") or {}
+        if not is_date(f.get("as_of")): R.err("pf-date", f"{k}: as_of missing or not YYYY-MM-DD")
+        for u in src.values():
+            if not https(u): R.err("pf-url", f"{k}: source is not an https URL: {u!r}")
+        for fld in PF_FIELDS:
+            if fld not in f: R.err("pf-field", f"{k}: missing {fld} (use null + notes)"); continue
+            v = f[fld]
+            if v is None:
+                if not notes.get(fld): R.err("pf-note", f"{k}: {fld} is null without a note")
+                continue
+            nn += 1
+            if not https(src.get(fld)): R.err("pf-src", f"{k}: {fld} has no https source")
+            ok = {"priority_gb": lambda x: x == "unlimited" or (is_num(x) and x >= 0),
+                  "hotspot_gb": lambda x: x == "unlimited" or (is_num(x) and x >= 0),
+                  "intl": lambda x: isinstance(x, dict) and set(x) == {"ca_mx", "other"},
+                  "perks": lambda x: isinstance(x, list) and all(isinstance(s, str) for s in x),
+                  "support": lambda x: isinstance(x, list) and set(x) <= {"stores", "phone", "chat", "online"}}.get(fld)
+            if fld in PF_ENUM: ok = lambda x, e=PF_ENUM[fld]: x in e
+            elif fld in ("wifi_calling", "esim", "byod", "prepaid"): ok = lambda x: isinstance(x, bool)
+            elif ok is None: ok = lambda x: isinstance(x, str) and x.strip() != ""
+            if not ok(v): R.err("pf-enum", f"{k}: {fld}={v!r} not valid")
+    if d["plans"]: R.stat("feature fields non-null", f"{100 * nn / (len(d['plans']) * len(PF_FIELDS)):.0f}%")
+    R.flush()
+
+
+# ----------------------------------------------------------------------------------------------- cross-dataset + manifest
+
+
 # ----------------------------------------------------------------------------------------------- cross-dataset + manifest
 def check_cross(R, root, data, acc):
     R.sec("cross-dataset consistency")
@@ -1133,6 +1233,8 @@ def main():
     check_future(R, root)
     dn = load(R, D("donate.json"))
     if dn: check_donate(R, dn)
+    check_isp_reliability(R, root, data["isp"])
+    check_plan_features(R, root, data["plans"])
     check_cross(R, root, data, acc)
     check_version(R, root)
     e, w = R.counts()

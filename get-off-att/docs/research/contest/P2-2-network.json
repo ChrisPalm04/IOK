@@ -1,0 +1,715 @@
+{
+ "cluster": "network",
+ "as_of": "2026-12-08",
+ "cards": [
+  {
+   "id": "best-network",
+   "reason": "AT&T has the best network.",
+   "who_its_true_for": "People who mostly make calls and drive between towns: AT&T won RootMetrics' 2026 call test and tied Verizon overall. Also anyone whose own address shows AT&T claiming clearly more coverage.",
+   "counter_headline": "AT&T is near the top. So are Verizon and T-Mobile.",
+   "counter_body": "Independent tests split. AT&T tied Verizon in RootMetrics' 2026 drive tests and won on calls. Tests from millions of real phones put T-Mobile first on speed and Verizon first on coverage. Nationally it's close. What you'll feel is the towers around your home and commute. We show those for your address, and you can test them free.",
+   "proof": [
+    {
+     "claim": "RootMetrics 1H 2026 overall RootScore (controlled drive test, top postpaid plans)",
+     "figure": "Verizon 98.4, AT&T 98.3 (shared Overall award), T-Mobile 97.3; AT&T won Call Performance outright and shared Reliability and Speed",
+     "source": "https://www.techrepublic.com/article/news-us-mobile-speeds-rootmetrics/ ; https://broadbandbreakfast.com/ookla-at-t-standout-performer-in-2026/",
+     "as_of": "1H 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Opensignal July 2026 awards (crowdsourced, real users' phones)",
+     "figure": "T-Mobile 12 of 16; AT&T 1 (Time on Network, 99.6%); Verizon won Coverage Experience (9.7/10)",
+     "source": "https://www.mobileworldlive.com/att/t-mobile-us-dominates-opensignals-july-network-awards/",
+     "as_of": "Apr-Jun 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Ookla Speedtest H1 2026 Best Mobile Network score",
+     "figure": "T-Mobile 80.12, Verizon 74.12, AT&T 72.82 (3rd); coverage score: Verizon 30.4%",
+     "source": "https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/",
+     "as_of": "H1 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "RootMetrics 1H 2025 overall",
+     "figure": "AT&T 97.7 (winner), Verizon 97.5, T-Mobile 95.9; AT&T 35 state awards",
+     "source": "https://www.phonearena.com/news/att-t-mobile-verizon-rootmetrics-h1-2025_id172438",
+     "as_of": "1H 2025",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "AT&T has the best controlled-test record of the three in 2025-2026: RootMetrics overall winner in 1H 2025, near-tie and shared Overall/Reliability in 1H 2026, outright winner on calls, and Opensignal's Time on Network winner (99.6%). We say so plainly.",
+   "personalize": "Pick the copy variant by the address verdict (FCC 2 km square, else county): AT&T ahead by 5+ points, about equal, or behind. Add 'Your AT&T signal is bad' line when signal answer = bad.",
+   "placement": "Coverage section (#r-cov) under the verdict heading; myth slot M10 on learn.html#best-network.",
+   "calc": "No new calc. Reuse coverageSec verdict (gap = best other network outdoors - AT&T outdoors in the square). Proof chips are static, re-checked each report cycle."
+  },
+  {
+   "id": "same-towers",
+   "reason": "Cheap carriers have worse coverage.",
+   "who_its_true_for": "Only when the cheap brand runs on a different network from the one that covers you best, or (rarely) when an MVNO lacks a roaming partner or band the host's own plans have.",
+   "counter_headline": "Only three networks exist. Cheaper brands rent the same towers.",
+   "counter_body": "Every U.S. phone plan runs on AT&T's, Verizon's or T-Mobile's towers. Cricket, Boost and US Mobile Dark Star use AT&T's. Visible, Total Wireless, Xfinity and Spectrum use Verizon's. Mint, Metro, Google Fi and Tello use T-Mobile's. Same towers, same coverage map. What can differ is speed when a tower is packed.",
+   "proof": [
+    {
+     "claim": "Brand-to-network mapping used for plans on the site",
+     "figure": "Visible, Total Wireless, Spectrum, Xfinity = Verizon; Mint, Google Fi, Metro, Tello = T-Mobile; Cricket, H2O, Red Pocket (AT&T SIM), Consumer Cellular (AT&T SIM) = AT&T",
+     "source": "data/plans.json (net field and notes)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "US Mobile runs three networks under separate names",
+     "figure": "Dark Star = AT&T, Warp = Verizon, Light Speed = T-Mobile",
+     "source": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Boost Mobile moved its customers off its own radio network onto AT&T",
+     "figure": "Primary connectivity AT&T from Nov 15, 2025; Boost keeps its own core and some T-Mobile access",
+     "source": "https://www.usmobile.com/blog/what-network-does-boost-mobile-use/ ; https://www.fierce-network.com/wireless/echostar-fallout-about-500-boost-network-jobs-get-axed",
+     "as_of": "2025-11-15",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Share of U.S. land each network claims 4G LTE outdoors",
+     "figure": "Verizon 62%, AT&T 59%, T-Mobile 50% (5G 7/1: T-Mobile 43%, AT&T 37%, Verizon 32%)",
+     "source": "app.js FCC const (FCC Mobile Broadband Provider Summary, June 30, 2026 filings)",
+     "as_of": "2026-06-30",
+     "verified": "site-data"
+    }
+   ],
+   "brand_list": {
+    "AT&T": [
+     [
+      "Cricket Wireless",
+      "owned by AT&T",
+      "site-data"
+     ],
+     [
+      "Boost Mobile",
+      "hybrid: AT&T radio network since Nov 2025, own core, some T-Mobile access",
+      "search-excerpt"
+     ],
+     [
+      "US Mobile Dark Star",
+      "US Mobile network name",
+      "search-excerpt"
+     ],
+     [
+      "H2O Wireless",
+      "",
+      "site-data"
+     ],
+     [
+      "Red Pocket (AT&T SIM)",
+      "Red Pocket sells SIMs on all three networks",
+      "site-data"
+     ],
+     [
+      "Consumer Cellular (AT&T SIM)",
+      "also sells T-Mobile SIMs",
+      "site-data"
+     ],
+     [
+      "Straight Talk / Tracfone (some SIMs)",
+      "network set by SIM/device; mostly Verizon now",
+      "search-excerpt"
+     ],
+     [
+      "FirstNet",
+      "public-safety only",
+      "search-excerpt"
+     ]
+    ],
+    "Verizon": [
+     [
+      "Visible",
+      "owned by Verizon",
+      "search-excerpt"
+     ],
+     [
+      "Total Wireless",
+      "owned by Verizon",
+      "site-data"
+     ],
+     [
+      "Straight Talk / Tracfone / Page Plus",
+      "owned by Verizon; most lines on Verizon",
+      "unverified"
+     ],
+     [
+      "Xfinity Mobile",
+      "",
+      "site-data"
+     ],
+     [
+      "Spectrum Mobile (and Cox Mobile, now Spectrum-branded)",
+      "",
+      "site-data"
+     ],
+     [
+      "US Mobile Warp",
+      "",
+      "search-excerpt"
+     ],
+     [
+      "Red Pocket (Verizon SIM)",
+      "",
+      "unverified"
+     ]
+    ],
+    "T-Mobile": [
+     [
+      "Metro by T-Mobile",
+      "owned by T-Mobile",
+      "search-excerpt"
+     ],
+     [
+      "Mint Mobile",
+      "owned by T-Mobile",
+      "site-data"
+     ],
+     [
+      "Google Fi",
+      "",
+      "site-data"
+     ],
+     [
+      "Tello",
+      "",
+      "site-data"
+     ],
+     [
+      "US Mobile Light Speed",
+      "",
+      "search-excerpt"
+     ],
+     [
+      "Ultra Mobile",
+      "owned by T-Mobile",
+      "unverified"
+     ],
+     [
+      "Consumer Cellular (T-Mobile SIM)",
+      "",
+      "unverified"
+     ],
+     [
+      "Red Pocket (T-Mobile SIM)",
+      "",
+      "unverified"
+     ]
+    ]
+   },
+   "concession": "'Same towers' is not 'identical service'. Some MVNO plans get lower priority on a busy tower, a few lack roaming partners the host's own plans use, and Boost still mixes AT&T with its own core. Coverage maps are carriers' own claims.",
+   "personalize": "On every plan card, show the plan's host network and that network's FCC figure for the user's 2 km square. If the plan's network is AT&T, say 'Same towers as your AT&T phone today'.",
+   "placement": "Plan card 'runs on X network' badge with an inline 'Same towers?' popover (C1 section 3.3.3 glossary 'MVNO'); learn.html#mvnos; C1 'Why you're overpaying' block.",
+   "calc": "cov_for_plan = sq[FCCK[net]][0] (outdoor) and [1] (car); for net 'VT' take the higher; for net 'A' gap = 0 by definition. Data fixes needed: Boost net 'B' -> 'A' in plans.json; US Mobile 'VT' -> 'AVT' (Dark Star exists)."
+  },
+  {
+   "id": "lose-coverage",
+   "reason": "I'll lose coverage if I leave AT&T.",
+   "who_its_true_for": "People whose address or commute shows AT&T claiming clearly more coverage than Verizon and T-Mobile, which happens in some rural counties, valleys and parts of towns. Also people in buildings where only AT&T's signal gets inside.",
+   "counter_headline": "Check your street first. If AT&T wins there, keep its towers.",
+   "counter_body": "We show what each network tells the FCC it covers around your address, outdoors and in a car. If Verizon or T-Mobile claims about as much as AT&T, you likely won't notice a change. If AT&T claims more, you can still pay less: Cricket, Boost and US Mobile Dark Star run on AT&T's own towers.",
+   "proof": [
+    {
+     "claim": "Share of U.S. land each network claims 4G LTE outdoors",
+     "figure": "Verizon 62%, AT&T 59%, T-Mobile 50% (5G 7/1: T-Mobile 43%, AT&T 37%, Verizon 32%)",
+     "source": "app.js FCC const (FCC Mobile Broadband Provider Summary, June 30, 2026 filings)",
+     "as_of": "2026-06-30",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Coverage is the top non-price reason people pick a carrier",
+     "figure": "39% choose a carrier for network quality (J.D. Power 2026); 37% name better coverage as top non-price reason to switch (Deloitte)",
+     "source": "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-network-quality-performance-study-volume-2/",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Per-address FCC claims for all three networks",
+     "figure": "Outdoor and in-car % of the 2 km square and the county, per carrier",
+     "source": "Site coverage section (FCC National Broadband Map filings)",
+     "as_of": "2026-06-30",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "These are the carriers' own claims, outdoors and in cars; indoors is weaker and maps can overstate, most in fringe areas. Where AT&T claims more, leaving AT&T's network is a real risk, and we say so.",
+   "personalize": "Gap between the best other network and AT&T in the user's 2 km square (outdoor and car columns), else county; the user's own signal answer (good/ok/bad).",
+   "placement": "Coverage verdict heading (#r-cov) and plan card coverage tag; myth slot M1; summary line 'Signal:'.",
+   "calc": "Use fit_rules C-axis. When gap_out <= -5, add a line pointing to AT&T-network brands (card keep-the-towers)."
+  },
+  {
+   "id": "deprioritization",
+   "reason": "Cheap carriers are slow or deprioritized.",
+   "who_its_true_for": "Heavy data users who are often in packed places at peak times: stadiums, concerts, festivals, downtown at rush hour, busy tourist towns. On a quiet tower it makes no difference.",
+   "counter_headline": "On a packed tower, cheap plans wait. Usually you won't notice.",
+   "counter_body": "When a tower is jammed, each network serves its top-priority customers first and base cheap plans wait. Measured averages put MVNOs roughly 15-25% slower, mostly at peak times. Plans like Visible+, Cricket More, US Mobile Premium and Google Fi get the same priority as the big carrier's own customers. Some AT&T plans are already low priority.",
+   "proof": [
+    {
+     "claim": "MVNO average download vs host networks, US, crowdsourced",
+     "figure": "23% slower on average; within 1 Mbps on T-Mobile/Sprint, larger gap on AT&T and Verizon (pre-5G data)",
+     "source": "https://www.fierce-network.com/wireless/mvno-speeds-are-23-worse-than-those-from-host-operator-report-says",
+     "as_of": "2018",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Ookla analysis as reported second-hand",
+     "figure": "MVNOs within 15% of host overall; 25-30% gap at the most congested times in the 10 largest markets [unconfirmed against Ookla original]",
+     "source": "https://www.compareinternet.com/blog/can-you-trust-mvno-internet-and-wireless-providers/",
+     "as_of": "2025",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "AT&T's own disclosure",
+     "figure": "AT&T 'may temporarily slow your speed at any time if our network is busy'",
+     "source": "https://att.com/datainfo",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Priority tiers on AT&T (lower QCI = higher priority)",
+     "figure": "Premium/Extra 2.0 and Cricket More = QCI 8; Value 2.0 only for its first 5GB; Unlimited Starter SL, AT&T Prepaid, Cricket Core and most MVNOs = QCI 9",
+     "source": "data/network_priority.json (BroadbandMap, BestPhonePlans, Coverage Critic)",
+     "as_of": "2026",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Plans at host-postpaid priority",
+     "figure": "Visible+ (QCI 8), US Mobile Warp/Dark Star Premium (QCI 8, self-published), Google Fi (QCI 6, same as T-Mobile)",
+     "source": "data/network_priority.json; https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority ; https://coveragecritic.com/verizons-premium-network-access-explained/",
+     "as_of": "2025-2026",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "It's real. On AT&T and Verizon, base MVNO plans sit in the lowest tier, and no controlled US stadium measurement exists, so the worst case is unknown. If you need full speed in crowds daily, pick a priority plan. It usually still costs less than AT&T.",
+   "personalize": "Needs chips 'Fast even when it's busy' and 'Never slows down'; the plan's priority (network_priority.json brands + plan_features priority_gb); if the user names their AT&T plan, show its own tier (Value 2.0 after 5GB and Starter SL are already low).",
+   "placement": "'What's the catch?' panel (myth slot M2); priority badge on every plan card; glossary 'deprioritization'; learn.html#deprioritization.",
+   "calc": "Badge = 'Same priority as {host} customers' if priority=='same as postpaid' (or priority_gb=='unlimited'); 'Same priority for first {priority_gb} GB' if numeric; 'Below {host} customers when busy' if 'below postpaid'; 'Last in line when busy' if 'lowest'; else 'Priority not published'. Fit rules P-axis."
+  },
+  {
+   "id": "test-before-port",
+   "reason": "What if I switch and it doesn't work where I live?",
+   "who_its_true_for": "Everyone moving to a different network than AT&T. Not needed when staying on AT&T's towers (Cricket, Boost, US Mobile Dark Star).",
+   "counter_headline": "Try the new network free, up to 30 days. Keep your number.",
+   "counter_body": "Add a free trial eSIM next to AT&T: Verizon and T-Mobile give 30 days, Visible 15. Your number stays on AT&T the whole time. Set data to the trial line and test at home, work, your commute and indoors for at least a week. Only move your number when every place you need passes.",
+   "proof": [
+    {
+     "claim": "Verizon free trial eSIM",
+     "figure": "30 days, $0, no credit card; unlocked eSIM phone; not used in last 12 months",
+     "source": "https://www.verizon.com/plans/free-trial",
+     "as_of": "2026-12-08",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "T-Mobile Trial",
+     "figure": "30 days, $0, unlocked eSIM phone, T-Life app, once per 12 months (cut from 90 days in July 2025)",
+     "source": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+     "as_of": "2026-12-08",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Visible free eSIM trial",
+     "figure": "15 days, $0, no card (2023 terms, re-verify)",
+     "source": "https://www.androidcentral.com/phones/carriers/visible-extends-esim-free-trial-android",
+     "as_of": "2023",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "US Mobile free eSIM trial",
+     "figure": "30 days, 30GB, card on file; pages conflict on port-in requirement",
+     "source": "https://www.usmobile.com/blog/free-esim-trial/",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "AT&T unlock rule (needed before a trial eSIM works)",
+     "figure": "Paid off and bought 60+ days ago; account not past due",
+     "source": "https://www.att.com/support/article/wireless/KM1008728/",
+     "as_of": "2026-06",
+     "verified": "search-excerpt"
+    }
+   ],
+   "protocol": {
+    "before": [
+     "Check Carrier Lock: iPhone Settings > General > About > Carrier Lock must say 'No SIM restrictions'. If locked and not paid off, borrow an unlocked phone for the trial.",
+     "Pick the trial for the plan's host network: Verizon or Visible trial for Visible, Total Wireless, Xfinity, Spectrum, US Mobile Warp; T-Mobile trial for Mint, Metro, Google Fi, Tello, US Mobile Light Speed. AT&T-network brands need no coverage test.",
+     "Install the trial eSIM as a second line. Keep AT&T as the line for calls and texts. Do not port, do not cancel AT&T."
+    ],
+    "setup": [
+     "Set cellular data to the trial line (iPhone: Settings > Cellular > Cellular Data; turn off 'Allow Cellular Data Switching'. Android: SIM manager > Mobile data).",
+     "Turn Wi-Fi off during each test so you measure the cell network, not your router.",
+     "To test calls on the trial line, place outgoing calls from it (trial lines get their own temporary number)."
+    ],
+    "where": [
+     "Home: every room you use, including the kitchen, bedroom and any basement or garage.",
+     "Work or school: inside the building, at your desk.",
+     "Commute: the whole route, with music or a map streaming; note where it cuts out.",
+     "Indoors elsewhere you rely on: a parent's house, the gym, a store, church.",
+     "One busy place at a busy time (stadium, downtown at 5 p.m.) if speed in crowds matters to you."
+    ],
+    "each_spot": [
+     "Bars on each line, side by side.",
+     "A 2-minute call from the trial line: drops, garbling?",
+     "A speed test on the trial line, then on AT&T (switch data back), back to back.",
+     "Open a video and a map."
+    ],
+    "how_long": "At least 7 days, covering weekdays, a weekend and an evening peak; ideally 14. Finish 2-3 days before the trial ends.",
+    "pass_rule": "Pass = calls complete and data loads in every place where AT&T works for you today. One weak spot you rarely visit is OK; a weak spot at home or work is a fail: stay on AT&T's towers instead.",
+    "caveat": "A trial line's data priority can differ from the plan you'd buy, so a trial proves coverage better than peak-time speed."
+   },
+   "concession": "Needs an unlocked eSIM phone, and AT&T unlocks only paid-off phones held 60+ days, so people still paying off a phone may have to borrow one or pay off first. Trials are one per 12 months and need a little setup time.",
+   "personalize": "Plan's host network picks which trial to suggest; owe > 0 adds 'unlock first' note; addresses with AT&T ahead by 5+ points get 'test before you port' as the main call to action.",
+   "placement": "Switch checklist step 1 'Test the network free' (C1 section 3.5); coverage verdict 'Test before you switch' link; learn.html#test-first.",
+   "calc": "trial = {V:'Verizon (30 d) or Visible (15 d)', T:'T-Mobile (30 d)', VT:'Verizon or T-Mobile, by the network you choose', A:null}[net]; if owe>0: show unlock rule; test window = min(14, trial_days-3) days."
+  },
+  {
+   "id": "firstnet",
+   "reason": "AT&T runs FirstNet, the first-responder network, so it must be best.",
+   "who_its_true_for": "Eligible public-safety workers whose agency uses FirstNet. They get priority and preemption that no consumer plan has, on Band 14 and AT&T's commercial spectrum.",
+   "counter_headline": "FirstNet priority is for first responders. Ordinary AT&T customers don't get it.",
+   "counter_body": "FirstNet is the public-safety network AT&T runs under a federal contract. Its priority and preemption go only to eligible responders on FirstNet plans. Ordinary AT&T customers only share its Band 14 airwaves when responders don't need them. If your job requires FirstNet, keep that one line. The rest of the family can still move.",
+   "proof": [
+    {
+     "claim": "Commercial AT&T customers may use Band 14 only when FirstNet users aren't",
+     "figure": "'...as well as Band 14 when not being used by FirstNet subscribers'",
+     "source": "https://firstnet.gov/newsroom/press-releases/firstnet-network-expands-across-texas-advance-public-safety-communications",
+     "as_of": "2025-2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Public safety gets priority and preemption on Band 14 and AT&T commercial LTE/5G",
+     "figure": "House testimony, Feb 4, 2026",
+     "source": "https://democrats-energycommerce.house.gov/sites/evo-subsites/democrats-energycommerce.house.gov/files/evo-media-document/agnew_testimony_cat.2026.02.04.pdf",
+     "as_of": "2026-02-04",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "FirstNet is QCI 6, above every consumer AT&T plan",
+     "figure": "FirstNet QCI 6; consumer Turbo/Elite QCI 7; Premium QCI 8",
+     "source": "data/network_priority.json",
+     "as_of": "2026",
+     "verified": "site-data"
+    },
+    {
+     "claim": "25-year FirstNet contract with AT&T (2017)",
+     "figure": "25 years",
+     "source": "General industry knowledge, not sourced this pass",
+     "as_of": "2017",
+     "verified": "unverified"
+    }
+   ],
+   "concession": "For responders, FirstNet is a real advantage, and its build-out added AT&T capacity that ordinary customers can use when it's idle. Verizon and T-Mobile have first-responder offers, but we haven't verified how they compare.",
+   "personalize": "Proposed new optional input: 'Does anyone on your plan need FirstNet for work?' If yes, exclude that line from savings and compare the rest. Employer-paid lines handled the same way.",
+   "placement": "Myth slot M9 (FAQ under results); switch checklist 'what can go wrong' (losing a FirstNet or employer discount); learn.html#firstnet.",
+   "calc": "savings = bill_other_lines - best_plan(lines - firstnet_lines); keep FirstNet line cost as is."
+  },
+  {
+   "id": "rural",
+   "reason": "I live rural. Only AT&T works out here.",
+   "who_its_true_for": "Often true for someone: in many rural areas a single carrier owns the only nearby tower. But which carrier that is changes county by county, and nationally Verizon claims the most land.",
+   "counter_headline": "Out here, one tower decides. Check which network owns yours.",
+   "counter_body": "In rural areas, coverage comes down to which carrier built the nearest tower, so national rankings don't matter much. Nationally Verizon claims the most land, then AT&T, then T-Mobile. Check your county and square below. If AT&T leads, cheaper brands on AT&T's towers keep it. If another leads, test it indoors and on back roads.",
+   "proof": [
+    {
+     "claim": "Share of U.S. land each network claims 4G LTE outdoors",
+     "figure": "Verizon 62%, AT&T 59%, T-Mobile 50% (5G 7/1: T-Mobile 43%, AT&T 37%, Verizon 32%)",
+     "source": "app.js FCC const (FCC Mobile Broadband Provider Summary, June 30, 2026 filings)",
+     "as_of": "2026-06-30",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Coverage awards 2026 (crowdsourced)",
+     "figure": "Opensignal Coverage Experience: Verizon 9.7/10; Ookla coverage score: Verizon 30.4%; AT&T won neither",
+     "source": "https://www.mobileworldlive.com/att/t-mobile-us-dominates-opensignals-july-network-awards/ ; https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Your county and 2 km square, per carrier",
+     "figure": "Outdoor and in-car % claimed",
+     "source": "Site coverage section (FCC filings)",
+     "as_of": "2026-06-30",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Rural is where an AT&T lead, when the map shows one, matters most, and where maps overstate fringe coverage most. Whether MVNOs get the same rural roaming partners as AT&T's own plans is not verified.",
+   "personalize": "Rural flag (fit_rules 'thin'): every carrier under 80% outdoors in the square, or no square data and county under 80%. Then show county and square side by side and push the trial with an outdoor+indoor checklist.",
+   "placement": "Coverage section (#r-cov), shown only when the thin flag is set; learn.html#rural.",
+   "calc": "thin = sq.found ? max(sq.att[0], sq.vz[0], sq.tm[0]) < 80 : (cf && max(cf.att[0],cf.vz[0],cf.tm[0]) < 80); leader = argmax outdoor in square (county fallback)."
+  },
+  {
+   "id": "calls",
+   "reason": "My calls don't drop on AT&T.",
+   "who_its_true_for": "True on average in drive tests: AT&T won RootMetrics' call performance outright in 1H 2026.",
+   "counter_headline": "AT&T leads on calls, by a slim margin. Check your own spots.",
+   "counter_body": "In RootMetrics' 2026 drive tests, AT&T won call performance outright and tied Verizon on reliability, 98.3 to 98.4 overall. The margins are small. National averages say little about the rooms and roads you use. Make test calls from a free trial line at home, at work and on your commute before you decide.",
+   "proof": [
+    {
+     "claim": "RootMetrics 1H 2026 overall RootScore (controlled drive test, top postpaid plans)",
+     "figure": "Verizon 98.4, AT&T 98.3 (shared Overall award), T-Mobile 97.3; AT&T won Call Performance outright and shared Reliability and Speed",
+     "source": "https://www.techrepublic.com/article/news-us-mobile-speeds-rootmetrics/ ; https://broadbandbreakfast.com/ookla-at-t-standout-performer-in-2026/",
+     "as_of": "1H 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Opensignal July 2026 Time on Network",
+     "figure": "AT&T 99.6% (winner); reliability scores close: T-Mobile 942, AT&T 939, Verizon 932 [unconfirmed table]",
+     "source": "https://insights.opensignal.com/reports/2026/07/usa/mobile-network-experience",
+     "as_of": "Apr-Jun 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "AT&T nationwide outage",
+     "figure": "Feb 22, 2024: 12+ hours, 92M+ calls blocked, 25,000+ 911 attempts blocked; $5 credit",
+     "source": "https://www.fierce-network.com/wireless/fcc-reports-atts-nationwide-outage-february",
+     "as_of": "2024-02-22",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "AT&T's calling record is genuinely the best of the three in recent drive tests, and it spends the most time connected. One outage doesn't change that average.",
+   "personalize": "Signal answer: good -> lead with concession; bad -> 'Your own experience says otherwise; test another network'.",
+   "placement": "Coverage section footnote; learn.html#calls; myth slot M10 variant.",
+   "calc": "None beyond signal answer."
+  },
+  {
+   "id": "speed",
+   "reason": "AT&T's 5G is faster.",
+   "who_its_true_for": "Faster than Verizon in Opensignal's crowdsourced test (96.0 vs 89.4 Mbps), and AT&T shared RootMetrics' 1H 2026 speed award.",
+   "counter_headline": "T-Mobile measured fastest in 2026. AT&T sits in the middle.",
+   "counter_body": "In Opensignal's tests from real phones, T-Mobile users averaged 192.5 Mbps downloads, AT&T 96.0 and Verizon 89.4. RootMetrics' drive tests found medians of 392 for T-Mobile, 302 for Verizon and 229 for AT&T. Each is plenty for HD video. The speed at your address matters more, and a free trial shows it.",
+   "proof": [
+    {
+     "claim": "Opensignal July 2026 download speed",
+     "figure": "T-Mobile 192.5, AT&T 96.0, Verizon 89.4 Mbps",
+     "source": "https://www.androidauthority.com/t-mobile-fastest-verizon-widest-ookla-opensignal-report-3690121/",
+     "as_of": "Apr-Jun 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "RootMetrics 1H 2026 median download",
+     "figure": "T-Mobile 392, Verizon 302, AT&T 228.7 Mbps; speed award shared by T-Mobile and AT&T",
+     "source": "https://www.techrepublic.com/article/news-us-mobile-speeds-rootmetrics/ ; https://broadbandbreakfast.com/ookla-at-t-standout-performer-in-2026/",
+     "as_of": "1H 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Ookla Speedtest H1 2026 Best Mobile Network score",
+     "figure": "T-Mobile 80.12, Verizon 74.12, AT&T 72.82 (3rd); coverage score: Verizon 30.4%",
+     "source": "https://broadbandbreakfast.com/ookla-t-mobile-receives-best-mobile-network-in-first-half-of-2026/",
+     "as_of": "H1 2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Measured mobile speeds near the address",
+     "figure": "Ookla open data, all carriers combined",
+     "source": "Site coverage section",
+     "as_of": "2026-Q3",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "AT&T is improving fastest (+39 Mbps per Opensignal commentary), beats Verizon on Opensignal's speed measure, and shared RootMetrics' speed award. AT&T Fiber is the fastest home ISP (Ookla H1 2026), which is a reason to keep AT&T Fiber, not AT&T wireless.",
+   "personalize": "Today: all-carrier Ookla speed near the address. When carrier-specific measured data lands (separate workstream), show per-network medians for the user's area instead.",
+   "placement": "Coverage section next to measured speeds (myth slot M6); learn.html#speed.",
+   "calc": "None today; swap in per-carrier medians when available, hide if fewer than 10 tests per carrier."
+  },
+  {
+   "id": "keep-the-towers",
+   "reason": "AT&T is the only one that works at my house or job.",
+   "who_its_true_for": "Anyone whose FCC data, trial or experience shows AT&T is uniquely good where they live or work.",
+   "counter_headline": "Keep AT&T's towers. Stop paying AT&T's prices.",
+   "counter_body": "If only AT&T works where you are, you don't have to leave its towers. Cricket is owned by AT&T, and Boost and US Mobile Dark Star also run on AT&T's network. Coverage stays the same, no trial needed. For busy-tower speed, Cricket More and Dark Star Premium get the same priority as AT&T's main unlimited plans.",
+   "proof": [
+    {
+     "claim": "Cricket More and US Mobile Dark Star Premium sit in AT&T's postpaid priority tier",
+     "figure": "QCI 8, same as AT&T Premium/Extra 2.0",
+     "source": "https://www.bestphoneplans.net/news/data-priority ; https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Cricket Core / Unlimited priority",
+     "figure": "QCI 9 (lowest), same as AT&T Unlimited Starter SL and AT&T Prepaid",
+     "source": "https://www.bestphoneplans.net/news/data-priority",
+     "as_of": "2026",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Boost Mobile runs on AT&T's radio network",
+     "figure": "Since Nov 15, 2025",
+     "source": "https://www.usmobile.com/blog/what-network-does-boost-mobile-use/ ; https://www.fierce-network.com/wireless/echostar-fallout-about-500-boost-network-jobs-get-axed",
+     "as_of": "2025-11-15",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Cricket is AT&T's own prepaid brand",
+     "figure": "owned by AT&T",
+     "source": "data/plans.json notes (AT&T-network MVNOs)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "These are mostly prepaid brands, with fewer stores and fewer phone deals, and base Cricket plans are last in line on busy towers. Our price list doesn't include Cricket or other AT&T-network brands yet, so we can't show your exact savings on them.",
+   "personalize": "Triggered when coverage verdict is 'AT&T claims more' (gap_out <= -5) or signal = good and the user selects 'Works where I live'.",
+   "placement": "Coverage verdict when AT&T leads; plan list as 'Same towers as now' group once priced; learn.html#keep-towers.",
+   "calc": "Needs data work: add Cricket (Core, More), US Mobile Dark Star (Starter, Premium) and Boost to plans.json with net 'A'. Then rank them first when C-axis verdict is 'att_leads'."
+  }
+ ],
+ "fit_rules": [
+  {
+   "id": "F0",
+   "axis": "override",
+   "when": "user says a line needs FirstNet for work",
+   "verdict": "keep_line",
+   "label": "Keep the FirstNet line",
+   "message": "Keep that one line on FirstNet. We compare plans for your other lines.",
+   "action": "exclude FirstNet lines from savings"
+  },
+  {
+   "id": "C0",
+   "axis": "coverage",
+   "when": "plan net == 'A' (Cricket, Boost, US Mobile Dark Star)",
+   "verdict": "good",
+   "label": "Same towers as now",
+   "message": "This brand runs on AT&T's towers, so your coverage stays the same.",
+   "action": "no coverage test needed"
+  },
+  {
+   "id": "C1",
+   "axis": "coverage",
+   "when": "no square (sq.found false or missing) and no county data",
+   "verdict": "test",
+   "label": "No local data: test first",
+   "message": "We have no carrier filings for your spot. Try the network free before you switch.",
+   "action": "show test-before-port"
+  },
+  {
+   "id": "C2",
+   "axis": "coverage",
+   "when": "gap_out >= 5 and gap_car > -5",
+   "verdict": "good",
+   "label": "Claims more coverage than AT&T",
+   "message": "{net} claims more coverage around you than AT&T.",
+   "action": "none"
+  },
+  {
+   "id": "C3",
+   "axis": "coverage",
+   "when": "-5 < gap_out < 5 and gap_car > -5 and signal != 'bad'",
+   "verdict": "good",
+   "label": "About the same coverage",
+   "message": "{net} and AT&T claim about the same coverage around you. A free trial confirms it indoors.",
+   "action": "offer trial (soft)"
+  },
+  {
+   "id": "C5",
+   "axis": "coverage",
+   "when": "gap_out > -5 and gap_car <= -5",
+   "verdict": "test",
+   "label": "Same near home, weaker on the road",
+   "message": "{net} claims less in-car coverage around you. Test your commute.",
+   "action": "show test-before-port, commute first"
+  },
+  {
+   "id": "C4",
+   "axis": "coverage",
+   "when": "gap_out > -5 and signal == 'bad'",
+   "verdict": "good",
+   "label": "Worth testing: may be better",
+   "message": "Your AT&T signal is bad and {net} claims as much or more here. It may well work better.",
+   "action": "offer trial"
+  },
+  {
+   "id": "C6",
+   "axis": "coverage",
+   "when": "gap_out <= -5 and signal == 'bad'",
+   "verdict": "test",
+   "label": "AT&T claims more, but yours is bad",
+   "message": "AT&T claims more here, yet your signal is bad. Test {net} before deciding.",
+   "action": "show test-before-port"
+  },
+  {
+   "id": "C7",
+   "axis": "coverage",
+   "when": "-15 < gap_out <= -5 and signal in ('good','ok')",
+   "verdict": "test",
+   "label": "AT&T claims more: test first",
+   "message": "AT&T claims more coverage around you. Test {net} at home and work, or keep AT&T's towers for less.",
+   "action": "show test-before-port and keep-the-towers"
+  },
+  {
+   "id": "C8",
+   "axis": "coverage",
+   "when": "gap_out <= -15 and signal in ('good','ok')",
+   "verdict": "poor",
+   "label": "AT&T's towers win here",
+   "message": "AT&T claims much more coverage here. Brands on AT&T's towers keep it for less.",
+   "action": "demote plan; promote net 'A' brands"
+  },
+  {
+   "id": "T1",
+   "axis": "modifier",
+   "when": "thin: all three carriers < 80% outdoor in square (or county if no square)",
+   "verdict": "downgrade good->test",
+   "label": "Rural: maps are less reliable",
+   "message": "Coverage is patchy around you, and maps overstate it most in places like yours. Test indoors and on back roads.",
+   "action": "append rural card"
+  },
+  {
+   "id": "P0",
+   "axis": "priority",
+   "when": "no 'busy' or 'steady' need chip",
+   "verdict": "good",
+   "label": "(badge only)",
+   "message": "Show the priority badge; no effect on fit.",
+   "action": "none"
+  },
+  {
+   "id": "P1",
+   "axis": "priority",
+   "when": "'steady' (Never slows down) and priority in ('lowest','below postpaid') and priority_gb != 'unlimited'",
+   "verdict": "poor",
+   "label": "Slows on busy towers",
+   "message": "This plan waits in line on a packed tower. {alt} on the same network doesn't.",
+   "action": "suggest same-network plan with priority 'same as postpaid'"
+  },
+  {
+   "id": "P2",
+   "axis": "priority",
+   "when": "'busy' (Fast even when busy) and priority == 'lowest' (or priority_gb == 0)",
+   "verdict": "poor",
+   "label": "Last in line when busy",
+   "message": "Fine most of the time, slow in crowds.",
+   "action": "suggest priority plan"
+  },
+  {
+   "id": "P3",
+   "axis": "priority",
+   "when": "'busy' and priority == 'below postpaid', or numeric priority_gb < 50",
+   "verdict": "test",
+   "label": "Some slowdowns in crowds",
+   "message": "One step below {host}'s own customers on a busy tower.",
+   "action": "none"
+  },
+  {
+   "id": "P4",
+   "axis": "priority",
+   "when": "priority == 'same as postpaid' or priority_gb == 'unlimited' or >= 50",
+   "verdict": "good",
+   "label": "Same priority as {host} customers",
+   "message": "Same place in line as {host}'s own customers.",
+   "action": "none"
+  },
+  {
+   "id": "FINAL",
+   "axis": "combine",
+   "when": "always",
+   "verdict": "worst of coverage verdict (after T1) and priority verdict; order good < test < poor",
+   "label": "good -> 'Good fit'; test -> 'Test first (free)'; poor -> 'Poor fit here' + reason",
+   "message": "Show the deciding rule's message. If 'poor' came only from priority, keep the plan visible with its reason (C1 3.4 greyed-out rule).",
+   "action": "definitions: gap_out = (best of the plan's networks, outdoor % in 2 km square) - AT&T outdoor %; gap_car same for the in-car column. Square first, else county, else national FCC const. Coverage rules C0-C8 are checked in order; first match wins."
+  }
+ ]
+}

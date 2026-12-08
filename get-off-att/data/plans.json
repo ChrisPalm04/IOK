@@ -163,6 +163,26 @@
    "checked": "2026-12-07"
   },
   {
+   "c": "Google Fi",
+   "p": "Unlimited Premium",
+   "net": "T",
+   "t": [
+    65,
+    110,
+    135,
+    160,
+    200
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://fi.google.com/about/plans",
+   "cov": "https://fi.google.com/about/coverage",
+   "n": "Regular price before promo credits. 1-2 lines from Google Fi's plans page; 3-5 lines from the Unlimited Premium plan page and the Bring Your Own Pixel page (both agree). Taxes extra.",
+   "src": "https://fi.google.com/about/plans/unlimited-premium",
+   "checked": "2026-12-08"
+  },
+  {
    "c": "Total Wireless",
    "p": "Total MAX 5G",
    "net": "V",
@@ -181,6 +201,48 @@
    "n": "With $5 Auto Pay discount. Taxes counted on top to be safe. Verified 2026-12-07: totalwireless.com plan comparison table lists $50/$80/$95/$105/$135 for 1-5 lines with Auto Pay; plan page confirms $50 for 1 line.",
    "src": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
    "checked": "2026-12-07"
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total Base 5G Unlimited",
+   "net": "V",
+   "t": [
+    40,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.totalwireless.com/plans/base-5g-unlimited",
+   "cov": "https://www.totalwireless.com/coverage-map",
+   "n": "1-line price from the plan page ($20 shown as a bring-your-phone promo). Multi-line prices not confirmed. 5GB hotspot, 480p video.",
+   "src": "https://www.totalwireless.com/plans/base-5g-unlimited",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Total Wireless",
+   "p": "Total 5G+ Unlimited",
+   "net": "V",
+   "t": [
+    60,
+    null,
+    null,
+    120,
+    null
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.totalwireless.com/kyop",
+   "cov": "https://www.totalwireless.com/coverage-map",
+   "n": "1 line: $65, or $60 with Auto Pay (used). 4 lines: $30 per line ($120) per Total's bring-your-phone page, not combinable with Auto Pay. 2, 3 and 5 lines not confirmed.",
+   "src": "https://www.totalwireless.com/kyop",
+   "checked": "2026-12-08",
+   "flag": 1
   },
   {
    "c": "Metro by T-Mobile",
@@ -224,6 +286,27 @@
    "checked": "2026-12-07"
   },
   {
+   "c": "Boost Mobile",
+   "p": "Unlimited Premium",
+   "net": "B",
+   "t": [
+    60,
+    120,
+    180,
+    240,
+    300
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.boostmobile.com/plans",
+   "cov": "https://www.boostmobile.com/coverage-map",
+   "n": "With Auto Pay. 50GB high-speed data, hotspot, North America Connect. Multi-line discounts not confirmed, so 2-5 lines are 1-line price x lines.",
+   "src": "https://help.boostmobile.com/docs/unlimited-premium-terms",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
    "c": "Spectrum Mobile",
    "p": "Unlimited",
    "net": "V",
@@ -243,6 +326,50 @@
    "bund": 1,
    "src": "https://www.spectrum.com/mobile/plans",
    "checked": "2026-12-07"
+  },
+  {
+   "c": "Spectrum Mobile",
+   "p": "Unlimited Plus",
+   "net": "V",
+   "t": [
+    40,
+    80,
+    120,
+    160,
+    200
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.spectrum.com/mobile/plans",
+   "cov": "https://www.spectrum.com/mobile/coverage-map",
+   "n": "Requires Spectrum Internet. $40 per line (calculator page: $39.99). Speeds reduced after 50GB; 10GB hotspot; up to 720p. Spectrum pages also show $40 for one Unlimited line, which conflicts with the $30 Unlimited entry.",
+   "src": "https://www.spectrum.com/mobile/plans",
+   "checked": "2026-12-08",
+   "bund": 1,
+   "flag": 1
+  },
+  {
+   "c": "Spectrum Mobile",
+   "p": "Unlimited Premium",
+   "net": "V",
+   "t": [
+    60,
+    100,
+    150,
+    200,
+    250
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://www.spectrum.com/mobile/plans",
+   "cov": "https://www.spectrum.com/mobile/coverage-map",
+   "n": "Requires Spectrum Internet. $60 for one line, $50 per line with 2+ lines. Spectrum's resource page says taxes and fees are included, other pages do not; treated as extra.",
+   "src": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+   "checked": "2026-12-08",
+   "bund": 1,
+   "flag": 1
   },
   {
    "c": "Xfinity Mobile",
@@ -409,6 +536,48 @@
    ],
    "n": "With $10/line Auto Pay + paper-free discount. Adds hotspot and priority data.",
    "checked": "2026-12-07"
+  },
+  {
+   "c": "Verizon",
+   "p": "Unlimited Ultimate",
+   "net": "V",
+   "t": [
+    90,
+    160,
+    195,
+    220,
+    275
+   ],
+   "tax": false,
+   "fee": 4.69,
+   "act": 35,
+   "u": "https://www.verizon.com/plans/unlimited/",
+   "cov": "https://www.verizon.com/coverage-map/",
+   "n": "With Auto Pay + paper-free billing. Verizon plan-page snapshots disagree: $90/$80/$65/$55 per line (used here, same price generation as the Welcome and Plus entries) vs $95/$85/$70/$60 (would add $5/line). 5 lines at the 4+ line rate. Plan updated 5/7/26 (Ultimate 1.0 retired).",
+   "src": "https://www.verizon.com/plans/unlimited/",
+   "checked": "2026-12-08",
+   "flag": 1
+  },
+  {
+   "c": "Tello",
+   "p": "Unlimited",
+   "net": "T",
+   "t": [
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "tax": false,
+   "fee": 0,
+   "act": 0,
+   "u": "https://tello.com/buy/custom_plans",
+   "cov": "https://tello.com/coverage",
+   "n": "Per-line price, no multi-line discount assumed. 50GB high-speed data, then slower; 10GB hotspot (Tello blog). Whether taxes are included is unconfirmed; treated as extra.",
+   "src": "https://blog.tello.com/news/dive-into-a-better-unlimited-50-gb-for-25/",
+   "checked": "2026-12-08",
+   "flag": 1
   }
  ],
  "att": [

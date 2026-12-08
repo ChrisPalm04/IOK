@@ -1,0 +1,443 @@
+{
+ "cluster": "price",
+ "as_of": "2026-12-08",
+ "tax_method": "app.js otd(): month = plan + fee*L + (tax_included ? 0 : (plan + fee*L)*rate/100); median state rate 27.58% (MS) from data/taxes.json",
+ "cards": [
+  {
+   "id": "price-1-not-that-expensive",
+   "reason": "AT&T isn't that expensive.",
+   "true_for": "Nobody on price alone. It's only close for someone who needs AT&T's network specifically and can't use Cricket.",
+   "counter_headline": "Two lines: $127.55 at AT&T. $50 on Verizon's network.",
+   "counter_body": "AT&T's cheapest unlimited plan, with its $4.99-a-line fee and taxes, is $127.55 a month for two lines in a typical state. Visible, on Verizon's towers, is $50 with taxes included. That's $930 a year for the same thing: unlimited talk, text and data.",
+   "proof": [
+    {
+     "claim": "AT&T Unlimited Value 2.0, 2 lines, out the door at the median state tax rate",
+     "figure": "$127.55/mo ($90 + $9.98 fee + $27.57 tax)",
+     "source": "site data: data/plans.json#att[0].t; data/att_fees.json#[0]; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Visible, 2 lines, taxes and fees included",
+     "figure": "$50/mo",
+     "source": "site data: data/plans.json#plans[Visible].t",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Yearly gap, 2 lines",
+     "figure": "$930.60/yr",
+     "source": "site data: computed (P2-1-price.md table 2b)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Visible base slows first in busy areas, and Verizon's coverage may be weaker than AT&T's at your address. Test it with an eSIM before you port. Visible+ ($70 for 2 lines) removes most of the slowdown and still saves $690 a year.",
+   "personalize": "Line count and state (ZIP) recompute both sides; the visitor's network coverage verdict picks whether Visible (Verizon) or US Mobile/Mint (T-Mobile) is shown.",
+   "placement": "hero proof line",
+   "calc": "att = (t[L-1] + 4.99*L) * (1 + rate/100); alt = min over unlimited plans of otd(p,L); save_yr = 12*(att - alt)"
+  },
+  {
+   "id": "price-2-same-network-cricket",
+   "reason": "I need AT&T's network, so I have to pay AT&T prices.",
+   "true_for": "People who need top data priority on AT&T in congested areas (stadiums, packed downtowns) and won't pay for Cricket's top tier.",
+   "counter_headline": "AT&T sells its own towers for $78.56 less, as Cricket.",
+   "counter_body": "Cricket is owned by AT&T and runs on AT&T's network. Four unlimited lines: $100 a month with taxes included. The same four lines on AT&T Unlimited Value 2.0: $178.56 out the door. Same towers, same company, $942 a year less.",
+   "proof": [
+    {
+     "claim": "AT&T Unlimited Value 2.0, 4 lines, out the door at median tax",
+     "figure": "$178.56/mo ($120 + $19.96 fee + $38.60 tax)",
+     "source": "site data: data/plans.json#att[0].t; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Cricket basic unlimited, 1-4 lines, monthly taxes included",
+     "figure": "$55 / $80 / $90 / $100",
+     "source": "https://cricketwireless.com/support/plans-and-features/family-plans",
+     "as_of": "2026-12-08",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Cricket is AT&T-owned and runs on AT&T's network",
+     "figure": "AT&T subsidiary",
+     "source": "docs/research/why-att/R1-market-retention.md; R5 fears table",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Yearly gap, 4 lines",
+     "figure": "$942.72/yr ($181.92 at 1 line, $570.60 at 2, $756.72 at 3)",
+     "source": "site data: computed (P2-1-price.md table 2b)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Cricket's basic plan sits in a lower data-priority tier (QCI 9) than AT&T postpaid, so it can slow first on a busy tower. Cricket's top tier reaches the same priority as AT&T postpaid. And your money still goes to AT&T Inc.; the point is your bill, not punishing AT&T.",
+   "personalize": "Line count; shown when the visitor's coverage verdict favors AT&T or they tick 'I need AT&T's network'.",
+   "placement": "plan card",
+   "calc": "save_yr = 12*(att_otd(L,rate) - cricket[L]); cricket = [55,80,90,100] taxes included (search excerpt, verify)"
+  },
+  {
+   "id": "price-3-big-three-benchmark",
+   "reason": "AT&T's no more expensive than Verizon or T-Mobile.",
+   "true_for": "Mostly true. At 1 line AT&T Value 2.0 ($70.16) is the cheapest big-three unlimited plan; at 2 lines it ties T-Mobile; it beats Verizon at 1 to 3 lines.",
+   "counter_headline": "True. That's the problem: all three charge nearly double.",
+   "counter_body": "Compared with Verizon and T-Mobile, AT&T's cheapest plan is fair. Compared with the plans running on those same three networks, it isn't. At 1 to 4 lines, AT&T costs 1.8 to 2.8 times the $25-a-line plans on Verizon's and T-Mobile's towers. Cricket, on AT&T's own towers, is $100 for four lines.",
+   "proof": [
+    {
+     "claim": "AT&T Value 2.0 vs T-Mobile Essentials vs Verizon Welcome, 2 lines, out the door at median tax",
+     "figure": "$127.55 vs $128.83 vs $152.31",
+     "source": "site data: data/plans.json#att[0], plans[T-Mobile Essentials], plans[Verizon Unlimited Welcome]; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "AT&T ÷ cheapest unlimited (Visible/US Mobile Starter)",
+     "figure": "2.81x (1 line), 2.55x (2), 2.04x (3), 1.79x (4)",
+     "source": "site data: computed (P2-1-price.md table 2b)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "If you only compare big carriers, AT&T is a fair pick at 1 or 2 lines. Big carriers do offer stores, phone deals and higher data priority. T-Mobile is cheaper at 3 and 4 lines.",
+   "personalize": "Line count and state; the table shows the visitor's line count only.",
+   "placement": "myth-buster",
+   "calc": "ratio = att_otd(L) / min_unlimited_otd(L)"
+  },
+  {
+   "id": "price-4-my-bill-is-fine",
+   "reason": "My bill is fine. I've had the same plan for years.",
+   "true_for": "People whose bill is at or below AT&T's current price for their line count (often someone already on Value 2.0 or 55+).",
+   "counter_headline": "Your bill vs. what AT&T charges new customers today.",
+   "counter_body": "Older AT&T plans have taken three price hikes since 2022 and keep their old perks priced in. Put in your bill. We show AT&T's own cheapest current plan for your lines, out the door. If yours costs more, you're paying a loyalty tax to the company you're loyal to.",
+   "proof": [
+    {
+     "claim": "AT&T Value 2.0 out the door, 1-4 lines, median state",
+     "figure": "$70.16 / $127.55 / $153.06 / $178.56",
+     "source": "site data: data/plans.json#att[0].t; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Retired unlimited plans raised for multi-line accounts",
+     "figure": "+$12 (Jun 2022), +$20 (Aug 2024), +$20 (Apr 2026) per month",
+     "source": "site data: data/att_fees.json#[13],[14],[15]",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Example from the C1 audit: a 2-line bill vs AT&T's own price",
+     "figure": "$210 vs $127/mo",
+     "source": "docs/strategy/C1-conversion-education.md §2",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "If your bill already beats AT&T's current price, say so: 'You're on a good deal for AT&T.' Moving to a 2.0 plan can cost an activation fee, and some old plans have perks (big hotspot, included streaming) the new ones lack.",
+   "personalize": "Visitor's monthly bill, line count and state. Shown only when bill > AT&T's own current OTD price.",
+   "placement": "summary",
+   "calc": "loyalty_tax_yr = 12*(bill - att_otd(L,rate)); show only if > 0"
+  },
+  {
+   "id": "price-5-fee-is-not-a-tax",
+   "reason": "The extra charges are just taxes. Every carrier has them.",
+   "true_for": "Partly true: taxes are real (27.58% in the median state), and T-Mobile ($5.49) and Verizon ($4.69) charge similar fees.",
+   "counter_headline": "That $4.99 isn't a tax. AT&T invented it and raises it.",
+   "counter_body": "AT&T's 'Administrative & Regulatory Cost Recovery Fee' is $4.99 a line since August 5, 2026. AT&T's own fee schedule says it isn't a government-required tax. It started at 61 cents in 2013. That's 8 times higher, or 17% a year compounded. And your state then taxes the fee.",
+   "proof": [
+    {
+     "claim": "Consumer postpaid fee, and AT&T's statement it is not a government tax",
+     "figure": "$4.99/line/mo since 2026-08-05",
+     "source": "https://www.att.com/legal/terms.otherWirelessFeeSchedule.html (site data: data/att_fees.json#[0])",
+     "as_of": "2026-08",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Fee at launch",
+     "figure": "$0.61/line/mo (May 2013)",
+     "source": "https://phonearena.com/news/AT-T-adds-61-cents-to-its-monthly-wireless-bills_id43324 (site data: data/att_fees.json#[3])",
+     "as_of": "2013-05",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Growth 2013 to 2026",
+     "figure": "8.18x (+718%), 17.2%/yr compounded",
+     "source": "site data: computed 4.99/0.61; 8.18^(1/13.25)-1",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Class action over the fee settled (AT&T maintains it is lawful)",
+     "figure": "$14 million (California, 2022)",
+     "source": "https://infobytes.orrick.com/2022-11-10/district-court-approves-14-million-wireless-rates-settlement/ (site data: data/att_fees.json#[25])",
+     "as_of": "2022-11-10",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Taxes and government fees are real and every carrier passes them on. Verizon and T-Mobile charge their own made-up fees too. Visible, US Mobile, Metro and Cricket fold taxes and fees into the price you see.",
+   "personalize": "Line count: '$4.99 × your N lines = $X a year, before tax'.",
+   "placement": "myth-buster",
+   "calc": "fee_yr = 4.99*L*12; taxed = fee_yr*(1+rate/100)"
+  },
+  {
+   "id": "price-6-hikes-family-of-4",
+   "reason": "The price hikes are a few bucks. Not worth the hassle.",
+   "true_for": "Single-line customers on a current 2.0 plan with bank AutoPay, who only saw the fee change ($1.50/mo, $18/yr).",
+   "counter_headline": "Family of 4 on an older plan: about $398 more a year.",
+   "counter_body": "Since late 2025 AT&T has raised retired unlimited plans $20 a month per family and its admin fee from $3.49 to $4.99 a line. For four lines that's $312 a year, $398 with tax. Since 2022, on a plan hit by every round, it's up to $980 a year. AT&T calls it 'pricing actions.'",
+   "proof": [
+    {
+     "claim": "Retired unlimited plan increase, multi-line, April 2026",
+     "figure": "+$20/account/mo",
+     "source": "https://www.att.com/support/article/wireless/000118790/ (site data: data/att_fees.json#[15])",
+     "as_of": "2026-03",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Admin fee steps",
+     "figure": "$3.49 → $3.99 (Dec 1, 2025) → $4.99 (Aug 5, 2026)",
+     "source": "site data: data/att_fees.json#[1],[0]",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Family of 4 cost of the 2025-26 hikes",
+     "figure": "$312/yr, $398.05 with median tax ((240+72)×1.2758)",
+     "source": "site data: computed (P2-1-price.md §3b)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Upper bound 2022-2026 (+$12, +$20, +$20 plan hikes and fee $1.99→$4.99)",
+     "figure": "$768/yr, $979.81 with tax",
+     "source": "site data: data/att_fees.json#[2],[13],[14],[15],[0]; computed",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "AT&T credits wireless revenue growth partly to 'pricing actions'",
+     "figure": "+3.3% wireless service revenue, Q2 2026",
+     "source": "https://about.att.com/story/2026/2q-earnings.html (site data: data/att_fees.json#[26])",
+     "as_of": "2026-07-22",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Not every plan got every hike, and customers on current 2.0 plans skipped the legacy increases. The 2022-2026 figure is a maximum. Other carriers raise prices too: T-Mobile's fee went to $5.49 in October 2026.",
+   "personalize": "Plan type (legacy vs 2.0), line count, payment method, state. Show the hikes that applied to the visitor's plan.",
+   "placement": "why page",
+   "calc": "hike_yr = (legacy_hike_account + 1.50*L)*12*(1+rate/100); legacy_hike_account = 20 if L>1 else 10"
+  },
+  {
+   "id": "price-7-autopay-advertised-price",
+   "reason": "I pay what AT&T advertises.",
+   "true_for": "Customers paying by bank-account (ACH) AutoPay with paperless billing, or with the AT&T Points Plus Citi card.",
+   "counter_headline": "Pay by credit card? Add $40 a month for four lines.",
+   "counter_body": "AT&T's advertised prices assume AutoPay from a bank account. Since April 2025 a debit card gets $5 off a line, and most credit cards get nothing. Four lines of Value 2.0 by credit card: $229.59 a month out the door, not $178.56. That's $612 a year for how you pay.",
+   "proof": [
+    {
+     "claim": "AutoPay credit by payment method since 2025-04-24",
+     "figure": "$10 bank, $5 debit, $0 most credit cards per line",
+     "source": "https://www.att.com/support/article/wireless/000095109 (site data: data/att_fees.json#[19])",
+     "as_of": "2025-03",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Value 2.0 price without AutoPay, 1-4 lines",
+     "figure": "$60 / $110 / $135 / $160",
+     "source": "site data: data/plans.json#att[0].n",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "4 lines out the door by bank / debit / credit card, median state",
+     "figure": "$178.56 / $204.08 / $229.59",
+     "source": "site data: computed (P2-1-price.md §2d)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "Switch your AutoPay to a bank account and you get the full $10 back. That's the cheapest fix of all and it takes two minutes, if you'd rather stay.",
+   "personalize": "Payment method (bank / debit / credit), line count, state.",
+   "placement": "summary",
+   "calc": "att_otd = (t_noAP[L-1] - credit_per_line*L + 4.99*L)*(1+rate/100); credit_per_line = {bank:10, debit:5, credit:0}"
+  },
+  {
+   "id": "price-8-worth-it-premium",
+   "reason": "It's worth the price. I get the premium plan, priority data and perks.",
+   "true_for": "Heavy hotspot users (Premium has 100 GB) and frequent travelers to Latin America (Premium includes 20 countries plus Canada and Mexico).",
+   "counter_headline": "Premium is $121.19 for one line. Priority data elsewhere: $44.",
+   "counter_body": "AT&T Premium 2.0 is $121.19 a month out the door for one line in a typical state. It includes no streaming service. US Mobile Unlimited Premium is $44 with taxes in and has priority data and hotspot. Visible+ Pro is $45. Cricket's top tier gets the same data priority as AT&T postpaid.",
+   "proof": [
+    {
+     "claim": "AT&T Premium 2.0, 1 line, out the door at median tax",
+     "figure": "$121.19/mo ((90+4.99)×1.2758)",
+     "source": "site data: data/plans.json#att[2].t; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "US Mobile Unlimited Premium / Visible+ Pro, 1 line, taxes included",
+     "figure": "$44 / $45",
+     "source": "site data: data/plans.json#plans[US Mobile Unlimited Premium], plans[Visible+ Pro]",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "No streaming included with AT&T 2.0 plans; ActiveArmor Advanced costs $7/line extra",
+     "figure": "$0 streaming value",
+     "source": "docs/research/why-att/R4-segments.md §7",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Cricket's top tier shares AT&T postpaid's priority tier (QCI 8)",
+     "figure": "same tier",
+     "source": "docs/research/why-att/R3-network.md (priority table)",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "If you use 50+ GB of hotspot a month or travel in Latin America often, Premium's extras are real and hard to replace for $44. For most people they're worth under $10 a month.",
+   "personalize": "Current AT&T plan tier and line count; needs-picker chips (hotspot, international).",
+   "placement": "plan card",
+   "calc": "att_prem = (t_prem[L-1] + 4.99*L)*(1+rate/100); vs min premium-priority plan otd(L)"
+  },
+  {
+   "id": "price-9-fiber-bundle",
+   "reason": "My AT&T Fiber bundle makes the whole thing cheaper.",
+   "true_for": "New OneConnect customers with 1-2 lines who want gig fiber ($90 / $120, taxes in), and families of 6-10 lines with fiber ($225).",
+   "counter_headline": "Keep the fiber. Move the phones.",
+   "counter_body": "The bundle knocks $15 to $25 a month off AT&T Fiber. Moving your phones off AT&T saves more than that. Two lines: AT&T Value 2.0 plus Fiber 300 bundled is $134.98 before phone taxes. Fiber 300 alone plus Visible is $100. You keep the fiber and lose nothing.",
+   "proof": [
+    {
+     "claim": "AT&T Fiber bundle saving with AT&T wireless (since June 7, 2026)",
+     "figure": "$15 (300 Mbps) to $25 (5 Gig)/mo",
+     "source": "https://about.att.com/story/2026/new-att-fiber-plans.html (via R4 §6)",
+     "as_of": "2026-06-03",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "2 lines: Value 2.0 + Fiber 300 bundled vs Fiber 300 alone + Visible",
+     "figure": "$134.98 vs $100.00/mo (AT&T side before taxes)",
+     "source": "docs/research/why-att/R4-segments.md §6 table",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "OneConnect genuinely wins for 1-2 lines on gig fiber and for 6-10 lines. Note for the data owner: data/isp_plans.json lists Fiber 300 at $35, which is the with-wireless price; alone it's $50 (R4).",
+   "personalize": "Has AT&T internet (yes/no), fiber tier, line count.",
+   "placement": "myth-buster",
+   "calc": "stay = att_otd(L) + fiber_bundled; leave = fiber_alone + min_unlimited_otd(L)"
+  },
+  {
+   "id": "price-10-my-discount",
+   "reason": "I get a discount (work, military, 55+), so AT&T is cheap for me.",
+   "true_for": "On-duty first responders on FirstNet (about $48/line with priority no one else sells), and anyone whose employer pays the bill.",
+   "counter_headline": "Your discount shrinks a high price. It doesn't make it low.",
+   "counter_body": "AT&T 55+ for two lines is $102.04 out the door; Visible is $50. Military Value 2.0 for four lines is $163.25; Cricket is $100. The Signature (work) discount now only applies to Premium, AT&T's priciest plan. A discount on a high price is still a high price.",
+   "proof": [
+    {
+     "claim": "AT&T 55+, 2 lines ($70 + $9.98 fee) at median tax",
+     "figure": "$102.04/mo",
+     "source": "docs/research/why-att/R4-segments.md §5; site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Military/teacher Value 2.0 −10%, 4 lines ($108 + $19.96 fee) at median tax",
+     "figure": "$163.25/mo",
+     "source": "R4 §2 (att.com/military excerpt); site data: data/taxes.json#rates.MS (median of 51)",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Signature/FAN discount limited to Premium 2.0",
+     "figure": "$10/line or 20% off Premium only",
+     "source": "R4 §1 (att.com/signatureprog excerpt)",
+     "as_of": "2026-12-07",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "FirstNet is a real reason for on-duty responders to stay. AT&T 55+ beats T-Mobile's 55+ plan at one line, and seniors who want in-store help may reasonably stay. Hero discounts can stop with a plan change, so check before switching plans within AT&T.",
+   "personalize": "Discount type chip (55+, military/teacher, employer, FirstNet), line count, state.",
+   "placement": "myth-buster",
+   "calc": "att_disc = (price_after_discount + 4.99*L)*(1+rate/100); compare to min_unlimited_otd(L)"
+  },
+  {
+   "id": "price-11-you-get-what-you-pay-for",
+   "reason": "You get what you pay for. AT&T costs more because it's better.",
+   "true_for": "Customers in places where AT&T's coverage is clearly the best and who need postpaid data priority.",
+   "counter_headline": "You pay the most and rate it the lowest.",
+   "counter_body": "In J.D. Power's 2026 postpaid survey AT&T came last of the big three (587 vs T-Mobile's 631). ACSI ties it for last (76). AT&T's own Cricket outscores it. When 12 hours of nationwide outage blocked 25,000 calls to 911, AT&T's credit was $5.",
+   "proof": [
+    {
+     "claim": "J.D. Power 2026 Vol. 1, postpaid satisfaction",
+     "figure": "AT&T 587, Verizon 593, T-Mobile 631",
+     "source": "https://www.jdpower.com/business/press-releases/2026-us-wireless-carrier-satisfaction-study-volume-1 (via R1)",
+     "as_of": "2026-01",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "ACSI 2026 wireless",
+     "figure": "AT&T 76 (tied last with Verizon); T-Mobile 78; Consumer Cellular 84",
+     "source": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/ (via R1)",
+     "as_of": "2026-05-19",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Cricket (AT&T-owned) value-MVNO satisfaction",
+     "figure": "652, tied 3rd",
+     "source": "https://www.jdpower.com/business/press-releases/2026-u-s-wireless-carrier-satisfaction-study-volume-2/ (via R1)",
+     "as_of": "2026-07-30",
+     "verified": "search-excerpt"
+    },
+    {
+     "claim": "Feb 2024 outage credit",
+     "figure": "$5 per account; 25,000+ blocked 911 attempts",
+     "source": "https://www.npr.org/2024/02/26/1233855663/at-t-will-give-5-to-customers-hit-by-cellphone-network-outage (via R5)",
+     "as_of": "2024-02-26",
+     "verified": "search-excerpt"
+    }
+   ],
+   "concession": "Satisfaction scores are averages. If AT&T is the only network that works at your house, that matters more than any survey. Test the alternative before you port.",
+   "personalize": "Coverage verdict at the visitor's address decides whether this card shows (hide it where AT&T is clearly best).",
+   "placement": "why page",
+   "calc": null
+  },
+  {
+   "id": "price-12-switching-costs",
+   "reason": "Switching costs would eat whatever I'd save.",
+   "true_for": "People with a large phone balance or 36-month promo credits still running (a separate lock-in card covers that).",
+   "counter_headline": "One month of overlap, at most. The savings last all year.",
+   "counter_body": "AT&T bills the full month when you leave, with no proration, so port right after your bill date. Visible and US Mobile charge no activation fee. Worst case, a family of 4 pays one extra AT&T month ($178.56) and saves $942.72 in the first year anyway.",
+   "proof": [
+    {
+     "claim": "No proration on cancellation",
+     "figure": "full billing cycle charged",
+     "source": "https://www.att.com/support/article/wireless/KM1008472/ (site data: data/att_fees.json#[21])",
+     "as_of": "2026-12",
+     "verified": "site-data"
+    },
+    {
+     "claim": "Activation fees: Visible, US Mobile $0; AT&T $35/line",
+     "figure": "$0 vs $35",
+     "source": "site data: data/plans.json#plans[].act; data/att_fees.json#[6]",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    },
+    {
+     "claim": "4 lines: one AT&T month vs first-year saving to the cheapest plan",
+     "figure": "$178.56 vs $942.72",
+     "source": "site data: computed (P2-1-price.md table 2b)",
+     "as_of": "2026-12-07",
+     "verified": "site-data"
+    }
+   ],
+   "concession": "If you still owe on phones or get monthly promo credits, leaving early can cost hundreds. Pay off or wait until the balance is small. Mint asks you to prepay 12 months ($360/line), so its savings come upfront.",
+   "personalize": "Bill date (port timing), amount owed on phones, line count.",
+   "placement": "switch checklist",
+   "calc": "net_first_year = 12*(att_otd(L) - alt_otd(L)) - att_otd(L) - owed_balance - alt_activation*L"
+  }
+ ]
+}

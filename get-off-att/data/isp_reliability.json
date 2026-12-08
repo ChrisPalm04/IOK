@@ -1,0 +1,712 @@
+{
+ "checked": "2026-12-08",
+ "sources": {
+  "acsi_2026": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+  "acsi_2026_pdf": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+  "jdpower_2026": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/",
+  "jdpower_2026_summary": "https://www.telecompetitor.com/wired-broadband-providers-narrow-satisfaction-gap-with-wireless-jd-power-study/",
+  "mba_13": "https://www.fcc.gov/reports-research/reports/measuring-broadband-america/measuring-fixed-broadband-thirteenth-report"
+ },
+ "providers": {
+  "130077": {
+   "name": "AT&T (Fiber, Internet Air)",
+   "tech": [
+    "fiber",
+    "fixed_wireless",
+    "copper"
+   ],
+   "data_cap": "AT&T Fiber: none. DSL: 150 GB; Internet Basic through Internet 75: 1.5 TB. Internet Air: not confirmed here",
+   "overage": "DSL/IPBB: $10 per extra 50 GB from the third overage, max $200/mo (DSL) or $100/mo",
+   "contract": "none (no annual contract on listed plans)",
+   "equipment": "gateway included ($0/mo on listed Fiber and Internet Air plans)",
+   "price_lock": "none for internet. Fiber new-customer prices last 12 months, then rise: Fiber 300 $35->$60, 500 $50->$75, 1 Gig $60->$90. Increases on existing customers: 2025-12-01 +$5/mo on AT&T Fiber and AT&T Internet (Internet Air reported exempt); 2026-08-16 +$5/mo on fiber and copper plans opened Jun 2024-Jul 2025 (press reports, not confirmed by AT&T)",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 79,
+    "year": 2026,
+    "brand": "AT&T Fiber"
+   },
+   "jdpower": [
+    {
+     "region": "North Central (wired)",
+     "rank": 1,
+     "score": 578,
+     "year": 2026
+    },
+    {
+     "region": "South (wired)",
+     "rank": 2,
+     "score": 611,
+     "year": 2026
+    },
+    {
+     "region": "West (wired)",
+     "rank": 1,
+     "score": 595,
+     "year": 2026
+    }
+   ],
+   "outages": [
+    {
+     "date": "2025-01",
+     "what": "AT&T Guarantee launched: automatic credit of one day of service for fiber outages of 20+ minutes (wireless: 60+ minutes, single incident hitting many towers)",
+     "credit": "1 day of service; 2026 expansion adds Internet Air and a further day per extra 24 h of outage; total capped at the monthly internet rate",
+     "source": "https://about.att.com/story/2026/att-expands-americas-best-guarantee.html"
+    }
+   ],
+   "notes": "Only big ISP with an automatic outage-credit policy that covers home internet. Fiber is symmetrical. Internet Air is fixed wireless on AT&T's cellular network. The big 2024-02-22 AT&T wireless outage is well known, but no source was captured here (see gaps).",
+   "src": {
+    "data_cap": "https://www.att.com/support/how-to/internet/usage/",
+    "overage": "https://www.att.com/legal/terms.ATTInternetConsumerFeeSchedule.html",
+    "price_increase_2025": "https://www.att.com/support/article/u-verse-high-speed-internet/KM1260426/",
+    "price_increase_2026_reported": "https://www.androidauthority.com/att-price-hike-august-2026-3689162/",
+    "plans": "https://www.att.com/internet/internet-service-plans/",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/",
+    "outage_policy": "https://about.att.com/story/2026/att-expands-americas-best-guarantee.html",
+    "outage_policy_2025": "https://www.foxbusiness.com/markets/att-offer-customers-bill-credits-network-outages"
+   },
+   "as_of": "2026-12-08"
+  },
+  "131425": {
+   "name": "Verizon (Fios, 5G Home)",
+   "tech": [
+    "fiber",
+    "fixed_wireless"
+   ],
+   "data_cap": "none (no fixed cap). 5G/LTE Home heavy-user rule: a line using more than the top-5% average (1.83 TB as of June 2026) may be put behind other traffic during congestion for the rest of the bill cycle",
+   "overage": "none",
+   "contract": "none; 5G Home has no annual contract or early termination fee and a 30-day refund window",
+   "equipment": "router included at no extra cost (5G Home gateway; Fios $0 on listed plans)",
+   "price_lock": "5G Home: 3 years on the base rate (Plus 4 years, Ultimate 5 years), excluding taxes, fees, equipment, discounts. Fios: 'price guarantee' advertised; term not confirmed here",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 75,
+    "year": 2026,
+    "brand": "Verizon Fios (5G Home Internet scored 79)"
+   },
+   "jdpower": [
+    {
+     "region": "East (wired)",
+     "rank": 1,
+     "score": 592,
+     "year": 2026
+    }
+   ],
+   "outages": [
+    {
+     "date": "2026-01-14",
+     "what": "Nationwide Verizon wireless outage about 10 hours (software issue). 5G Home runs on the same network; its specific impact not confirmed",
+     "credit": "$20 account credit, redeemed by the customer in the My Verizon app",
+     "source": "https://www.cnbc.com/2026/01/15/verizon-credit-for-outage.html"
+    }
+   ],
+   "notes": "Two products under one FCC id: Fios fiber (symmetrical, ACSI 75, J.D. Power East #1 for a 14th year) and 5G Home fixed wireless (ACSI 79, tied for best ISP). No automatic outage-credit policy found.",
+   "src": {
+    "price_lock": "https://www.verizon.com/home/internet/5g/",
+    "faq": "https://www.verizon.com/support/5g-home-faqs/",
+    "heavy_use": "https://www.verizon.com/support/home-internet-high-usage-faqs/",
+    "network_management": "https://www.verizon.com/about/our-company/network-management",
+    "fios": "https://www.verizon.com/home/internet/fios-fastest-internet/",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130403": {
+   "name": "T-Mobile Home Internet",
+   "tech": [
+    "fixed_wireless"
+   ],
+   "data_cap": "none (no hard cap); lower priority during congestion, further reduced above 1.2 TB/mo",
+   "overage": "none",
+   "contract": "none",
+   "equipment": "gateway included ($0/mo); All-In adds a mesh access point",
+   "price_lock": "Price Guarantee on the fixed-wireless data price: 5 years (Rely, Amplified), 10 years (All-In); excludes taxes, fees, equipment, promotions and network-management practices",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 78,
+    "year": 2026,
+    "brand": "T-Mobile 5G Home Internet"
+   },
+   "jdpower": [
+    {
+     "region": "National (wireless ISP)",
+     "rank": 1,
+     "score": 659,
+     "year": 2026
+    }
+   ],
+   "outages": [],
+   "notes": "Plan terms: 'During congestion, customers on these plans may notice speeds lower than other customers and further reduction if using >1.2TB/mo., due to data prioritization.' Typical speeds vary widely by site (Rely 87-318 Mbps down, 12-55 up). J.D. Power wireless #1 (3rd year) and score 659 come from a secondary write-up, not confirmed on jdpower.com.",
+   "src": {
+    "price_lock": "https://www.t-mobile.com/home-internet/plans",
+    "network_management": "https://www.t-mobile.com/home-internet/plans",
+    "speeds": "https://www.t-mobile.com/home-internet/policies/internet-service/network-speed-performance-metrics.html",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://signalnewsburlington.com/press-releases/52110/jd-power-internet-provider-satisfaction-now-goes-beyond-network-quality/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130317": {
+   "name": "Xfinity",
+   "tech": [
+    "cable",
+    "fiber"
+   ],
+   "data_cap": "none on current plans (unlimited data included); older legacy plans outside the Northeast keep a 1.2 TB/mo cap",
+   "overage": "legacy plans: $10 per 50 GB, max $100/mo (third-party guides; a customer forum post reports the $100 charge)",
+   "contract": "none (no annual contract or early termination fee)",
+   "equipment": "WiFi equipment included on the national plans",
+   "price_lock": "5-Year Price Guarantee for new customers on 300 Mbps-2 Gbps plans: base monthly rate only (taxes, fees, installation extra); price follows you if you move",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 77,
+    "year": 2026,
+    "brand": "Xfinity Fiber (cable score not captured)"
+   },
+   "jdpower": [
+    {
+     "region": "North Central (wired)",
+     "rank": 2,
+     "score": 558,
+     "year": 2026
+    }
+   ],
+   "outages": [],
+   "notes": "Cable upload is far below download (asymmetric). Check you are not on a legacy capped plan; support moved one capped customer to an unlimited 5-year plan.",
+   "src": {
+    "data_cap": "https://www.xfinity.com/learn/internet-service/data",
+    "data_cap_hub": "https://www.xfinity.com/hub/internet/data-caps",
+    "price_lock": "https://www.xfinity.com/learn/deals/internet",
+    "overage_forum": "https://forums.xfinity.com/conversations/billing/legacy-plan-with-12tb-cap-100-overage-and-a-move-coming-up/6a828e3e624e538bccb2d166",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130235": {
+   "name": "Spectrum",
+   "tech": [
+    "cable"
+   ],
+   "data_cap": "none",
+   "overage": "none",
+   "contract": "none",
+   "equipment": "modem included; Advanced WiFi included on Gig (WiFi router fee on other tiers not confirmed here)",
+   "price_lock": "Multi-year price guarantee only with bundles (reports: 1 yr single service up to 3 yrs with Internet+TV+Mobile; sources disagree); base plan price only, not equipment or pass-through fees. Promo prices step up after 12 months: Advantage $30->$50, Premier $40->$85, Gig $60->$105",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 71,
+    "year": 2026,
+    "brand": "Spectrum"
+   },
+   "jdpower": [
+    {
+     "region": "West (wired)",
+     "rank": 3,
+     "score": 545,
+     "year": 2026,
+     "tie": true
+    }
+   ],
+   "outages": [],
+   "notes": "Charter closed its purchase of Cox on 2026-08-20; former Cox markets now get Spectrum products 'with no data caps'. Largest post-promo step-ups in the dataset (+$45/mo on Premier and Gig). Price-lock terms are from third-party guides only; confirm at signup.",
+   "src": {
+    "data_cap": "https://corporate.charter.com/charter-cox-transaction",
+    "price_after": "https://www.spectrum.com/policies/spectrum-broadband-disclosure",
+    "price_lock": "https://www.cabletv.com/spectrum/multi-year-price-guarantee",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130360": {
+   "name": "Cox (now part of Spectrum)",
+   "tech": [
+    "cable",
+    "fiber"
+   ],
+   "data_cap": "legacy Cox plans: 1.25 TB (1,280 GB)/mo; Spectrum plans now sold in Cox areas have no cap",
+   "overage": "$10 per 50 GB block, max $100/mo ($30/mo for ConnectAssist); unlimited add-on available",
+   "contract": "none",
+   "equipment": "Panoramic WiFi +$10/mo on lower tiers; included on 1 Gig and 2 Gig at standard rates",
+   "price_lock": "none found. 12-month promo then standard rate: 100 $30->$50, 500 $40->$85, 1 Gig $60->$105, 2 Gig $80->$125",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 72,
+    "year": 2026,
+    "brand": "Cox"
+   },
+   "jdpower": [
+    {
+     "region": "East (wired)",
+     "rank": 2,
+     "score": 549,
+     "year": 2026
+    }
+   ],
+   "outages": [],
+   "notes": "Only big cable ISP still showing a cap on its own page. isp_plans.json stores data_cap_gb 1024 for Cox plans, but Cox's page says 1.25 TB (1,280 GB); flagged for the pricing owner.",
+   "src": {
+    "data_cap": "https://publish-p47652-e412724.adobeaemcloud.com/residential/internet/learn/data-usage.html",
+    "merger": "https://corporate.charter.com/charter-cox-transaction",
+    "price_after": "https://www.cox.com/static/rc-new/520-3358-RC-PHX-TUC.pdf",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130258": {
+   "name": "Frontier",
+   "tech": [
+    "fiber",
+    "copper"
+   ],
+   "data_cap": "none (null in plans data; no cap found)",
+   "overage": null,
+   "contract": "none",
+   "equipment": "included ($0/mo on listed fiber plans)",
+   "price_lock": "none confirmed; Fiber 500 and 5 Gig are 12-month prices and the regular price is not published",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": true
+   },
+   "acsi": {
+    "score": 63,
+    "year": 2026,
+    "brand": "Frontier Communications (non-fiber)"
+   },
+   "jdpower": [
+    {
+     "region": "East (wired)",
+     "rank": 3,
+     "score": 542,
+     "year": 2026
+    },
+    {
+     "region": "South (wired)",
+     "rank": 3,
+     "score": 604,
+     "year": 2026
+    },
+    {
+     "region": "West (wired)",
+     "rank": 2,
+     "score": 567,
+     "year": 2026
+    }
+   ],
+   "outages": [],
+   "notes": "Biggest ACSI gain among non-fiber brands (58->63). Copper DSL is the weakest technology in MBA (63-72% on the 80/80 consistency metric). Fiber is symmetrical.",
+   "src": {
+    "plans": "https://go.frontier.com/fiber/internet",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/",
+    "mba": "https://www.fcc.gov/reports-research/reports/measuring-broadband-america/measuring-fixed-broadband-thirteenth-report"
+   },
+   "as_of": "2026-12-08"
+  },
+  "240041": {
+   "name": "Google Fiber (GFiber)",
+   "tech": [
+    "fiber"
+   ],
+   "data_cap": "none (null in plans data; no cap found)",
+   "overage": null,
+   "contract": "none",
+   "equipment": "router included; 3 Gig adds Wi-Fi 7 router + extenders; 8 Gig adds battery backup",
+   "price_lock": "no promo pricing (same price from month 1); no written lock found",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 75,
+    "year": 2026,
+    "brand": "Google Fiber"
+   },
+   "jdpower": [
+    {
+     "region": "South (wired)",
+     "rank": 1,
+     "score": 707,
+     "year": 2026
+    }
+   ],
+   "outages": [],
+   "notes": "Highest J.D. Power score of any wired ISP in 2026 (South, 4th year). Symmetrical fiber.",
+   "src": {
+    "plans": "https://fiber.google.com/internet/",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130370": {
+   "name": "Optimum",
+   "tech": [
+    "cable",
+    "fiber"
+   ],
+   "data_cap": "none (null in plans data; no cap found)",
+   "overage": null,
+   "contract": "none",
+   "equipment": "$0 on listed plans",
+   "price_lock": "none; promo then increases: one label gives $40 for 12 months, then up to +$15 a year toward rate card (300 Mbps rate card $104.99)",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 64,
+    "year": 2026,
+    "brand": "Optimum (non-fiber); Optimum Fiber 74"
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Among the lowest ACSI scores. Fiber product scores 10 points higher than its cable product.",
+   "src": {
+    "plans": "https://www.optimum.com/internet",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130228": {
+   "name": "Quantum Fiber / CenturyLink",
+   "tech": [
+    "fiber",
+    "copper"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": "$0 on listed fiber plans",
+   "price_lock": "none found; new-customer discount (1 Gig $50 vs standard $75)",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": true
+   },
+   "acsi": {
+    "score": null,
+    "year": null,
+    "brand": null
+   },
+   "jdpower": [
+    {
+     "region": "West (wired)",
+     "rank": 3,
+     "score": 545,
+     "year": 2026,
+     "tie": true
+    }
+   ],
+   "outages": [],
+   "notes": "J.D. Power ranks 'CenturyLink' tied 3rd in the West. CenturyLink DSL is copper: slow, asymmetric, and over-advertised in MBA.",
+   "src": {
+    "plans": "https://www.quantumfiber.com/local/co/denver/internet-deals",
+    "jdpower": "https://www.jdpower.com/business/press-releases/2026-u-s-internet-service-provider-satisfaction-study/",
+    "mba": "https://www.fcc.gov/reports-research/reports/measuring-broadband-america/measuring-fixed-broadband-thirteenth-report"
+   },
+   "as_of": "2026-12-08"
+  },
+  "470022": {
+   "name": "Brightspeed",
+   "tech": [
+    "fiber",
+    "copper"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": "$0 on listed fiber plans",
+   "price_lock": "none found; limited-time fiber prices, regular price not published",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 78,
+    "year": 2026,
+    "brand": "Brightspeed (fiber)"
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Second-highest fiber ACSI score in 2026.",
+   "src": {
+    "plans": "https://internet.brightspeed.com/plans/",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "131413": {
+   "name": "Kinetic (Windstream)",
+   "tech": [
+    "fiber",
+    "copper"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": "$0 on listed fiber plans; Fiber Max includes premium Wi-Fi gateway",
+   "price_lock": "1 Gig: 2-year price guarantee; 2 Gig: 3-year price guarantee",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 71,
+    "year": 2026,
+    "brand": "Kinetic Fiber by Windstream"
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": null,
+   "src": {
+    "price_lock": "https://www.gokinetic.com/support/how-much-does-kinetic-internet-cost",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130804": {
+   "name": "Mediacom (Xtream)",
+   "tech": [
+    "cable"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": "not confirmed; $75 install + $25 activation",
+   "price_lock": "promo price held 2 years (300 Mbps) or 3 years (1 Gig); then 'then-current standard rates'",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 64,
+    "year": 2026,
+    "brand": "Xtream (Mediacom)"
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": null,
+   "src": {
+    "plans": "https://mediacomcable.com/mediacom",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130079": {
+   "name": "Astound Broadband",
+   "tech": [
+    "cable",
+    "fiber"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": null,
+   "price_lock": "12-month price lock on 300 Mbps promo; a 'Price for Life' gig offer is advertised but terms conflict",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": null,
+    "year": null,
+    "brand": null
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": null,
+   "src": {
+    "plans": "https://www.astound.com/internet/gig/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "430076": {
+   "name": "Starlink",
+   "tech": [
+    "satellite"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": "hardware $349 one-time (offers vary by area)",
+   "price_lock": "none",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": 76,
+    "year": 2026,
+    "brand": "Starlink (debut)"
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Low-earth-orbit satellite: much lower latency than Hughesnet/Viasat, but needs a clear sky view and capacity varies by cell.",
+   "src": {
+    "plans": "https://www.starlink.com/us/residential",
+    "acsi": "https://theacsi.com/news-and-resources/press-releases/2026/05/19/press-release-telecommunications-cell-phone-and-smartwatch-study-2026/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "130627": {
+   "name": "Hughesnet",
+   "tech": [
+    "satellite"
+   ],
+   "data_cap": "priority data 100 GB (Select) or 200 GB (Elite, Fusion); slower after that",
+   "overage": "no fee; deprioritized after priority data",
+   "contract": "24 months",
+   "equipment": "lease $14.99/mo ($19.99 Fusion) + $99 lease setup",
+   "price_lock": "12-month intro, then +$25/mo (Select $49.99->$74.99)",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": null,
+    "year": null,
+    "brand": null
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Geostationary satellite: high latency. Select/Elite terms are from third-party sites.",
+   "src": {
+    "label": "https://www.hughesnet.com/sites/default/files/2024-03/F0017434911BL041024USFusio.pdf",
+    "plans": "https://www.hughesnet.com/home-satellite-internet-plans"
+   },
+   "as_of": "2026-12-08"
+  },
+  "290111": {
+   "name": "Viasat",
+   "tech": [
+    "satellite"
+   ],
+   "data_cap": "Unleashed: unlimited; Essentials: not confirmed here",
+   "overage": null,
+   "contract": "Essentials 24 months; Unleashed none",
+   "equipment": "$15/mo",
+   "price_lock": "12-month promo, then +$30/mo (Essentials $39.99->$69.99, Unleashed $69.99->$99.99)",
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": null,
+    "year": null,
+    "brand": null
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Geostationary satellite: high latency.",
+   "src": {
+    "plans": "https://www.viasat.com/home-internet/plans/",
+    "faq": "https://www.viasat.com/home-internet/faq/"
+   },
+   "as_of": "2026-12-08"
+  },
+  "140048": {
+   "name": "Rise Broadband",
+   "tech": [
+    "fixed_wireless",
+    "fiber"
+   ],
+   "data_cap": null,
+   "overage": null,
+   "contract": "none",
+   "equipment": null,
+   "price_lock": null,
+   "mba": {
+    "actual_vs_advertised_pct": null,
+    "latency_ms": null,
+    "report": "FCC Measuring Broadband America, Thirteenth Fixed Report (data Sep-Oct 2022)",
+    "year": 2022,
+    "in_panel": null
+   },
+   "acsi": {
+    "score": null,
+    "year": null,
+    "brand": null
+   },
+   "jdpower": [],
+   "outages": [],
+   "notes": "Fixed wireless in rural areas; fiber in select towns.",
+   "src": {
+    "plans": "https://www.risebroadband.com/"
+   },
+   "as_of": "2026-12-08"
+  }
+ }
+}
