@@ -1,0 +1,2596 @@
+{
+ "generated": "2026-12-08",
+ "user_agent": "GetOffATT-pricecheck/1.0 (+public price verification)",
+ "delay_s_per_host": 3.0,
+ "note": "sha256 is of the saved page text (after the header lines). blocked = the site refused or served a challenge/empty page; skipped = not a first-party host on the fetch list.",
+ "pages": [
+  {
+   "url": "https://about.att.com/ecms/dam/snrdocs/pdf/2026/get-more-with-unlimited-your-way.pdf",
+   "host": "about.att.com",
+   "fetched_at": "2026-12-08T01:29:07+00:00",
+   "final_url": "https://about.att.com/ecms/dam/snrdocs/pdf/2026/get-more-with-unlimited-your-way.pdf",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "about.att.com/ecms__dam__snrdocs__pdf__2026__get-more-with-unlimited-your-way.pdf.txt",
+   "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "chars": 208
+  },
+  {
+   "url": "https://about.att.com/story/2026/new-att-fiber-plans.html",
+   "host": "about.att.com",
+   "fetched_at": "2026-12-08T01:29:20+00:00",
+   "final_url": "https://about.att.com/story/2026/new-att-fiber-plans.html",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "isp_plans.json AT&T"
+   ],
+   "file": "about.att.com/story__2026__new-att-fiber-plans.html.txt",
+   "sha256": "c21bb3299fd2e4ee0d461aec9be9ee3063da1a9613667ec8ae4eb8edcb678cc5",
+   "chars": 395
+  },
+  {
+   "url": "https://bestmvno.com/cricket-wireless/cricket-wireless-updates-plans-with-more-hotspot-new-names/",
+   "host": "bestmvno.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://bestmvno.com/mvnos/mint-mobile/",
+   "host": "bestmvno.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://bestmvno.com/phone-plans/flex-mobile-unlimited/",
+   "host": "bestmvno.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://blog.ecoatm.com/which-carriers-will-pay-off-your-phone-if-you-switch/",
+   "host": "blog.ecoatm.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "switching.json payoff_programs"
+   ]
+  },
+  {
+   "url": "https://blog.tello.com/news/dive-into-a-better-unlimited-50-gb-for-25/",
+   "host": "blog.tello.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://carrierlytics.com/plan/red-pocket-mobile-premium-unlimited-gsma/",
+   "host": "carrierlytics.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://corporate.charter.com/newsroom/spectrum-mobile-offers-phone-balance-buyout-program",
+   "host": "corporate.charter.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json payoff",
+    "switching.json payoff_programs"
+   ]
+  },
+  {
+   "url": "https://esim.holafly.com/reviews/consumer-cellular-postpaid-plans/",
+   "host": "esim.holafly.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://fi.google.com/about/bring-your-own-phone",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:29:08+00:00",
+   "final_url": "https://fi.google.com/about/bring-your-own-phone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "fi.google.com/about__bring-your-own-phone.txt",
+   "sha256": "3eb909776a2b21a00c2e24198b57abfc31d2f9c426505f3830589aba3c6b2580",
+   "chars": 17936
+  },
+  {
+   "url": "https://fi.google.com/about/international-rates",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:29:20+00:00",
+   "final_url": "https://fi.google.com/about/international-rates",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "fi.google.com/about__international-rates.txt",
+   "sha256": "c07b5418b4877248cb27ebc9b26dc0a8be9ff9404ced62cea68e5a78ef4ad944",
+   "chars": 11723
+  },
+  {
+   "url": "https://fi.google.com/about/phones",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:29:34+00:00",
+   "final_url": "https://fi.google.com/about/phones",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "fi.google.com/about__phones.txt",
+   "sha256": "d327f4c168f3602cfda8864e566f8aa49c3acc5316851e5bd1338d6ded1ea0e0",
+   "chars": 9566
+  },
+  {
+   "url": "https://fi.google.com/about/plans",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:29:44+00:00",
+   "final_url": "https://fi.google.com/about/plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "fi.google.com/about__plans.txt",
+   "sha256": "111ce101dc6016adc668491d087cad0a9ae5dd53dbd3ce8eb2fc3e25a9454f14",
+   "chars": 27170
+  },
+  {
+   "url": "https://fi.google.com/about/plans/unlimited-essentials",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:29:56+00:00",
+   "final_url": "https://fi.google.com/about/plans/unlimited-essentials",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "fi.google.com/about__plans__unlimited-essentials.txt",
+   "sha256": "d9aad66cb44b192c8b9a77ad84acd224e1cacd5b4e082b80be5ddef3c2fe0f0f",
+   "chars": 7999
+  },
+  {
+   "url": "https://fi.google.com/about/plans/unlimited-premium",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:30:04+00:00",
+   "final_url": "https://fi.google.com/about/plans/unlimited-premium",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "fi.google.com/about__plans__unlimited-premium.txt",
+   "sha256": "de8c6adef7906c1cb00232e7d6f445f16a6b94a72f4938322e8aa52bfc1635e5",
+   "chars": 9478
+  },
+  {
+   "url": "https://fi.google.com/about/plans/unlimited-standard",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:30:12+00:00",
+   "final_url": "https://fi.google.com/about/plans/unlimited-standard",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "fi.google.com/about__plans__unlimited-standard.txt",
+   "sha256": "41913c972c2f5842be218c6cd7e313d5927f6cae213016edc55805d2b5fffb6e",
+   "chars": 8390
+  },
+  {
+   "url": "https://fi.google.com/about/support/simple/",
+   "host": "fi.google.com",
+   "fetched_at": "2026-12-08T01:30:19+00:00",
+   "final_url": "https://fi.google.com/about/support-simple",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "fi.google.com/about__support__simple.txt",
+   "sha256": "3e9f1794318ee54cc1aba72f7d107991d62aa45b90399baa79ae68c631064817",
+   "chars": 1717
+  },
+  {
+   "url": "https://help.boostmobile.com/docs/esim-devices",
+   "host": "help.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:08+00:00",
+   "final_url": "https://help.boostmobile.com/docs/esim-devices",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "help.boostmobile.com/docs__esim-devices.txt",
+   "sha256": "9da5f0f73589c5e3e2e3749da21cccee378efd010c127e8a37e163030fa39731",
+   "chars": 5847
+  },
+  {
+   "url": "https://help.boostmobile.com/docs/set-up-wi-fi-calling",
+   "host": "help.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:21+00:00",
+   "final_url": "https://help.boostmobile.com/docs/set-up-wi-fi-calling",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "help.boostmobile.com/docs__set-up-wi-fi-calling.txt",
+   "sha256": "344d3365389085808352044909ca7bb1ab7737c02812283ab92dec529b3db445",
+   "chars": 4630
+  },
+  {
+   "url": "https://help.boostmobile.com/docs/unlimited-plans",
+   "host": "help.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:35+00:00",
+   "final_url": "https://help.boostmobile.com/docs/unlimited-plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "help.boostmobile.com/docs__unlimited-plans.txt",
+   "sha256": "784baafc118de4081fc9d3cefc9bb13c1eb2eb945327956dc4b125143434a0f4",
+   "chars": 5189
+  },
+  {
+   "url": "https://help.boostmobile.com/docs/unlimited-premium-terms",
+   "host": "help.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:45+00:00",
+   "final_url": "https://help.boostmobile.com/docs/unlimited-premium-terms",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "help.boostmobile.com/docs__unlimited-premium-terms.txt",
+   "sha256": "2b6d44acf91749bcddab9de0d9ec283b855382072c5f5002b2917267f741396c",
+   "chars": 6327
+  },
+  {
+   "url": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/essentials-saver",
+   "host": "magentapulse.t-mobile.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/consumer/phones/experience-more-plan",
+   "host": "magentapulse.t-mobile.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://magentapulse.t-mobile.com/us/en/customer-support/plans/plan-and-feature-support/consumer-plan-comparisons",
+   "host": "magentapulse.t-mobile.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://mobile.spectrum.com/support/article/360000362908/plan-package-options",
+   "host": "mobile.spectrum.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://support.google.com/fi/answer/6224695",
+   "host": "support.google.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://support.google.com/fi/answer/9462101",
+   "host": "support.google.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://support.google.com/fi/answer/9462299",
+   "host": "support.google.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://support.totalwireless.com/en/topics/general-information/about-total-wireless/what-plans-does-total-wireless-offer/",
+   "host": "support.totalwireless.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://support.totalwireless.com/en/topics/wi-fi-calling/all/",
+   "host": "support.totalwireless.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://tello.com/buy/custom_plans",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:29:10+00:00",
+   "final_url": "https://tello.com/buy/custom_plans",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plans.json"
+   ],
+   "file": "tello.com/buy__custom_plans.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 140
+  },
+  {
+   "url": "https://tello.com/buy/custom_plans?plan=unlimited",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:29:22+00:00",
+   "final_url": "https://tello.com/buy/custom_plans?plan=unlimited",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/buy__custom_plans__q_e3f2e585.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 170
+  },
+  {
+   "url": "https://tello.com/help_center",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:29:36+00:00",
+   "final_url": "https://tello.com/help_center",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/help_center.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 130
+  },
+  {
+   "url": "https://tello.com/help_center/plans-pricing/how-much-is-the-unlimited-plan",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:29:46+00:00",
+   "final_url": "https://tello.com/help_center/plans-pricing/how-much-is-the-unlimited-plan",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/help_center__plans-pricing__how-much-is-the-unlimited-plan.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 220
+  },
+  {
+   "url": "https://tello.com/help_center/plans-pricing/what-s-included-in-my-tello-plan",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:29:57+00:00",
+   "final_url": "https://tello.com/help_center/plans-pricing/what-s-included-in-my-tello-plan",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/help_center__plans-pricing__what-s-included-in-my-tello-plan.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 224
+  },
+  {
+   "url": "https://tello.com/help_center/service-issues-troubleshooting/wi-fi-calling-is-not-working-what-can-i-do",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:30:05+00:00",
+   "final_url": "https://tello.com/help_center/service-issues-troubleshooting/wi-fi-calling-is-not-working-what-can-i-do",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/help_center__service-issues-troubleshooting__wi-fi-calling-is-not-working-what-can-i-do.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 278
+  },
+  {
+   "url": "https://tello.com/help_center/what-kind-of-devices-will-work-with-tello",
+   "host": "tello.com",
+   "fetched_at": "2026-12-08T01:30:12+00:00",
+   "final_url": "https://tello.com/help_center/what-kind-of-devices-will-work-with-tello",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "tello.com/help_center__what-kind-of-devices-will-work-with-tello.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 214
+  },
+  {
+   "url": "https://thestreamable.com/cellular-providers/t-mobile",
+   "host": "thestreamable.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://tmo.report/2026/07/t-mobile-adds-restrictions-to-keep-switch-and-family-freedom/",
+   "host": "tmo.report",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json payoff",
+    "switching.json payoff_programs"
+   ]
+  },
+  {
+   "url": "https://www.androidauthority.com/mint-vs-tmobile-3515915/",
+   "host": "www.androidauthority.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.androidcentral.com/mint-mobile-review",
+   "host": "www.androidcentral.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.att.com/dapbbfacts",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:29:10+00:00",
+   "final_url": "https://www.att.com/broadbandlabels/dapbbfacts",
+   "status": 200,
+   "blocked": true,
+   "reason": "empty shell (under 400 characters of text)",
+   "cited_in": [
+    "isp_plans.json AT&T"
+   ],
+   "file": "www.att.com/dapbbfacts.txt",
+   "sha256": "0115cb7c5d0e5497e362df6d8c0354db28b7a9ef90467048d15be1d38bb249cd",
+   "chars": 375
+  },
+  {
+   "url": "https://www.att.com/dapbbfacts#rendered",
+   "host": "www.att.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:37:19+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.att.com/dapbbfacts.rendered.txt",
+   "sha256": "5a69200efaa03b286b2487e54cc11ef4c2344bf805d502e2a189e30e4ed0241d",
+   "chars": 621
+  },
+  {
+   "url": "https://www.att.com/features/wifi-calling/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:29:22+00:00",
+   "final_url": "https://www.att.com/features/wifi-calling/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/features__wifi-calling.txt",
+   "sha256": "5dc00e419cfeacaf17ea7b59fc4a30880ad6fba2e4d8a7f81bec8e479c3f9bbf",
+   "chars": 966
+  },
+  {
+   "url": "https://www.att.com/internet/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:29:36+00:00",
+   "final_url": "https://www.att.com/internet/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "isp_plans.json AT&T"
+   ],
+   "file": "www.att.com/internet.txt",
+   "sha256": "0192e4fb2ed0a665f37c7a688e8f9c55d0cf0d10e1f2080f6983b76fff8ec31f",
+   "chars": 5203
+  },
+  {
+   "url": "https://www.att.com/internet/fiber/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:29:46+00:00",
+   "final_url": "https://www.att.com/internet/fiber/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.att.com/internet__fiber.txt",
+   "sha256": "ab62caa5f1e95310f80e7ed9a6e9594ef6d2ed0283421855e6318851e629ecb9",
+   "chars": 4322
+  },
+  {
+   "url": "https://www.att.com/internet/fiber/#rendered",
+   "host": "www.att.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:37:05+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.att.com/internet__fiber.rendered.txt",
+   "sha256": "67e2969de9b27814ec372470eb2c2f0da2990d0fcddb697d7058c98b4ce1a2c6",
+   "chars": 14946
+  },
+  {
+   "url": "https://www.att.com/internet/internet-air/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:29:57+00:00",
+   "final_url": "https://www.att.com/internet/internet-air/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "isp_plans.json AT&T"
+   ],
+   "file": "www.att.com/internet__internet-air.txt",
+   "sha256": "110ca55e29e2786e587bb1386a07e9f3617ae4caf7767235e0051ebd28822b40",
+   "chars": 2379
+  },
+  {
+   "url": "https://www.att.com/plans/unlimited-data-plans/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:05+00:00",
+   "final_url": "https://www.att.com/plans/unlimited-data-plans/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plans.json"
+   ],
+   "file": "www.att.com/plans__unlimited-data-plans.txt",
+   "sha256": "5ed2517e6e0f00da469f54b1fa1b818d05b70403fcb9d472e0119261dbf5b08d",
+   "chars": 1204
+  },
+  {
+   "url": "https://www.att.com/plans/unlimited-data-plans/#rendered",
+   "host": "www.att.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:36:40+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.att.com/plans__unlimited-data-plans.rendered.txt",
+   "sha256": "6fe5efde4320be26c19b86f3a2bf4232bacbc0090d03a3943a94f3b4ca54612c",
+   "chars": 12223
+  },
+  {
+   "url": "https://www.att.com/plans/wireless/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:13+00:00",
+   "final_url": "https://www.att.com/plans/wireless/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/plans__wireless.txt",
+   "sha256": "500d16204e66250a13328222b863a3e2c6b330d73799d40aca57e34f9427308d",
+   "chars": 7552
+  },
+  {
+   "url": "https://www.att.com/support/article/wireless/000123504/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:19+00:00",
+   "final_url": "https://www.att.com/support/article/wireless/000123504/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.att.com/support__article__wireless__000123504.txt",
+   "sha256": "01aa258e03fe24741266cb69961814bcf4b70321724b718f2bba5f39e45b6d88",
+   "chars": 3814
+  },
+  {
+   "url": "https://www.att.com/support/article/wireless/KM1009376/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:24+00:00",
+   "final_url": "https://www.att.com/support/article/wireless/KM1009376/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/support__article__wireless__KM1009376.txt",
+   "sha256": "55867daccf084821f4e72540a16ac5706f194b3afed65d249ca5700e4bcd50f7",
+   "chars": 3336
+  },
+  {
+   "url": "https://www.att.com/support/article/wireless/KM1182926/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:28+00:00",
+   "final_url": "https://www.att.com/support/article/wireless/KM1182926/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/support__article__wireless__KM1182926.txt",
+   "sha256": "fc412fc97039005752f80c459cc03d45a6742bfd4a80e059c434ca90ec1b544f",
+   "chars": 6364
+  },
+  {
+   "url": "https://www.att.com/support/wireless/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:31+00:00",
+   "final_url": "https://www.att.com/support/wireless/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/support__wireless.txt",
+   "sha256": "751b4945997c6c98890c22fe4c7fbc3ebed846aff0c245f6b61532c7b7a34422",
+   "chars": 1898
+  },
+  {
+   "url": "https://www.att.com/wireless/byod-b/",
+   "host": "www.att.com",
+   "fetched_at": "2026-12-08T01:30:33+00:00",
+   "final_url": "https://www.att.com/wireless/byod-b/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.att.com/wireless__byod-b.txt",
+   "sha256": "4d1da46998f3cefdeb71da68ec18fe14c2813f51e1b9bb03f4be74039181b843",
+   "chars": 1488
+  },
+  {
+   "url": "https://www.bestphoneplans.net/add-ons/metro-by-t-mobile-mexico-and-canada-unlimited",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/news/data-priority",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/consumer-cellular-unlimited-3-lines",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/cricket-smart-unlimited-5-lines",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/cricket-supreme-unlimited-5-lines",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/metro-flex-unlimited",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/tello-20gb",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.bestphoneplans.net/plans/tello-unlimited",
+   "host": "www.bestphoneplans.net",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.boostmobile.com/add-ons/mobile-hotspot",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:11+00:00",
+   "final_url": "https://www.boostmobile.com/add-ons/mobile-hotspot",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.boostmobile.com/add-ons__mobile-hotspot.txt",
+   "sha256": "9b5f926acf805ff440e82b875bc62c89cd10b5316f7ef55a49a6d30851fb67b3",
+   "chars": 5732
+  },
+  {
+   "url": "https://www.boostmobile.com/contract_buyout/terms_and_conditions",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:25+00:00",
+   "final_url": "https://www.boostmobile.com/contract_buyout/terms_and_conditions",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json payoff_programs"
+   ],
+   "file": "www.boostmobile.com/contract_buyout__terms_and_conditions.txt",
+   "sha256": "481ca22a9c0665f16c2f113dddf88850bf2a78b3a37db62db7d444e5800fe65d",
+   "chars": 6716
+  },
+  {
+   "url": "https://www.boostmobile.com/plans",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:37+00:00",
+   "final_url": "https://www.boostmobile.com/plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.boostmobile.com/plans.txt",
+   "sha256": "06205c1a542d3a25717db223908429ccc9b75fccc6e6cd4cd8296a30dd276573",
+   "chars": 26095
+  },
+  {
+   "url": "https://www.boostmobile.com/plans/affordable-phone-plan",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:48+00:00",
+   "final_url": "https://www.boostmobile.com/plans/affordable-phone-plan",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.boostmobile.com/plans__affordable-phone-plan.txt",
+   "sha256": "4c76bbd6bb7166af9d6993f2a41fd60e056ff8da42102ad9e5c953874d3f9368",
+   "chars": 11793
+  },
+  {
+   "url": "https://www.boostmobile.com/plans/byod",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:29:58+00:00",
+   "final_url": "https://www.boostmobile.com/plans/byod",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.boostmobile.com/plans__byod.txt",
+   "sha256": "3a5bc7ac9566359d795f0e9cbf2b37b36179fa51aba901987dd73d30113aa44f",
+   "chars": 14755
+  },
+  {
+   "url": "https://www.boostmobile.com/support/contact-us",
+   "host": "www.boostmobile.com",
+   "fetched_at": "2026-12-08T01:30:06+00:00",
+   "final_url": "https://help.boostmobile.com/docs/contact-our-support-teams",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.boostmobile.com/support__contact-us.txt",
+   "sha256": "57e4a2732f13c72818a68d3cc9875f34821bbf18acbc7183ac96d154ca02cbb0",
+   "chars": 4841
+  },
+  {
+   "url": "https://www.budgetseniors.com/telecom-streaming/consumer-cellular-plans-for-seniors/",
+   "host": "www.budgetseniors.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json"
+   ]
+  },
+  {
+   "url": "https://www.businesswire.com/news/home/20240513051301/en/America%E2%80%99s-Biggest-and-Best-Prepaid-Brand-Metro-by-T-Mobile-Takes-On-the-Industry%E2%80%99s-Biggest-Gotcha-with-New-Metro-Flex-Plans",
+   "host": "www.businesswire.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.consumercellular.com/",
+   "host": "www.consumercellular.com",
+   "fetched_at": "2026-12-08T01:29:12+00:00",
+   "final_url": "https://www.consumercellular.com/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plans.json"
+   ],
+   "file": "www.consumercellular.com/index.txt",
+   "sha256": "c8792d5b274fbeab0d2706402fd224b66e96371af5eda57dc30e56d2e9f741d5",
+   "chars": 6660
+  },
+  {
+   "url": "https://www.consumercellular.com/plans",
+   "host": "www.consumercellular.com",
+   "fetched_at": "2026-12-08T01:29:25+00:00",
+   "final_url": "https://www.consumercellular.com/shopping/choose/plan",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.consumercellular.com/plans.txt",
+   "sha256": "28b863877e826ac5588d6acb8fa1e9e43c61001a052bf4fc513836db6a2bd85a",
+   "chars": 7355
+  },
+  {
+   "url": "https://www.consumercellular.com/shopping/choose/plan",
+   "host": "www.consumercellular.com",
+   "fetched_at": "2026-12-08T01:29:38+00:00",
+   "final_url": "https://www.consumercellular.com/shopping/choose/plan",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.consumercellular.com/shopping__choose__plan.txt",
+   "sha256": "28b863877e826ac5588d6acb8fa1e9e43c61001a052bf4fc513836db6a2bd85a",
+   "chars": 7370
+  },
+  {
+   "url": "https://www.consumercellular.com/shopping/choose/plan#rendered",
+   "host": "www.consumercellular.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:38:14+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.consumercellular.com/shopping__choose__plan.rendered.txt",
+   "sha256": "ed436efacbeca47d6b9e3f51dafe12894a141ec62966c5dd627597c8732a527d",
+   "chars": 2601
+  },
+  {
+   "url": "https://www.cricketwireless.com/cell-phone-plans",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:29:12+00:00",
+   "final_url": "https://www.cricketwireless.com/plans/phone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.cricketwireless.com/cell-phone-plans.txt",
+   "sha256": "5803c349ec167cea367764dfd2c63f1033f8ce43d1ea535350b0e1b1c84755cb",
+   "chars": 14399
+  },
+  {
+   "url": "https://www.cricketwireless.com/cell-phone-plans#rendered",
+   "host": "www.cricketwireless.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:38:52+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.cricketwireless.com/cell-phone-plans.rendered.txt",
+   "sha256": "302ccf0c6f5fd17e7b66385f3b25344621b749ac20eea071b3171d419db83253",
+   "chars": 19754
+  },
+  {
+   "url": "https://www.cricketwireless.com/cell-phone-plans/unlimited",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:29:26+00:00",
+   "final_url": "https://www.cricketwireless.com/cell-phone-plans/unlimited",
+   "status": 404,
+   "blocked": false,
+   "reason": "HTTP 404",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.cricketwireless.com/cell-phone-plans__unlimited.txt",
+   "sha256": "8695ae7c178e4889d7072cc2811f8f0dea002b9b9858b515e3624738135119a9",
+   "chars": 2396
+  },
+  {
+   "url": "https://www.cricketwireless.com/international",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:29:38+00:00",
+   "final_url": "https://www.cricketwireless.com/support/international-calling/international-features.html",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.cricketwireless.com/international.txt",
+   "sha256": "45947122295a77a34ab71b8b12fd86dece8244e7cb80069612d6b2d7fd687ed3",
+   "chars": 5979
+  },
+  {
+   "url": "https://www.cricketwireless.com/mexico-and-canada-roaming-plans",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:29:48+00:00",
+   "final_url": "https://www.cricketwireless.com/support/international-calling/coverage-in-mexico-and-canada",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.cricketwireless.com/mexico-and-canada-roaming-plans.txt",
+   "sha256": "decc4a8333e0ca0edf40263a7d7d5f59221ce1d05a6551df2f7402de3e7e0e75",
+   "chars": 9477
+  },
+  {
+   "url": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:29:59+00:00",
+   "final_url": "https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.cricketwireless.com/support__data-and-streaming__network-speeds-and-streaming.txt",
+   "sha256": "43732fc719d23aa9dc8f409de167308c90fe6293917d435857e370ab02b84c6b",
+   "chars": 5144
+  },
+  {
+   "url": "https://www.cricketwireless.com/support/mobile-wifi/mobile-hotspot",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:30:07+00:00",
+   "final_url": "https://www.cricketwireless.com/support/mobile-wifi/mobile-hotspot",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.cricketwireless.com/support__mobile-wifi__mobile-hotspot.txt",
+   "sha256": "020849459ec91c5b3b72d428bdf07783b1deb60a89c29bd5f0a0ca073fac56e3",
+   "chars": 7997
+  },
+  {
+   "url": "https://www.cricketwireless.com/support/plans-and-features/family-plans",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:30:14+00:00",
+   "final_url": "https://www.cricketwireless.com/support/plans-and-features/family-plans.html",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plans.json"
+   ],
+   "file": "www.cricketwireless.com/support__plans-and-features__family-plans.txt",
+   "sha256": "c9c970293566bf59e8079329ce253ec50938faaeca3fbacaf36a478ab2c15f27",
+   "chars": 17472
+  },
+  {
+   "url": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
+   "host": "www.cricketwireless.com",
+   "fetched_at": "2026-12-08T01:30:20+00:00",
+   "final_url": "https://www.cricketwireless.com/support/plans-and-features/unlimited-data",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.cricketwireless.com/support__plans-and-features__unlimited-data.txt",
+   "sha256": "d6cb336b2e5eaede06794afa63abbc93449f895785c185ea92bfd4e0b5955528",
+   "chars": 8238
+  },
+  {
+   "url": "https://www.metrobyt-mobile.com/phone-plans",
+   "host": "www.metrobyt-mobile.com",
+   "fetched_at": "2026-12-08T01:29:13+00:00",
+   "final_url": "https://www.metrobyt-mobile.com/phone-plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plans.json"
+   ],
+   "file": "www.metrobyt-mobile.com/phone-plans.txt",
+   "sha256": "d839e9784776b798027ddc0b940f2aa8e0074bd006cbd5ea4b3d6065f6794723",
+   "chars": 66306
+  },
+  {
+   "url": "https://www.metrobyt-mobile.com/phone-plans#rendered",
+   "host": "www.metrobyt-mobile.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:38:27+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.metrobyt-mobile.com/phone-plans.rendered.txt",
+   "sha256": "0831a755c9fe6aa04812fc7694da9f5eef071fab0aacd01e0dacfacbc8098f78",
+   "chars": 34638
+  },
+  {
+   "url": "https://www.metrobyt-mobile.com/shop/plans",
+   "host": "www.metrobyt-mobile.com",
+   "fetched_at": "2026-12-08T01:29:27+00:00",
+   "final_url": "https://www.metrobyt-mobile.com/404",
+   "status": 404,
+   "blocked": false,
+   "reason": "HTTP 404",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.metrobyt-mobile.com/shop__plans.txt",
+   "sha256": "46f845e192e304dd960a16cc4a15368356dbc2f7fab6e226a13b83c7cf6ba62e",
+   "chars": 2281
+  },
+  {
+   "url": "https://www.metropcs.com/shop/plans",
+   "host": "www.metropcs.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.mintmobile.com/esim/",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:29:13+00:00",
+   "final_url": "https://www.mintmobile.com/esim/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "requested_url": "https://www.mintmobile.com/esim/",
+   "file": "www.mintmobile.com/esim.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 136
+  },
+  {
+   "url": "https://www.mintmobile.com/features/wifi-calling-text/",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:29:29+00:00",
+   "final_url": "https://www.mintmobile.com/features/wifi-calling-text/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.mintmobile.com/features__wifi-calling-text.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 180
+  },
+  {
+   "url": "https://www.mintmobile.com/international-roaming/",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:29:39+00:00",
+   "final_url": "https://www.mintmobile.com/international-roaming/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.mintmobile.com/international-roaming.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 170
+  },
+  {
+   "url": "https://www.mintmobile.com/phone-plans/12-month-plans/",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:29:49+00:00",
+   "final_url": "https://www.mintmobile.com/phone-plans/12-month-plans/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.mintmobile.com/phone-plans__12-month-plans.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 180
+  },
+  {
+   "url": "https://www.mintmobile.com/plans",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:30:00+00:00",
+   "final_url": "https://www.mintmobile.com/plans",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.mintmobile.com/plans.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 136
+  },
+  {
+   "url": "https://www.mintmobile.com/plans/",
+   "host": "www.mintmobile.com",
+   "fetched_at": "2026-12-08T01:30:08+00:00",
+   "final_url": "https://www.mintmobile.com/plans/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plans.json"
+   ],
+   "file": "www.mintmobile.com/plans.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 138
+  },
+  {
+   "url": "https://www.phonearena.com/news/t-mobile-essentials-saver-2.0-review-the-cheap-plan-verizon-and-at-t-should-worry-about_id183082",
+   "host": "www.phonearena.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.phonearena.com/news/t-mobile-experience-beyond-2.0_id183125",
+   "host": "www.phonearena.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.phonearena.com/news/t-mobile-keep-and-switch-family-freedom-new-accounts-only_id181720",
+   "host": "www.phonearena.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plans.json payoff",
+    "switching.json payoff_programs"
+   ]
+  },
+  {
+   "url": "https://www.phonearena.com/news/us-mobile-unlimited-data-premium-plan_id167515",
+   "host": "www.phonearena.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.redpocket.com/",
+   "host": "www.redpocket.com",
+   "fetched_at": "2026-12-08T01:29:14+00:00",
+   "final_url": "https://www.redpocket.com/",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plans.json"
+   ],
+   "file": "www.redpocket.com/index.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 124
+  },
+  {
+   "url": "https://www.redpocket.com/plans",
+   "host": "www.redpocket.com",
+   "fetched_at": "2026-12-08T01:29:29+00:00",
+   "final_url": "https://www.redpocket.com/plans",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.redpocket.com/plans.txt",
+   "sha256": "d44c878b16cb238c3c267f979438cd2a940ab62532af72961dde5e9cda9b23a4",
+   "chars": 134
+  },
+  {
+   "url": "https://www.reviews.org/mobile/us-mobile-free-trial/",
+   "host": "www.reviews.org",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "switching.json tests"
+   ]
+  },
+  {
+   "url": "https://www.rvmobileinternet.com/t-mobile-announces-new-experience-plans-including-up-to-250-gb-of-mobile-hotspot-data-but-taxes-and-fees-are-now-extra/",
+   "host": "www.rvmobileinternet.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/5g",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:29:14+00:00",
+   "final_url": "https://www.spectrum.com/mobile/5g",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/mobile__5g.txt",
+   "sha256": "a04f62d131dd154af4aa587464fcfc0430806461eb533ccd32f81f404354a58a",
+   "chars": 324
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/byod",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:29:29+00:00",
+   "final_url": "https://www.spectrum.com/mobile/byod",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/mobile__byod.txt",
+   "sha256": "6bcba5127252d48dae56152f1995f9b26280463ba19dbbe5f29aee92bcb92b03",
+   "chars": 332
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:29:39+00:00",
+   "final_url": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/mobile__contact-spectrum-mobile.txt",
+   "sha256": "4c8a17ccba9b2e1f0780e8bb8e0f3b5d5f68f7c6fbea0460062f39f5a3ae36da",
+   "chars": 389
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/plans",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:29:49+00:00",
+   "final_url": "https://www.spectrum.com/mobile/plans",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.spectrum.com/mobile__plans.txt",
+   "sha256": "154694baf566de514fc521a3bdba75cadbfd346904ec143c4b6f80e1a5b296e4",
+   "chars": 335
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/plans/unlimited-data.html",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:30:00+00:00",
+   "final_url": "https://www.spectrum.com/mobile/plans/unlimited-data.html",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/mobile__plans__unlimited-data.html.txt",
+   "sha256": "19bbd69e27311b507b0b8b4f6746ec568cc2fedc3e36d758bfcf750bd234cf36",
+   "chars": 395
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/products/phones/esim-info",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:30:08+00:00",
+   "final_url": "https://www.spectrum.com/mobile/products/phones/esim-info",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/mobile__products__phones__esim-info.txt",
+   "sha256": "6bca8a675919961817ffdf537e65e9cc520090d385c516982017e0ed16067bb5",
+   "chars": 395
+  },
+  {
+   "url": "https://www.spectrum.com/mobile/switch",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:30:15+00:00",
+   "final_url": "https://www.spectrum.com/mobile/switch",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plans.json payoff",
+    "switching.json payoff_programs"
+   ],
+   "file": "www.spectrum.com/mobile__switch.txt",
+   "sha256": "b002bc58a9e67275fb576b3dbf3f0e440bcb2c227d89bddb363e271c2e679b1d",
+   "chars": 338
+  },
+  {
+   "url": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:30:21+00:00",
+   "final_url": "https://www.spectrum.com/policies/mobile-broadband-disclosures",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.spectrum.com/policies__mobile-broadband-disclosures.txt",
+   "sha256": "fd1df78b474e48ca5c6e8ef76a7f0248b4e4f3369303976a4d9b4bd275f086ee",
+   "chars": 410
+  },
+  {
+   "url": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+   "host": "www.spectrum.com",
+   "fetched_at": "2026-12-08T01:30:24+00:00",
+   "final_url": "https://www.spectrum.com/resources/mobile/unlimited-mobile-plus-premium",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.spectrum.com/resources__mobile__unlimited-mobile-plus-premium.txt",
+   "sha256": "875ac9f85f4bcc98fc2e955b02f14bfff94131b18b9e3536fbbd9b4e5b2235a8",
+   "chars": 8088
+  },
+  {
+   "url": "https://www.t-mobile.com/Cell-Phone-Plans",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:29:14+00:00",
+   "final_url": "https://www.t-mobile.com/Cell-Phone-Plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/Cell-Phone-Plans.txt",
+   "sha256": "b7263848a18bc20cb9816ab192b02221063149c2a3a771736d62ddf53cefeb07",
+   "chars": 36537
+  },
+  {
+   "url": "https://www.t-mobile.com/SIM",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:29:29+00:00",
+   "final_url": "https://www.t-mobile.com/support/devices/sim-esim",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/SIM.txt",
+   "sha256": "14bb6aa51ad1f97fe750ff047463aefb0270db0fdff5fda1f5be277d2a66dbf1",
+   "chars": 12851
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:29:40+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans.txt",
+   "sha256": "b7263848a18bc20cb9816ab192b02221063149c2a3a771736d62ddf53cefeb07",
+   "chars": 36537
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans#rendered",
+   "host": "www.t-mobile.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:35:46+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.t-mobile.com/cell-phone-plans.rendered.txt",
+   "sha256": "bef05deb8ab8a8a1c1976f6f24722e02e196267889c4b8c8485363518c8101c4",
+   "chars": 139502
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans/essentials",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:29:50+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans__essentials.txt",
+   "sha256": "b7263848a18bc20cb9816ab192b02221063149c2a3a771736d62ddf53cefeb07",
+   "chars": 36548
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans/experience-beyond",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:00+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans/experience-beyond",
+   "status": 404,
+   "blocked": false,
+   "reason": "HTTP 404",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans__experience-beyond.txt",
+   "sha256": "03159afc2795550120f37f208aa32be977124837119ab7fab30147ae9ae548f7",
+   "chars": 5457
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans/experience-more",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:08+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans/experience-more",
+   "status": 404,
+   "blocked": false,
+   "reason": "HTTP 404",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans__experience-more.txt",
+   "sha256": "03159afc2795550120f37f208aa32be977124837119ab7fab30147ae9ae548f7",
+   "chars": 5453
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans/international-roaming-plans",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:15+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans/international-roaming-plans",
+   "status": 200,
+   "blocked": true,
+   "reason": "empty shell (under 400 characters of text)",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans__international-roaming-plans.txt",
+   "sha256": "9eed6260ca03a9c2b37d331baa98d063321ab1785d16d941349527504750235e",
+   "chars": 350
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans/international-roaming-plans#rendered",
+   "host": "www.t-mobile.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:36:30+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.t-mobile.com/cell-phone-plans__international-roaming-plans.rendered.txt",
+   "sha256": "ebdfd861de70695bc92bca17de9d64024949eb864fb908126ccff3b81b869cf4",
+   "chars": 10444
+  },
+  {
+   "url": "https://www.t-mobile.com/cell-phone-plans?INTNAV=tNav:Plans:AllPlans",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:21+00:00",
+   "final_url": "https://www.t-mobile.com/cell-phone-plans?INTNAV=tNav:Plans:AllPlans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.t-mobile.com/cell-phone-plans__q_0af38c39.txt",
+   "sha256": "b7263848a18bc20cb9816ab192b02221063149c2a3a771736d62ddf53cefeb07",
+   "chars": 36591
+  },
+  {
+   "url": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:24+00:00",
+   "final_url": "https://www.t-mobile.com/commerce/bring-your-own-phone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/commerce__bring-your-own-phone.txt",
+   "sha256": "99bf11cdf56a68ca6c645a534ba36770eabfd18ad1846dde7e920274437be646",
+   "chars": 13217
+  },
+  {
+   "url": "https://www.t-mobile.com/coverage/coverage-map",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:29+00:00",
+   "final_url": "https://www.t-mobile.com/coverage/coverage-map",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/coverage__coverage-map.txt",
+   "sha256": "ef858d746f3aaa93e937dd19b1039c01389bc633d428bb4c368e7be010b2a78e",
+   "chars": 10995
+  },
+  {
+   "url": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:32+00:00",
+   "final_url": "https://www.t-mobile.com/responsibility/consumer-info/policies/internet-service",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/responsibility__consumer-info__policies__internet-service.txt",
+   "sha256": "30725dead14293f6682f6500453718bc634d288927563d7f53b91fccaaf49a50",
+   "chars": 38313
+  },
+  {
+   "url": "https://www.t-mobile.com/responsibility/legal/return-policy",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:36+00:00",
+   "final_url": "https://www.t-mobile.com/responsibility/legal/return-policy",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "file": "www.t-mobile.com/responsibility__legal__return-policy.txt",
+   "sha256": "83c110cde6b0b96b0af88c22d196226d30c1e0f7fd150ed91d4c2102521ba677",
+   "chars": 10151
+  },
+  {
+   "url": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:37+00:00",
+   "final_url": "https://www.t-mobile.com/support/coverage/t-mobile-trial",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "file": "www.t-mobile.com/support__coverage__t-mobile-trial.txt",
+   "sha256": "6b4bfe619b6692bbdaed9e95aebe33a3ee6ee6c28a763a39dcc88b7d8af02a1e",
+   "chars": 9004
+  },
+  {
+   "url": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:40+00:00",
+   "final_url": "https://www.t-mobile.com/support/coverage/wi-fi-calling-from-t-mobile",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/support__coverage__wi-fi-calling-from-t-mobile.txt",
+   "sha256": "743fd9d031a5e2789cdd0365fb0a64ae3d463c708bf8a9f11d8964aaa53acb3c",
+   "chars": 8148
+  },
+  {
+   "url": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:42+00:00",
+   "final_url": "https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plans.json payoff",
+    "switching.json payoff_programs"
+   ],
+   "file": "www.t-mobile.com/support__new-to-tmobile__keep-and-switch.txt",
+   "sha256": "918229d036461c4c954a14decc5a04ce7376baf01f262b1cc42443d37f33449e",
+   "chars": 10118
+  },
+  {
+   "url": "https://www.t-mobile.com/travel-abroad-with-simple-global",
+   "host": "www.t-mobile.com",
+   "fetched_at": "2026-12-08T01:30:45+00:00",
+   "final_url": "https://www.t-mobile.com/benefits/travel",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.t-mobile.com/travel-abroad-with-simple-global.txt",
+   "sha256": "ad043e86bfdef8b08bfe0a6355f0999b090b49f2d63ff2da4c94af7021fe274b",
+   "chars": 21005
+  },
+  {
+   "url": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:29:15+00:00",
+   "final_url": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.totalwireless.com/buy__plans__total-max5g-plan__q_e60a4e06.txt",
+   "sha256": "83f2baf90620597d41037e66d4e0045c1b114ed297071ccfc7628fb4b662e89d",
+   "chars": 1870
+  },
+  {
+   "url": "https://www.totalwireless.com/buy/plans/total-max5g-plan?category=smartphone#rendered",
+   "host": "www.totalwireless.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:37:30+00:00",
+   "status": 200,
+   "blocked": true,
+   "reason": "empty shell (under 400 characters of text)",
+   "file": "www.totalwireless.com/buy__plans__total-max5g-plan__q_e60a4e06.rendered.txt",
+   "sha256": "04ef148db71490e63c36405b3494b84e8debc80d10e5e09b81abc2585cc0cf8e",
+   "chars": 247
+  },
+  {
+   "url": "https://www.totalwireless.com/international-roaming/",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:29:30+00:00",
+   "final_url": "https://www.totalwireless.com/international-roaming/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/international-roaming.txt",
+   "sha256": "0e5075fd47b5c1b3f4141afe75a6c55b74000624e8c67dada36cd9b9cdf51235",
+   "chars": 11550
+  },
+  {
+   "url": "https://www.totalwireless.com/kyop",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:29:41+00:00",
+   "final_url": "https://www.totalwireless.com/m/byop",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.totalwireless.com/kyop.txt",
+   "sha256": "d06214f2f74d9d112cc4f136c0008ce6b2adc07adc2cec6e41a6c277c2e39bd4",
+   "chars": 6053
+  },
+  {
+   "url": "https://www.totalwireless.com/m/byop",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:29:50+00:00",
+   "final_url": "https://www.totalwireless.com/m/byop",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/m__byop.txt",
+   "sha256": "d06214f2f74d9d112cc4f136c0008ce6b2adc07adc2cec6e41a6c277c2e39bd4",
+   "chars": 6055
+  },
+  {
+   "url": "https://www.totalwireless.com/m/byop#rendered",
+   "host": "www.totalwireless.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:37:47+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.totalwireless.com/m__byop.rendered.txt",
+   "sha256": "3aee45082150e8822e934487c13dde876563520b0b2e904452ddc9bf443ee6ee",
+   "chars": 8870
+  },
+  {
+   "url": "https://www.totalwireless.com/m/plan-upgrade/total-by-verizon",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:01+00:00",
+   "final_url": "https://www.totalwireless.com/m/plan-upgrade/total-by-verizon",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/m__plan-upgrade__total-by-verizon.txt",
+   "sha256": "7e942e37c55121c6adfac2f1f39b7ec1e0a0ab9f0c4f06f4b6bcb6e386121a78",
+   "chars": 8694
+  },
+  {
+   "url": "https://www.totalwireless.com/m/plans/smartphone",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:09+00:00",
+   "final_url": "https://www.totalwireless.com/m/plans/smartphone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/m__plans__smartphone.txt",
+   "sha256": "2d92ee90e08780b8cc3bc63fb8ab15a4c338f499f9d3c04cf3fa633ab3cb42fe",
+   "chars": 18725
+  },
+  {
+   "url": "https://www.totalwireless.com/m/switch",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:15+00:00",
+   "final_url": "https://www.totalwireless.com/m/switch",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/m__switch.txt",
+   "sha256": "b5f09c3670fab6ab0b105c6ff1c37a39e751710469e5411b35bde32ec9ed61eb",
+   "chars": 10537
+  },
+  {
+   "url": "https://www.totalwireless.com/plans",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:22+00:00",
+   "final_url": "https://www.totalwireless.com/m/plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.totalwireless.com/plans.txt",
+   "sha256": "7045d630ff83da2ea453ff1e0ed4c3a116bef017c42d73e934e4ed8809099adf",
+   "chars": 16275
+  },
+  {
+   "url": "https://www.totalwireless.com/plans/base-5g-unlimited",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:25+00:00",
+   "final_url": "https://www.totalwireless.com/buy/plans/total-5g-base-unlimited-plan?category=smartphone",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.totalwireless.com/plans__base-5g-unlimited.txt",
+   "sha256": "83f2baf90620597d41037e66d4e0045c1b114ed297071ccfc7628fb4b662e89d",
+   "chars": 1859
+  },
+  {
+   "url": "https://www.totalwireless.com/plans/base-5g-unlimited#rendered",
+   "host": "www.totalwireless.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:37:37+00:00",
+   "status": 200,
+   "blocked": true,
+   "reason": "empty shell (under 400 characters of text)",
+   "file": "www.totalwireless.com/plans__base-5g-unlimited.rendered.txt",
+   "sha256": "04ef148db71490e63c36405b3494b84e8debc80d10e5e09b81abc2585cc0cf8e",
+   "chars": 224
+  },
+  {
+   "url": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st",
+   "host": "www.totalwireless.com",
+   "fetched_at": "2026-12-08T01:30:29+00:00",
+   "final_url": "https://www.totalwireless.com/stores/ny/new-york/501-w-125th-st",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.totalwireless.com/stores__ny__new-york__501-w-125th-st.txt",
+   "sha256": "3b2f1dceba6eec9b4d748d3054e531e395290fa6ab4ca825e0f34acc1e353113",
+   "chars": 2493
+  },
+  {
+   "url": "https://www.usmobile.com/",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:29:17+00:00",
+   "final_url": "https://www.usmobile.com/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plans.json"
+   ],
+   "file": "www.usmobile.com/index.txt",
+   "sha256": "c6a9467b9f254c3d1a2ad224a2909f220d098480969a258ae5e8e805990f70cb",
+   "chars": 7231
+  },
+  {
+   "url": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:29:31+00:00",
+   "final_url": "https://www.usmobile.com/blog/best-cell-phone-plans-december-2026/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.usmobile.com/blog__best-cell-phone-plans-december-2026.txt",
+   "sha256": "6583cb476e38ea6be56087627ef8ff1751452d8dc8f8b0f8f4bfb10e73fad7c8",
+   "chars": 38007
+  },
+  {
+   "url": "https://www.usmobile.com/blog/best-unlimited-data-plan/",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:29:42+00:00",
+   "final_url": "https://www.usmobile.com/blog/best-unlimited-data-plan/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.usmobile.com/blog__best-unlimited-data-plan.txt",
+   "sha256": "2e9b7da9a0e6471c0c55a7e8a84d9b58768b8c56a39a4989d6a9c34d4f386758",
+   "chars": 23434
+  },
+  {
+   "url": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:29:51+00:00",
+   "final_url": "https://www.usmobile.com/blog/cell-phone-plans-december-2026/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plans.json"
+   ],
+   "file": "www.usmobile.com/blog__cell-phone-plans-december-2026.txt",
+   "sha256": "f61ace3642a4ff1bbc8449389755cb5642ab9f14b169c8c638c3416d851b96a0",
+   "chars": 40842
+  },
+  {
+   "url": "https://www.usmobile.com/blog/free-esim-trial/",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:02+00:00",
+   "final_url": "https://www.usmobile.com/blog/free-esim-trial/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "file": "www.usmobile.com/blog__free-esim-trial.txt",
+   "sha256": "eaf794f1617f6b610eb87c0b2ccdb339ac03909746a6882b9daa1fc1e2a68021",
+   "chars": 10085
+  },
+  {
+   "url": "https://www.usmobile.com/get-started-unlimited",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:09+00:00",
+   "final_url": "https://www.usmobile.com/get-started-unlimited",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.usmobile.com/get-started-unlimited.txt",
+   "sha256": "7b8fbbebb150e8da6f39e7d61c4f9236d25788649593e9af224b28f792779fd2",
+   "chars": 13102
+  },
+  {
+   "url": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:16+00:00",
+   "final_url": "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.usmobile.com/help__docs__our-plans__core-plans__unlimited-data-plans.txt",
+   "sha256": "c290e52f049559a117db49484ac1b2db67b1afcb35b485ec6a4e3101320d0ff0",
+   "chars": 4671
+  },
+  {
+   "url": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:22+00:00",
+   "final_url": "https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.usmobile.com/help__docs__our-plans__plan-add-ons__data-priority.txt",
+   "sha256": "2188fb8bae2ea0a5b091c56051cde4ed9f34aca441f03a0b87a9546aa7ef9524",
+   "chars": 4472
+  },
+  {
+   "url": "https://www.usmobile.com/help/docs/troubleshooting-and-setup/contact-us",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:26+00:00",
+   "final_url": "https://www.usmobile.com/help/docs/troubleshooting-and-setup/contact-us",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.usmobile.com/help__docs__troubleshooting-and-setup__contact-us.txt",
+   "sha256": "fee1417f0a3b1d94e6a3e5b90a3b2f1ed7f2b0c134eed20f0cf872e75cfb660c",
+   "chars": 3044
+  },
+  {
+   "url": "https://www.usmobile.com/plans",
+   "host": "www.usmobile.com",
+   "fetched_at": "2026-12-08T01:30:30+00:00",
+   "final_url": "https://www.usmobile.com/plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.usmobile.com/plans.txt",
+   "sha256": "88e9ffcbf5fc668ade63bc292a0866498927c62fb2162bb499af8bc27170316f",
+   "chars": 13119
+  },
+  {
+   "url": "https://www.usmobile.com/plans#rendered",
+   "host": "www.usmobile.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:38:58+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.usmobile.com/plans.rendered.txt",
+   "sha256": "12f464ba5ae66e9ec67bd3b05b8e9139411f696ae712f5073d1b5a7975190377",
+   "chars": 3901
+  },
+  {
+   "url": "https://www.verizon.com/plans/free-trial",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:29:17+00:00",
+   "final_url": "https://www.verizon.com/plans/free-trial",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "file": "www.verizon.com/plans__free-trial.txt",
+   "sha256": "f7cfc5eec90f7185312fc4cc3f8ec1e802d4e99096476d6074bdb4fb8df18c1f",
+   "chars": 3865
+  },
+  {
+   "url": "https://www.verizon.com/plans/unlimited/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:29:31+00:00",
+   "final_url": "https://www.verizon.com/plans/unlimited/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.verizon.com/plans__unlimited.txt",
+   "sha256": "5a5c88dac829a8481f287df3a8d122083fed1005afcde30328a57242b8e546d2",
+   "chars": 21493
+  },
+  {
+   "url": "https://www.verizon.com/plans/unlimited/myplan/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:29:42+00:00",
+   "final_url": "https://www.verizon.com/plans/unlimited/myplan/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.verizon.com/plans__unlimited__myplan.txt",
+   "sha256": "82f4406e8c28b632d9c05c6106394a48cc9ad5aa1a5b5d0acd204c6eeeb6c73b",
+   "chars": 38902
+  },
+  {
+   "url": "https://www.verizon.com/plans/unlimited/unlimited-ultimate/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:29:53+00:00",
+   "final_url": "https://www.verizon.com/plans/unlimited/unlimited-ultimate/",
+   "status": 404,
+   "blocked": false,
+   "reason": "HTTP 404",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.verizon.com/plans__unlimited__unlimited-ultimate.txt",
+   "sha256": "9dfdc5d956f730e3e33ed18b838691d178e93c5919f408dc8e8be3cbaa4bb776",
+   "chars": 3020
+  },
+  {
+   "url": "https://www.verizon.com/support/5g-uw-perk-legal/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:02+00:00",
+   "final_url": "https://www.verizon.com/support/5g-uw-perk-legal/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__5g-uw-perk-legal.txt",
+   "sha256": "0df7eefdfabd7208f8a7e83471762b4682ea1e762f6d66305ed5abcc9a7e036d",
+   "chars": 3778
+  },
+  {
+   "url": "https://www.verizon.com/support/contact-us",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:10+00:00",
+   "final_url": "https://www.verizon.com/digital/nsa/nos/ui/ngd/contactus",
+   "status": 200,
+   "blocked": true,
+   "reason": "empty shell (under 400 characters of text)",
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__contact-us.txt",
+   "sha256": "23d4048da8210e8470bb5ea7d2386418e90bfcbc7787117a4b217cc6107d6a6a",
+   "chars": 170
+  },
+  {
+   "url": "https://www.verizon.com/support/esim-activation-instructions/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:16+00:00",
+   "final_url": "https://www.verizon.com/support/esim-activation-instructions/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__esim-activation-instructions.txt",
+   "sha256": "0a3fccadfda0aa673d6fb47ded296735f9b488d2f1adcf346b66a0f81004177e",
+   "chars": 9519
+  },
+  {
+   "url": "https://www.verizon.com/support/important-plan-information/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:22+00:00",
+   "final_url": "https://www.verizon.com/support/important-plan-information/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__important-plan-information.txt",
+   "sha256": "f0c5f8b62e0e7776480847315a8470f8cf49e68c423944455e563daf57ca0d78",
+   "chars": 50070
+  },
+  {
+   "url": "https://www.verizon.com/support/return-policy/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:26+00:00",
+   "final_url": "https://www.verizon.com/support/return-policy/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "requested_url": "https://www.verizon.com/support/return-policy/",
+   "file": "www.verizon.com/support__return-policy.txt",
+   "sha256": "02877dcc81fe2c36fadcacc65b31413832c3232019c8a7ffb408a77e35b380b0",
+   "chars": 12852
+  },
+  {
+   "url": "https://www.verizon.com/support/travelpass-faqs/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:30+00:00",
+   "final_url": "https://www.verizon.com/support/travelpass-faqs/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__travelpass-faqs.txt",
+   "sha256": "aae9035d2e804acebd7f7da575231f28f225755e4d9360b6353082e28a287342",
+   "chars": 13053
+  },
+  {
+   "url": "https://www.verizon.com/support/unlimited-plus-faqs/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:32+00:00",
+   "final_url": "https://www.verizon.com/support/unlimited-plus-faqs/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__unlimited-plus-faqs.txt",
+   "sha256": "91534d6665f9e6488e15cf00e7d5e87a90346c930a8064ca42e3f6c7bbaf917a",
+   "chars": 14735
+  },
+  {
+   "url": "https://www.verizon.com/support/unlimited-ultimate-2-faqs/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:36+00:00",
+   "final_url": "https://www.verizon.com/support/unlimited-ultimate-2-faqs/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__unlimited-ultimate-2-faqs.txt",
+   "sha256": "898732c5cc6bed1b44f00ce4345cb7b9d4b7e7357e4586c046e8c40ec34c8606",
+   "chars": 22756
+  },
+  {
+   "url": "https://www.verizon.com/support/wifi-calling-legal/",
+   "host": "www.verizon.com",
+   "fetched_at": "2026-12-08T01:30:39+00:00",
+   "final_url": "https://www.verizon.com/support/wifi-calling-legal/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.verizon.com/support__wifi-calling-legal.txt",
+   "sha256": "83464317a31538a2c6cb09e6b1a8c2dc74a8d46775012e9508cdc711abd82164",
+   "chars": 5099
+  },
+  {
+   "url": "https://www.visible.com/globalpass",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:29:18+00:00",
+   "final_url": "https://www.visible.com/globalpass",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/globalpass.txt",
+   "sha256": "a74a94dcec89cb57a709f1daf3d8fde3f2453c1dd5a59d0618817ab57473c058",
+   "chars": 9196
+  },
+  {
+   "url": "https://www.visible.com/help/free-trial",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:29:32+00:00",
+   "final_url": "https://www.visible.com:443/m/help/getting-started/free-trial",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json tests"
+   ],
+   "file": "www.visible.com/help__free-trial.txt",
+   "sha256": "e01d60ca0d76cafd78c5553082e5d6e61c227af37cc15aa5ffd742c4235685f0",
+   "chars": 8926
+  },
+  {
+   "url": "https://www.visible.com/help/visible-payback",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:29:43+00:00",
+   "final_url": "https://www.visible.com:443/m/help/your-account/visible-payback",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "switching.json payoff_programs"
+   ],
+   "file": "www.visible.com/help__visible-payback.txt",
+   "sha256": "4157fee215dc3da13ea02190c3825df9387f0ff31178b4348db468f5a97bdd2b",
+   "chars": 7795
+  },
+  {
+   "url": "https://www.visible.com/legal/legal-disclosures",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:29:54+00:00",
+   "final_url": "https://www.visible.com:443/m/legal/legal-disclosures",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/legal__legal-disclosures.txt",
+   "sha256": "e5f345c5f3c34d2629e1f15b10e183e9bf8888042675f42d8743016e6117393e",
+   "chars": 2282
+  },
+  {
+   "url": "https://www.visible.com/m/help/about-visible/plan-features",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:03+00:00",
+   "final_url": "https://www.visible.com/m/help/about-visible/plan-features",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/m__help__about-visible__plan-features.txt",
+   "sha256": "a1bbcd3b497372b5860def97cbb568cabd2dec4ebb2d1ec8c174d96bec97e58f",
+   "chars": 21852
+  },
+  {
+   "url": "https://www.visible.com/m/help/contact-us",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:11+00:00",
+   "final_url": "https://www.visible.com/m/help/contact-us",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/m__help__contact-us.txt",
+   "sha256": "48cf91930511af57ad66e1f7a1b0f6288937ca3f662ef106c61cb8a5b33081a9",
+   "chars": 3925
+  },
+  {
+   "url": "https://www.visible.com/m/help/your-account/compatible",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:17+00:00",
+   "final_url": "https://www.visible.com/m/help/your-account/compatible",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/m__help__your-account__compatible.txt",
+   "sha256": "65082cefcefd5504653223c4195787b2e321a8906d02a5a9fe212e16f6f1a381",
+   "chars": 4424
+  },
+  {
+   "url": "https://www.visible.com/plans",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:22+00:00",
+   "final_url": "https://www.visible.com/plans",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)",
+    "plans.json"
+   ],
+   "file": "www.visible.com/plans.txt",
+   "sha256": "529c85767ddca9697c0afcafa05a63936608f50cf4023ba7a1bb96224f34e411",
+   "chars": 62850
+  },
+  {
+   "url": "https://www.visible.com/plans/",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:27+00:00",
+   "final_url": "https://www.visible.com/plans/",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/plans.txt",
+   "sha256": "529c85767ddca9697c0afcafa05a63936608f50cf4023ba7a1bb96224f34e411",
+   "chars": 62852
+  },
+  {
+   "url": "https://www.visible.com/plans/plus",
+   "host": "www.visible.com",
+   "fetched_at": "2026-12-08T01:30:30+00:00",
+   "final_url": "https://www.visible.com/plans/plus",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.visible.com/plans__plus.txt",
+   "sha256": "d622b37b1fb76a81271731bd6ec780544d79d2e194ec0ab65a2ee04f6c1da8a5",
+   "chars": 10079
+  },
+  {
+   "url": "https://www.whistleout.com/CellPhones/Carriers/Red-Pocket/Red-Pocket-GSMA",
+   "host": "www.whistleout.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.whistleout.com/CellPhones/Guides/best-cricket-family-plans",
+   "host": "www.whistleout.com",
+   "status": null,
+   "blocked": false,
+   "skipped": true,
+   "reason": "not a first-party carrier host on the fetch list; never requested",
+   "cited_in": [
+    "plan_features.json"
+   ]
+  },
+  {
+   "url": "https://www.xfinity.com/hub/mobile/how-to-switch-with-esim",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:29:19+00:00",
+   "final_url": "https://www.xfinity.com/hub/mobile/how-to-switch-with-esim",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/hub__mobile__how-to-switch-with-esim.txt",
+   "sha256": "6242ed16d94bbb670b9baa2625d4fa5a4466186283a99b3e5a94b5e0e254b869",
+   "chars": 6327
+  },
+  {
+   "url": "https://www.xfinity.com/hub/mobile/how-to-use-your-phone-internationally",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:29:33+00:00",
+   "final_url": "https://www.xfinity.com/hub/mobile/how-to-use-your-phone-internationally",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/hub__mobile__how-to-use-your-phone-internationally.txt",
+   "sha256": "548146141e16c507c29ddfd4cea6355b3e58cdf4064e2680e8ea985e0a749aa0",
+   "chars": 16807
+  },
+  {
+   "url": "https://www.xfinity.com/learn/mobile/byod",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:29:43+00:00",
+   "final_url": "https://www.xfinity.com/learn/mobile/byod",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/learn__mobile__byod.txt",
+   "sha256": "c9fbc9876f3c58d5ad4f1ff03d8339b297575d4722e6e23371919d1b162761a1",
+   "chars": 5125
+  },
+  {
+   "url": "https://www.xfinity.com/learn/mobile/plan",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:29:54+00:00",
+   "final_url": "https://www.xfinity.com/learn/mobile/plan",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/learn__mobile__plan.txt",
+   "sha256": "b5e8f144013816fdac0cbcd41c021ec4f80fad4989e9f8da5ebb52221bf3bbd0",
+   "chars": 12265
+  },
+  {
+   "url": "https://www.xfinity.com/learn/mobile/plan#rendered",
+   "host": "www.xfinity.com",
+   "rendered": true,
+   "fetched_at": "2026-12-08T01:38:21+00:00",
+   "status": 200,
+   "blocked": false,
+   "file": "www.xfinity.com/learn__mobile__plan.rendered.txt",
+   "sha256": "0bc8176ee7d8df1299162b45def96802c6be53181e3264e5fa0e4d6181cc50dc",
+   "chars": 12163
+  },
+  {
+   "url": "https://www.xfinity.com/learn/mobile/plan/international",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:03+00:00",
+   "final_url": "https://www.xfinity.com/learn/mobile/plan/international",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/learn__mobile__plan__international.txt",
+   "sha256": "06bc43bae289ac1a5bfecd4d6ad51e87cec30475bf9327ee821d2f53639e2c15",
+   "chars": 5876
+  },
+  {
+   "url": "https://www.xfinity.com/mobile/plans",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:11+00:00",
+   "final_url": "https://www.xfinity.com/mobile/plans",
+   "status": 403,
+   "blocked": true,
+   "reason": "HTTP 403",
+   "cited_in": [
+    "extra (first-party page for a third-party-sourced claim)"
+   ],
+   "file": "www.xfinity.com/mobile__plans.txt",
+   "sha256": "ee0260743f701c8a26948d69572603659203875bbb88b2bc7cb5fc23261540e1",
+   "chars": 330
+  },
+  {
+   "url": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:18+00:00",
+   "final_url": "https://www.xfinity.com/support/articles/how-does-unlimited-data-work",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json",
+    "plans.json"
+   ],
+   "file": "www.xfinity.com/support__articles__how-does-unlimited-data-work.txt",
+   "sha256": "6d0303bcd262750311141f76f41cc182845e564759cf73e2b38529519c9032ff",
+   "chars": 7241
+  },
+  {
+   "url": "https://www.xfinity.com/support/articles/now-mobile-overview",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:22+00:00",
+   "final_url": "https://www.xfinity.com/support/articles/now-mobile-overview",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/support__articles__now-mobile-overview.txt",
+   "sha256": "26756e62645230d8aed56dc9f43abb84ece984adea85223c5ab8abbd130c894c",
+   "chars": 8450
+  },
+  {
+   "url": "https://www.xfinity.com/support/articles/video-resolution-affect-data-usage",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:27+00:00",
+   "final_url": "https://www.xfinity.com/support/articles/video-resolution-affect-data-usage",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/support__articles__video-resolution-affect-data-usage.txt",
+   "sha256": "ad0f6e44ded0096e26859e38819fe4b0415c81fde14d318b0f19e6e3ec0d7d33",
+   "chars": 3869
+  },
+  {
+   "url": "https://www.xfinity.com/support/articles/what-is-wifi-calling",
+   "host": "www.xfinity.com",
+   "fetched_at": "2026-12-08T01:30:30+00:00",
+   "final_url": "https://www.xfinity.com/support/articles/what-is-wifi-calling",
+   "status": 200,
+   "blocked": false,
+   "cited_in": [
+    "plan_features.json"
+   ],
+   "file": "www.xfinity.com/support__articles__what-is-wifi-calling.txt",
+   "sha256": "793d564776638252d0885c12b321fbe7e7a035a661e856588116a9dc6fdba534",
+   "chars": 4621
+  }
+ ]
+}

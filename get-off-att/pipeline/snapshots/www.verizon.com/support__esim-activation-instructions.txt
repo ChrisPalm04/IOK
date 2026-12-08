@@ -1,0 +1,307 @@
+URL: https://www.verizon.com/support/esim-activation-instructions/
+FINAL_URL: https://www.verizon.com/support/esim-activation-instructions/
+STATUS: 200
+TITLE: Activating your eSIM device on a standard monthly plan FAQs | Verizon Customer Support
+
+Activating your eSIM device on a standard monthly plan FAQs | Verizon Customer Support
+Accessibility Resource Center
+Skip to main content
+Personal
+Business
+1-833-VERIZON
+Contact us
+Support
+Stores
+Coverage map
+Español
+Mobile
+Simplicity Plan
+myPlan
+Smartphones
+More devices
+Certified pre-owned phones
+Unlocked phones
+Basic phones
+Tablets & laptops
+Watches
+Certified pre-owned watches
+Jetpacks & hotspots
+Bring your phone
+Verizon Prepaid
+Accessories
+Verizon One Mobile + Home
+Close
+Home
+Shop fast, reliable Wi-Fi
+Shop TV
+Move your service
+Fios accessories
+Verizon One Mobile + Home
+Close
+Save
+Switch to Verizon
+Holiday phone deals
+Holiday deals
+Verizon Loyalty
+Exclusive perks & services
+Trade-in your device
+Verizon Visa® Card
+Group Save
+Plan discounts
+Verizon Forward
+Military discounts
+First Responder discounts
+Nurse discounts
+Teacher discounts
+Student discounts
+Employer discounts
+Close
+Sign in
+Back to Menu
+Account overview
+Pay bill
+Make a one-time payment
+Register
+Business Log in
+Close
+Choose your cart:
+Mobile solutions
+Home solutions
+Go To Cart
+Sign in
+Back to Menu
+Account overview
+Pay bill
+Make a one-time payment
+Register
+Business Log in
+Close
+Choose your cart:
+Mobile solutions
+Home solutions
+Go To Cart
+Close
+Personal
+Business
+1-833-VERIZON
+Contact us
+Support
+Stores
+Coverage map
+Español
+Call Us: 1-800-VERIZON
+Call now
+Loyalty you'll love. Money back. Epic experiences. Incredible deals. All for you.
+end of navigation menu
+Session status messages
+Session Status
+Due to inactivity, your session will end in approximately 2 minutes. Extend your session by clicking OK below.
+OK
+Due to inactivity, your session has expired. Please sign in again to continue.
+OK
+Support
+Services & Apps
+eSIM
+Activating your eSIM device on a standard monthly plan FAQs
+Search FAQs
+Is this helpful?
+Related
+Learn how to activate a compatible eSIM-enabled device on the Verizon network. How to activate your eSIM depends on whether you're
+adding a new line
+to your account or
+changing a device on an existing line
+of service. eSIM activation also differs between iOS and Android™ devices.
+Important: This information is for standard devices on standard monthly plans. Visit our Prepaid Plan FAQs to learn how to
+activate devices on prepaid plans
+.
+Find more topics in
+Additional support
+About
+Troubleshooting
+Expand All
+What is eSIM? How can I tell if my device has it?
+Review full answer
+eSIM is a digital
+SIM
+built into mobile devices. eSIM lets you activate a device on a cellular network without a physical SIM card.
+Newer devices can have eSIM in addition to or instead of removable SIM cards.
+See what type(s) of SIM your device has in the general Settings, usually under About or About Phone.
+How do I activate eSIM to change devices on my existing line?
+Review full answer
+Visit our
+Move your current Verizon mobile line to an eSIM device FAQs
+to learn how to easily change your number to a different device.
+If you have a Prepaid account, learn
+how to activate devices on Verizon Prepaid
+. For Verizon Business lines visit
+eSIM Activation Instructions for Business
+.
+How do I activate an eSIM device on a new Verizon line of service?
+Review full answer
+How you activate an eSIM device on a new line of service depends on whether you're opening a new account or you're adding a new line to an existing account.
+If you have a standard monthly plan, follow the instructions below. (These steps aren't for devices on Prepaid and Business plans.*)
+If you're
+switching to Verizon
+- Use the
+My Verizon app
+to quickly enable the eSIM device on your new Verizon line.
+My Verizon app - Install and open the app, then follow the prompts for your device.
+My Verizon website - Visit our
+Bring your own device (BYOD)
+page; choose a mobile service plan and follow the steps to install the eSIM onto your device.
+If you're
+adding a line to an existing Verizon account
+- Use the
+Add a Line
+page of the My Verizon website to set up and activate your eSIM.
+Or, if you have the phone you're activating in hand, you can use the My Verizon app. Go to Shop > Bring your device and follow the prompts.
+Important
+: To activate, your device has to be unlocked from any carrier other than Verizon. If needed, contact your previous carrier to unlock. After unlocking, it can take up to 24 hours before you can activate your device with Verizon.
+*If you have a Prepaid account, visit our
+how to activate devices on Verizon Prepaid
+to learn how to connect to our network with aneSIM. For Verizon Business lines visit
+eSIM Activation Instructions for Business
+.
+Will I need a QR code while I'm setting up an eSIM on my new line of service?
+Review full answer
+While you're
+setting up your eSIM-capable device
+some devices will need a QR code. If so, you'll get it during set-up. If you can't find it or aren't sure if you need one, see below:
+iPhone X and iPhone 11
+- Use the phone’s camera to scan the QR code. If you don't receive it by email, scan it from
+Apple iPhone - Add Cellular Plan Using an eSIM
+.
+Android
+- Some Android devices need a QR code to download an eSIM profile. See the steps for
+your specific device
+.
+iPhone 12 and newer
+don't need a QR code.
+If you still need help activating eSIM, call us (don't use Chat).
+I accidentally deleted my phone's eSIM profile. How do I get a new eSIM profile?
+Review full answer
+Visit our
+Move your current Verizon mobile line to an eSIM device FAQs
+to learn how to easily change your number to a different device.
+The iPhone I'm using has a SIM card slot and eSIM built in. How do I change which SIM I'm using on a Dual-SIM device?
+Review full answer
+Visit our
+Move your current Verizon mobile line to an eSIM device FAQs
+to learn how to change which SIM you're using.
+Note: If your device is Dual SIM and you want to change from using the SIM card to using the eSIM, you may need to remove the card first.
+Expand All
+Where can I get more information about my device's eSIM?
+Review full answer
+If you have more questions about eSIM, see the instructions for your specific device:
+Apple iPhone - Dual SIM with an eSIM - Add Cellular Plan using an eSIM
+Apple iPad® - Add Cellular Plan - Bring Your Own Device (BYOD) Using eSIM
+Google Pixel Phones - Dual Standby Dual SIM - Add Cellular Plan
+Motorola devices - Add eSIM Profile
+Samsung smartphones - Add Cellular Plan
+Samsung Galaxy Book Go 5G - Dual SIM - Add Cellular Plan
+Compatible third-party Windows® laptop with eSIM
+Samsung Galaxy A54 5G - Activate / Set Up Device
+Samsung Galaxy Z Fold5 - Activate/Set Up Device
+Samsung Galaxy Z Flip5- Activate/Set Up Device
+My eSIM-enabled device won't activate using My Verizon, what should I do?
+Review full answer
+If you're unable to activate your eSIM in My Verizon, one of these options may help:
+If your device is Dual SIM and you want to change from using the SIM card to using the eSIM, you may need to remove the card first.
+For device-specific eSIM instructions see:
+Where can I get more information about my eSIM?
+If you have questions about using eSIM devices on a Verizon prepaid account, visit our
+How to use the prepaid my Verizon app
+to learn how to connect to our network with eSIM.
+Is this bill info helpful?
+Generated by AI. Verify if needed.
+Learn more
+Speak to an agent
+Chat with us 24/7, or call our support team.
+Call:
+800-922-0204
+Hours of operation:
+8AM-7PM (Mon-Sat)
+8AM-5PM (Sun)
+Schedule call back
+Chat with agent
+Back to bill changes
+International Travel FAQs
+Manage my plans
+Need help?
+Speak to an agent
+Your current wait time is around 2 minutes, or we can call you back!
+Call:
+800-922-0204
+Hours of operation:
+8AM-7PM (Mon-Sat)
+8AM-5PM (Sun)
+Schedule call back
+Chat with agent
+Back
+Additional support
+Using 2 numbers on 1 phone FAQs (Dual SIM)
+SIM card and eSIM FAQs
+eSIM Support
+Apple, iPad and iPhone are registered trademarks of Apple Inc.
+iOS is a trademark or registered trademark of Cisco in the US and other countries and is used under license.
+Android is a trademark of Google, Inc.
+© 2026 Samsung Electronics America, Inc. Samsung, Galaxy, Galaxy Z and Galaxy Z are trademarks of Samsung Electronics Co., Ltd.
+MOTOROLA, the Stylized M Logo, MOTO and the MOTO family of marks are trademarks of Motorola Trademark Holdings, LLC. LENOVO is a trademark of Lenovo. All other trademarks are the property of their respective owners. © 2026 Motorola Mobility LLC.
+Pixel and Google are trademarks of Google Inc.
+Windows is a registered trademark of Microsoft Corporation in the United States and other countries.
+Shop
+Devices
+Apple iPhone 18 Pro
+Apple iPhone Duo
+Samsung Galaxy S26 Ultra
+Apple Watch Series 12
+Accessories
+Simplicity Plan
+Verizon Prepaid
+Home Internet & TV
+Verizon One Mobile + Home
+Bring your phone
+TracFone
+Support
+Support overview
+Return policy
+Contact us
+Service Central
+Business support
+Sign in
+Download My Verizon App
+Lifeline
+Accessibility
+Network support
+Speed Test
+About Verizon
+About us
+Careers
+News
+Responsibility
+Verizon Innovative Learning
+Articles
+Brochures
+5G overview
+Innovation Labs
+Important Consumer Information
+Legal Terms & Notices
+Device Payment Terms & Conditions
+Report a security vulnerability
+Follow Verizon
+facebook-official
+twitter
+you-tube
+instagram
+TikTok
+Verizon Support
+twitter
+Privacy Policy
+Your Privacy Choices
+Accessibility
+Open Internet
+Website Terms of Use
+©
+2026
+Verizon
+×

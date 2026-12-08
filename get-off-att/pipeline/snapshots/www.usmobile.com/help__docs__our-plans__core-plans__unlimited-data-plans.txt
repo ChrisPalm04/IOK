@@ -1,0 +1,204 @@
+URL: https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans
+FINAL_URL: https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans
+STATUS: 200
+TITLE: Unlimited data plans | US Mobile Help Center
+
+Unlimited data plans | US Mobile Help Center
+Skip to main content
+Help Center
+Getting Started
+Our Plans
+Managing Lines
+Billing & Payments
+International Travel
+Troubleshooting and Setup
+Core plans
+Unlimited data plans
+By-the-gig plans
+Smartwatches
+Starlink Residential plans
+Starlink Roam plans
+Low data plans
+Home phone plans
+Plan add-ons
+Priority data
+Device protection
+Multi-Network lines
+Spam detection and web filtering
+Core plans
+Unlimited data plans
+On this page
+Unlimited data plans
+US Mobile offers three Unlimited data plans:
+Unlimited Flex
+,
+Unlimited Starter
+, and
+Unlimited Premium
+. The right choice depends on how much data you use, which network you're on, and whether you travel internationally.
+Plan comparison
+â
+Here's a quick look at how the three plans stack up.
+tip
+Even on the same plan for the same price, certain networks provide more generous data limits and hotspot so if high data limits are your main need you can select a plan and network combo with the highest data limits.
+Dark Star
+Warp
+Light Speed
+Feature
+Unlimited Flex
+Unlimited Starter
+Unlimited Premium
+Nationwide 5G
+Included
+Data
+Unlimited
+High speed data
+10 GB
+Unlimited
+Hotspot data
+5 GB
+20 GB
+100 GB high-speed, then 100 GB 8 Mbps, then at 600 Kbps
+Data priority
+Standard; High priority for purchase
+Standard
+High
+Talk and text
+Unlimited
+International roaming
+For purchase
+Monthly, for purchase; Annual: 1 GB + 200 min + 250 texts
+20 GB + 200 min + 250 texts
+Network switches
+First two free, then $2/switch
+Free
+Feature
+Unlimited Flex
+Unlimited Starter
+Unlimited Premium
+Nationwide 5G
+Included
+Data
+Unlimited
+High speed data
+10 GB
+70 GB
+Unlimited
+Hotspot data
+5 GB
+10 GB
+50 GB
+Data priority
+Standard
+High
+Talk and text
+Unlimited
+International roaming
+For purchase
+Monthly, for purchase; Annual: 1 GB + 200 min + 250 texts
+20 GB + 200 min + 250 texts
+Network switches
+First two free, then $2/switch
+Free
+Feature
+Unlimited Flex
+Unlimited Starter
+Unlimited Premium
+Nationwide 5G
+Included
+Data
+Unlimited
+High speed data
+10 GB
+70 GB
+Unlimited
+Hotspot data
+5 GB
+10 GB
+50 GB
+Data priority
+Standard
+Talk and text
+Unlimited
+International roaming
+For purchase
+Monthly, for purchase; Annual: 1 GB + 200 min + 250 texts
+20 GB + 200 min + 250 texts
+Network switches
+First two free, then $2/switch
+Free
+Unlimited Flex
+â
+Unlimited Flex is affordable yet powerful. You'll receive unlimited data on all three of our networks to keep you connected with 10 GB of that data being high-speed. It's a solid fit if your data usage is light to moderate and you spend most of your time on Wi-Fi.
+Unlimited Starter
+â
+Unlimited Starter offers significant benefits for users who use their data frequently and rely on it especially for more moderate day-to-day usage.
+Useful tips when checking out
+An Unlimited Starter plan on our
+Dark Star
+network offers unlimited high-speed data compared to 70 GB on our other networks.
+Also, get 1 GB of international roaming included if you purchase an annual plan of Unlimited Starter.
+High-speed data Top-ups for Unlimited Starter
+â
+If you're on
+Warp
+or
+Light Speed
+and run out of high-speed data, you'll still be able to use data, just at slower speeds. You can boost your speeds by getting a high-speed data Top-up:
+Sign in to your
+Account Dashboard
+on the website.
+Select the
+Lines
+tab, then select your line.
+Under the
+Current Cycle
+tab, select the
++
+icon next to
+Premium data used
+.
+Select the Top-up amount you want.
+Select your payment method, then select
+Confirm Top-up
+.
+Unlimited Premium
+â
+Unlimited Premium is our top-tier plan for customers who rely on their phones to stay connected to high-speed data all day, all the time. Your data speeds remain high-speed regardless of usage. Unlimited Premium also includes the most international coverage: up to 20 GB of roaming data, 200 minutes, and 250 texts per month. Plus, network switching after the first two are free on this plan, compared to $2 per switch on other plans.
+Was this article helpful?
+Yes
+No
+Previous
+Core plans
+Next
+By-the-gig plans
+Plan comparison
+Unlimited Flex
+Unlimited Starter
+High-speed data Top-ups for Unlimited Starter
+Unlimited Premium
+Our offerings
+Our plans
+Networks
+International roaming
+For businesses
+Shop devices
+Account
+Download the app
+App Store
+or
+Google Play
+The US Mobile website
+Create an account
+Company
+About Us
+Blog
+Careers
+Press
+Legal
+Return Policy
+Terms of Service
+Privacy Policy
+Â©
+2026
+US Mobile. All rights reserved.

@@ -1,0 +1,121 @@
+URL: https://www.xfinity.com/support/articles/what-is-wifi-calling
+FINAL_URL: https://www.xfinity.com/support/articles/what-is-wifi-calling
+STATUS: 200
+TITLE: What is WiFi calling?
+
+What is WiFi calling?
+Page
+Loading...
+On entering data into this search field, the content below will update.
+Support
+>
+What is WiFi calling?
+Have you found yourself in a place where you have access to WiFi, but not cellular service? That’s when WiFi calling comes in. It’s a feature on most devices on
+Xfinity Mobile
+. It lets you talk and text over a WiFi network if cellular service isn't available.
+Why use WiFi calling
+It helps you stay connected in places with weak cell service.
+It’s easy to turn on — no app or login needed.
+Note:
+You must be in the United States (U.S.) and connected to
+Xfinity Mobile
+to set it up.
+It’s great for travel — call and text U.S. numbers for no additional charge from other countries.
+Where it works
+WiFi calling helps you stay in touch whether you’re in a building with poor signal or traveling abroad.
+Devices with WiFi calling
+WiFi calling is available on all devices sold by
+Xfinity Mobile
+except for tablets.
+To use WiFi calling on an iPhone you must have:
+iOS 11.2 (or higher).
+The latest carrier settings installed.
+Follow the steps from Apple to learn how to:
+Find your iOS version
+.
+Update your iOS
+.
+Update your carrier settings
+.
+To use WiFi calling on an Android you must have installed:
+The latest software.
+The latest carrier settings.
+For more about WiFi calling, see the
+device troubleshooting
+page. Search for your device and look for the
+WiFi
+section.
+Devices brought to
+Xfinity Mobile
+(bring your own device (BYOD)) without WiFi calling
+WiFi calling is supported on most devices brought to
+Xfinity Mobile
+(BYOD). However, some Android phones may be compatible with our network but not support WiFi calling. If your device falls into this category, we’ll notify you during the compatibility check. Additionally, if you choose to use a phone with limited features, we’ll send a follow-up email to ensure you're aware.
+All phones purchased directly from
+Xfinity Mobile
+come fully equipped with WiFi calling functionality.
+You can learn more about devices with limited compatibility by visiting
+Your Device Is Compatible — With Limited Features
+.
+WiFi calling cost
+Calling U.S. numbers:
+WiFi calling is available at no extra charge when you call U.S. numbers from anywhere in the world.
+You use WiFi data for WiFi calling. Charges may apply through the WiFi service provider.
+This happens most often when you're in an international location.
+For example, if you're using WiFi that you paid for — like at a hotel — you’ll still use that WiFi data when you make or receive calls using WiFi calling. The minutes don’t cost extra, but the data used during the call will come from the WiFi plan you bought from the hotel.
+Calling international numbers:
+If you make a WiFi call to an international number while you are in the U.S., you are billed at
+international long distance rates
+.
+Calls to premium numbers are billed separately.
+911 calls for people who are deaf, hard of hearing, or have a hearing or speech disability
+Due to potential technical limits with TTY calls over WiFi or LTE,
+Xfinity Mobile
+recommends that TTY devices not be used to make 911 calls.
+Instead, customers can reach 911 by using telecommunications relay services, like IP relay, video relay, or IP captioned telephone service. In areas where texting to 911 is available, customers can text 911 directly from their wireless device or call 911 using real-time text (RTT) on RTT-capable handsets.
+For questions about accessibility features:
+Email accessibility@comcast.com.
+Call 1-855-270-0379.
+Additional information
+Visit our
+Online Support Center
+to find common solutions.
+The easiest way to
+activate
+,
+manage
+, and
+troubleshoot
+your Xfinity experience is with the
+Xfinity app
+! Get 24/7 real-time support, pay your bill, view plan details, get outage updates, and more. Download the free
+Xfinity app
+, or scan the QR code with your smartphone.
+Need additional support?
+Ask Xfinity Assistant
+.
+Was this page helpful?
+Related Articles
+Why won't my phone automatically connect to Xfinity WiFi hotspots?
+Can I use Xfinity Mobile when I travel internationally?
+Xfinity Mobile benefits for Mexico and Canada
+Global Travel Pass FAQs
+Didn’t find what you’re looking for?
+Ask Xfinity Assistant
+Visit Our Help Communities
+Messenger
+Connect with us
+Messenger
+Connect with us
+Xfinity Support Forums
+Visit Forums
+Xfinity Support Forums
+Visit Forums
+X
+Send a message
+X
+Send a message
+Reddit
+Browse Reddit
+Reddit
+Browse Reddit

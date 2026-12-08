@@ -1,0 +1,249 @@
+URL: https://www.t-mobile.com/support/coverage/t-mobile-trial
+FINAL_URL: https://www.t-mobile.com/support/coverage/t-mobile-trial
+STATUS: 200
+TITLE: T-Mobile Trial
+ | T-Mobile Support: Help with Devices, Plans, Billing & More
+
+T-Mobile Trial
+| T-Mobile Support: Help with Devices, Plans, Billing & More
+Support
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+SUPPORT
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+With T-Mobile Trial, you can test T-Mobile's network and exclusive benefits free for up to 30 days!
+On this page:
+What's the deal?
+Get your T-Mobile Trial
+Activate your eSIM
+Setting your eSIM
+Experience T-Mobile
+Get help
+What to do after the test
+What's the deal?
+T-Mobile Trial allows you to try T-Mobile free for 30 days, all while keeping your current carrier and phone number.
+Learn more about T-Mobile Trial
+.
+Benefits
+Unlimited Talk, Text & Premium Data on America’s Best Network (Awarded Best Mobile Network in America according to Ookla Speedtest)
+250 GB of high-speed mobile hotspot
+Access to T-Satellite messaging (if your device is capable)
+Canada & Mexico: unlimited talk, text, and 5GB of high-speed data
+Up to 4K video streaming
+Scam Block
+Member benefits like weekly perks with T-Mobile Tuesdays, free in-flight Wi-Fi (four flights), concert discounts & more.
+Best mobile network based on analysis by Ookla of Speedtest Intelligence® data 1H 2025. Ookla trademarks used under license and reprinted with permission.
+Limitations
+Current T-Mobile and Metro by T-Mobile customers or customers of T-Mobile partners using the T-Mobile network are not eligible.
+Users who have taken part in T-Mobile Trial (formerly Network Pass) in the last 6 months are not eligible.
+Only available to participants in the U.S (United States) with existing service on another carrier. Not for international use.
+Must have a compatible eSIM capable device.
+Your device must be unlocked by your existing carrier.
+Wi-Fi internet connection required to complete setup.
+Get your T-Mobile Trial
+Make sure you’re connected to Wi-Fi with an active internet connection.
+Download the T-Life app from the
+Apple App Store
+or
+Google Play store
+.
+Open the T-Life app and choose
+Get started now
+.
+Follow the on-screen steps to sign up, including:
+Checking your eligibility
+Checking for T-Satellite eligibility
+Creating your profile
+Connecting your eSIM
+Activate your eSIM
+Once you’ve signed up for T-Mobile Trial, you need to activate your eSIM:
+iPhone
+In the T-Life app, select
+Start carrier setup
+.
+On your iPhone, choose the
+Add eSIM
+pop-up, then select
+Continue
+.
+Choose to add the T-Mobile plan as
+Secondary
+, then select
+Continue
+.
+Don’t make changes to the default line. Select
+Continue
+.
+Don’t make changes to FaceTime or iMessage. Select
+Continue
+.
+Choose
+Secondary
+to make T-Mobile the default plan, then select
+Done
+.
+Samsung
+In the T-Life app, choose to
+Download my eSIM
+>
+Connect my line
+.
+When you get the pop-up, choose to
+Allow
+access to your eUICC profile.
+Wait while your eSIM downloads.
+Other Android
+In the T-Life app, choose
+Start carrier setup
+.
+Choose
+OK
+for any of the following prompts you may get:
+Your SIM will be downloaded soon
+Disconnect from current carrier
+Use Wi-Fi to download your SIM
+When prompted, choose
+T-Mobile
+as the SIM for data.
+Make sure to leave your current carrier as the SIM for calls and messages.
+Setting your eSIM
+Make sure you are using T-Mobile as your primary SIM for data to fully test our network. To change your primary data SIM, follow the steps below:
+iOS
+Go to Settings.
+Tap either Cellular or Mobile Data.
+Tap Cellular Data.
+Tap your Temporary T-Mobile number.
+Android
+Go to Settings.
+Tap Network & Internet.
+Tap SIMs.
+Make sure your T-Mobile line is on.
+Scroll down to Your primary SIMs and tap Mobile Data.
+Select your Temporary T-Mobile number.
+Experience T-Mobile
+Once you're set up, make sure you try the T-Mobile network out and take advantage of some of our favorite benefits! Here’s some things you can do to make the most out of it:
+Choose the phone number for calls and texts
+You’ll want to make sure you have the right phone number set as default for things like calls and messages. For steps,
+choose your device
+and select the eSIM drawer.
+Use the T-Mobile network
+Whether it’s streaming your favorite movies in 4K, connecting other devices to your hotspot, or just powering your day to day, put our network coverage and performance to the test in the places that matter most.
+Get your customized coverage report
+When you open the T-Life app, you’ll see:
+A personalized report on the quality of your network experience so far.
+Compare coverage & performance with your current carrier.
+Run a speed test and see how fast it really is!
+If you don’t see your coverage report, select
+See My Network Scorecard
+.
+Try messaging with T-Satellite
+Try sending a message on your next hike, lake trip, or anywhere traditional towers can’t reach. T-Satellite supports sending and receiving text messages, location sharing, and texting 911 emergency services.
+Use our favorite benefits
+Tap into the Benefits tab in T-Life to check out T-Mobile Tuesdays weekly perks. Headed out of the country? Get unlimited talk, text, and 5GB of high-speed data in Canada & Mexico plus four free sessions of in-flight Wi-Fi on eligible flights.
+Get help
+Run into a snag? We can help!
+Something went wrong
+There was a problem completing the sign up. Make sure you have a strong Wi-Fi connection and internet is working, then try again.
+Your eSIM install failed
+There was a problem downloading your eSIM. Make sure you have a strong Wi-Fi connection and internet is working, then try again.
+Your phone isn’t eligible / Incompatible phone
+Make sure your device shows as one of the compatible devices listed below:
+Apple iPhone XS, iPhone XS Max, iPhone XR, and later
+Google Pixel 3 and later
+Samsung Galaxy S20/S20+/S20 Ultra and later
+Samsung Galaxy Note20/Note20 Ultra and later
+Samsung Galaxy Z Flip4 and later
+Samsung Galaxy Z Fold3 and later
+Check with your current wireless provider to make sure your device is unlocked for use on other networks.
+You may have reached the maximum number of eSIMs for your device; delete one and try again.
+Get steps.
+Try to
+sign up again in the T-Life app
+.
+Can’t set up your account / Account couldn’t be created
+Make sure there are no
+limitations preventing you from signing up
+, like previously being a T-Mobile customer.
+Confirm you’ve entered in your information correctly; we recommend using the email used with your current provider.
+Try to
+sign up again in the T-Life app
+.
+What to do after the test
+You’ve given it a shot, are you ready to take the plunge?
+Yes! I want T-Mobile!
+That’s great to hear! Let’s get you switched over:
+Head on over to T-Mobile.com or your local store to get our best deals on the latest phones.
+No thanks, I’ll stay where I’m at
+That’s ok! We’re always working to ensure you have a great network experience with T-Mobile, so check back in a year!
+In the meantime, you’ll want to remove the T-Mobile eSIM from your device. For steps, choose your device from our
+tutorials
+and choose eSIM.
+T-Satellite: Service available with capable device in most outdoor areas where you can see the sky. Canada and Mexico: Not for extended international use. Up to 5GB of high speed data in Canada and Mexico, then unlimited at up to 256kbps. Tethering: Up to 250GB high-speed data then unlimited on our network at max 3G speeds. Service may be terminated or restricted for excessive roaming. In-flight Wi-fi: Up to 4 flights on select airlines and select flights where available. Wi-Fi Calling functionality, valid e911 address, & 1 prior Wi-Fi call w/ current SIM card req'd for messaging.
+Was this helpful?

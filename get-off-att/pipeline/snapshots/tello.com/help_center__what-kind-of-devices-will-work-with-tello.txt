@@ -1,0 +1,6 @@
+URL: https://tello.com/help_center/what-kind-of-devices-will-work-with-tello
+FINAL_URL: https://tello.com/help_center/what-kind-of-devices-will-work-with-tello
+STATUS: 403
+TITLE: Just a moment...
+
+Just a moment...

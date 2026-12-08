@@ -1,0 +1,452 @@
+URL: https://www.t-mobile.com/commerce/bring-your-own-phone
+FINAL_URL: https://www.t-mobile.com/commerce/bring-your-own-phone
+STATUS: 200
+TITLE: Tell us about the device you’re bringing
+
+Tell us about the device you’re bringing
+call
+Cart
+Home
+Help & Support
+1-800-
+T-MOBILE
+My Account
+Log in
+Screen share with an Expert
+Home Internet
+Choose language
+English
+Español
+Cancel
+Tell us about the device you’re bringing
+Enter your IMEI to find out if your device is ready for easy activation on the
+T-Mobile
+network.
+IMEI number
+*
+Dial *#06#
+to get your IMEI, or
+Find your IMEI in your device settings.
+Find your IMEI in your device settings
+Check compatibility
+Or
+Loading
+Lorem Ipsum
+Already a
+T-Mobile
+customer?
+Log in to see personalized offers or add a line to your account.
+We couldn't determine eSIM compatibility
+Check your device eSIM compatibility again using the Embedded Identity Document (EID).
+If incompatible, we will provide a physical SIM for free.
+Check your device EID
+Check your device eSIM compatibility again using the Embedded Identity Document (EID).
+Check your device EID
+Your
+deviceMarketingName
+is compatible
+Your
+deviceMarketingName
+is compatible
+Device color may differ
+Compatibility details
+IMEI:
+You can activate your device on the
+T-Mobile
+network right after checkout.
+If your order includes other items, you can activate once everything has been shipped or picked up.
+Contact your current carrier to make sure your device is unlocked.
+Check device unlock status
+deliveryMethod
+storeName
+Already a
+T-Mobile
+customer?
+Existing customer
+New customer
+Welcome to
+T-Mobile
+(new customer)
+If you're an existing customer, please
+log in.
+Edit
+Phone number
+Do you want to keep your number or get a new one?
+Keep your number
+Get a new number
+Phone number
+Do you want to keep your number. or get a new one?
+Phone number
+Sorry, this FIRST COMM LLC OH number can't be transferred to
+T-Mobile
+. We'll provide a new phone number after your purchase complete.
+Check number
+Get a new number
+Phone number
+This number is eligible:
+phoneNumber
+This number will remain active on your current carrier until you set up your new device.
+This number will remain active on Metro until you set up your new device.
+Getting a new number
+Edit
+Device protection
+Add
+worry-free
+protection to your brand new device.
+Showing device protection for
+stateName
+75% of people have had their phone lost, broken or damaged
+Assurant, 2026
+protectionTitle
+protectionDescription
+Showing device protection for
+stateName
+protectionStatText
+Assurant, 2026
+loading plan
+Show more plans
+See full program details
+, opens in a new window
+Can't load device protection right now
+Please check back later. if you' re still having trouble adding device protection, give us a call at 1-800-937-8997.
+Confirm device eligibility
+Does this device meet all of the following conditions?
+The device stays powered on
+The screen on my device is free of cracks (scratches and scuffs are acceptable)
+Yes, add protection
+No, continue without protection
+Protection added
+deviceName
+You're all set! Your device is now eligible for coverage—so you can stay protected from accidental drops, cracks, and more.
+Edit
+Device protection unavailable
+Your device has damage that disqualifies the device from coverage.
+Edit
+You’re protected
+Good news! Your current
+title
+plan will transfer to your new device.
+loading plan
+You’re protected
+Good news! Your current
+title
+plan will transfer to your new device.
+loading plan
+You’re protected
+Good news! Your new phone will be protected. Your
+title
+plan will transfer to your new device.
+priceDifference
+/month from current protection plan
+priceDifference
+/month from current protection plan
+New price:
+price
+/month + tax
+loading plan
+Did you know?
+You can change your protection plan anytime by logging into your account
+Did you know?
+You can change your protection plan anytime by logging into your account
+Why has the price for my protection plan changed?
+You updated your protection plan to cover another device which has resulted in a price change.
+To change your protection plan, log in and visit
+My account.
+Must-have accessories
+If you cancel wireless service, remaining balance on accessory becomes due. For well qualified buyers. 0% APR.
+You have reached the maximum number of lines.
+Go to cart
+You have reached the maximum number of phone lines.
+Go to cart
+Add to cart
+Continue
+This phone won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop phones
+This tablet won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop tablets
+This smartwatch won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop smartwatches
+This phone won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop phones
+This tablet won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop tablets
+This smartwatch won’t get full 5G performance
+Your device can connect to our network, but may have limited coverage or slower speeds.
+To get the fastest 5G experience, we recommend upgrading.
+Continue with limited connectivity
+Shop watch
+Your device is compatible
+Select Continue to connect to the
+T-Mobile
+network with your eSIM or order a physical SIM.
+Continue with eSIM
+Or
+Purchase a physical SIM card instead
+Your device needs a physical SIM card
+After checkout, you'll receive a free SIM card to get your device connected.
+Get a physical SIM
+Try another device
+This device is locked to your carrier
+You’ll need to unlock it before using it on our network. We’ll guide you through it, or you can start with a new device.
+How do I unlock my device?
+Continue and Unlock later
+Shop devices
+This device is locked to your carrier
+You’ll need to unlock it before using it on our network. We’ll guide you through it, or you can start with a new device.
+How do I unlock my device?
+Continue and Unlock later
+Shop devices
+This device is locked to your carrier
+You’ll need to unlock it before using it on our network. We’ll guide you through it, or you can start with a new device.
+How do I unlock my device?
+Continue and Unlock later
+Shop devices
+We’ll help you track your AT&T unlock request
+Once the request is submitted on their site, we’ll notify you when your device gets unlocked
+First Name
+*
+Last Name
+*
+Phone Number
+*
+Email address
+*
+15-digit IMEI Number
+*
+Dial *#06# to get yor IMEI, or find it in phone settings
+By tapping continue, you are allowing
+T-mobile
+to contact you regarding your device unock status. Learn more about how we use this information:
+Privacy Notice
+Continue
+I’ll track my request
+Thanks for sharing your AT&T unlock request details!
+If you've already submitted the request on their site, we'll notify you as soon as your device is unlocked.
+AT&T unlock tracking in progress
+We've already received the details for this device.
+If the unlock request has been submitted on AT&T's site, we'll notify you as soon as your device is unlocked.
+We are unable to track your unlock request
+Something went wrong while processing the details. Check with AT&T to confirm the device is unlocked.
+We're not tracking your unlock request
+Make sure you submit your request with AT&T, and check with them to confirm your device is unlocked.
+Continue your order
+Shop new phones
+Device blocked
+Your device is blocked. Please contact the original wireless carrier for more information.
+Try another device
+Shop Phones
+Get a physical SIM
+Shop tablets
+Get a physical SIM
+Shop smartwatches
+Try another device
+We’re not sure
+Instructions on how to find out if their device is locked.
+Find out if your device has a carrier lock
+Shop phones
+Get a physical SIM
+Instructions on how to find out if their device is locked.
+Find out if your device has a carrier lock
+Shop tablets
+Get a physical SIM
+Instructions on how to find out if their device is locked.
+Find out if your device has a carrier lock
+Shop smartwatches
+Try another device
+Device incompatible
+This device can’t be used on the
+T-Mobile
+network. Upgrade to a 5G-compatible device or continue with limited connectivity.
+If you continue, you may experience poor call quality and network issues.
+Shop phones
+Try another device
+Device incompatible
+This device can’t be used on the
+T-Mobile
+network. Upgrade to a 5G-compatible device or continue with limited connectivity.
+If you continue, you may experience poor call quality and network issues.
+Shop tablets
+Try another device
+Device incompatible
+This device can’t be used on the
+T-Mobile
+network. Upgrade to a 5G-compatible device or continue with limited connectivity.
+If you continue, you may experience poor call quality and network issues.
+Shop smartwatches
+Try another device
+Hello
+userName
+!
+Welcome to
+T-Mobile
+Hello there!
+Welcome to
+T-Mobile
+Shop our best deals and largest selection while you're here in-store.
+Shop this store
+Not at this store?
+Select a store
+All items in cart will be deleted
+By adding this product, the items already added to your cart will be deleted.
+Confirm
+Cancel
+Update location
+Zip code
+Confirm
+Decline device protection?
+Without protection, you’ll pay full price on repairs or replacements and keep making payments on a financed device, even if it’s lost or stolen.
+Yes, decline it
+Cancel
+Please log in.
+Log in
+Continue as a guest
+Need help logging in?
+Create a
+T-Mobile
+ID
+Must-have accessories
+manufacturer
+familyName
+View Specifications
+Color:
+Device colors
+In stock
+, estimated ship date:
+shipFromDate
+-
+shipToDate
+.
+Pre-order
+estimated ship date:
+shipFromDate
+Storage and payment
+Pay monthly
+Pay in full
+Pay monthly
+Monthly Price is
+Pay in full
++ taxes
+with promotion
+Starting at
+If you cancel wireless service, remaining balance on accessory becomes due. For well qualified buyers. 0% APR.
+Add to cart
+To take advantage of this Metro offer, your current cart will be cleared. Would you like to continue?
+Welcome back !
+It looks like you're a Metro by
+T-Mobile
+customer. Sign in to your Metro account to complete
+your purchase faster.
+Login to Metro
+Cancel
+title
+® details
+title
+details
+Current protection plan
+price
+/month
+Taxes may apply to monthly cost
+title
+® is a
+monthly
+planName
+plan which automatically renews unless canceled.
+Our
+planType
+plan includes:
+title
+is a
+monthly
+planName
+plan which automatically renews unless canceled.
+Our
+planType
+plan includes:
+View full terms
+, opens in a new window
+Select this plan
+Line Limit reached
+You have reached the maximum number of lines.
+Go To Cart
+Line Limit reached
+You already have the maximum number of phone lines in your cart.
+Go To Cart
+Confirm device type
+•
+IMEI:
+Confirm
+Line limit reached
+You already have the maximum number of phone lines in your cart.
+Go to Cart
+Call us to activate your device
+You'll just need to call us at 1-800-937-8997 to activate your device
+Call 1-800-937-8997
+Try another IMEI
+Activate your smartwatch
+Just visit the
+T-Mobile
+Smartwatch Support page to activate your smartwatch on our network. If you run into issues, please call 1-800-937-8997.
+T-Mobile
+Smartwatch Support
+Call 1-800-937-8997
+You can't bring this device
+Its SIM card is not compatible with the
+T-Mobile
+network.
+Try another device
+Shop devices
+Hello! Want to stay logged in?
+To keep your accounts safe, you'll be automatically logged out in:
+Yes, stay logged in
+No, log me out
+Share your screen while on a call or in store
+Get guided support from an Expert in real time
+For your security, personal info, tabs, and notifications are automatically hidden.
+You can stop screen sharing at any time.
+Experts can only see what’s on
+T-Mobile
+.com.
+Don’t use screen share while driving or in any situation where it's unsafe to focus on your screen.
+By clicking 'Accept and continue,' you are consenting to allow the Expert to view your screen for assisted navigation. This session may be recorded. To learn more, please visit the
+T-Mobile
+Privacy Notice
+.
+Accept and continue
+No thanks
+Next:
+Generate a code to share with your Expert
+Share this code with your Expert
+code
+Once your code has been successfully entered by your Expert, this window will close and continue to the session.
+Allow screen sharing with your Expert?
+Personal and sensitive data is hidden for your security and privacy.
+Allow
+Don’t allow
+End your session?
+Ending your session will stop sharing your screen, but will not end your call.
+End session
+Continue session
+Your session has ended
+Your screen is no longer being shared with your Expert.
+OK
+Share again
+You are already in an active session
+OK
+Your code has expired
+Generate a new one to share with your Expert.
+Generate new code

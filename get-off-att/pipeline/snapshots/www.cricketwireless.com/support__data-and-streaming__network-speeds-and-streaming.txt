@@ -1,0 +1,206 @@
+URL: https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming
+FINAL_URL: https://www.cricketwireless.com/support/data-and-streaming/network-speeds-and-streaming
+STATUS: 200
+TITLE: Understanding Network Speeds and Streaming
+
+Understanding Network Speeds and Streaming
+Skip to main content
+Español
+Find a Store
+Coverage
+Pay Bill
+Activate
+Help
+Chat With Us
+Chat with the Cricket Digital Assistant 24/7
+Back
+Help
+Support Center
+Account Support
+Order Support
+Billing Help
+Contact Us
+Account
+Back
+Account
+Sign In
+Welcome back
+!
+Sign Out
+Create Sign In
+Manage Account
+Pay My Bill
+Enroll in BridgePay
+Manage Auto Pay
+Add Mobile Hotspot
+Track My Order
+Activate My Device
+Phones & Devices
+Back
+Phones & Devices
+Phones
+Smartwatches
+Finance & Payment Plans
+Hotspots
+Plans
+Back
+Plans
+Phone Plans
+Multi-month Phone Plans
+Home Internet Plans
+Bring Your Own Phone
+Add on Features
+Smartwatch Plans
+Tablet Plans
+Hotspot Data Plans
+Deals
+Back
+Deals
+Device Deals
+Device Trade-in
+More
+Back
+More
+Free Trial
+Apps and Services
+How Cricket Works
+Why Choose Cricket
+Our 5G Network
+Menu
+Phones & Devices
+Back
+Phones & Devices
+Phones
+Smartwatches
+Finance & Payment Plans
+Hotspots
+Plans
+Back
+Plans
+Phone Plans
+Multi-month Phone Plans
+Home Internet Plans
+Bring Your Own Phone
+Add on Features
+Smartwatch Plans
+Tablet Plans
+Hotspot Data Plans
+Deals
+Back
+Deals
+Device Deals
+Device Trade-in
+More
+Back
+More
+Free Trial
+Apps and Services
+How Cricket Works
+Why Choose Cricket
+Our 5G Network
+Account
+Back
+Account
+Sign In
+Welcome back
+!
+Sign Out
+Create Sign In
+Manage Account
+Pay My Bill
+Enroll in BridgePay
+Manage Auto Pay
+Add Mobile Hotspot
+Track My Order
+Activate My Device
+Help
+Chat With Us
+Chat with the Cricket Digital Assistant 24/7
+Back
+Help
+Support Center
+Account Support
+Order Support
+Billing Help
+Contact Us
+Activate
+Pay Bill
+Coverage
+Find a Store
+Español
+support Home
+data-and-streaming
+network-speeds-and-streaming
+Understanding Network Speeds and Streaming
+Have you ever asked, "How much data does video streaming use?" You're not alone, and the answer is not exact. Connection speeds for streaming and similar activities vary based on the service. Two popular streaming services recommend a download speed of at least 1.5 Mbps. One of them recommends 5 Mbps download speed for HD quality.
+The good news is that Cricket offers two unlimited plans with nationwide 5G access* to meet the recommended 1.5 Mbps speeds:
+$60/mo. Unlimited Plan:
+Premium data that won't slow based on your usage. Video streaming is limited to max speeds of 1.5 to 2 Mbps (SD quality).
+$55/mo. Unlimited Plan:
+For all data usage, Cricket may temporarily slow speeds if the network is busy. Video streaming is limited to max speed of 1.5 to 2 Mbps (SD quality).
+*
+Compatible device
+required for 5G. See
+cricketwireless.com/map
+for 5G coverage.
+How much data does streaming video use
+If you're connected to a Wi-Fi network, you can stream using Wi-Fi and it won't affect your cellular data. However, when you move out of your connected Wi-Fi range or have Wi-Fi turned off, streaming will use your wireless plan's high-speed data allowance.
+Keep in mind, the higher quality the video, the more bandwidth will be used. When streaming is not optimized, a single hour of streaming can use up to 3 GB for HD video. That's a lot of bandwidth!
+Capped Plans and Video Management
+Cricket aims to render streaming video in standard-definition (max speed of 1.5 to 2 Mbps) though some video cannot be identified. Sometimes, other content that content providers bundle with streaming video may be impacted and slowed, including downloads. In certain situations, we may deliver video content faster or at higher definition. To experience higher definition video when available, or if you have an issue, turn the feature off or back on any time at
+cricketwireless.com/videomanagement
+. Details at
+cricketwireless.com/videomanagement
+.
+How to Get the Most out of Your Data
+Tips for the best picture and sound quality if you plan to stream TV shows and video through your smartphone on a regular basis:
+Look for plans with faster download speeds to reduce buffering
+Switch to Wi-Fi whenever you are in range of an available network
+Was this article helpful?
+Yes
+No
+Related Articles
+Add 1GB Data
+Video Management Settings
+Related Topics
+Apps and Services
+Great Big Network
+Can't find what you need? We can help
+Contact Us
+Chat
+Store Locator
+About Us
+Why Cricket
+What We Stand For
+Sponsorships
+Coverage
+The Cricket Blog
+News
+Our Team
+Careers
+Become an Authorized Retailer
+Bridge Pay
+Phone Payment Plans
+LLMS? Click here
+Customer Support
+Accessibility
+Sitemap
+Sign in to Your Account
+Store Locator
+Track My Order
+User Guides & Device Tutorials
+Returns & Refund Policy
+Chat
+Contact Us
+Legal
+Unsubscribe
+Advertising Choices
+Privacy Notice
+Cricket Wireless Terms & Conditions of Service
+Website Terms of Use
+Other Legal Info
+Do Not Sell or Share My Personal Information
+Limit the Use of My Sensitive Personal Information
+Broadband Facts Machine Readable File (.CSV)
+©
+Cricket Wireless LLC. Cricket Wireless, AT&T, the Globe, and other marks are trademarks of AT&T Intellectual Property.

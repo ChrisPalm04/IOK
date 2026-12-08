@@ -1,0 +1,185 @@
+URL: https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority
+FINAL_URL: https://www.usmobile.com/help/docs/our-plans/plan-add-ons/data-priority
+STATUS: 200
+TITLE: Priority data | US Mobile Help Center
+
+Priority data | US Mobile Help Center
+Skip to main content
+Help Center
+Getting Started
+Our Plans
+Managing Lines
+Billing & Payments
+International Travel
+Troubleshooting and Setup
+Core plans
+Unlimited data plans
+By-the-gig plans
+Smartwatches
+Starlink Residential plans
+Starlink Roam plans
+Low data plans
+Home phone plans
+Plan add-ons
+Priority data
+Device protection
+Multi-Network lines
+Spam detection and web filtering
+Plan add-ons
+Priority data
+On this page
+Priority data
+Add priority data to your Dark Star line to get faster speeds and reliable service during times of congestion. This article explains what priority data is and how it works.
+Data priority explained
+â
+Network priority determines how your data traffic is handled during times of network congestion. Think of it like lanes on a highway: priority data gets you in the faster lane when traffic gets heavy.
+What is network priority?
+â
+Every cellular carrier manages network traffic using a system called QCI (Quality Class Identifier). This system assigns different priority levels to different types of data. When a cell tower gets busy, the network gives preference to higher-priority data to keep things moving smoothly.
+When priority matters:
+Crowded events (concerts, sports games, festivals)
+Dense urban areas during peak hours
+Popular locations with lots of users
+When priority doesn't matter:
+Network priority only comes into play when the tower you're connected to is congested. Most of the time, you won't notice any difference between priority and standard data.
+Priority (QCI) levels for each network
+â
+Here's a summary of QCI levels for each of our networks.
+Dark Star
+â
+QCI level
+Description
+Our plans at that level
+QCI 8
+High priority
+Unlimited Premium
+Unlimited Flex w/ priority add-on
+By-the-gig plans w/ priority add-on
+QCI 9
+Standard priority
+Unlimited Starter
+Unlimited Flex without priority add-on
+By-the-gig plans without priority add-on
+Warp
+â
+QCI level
+Description
+Our plans at that level
+QCI 8
+High priority
+Unlimited Premium
+QCI 9
+Standard priority
+Unlimited Starter
+Unlimited Flex
+By-the-gig plans
+Light Speed
+â
+We only offer one standard priority level, QCI 7, for Light Speed plans.
+Priority on Multi-Network lines
+â
+Multi-Network lines (secondary lines or backup lines) receive the following data priorities depending on network:
+On Dark Star: QCI 9
+On Warp: QCI 9
+On Light Speed: QCI 7
+Adding priority data to a Dark Star line
+â
+note
+Using our app, you can add priority data to your Dark Star line
+starting from the next billing cycle
+. If you need to add priority data in the middle of your cycle, you can contact us.
+Go to your
+Lines
+dashboard.
+Select the
+Dark Star
+line you want to add priority data to.
+Under
+Line Settings
+, select
+Line Management
+and then
+Change Plan
+.
+Choose any your plan and select
+Continue
+.
+Select the
+Prioritized Data
+add-on to add it to your plan.
+Select
+Save Changes
+to confirm the change.
+Adding priority data to a Dark Star line in a by-the-gig plan
+â
+Sign in on the US Mobile website.
+note
+For by-the-gig lines, you can only get the priority data add-on on the US Mobile website for now. You'll be able to add it in the app soon.
+Select
+My Pools
+on the left sidebar.
+Select the pool you want to add your line to, or create a new one.
+Select
+Add Line
+at the top right.
+Select
+Choose US Mobile line
+to expand it.
+Select whether you want to switch the line to the pool
+Immediately
+or at the
+End of cycle
+.
+Select your
+Dark Star
+line and scroll down.
+Select
+Choose add-ons
+to expand it.
+Select the
+Prioritized Data
+add-on.
+Choose your payment method and select
+Add your new lines
+.
+Was this article helpful?
+Yes
+No
+Previous
+Plan add-ons
+Next
+Device protection
+Data priority explained
+What is network priority?
+Priority (QCI) levels for each network
+Dark Star
+Warp
+Light Speed
+Priority on Multi-Network lines
+Adding priority data to a Dark Star line
+Adding priority data to a Dark Star line in a by-the-gig plan
+Our offerings
+Our plans
+Networks
+International roaming
+For businesses
+Shop devices
+Account
+Download the app
+App Store
+or
+Google Play
+The US Mobile website
+Create an account
+Company
+About Us
+Blog
+Careers
+Press
+Legal
+Return Policy
+Terms of Service
+Privacy Policy
+Â©
+2026
+US Mobile. All rights reserved.

@@ -1,0 +1,749 @@
+URL: https://www.visible.com/m/help/about-visible/plan-features
+FINAL_URL: https://www.visible.com/m/help/about-visible/plan-features
+STATUS: 200
+TITLE: Explore Visible plan features | Visible Help Center
+
+Explore Visible plan features | Visible Help Center
+Sign in
+Suggested searches
+Cancel
+Shop
+Plans
+Deals
+About Us
+Help
+Sign in
+My Account
+Dashboard
+Logout
+Cart
+Search
+Shop
+Bring your own phone
+Shop all phones
+Shop all wearables
+Home Internet
+Choose a plan
+Bring your Apple Watch
+Sign up with eSIM
+Affirm financing
+Visible Protect
+Plans
+Check out our plans
+See our coverage
+Visible Inner Circle
+Try Visible for free
+Global Pass
+Deals
+See our deals
+Upgrade program
+Trade-in program
+Visible Payback
+Save when you Bring a Friend
+Give a year of Visible
+About Us
+Learn more about Visible
+How to switch
+Connection Protection
+Blog
+Newsroom
+Help
+Help Center
+Community
+About Visible
+Getting Started
+Setup & Activation
+Your Account
+SIM Central
+Shop
+Bring your own phone
+Shop all phones
+Shop all wearables
+Home Internet
+Choose a plan
+Bring your Apple Watch
+Sign up with eSIM
+Affirm financing
+Visible Protect
+Plans
+Check out our plans
+See our coverage
+Visible Inner Circle
+Try Visible for free
+Global Pass
+Deals
+See our deals
+Upgrade program
+Trade-in program
+Visible Payback
+Save when you Bring a Friend
+Give a year of Visible
+About Us
+Learn more about Visible
+How to switch
+Connection Protection
+Blog
+Newsroom
+Help
+Help Center
+Community
+About Visible
+Getting Started
+Setup & Activation
+Your Account
+SIM Central
+Cancel
+Sign in
+My Account
+Dashboard
+Logout
+Help Center
+About Visible
+Network/Coverage
+Explore Visible plan features
+The Visible and Visible+ plans come with a number of features exclusively for our members.
+Our plan features include:
+Features
+Visible Plan
+Visible+
+Visible+ Pro
+Unlimited Talk, Text, & Data on the Verizon Network
+YES
+Unlimited Hotspot
+*
+5 Mbps
+10 Mbps
+15 Mbps
+Unlimited Talk & Text in Canada & Mexico
+NO
+YES
+High-Speed Roaming Data in Canada & Mexico
+NO
+2 GB/day,
+then 3G
+2 GB/day,
+then 3G
+Unlimited Talk & Text from U.S. to Canada & Mexico
+YES
+Calls from the U.S. to 30+ countries & unlimited texting to 200+ countries
+NO
+500 minutes/mo
+5G Ultra Wideband & Premium Network Experience
+NO
+Unlimited premium data on LTE/5G and 5G Ultra Wideband network
+Verizon’s 5G and 4G LTE networks
+YES
+Spam Protection
+YES
+Smartwatch Service
+YES**
+Included in plan
+Video Streaming
+480p SD maximum speed
+1080p maximum speed
+4k maximum speed
+WiFi Calling
+YES
+Call Forwarding
+YES
+Basic Voicemail
+YES
+Visual Voicemail***
+YES
+Wireless Emergency Alerts
+YES
+* While more than one device may be connected to your Hotspot at one time, a single connected device will experience optimal speeds. Performance will be reduced if multiple devices access data through the Hotspot simultaneously. Actual data speed, availability and coverage will vary based on device capabilities, usage, your location and network availability.
+** Smartwatch service requires an additional fee on the base plan and on Visible+ plan.
+*** Basic Visual Voicemail is available on iOS devices only.
+Note:
+Visible accounts only support one line of service.
+If you require multiple lines of service, you will need multiple accounts, each requiring a separate email address.
+Check out what Visible currently offers! See the
+Visible Plans Page
+for more information on the available Visible plans.
+Features
+Call Forwarding
+Hotspot
+International Services
+e
+Video Streaming
+Smartwatch Service
+Voicemail
+WiFi Calling
+Wireless Emergency Alerts (WEA)
+Call Forwarding
+With Call Forwarding, you can forward your mobile calls to another phone number, including another mobile phone or a landline phone, like your home or office number.
+When Call Forwarding is turned on, your mobile phone won't ring when you receive a call. The call will be sent straight to the phone number that’s receiving your forwarded calls.
+Call Forwarding is available to any active Visible Member.
+Enable and disable call forwarding with the through the following steps:
+Immediately enable call forwarding
+Dial *72 + the phone number of the line you would like calls sent.
+Forwarding only when:
+Busy
+On another line
+Dial *71 + the phone number of the line you would like calls sent.
+Disable call forwarding
+Dial *73
+Hotspot
+Power outages usually mean no WiFi. We say, no WiFi no problem!
+A Mobile Hotspot lets you share your Visible network connection with another device so it can access the internet. This service is included with all plans.
+Hotspots are ideal for members who:
+Travel for work
+Work remotely
+Need to use the internet away from home
+Follow these steps to turn your Personal Hotspot on and off:
+iOS
+Open the
+Settings
+app.
+Navigate to
+Personal Hotspot
+.
+Toggle
+Allow Others to Join
+on.
+Green means your hotspot is on
+To turn off the Hotspot, tap the toggle again.
+Samsung
+Open the
+Settings
+app.
+Navigate to
+Connections
+>
+Mobile Hotspot & Tethering
+.
+Toggle
+Mobile Hotspot
+on.
+Blue means your hotspot is on
+To turn off the Hotspot, tap the toggle again.
+Google
+Open the
+Settings
+app.
+Navigate to
+Network & Internet
+>
+Hotspot & tethering
+.
+Toggle
+WiFi hotspot
+on.
+Blue means your hotspot is on
+To turn off the Hotspot, tap the toggle again.
+Note:
+While some devices may support more than one connected device, a single connected device will experience optimal speeds.
+Performance will be reduced if multiple devices access data through the hotspot simultaneously.
+Actual data speed, availability, and coverage will vary based on device capabilities, usage, your location, and network availability.
+International Services
+One of the highlights of our plans are the international calling, data, and roaming features. Even though Visible does not expand the entire globe, we offer services outside of the US including Global Pass. Visit Visible's
+International Services page
+to learn more.
+Spam Protection
+Spam protection provides automatic detection and identification of potential calls.
+Features
+With Visible, members can reduce and manage spam calls within the Visible app and on the Visible website.
+Learn how to:
+Opt-in or out of Spam Protection and Filters
+The spam management feature provides the member with the option to decide if they want an automated Spam Protection feature in place.
+Follow these steps to turn the feature
+on
+or
+off
+:
+Step
+Action
+1
+Open the
+Visible
+app or go to the
+Visible website
+2
+Sign into your account
+3
+Navigate
+My Account>Dashboard>Settings>Spam Protection
+4
+Swipe:
+Right on the Spam Filter to turn it on.
+Left on the Spam Filter to turn it off.
+Note: If the toggle is blue, Spam Protection is on. If the toggle is gray, Spam Protection is off.
+Note: The feature is turned on by default.
+Blocking Calls
+You have the option to choose the amount of spam calls you would like to protect yourself against:
+High-risk
+High & Medium-risk
+All spam calls
+This setting is defaulted to High-risk.
+Follow these steps to choose the amount of spam calls come through:
+Step
+Action
+1
+Open the
+Visible
+app or go to the
+Visible website
+2
+Log into your account
+3
+Navigate to
+My Account>Dashboard>Settings>Spam Protection
+4
+Click on
+Spam filter
+settings
+5
+Select the the type of calls you want to block under
+Choose which calls to block.
+Determine what happens to blocked calls
+A Visible member can choose how they want to block spam calls. The options include:/p>
+Voicemail – Sent to voicemail. This is the default setting.
+Blocked completely – Terminates the blocked call.
+Follow the steps below to block spam calls:
+Step
+Action
+1
+Open the
+Visible
+app or go to the
+Visible website
+2
+Log into your account.
+3
+Navigate to
+My Account>Dashboard>Settings>Spam Protection
+4
+Click on
+Spam filter
+settings
+5
+Select what to do with blocked calls under
+Choose your blocking preference.
+Report Spam Calls
+Visible provides the ability to report numbers from the recent caller list not marked as spam.
+Follow these steps to report a call that should have been blocked:
+Step
+Action
+1
+Open the
+Visible
+app or go to the
+Visible website
+2
+Log into your account
+3
+Navigate to
+My Account>Dashboard>Settings>Spam Protection
+4
+Click
+Report a recent caller
+5
+Select
+Report a number that’s not listed
+6
+Click
+Report a new number
+7
+Enter:
+The phone number
+Reason for blocking (choose from the drop-down)
+A comment (optional)
+8
+Click
+Report
+9
+Select
+Got it
+Note: A pop-up message says: “Thanks for your report.” appears
+Note:
+The numbers reported may not end up blocked.
+Un-spam a Call
+Visible provides the ability to see blocked calls and numbers from the last 30 days. If you see a number mistakenly marked as spam from the recent blocked calls list, Visible can “un-spam” a number.
+Follow these steps to report un-spam calls:
+Step
+Action
+1
+Open the
+Visible
+app or go to the
+Visible website
+2
+Log into your account
+3
+Navigate to
+My Account>Dashboard>Settings>Spam Protection
+4
+Click
+Recent auto-block calls
+5
+Select the specific blocked number
+6
+Click
+Report as Not Spam
+7
+Select
+Got it
+Note: A pop-up message says: “Thanks for clearing that up.” appears
+Note: The numbers reported may not end up un-spammed.
+Spam Assistance
+Spam Protection is not working
+Make sure the Visible app is updated to the most recent version on your phone.
+For more information on how to check if your Visible app is up to date, see
+How to keep your device updated with the Visible Network
+Smartwatch Service
+With Visible smartwatch service, you can have service on the go! To learn more about Visible’s smartwatch service,
+visit our plans page
+.
+Video streaming
+With all the Visible network plans, you’ll never have to worry about missing your favorite show! Visible offers video streaming for every plan. Streaming quality varies depending on plan and activation date. Visit
+Visible Network Features
+to learn more.
+Voicemail
+Setup and access your voicemail
+Save voicemails
+Troubleshooting voicemails
+Definitions
+Terms
+Definition
+Voicemail
+A computer based system that allows users to exchange personal voice messages. A standard feature provided by most cellular companies.
+Basic Voicemail
+Available for Visible devices.
+Capable of saving up to 20 messages with a maximum length of 3 minutes each, accessible by calling *86 or using the Calling or Voicemail app on your smartphone.
+Visual Voicemail
+Advanced VVM is available for devices with iOS 10
+For Samsung: Samsung unlocked SE devices uses Samsung VVM app.
+Other Android Devices: All support basic visual voicemail through the Google dialer.
+Visual voicemail lets users easily check voicemail without making any phone calls.
+Apple users are able to:
+View a list of messages in an inbox-like interface.
+Read their voicemails before listening to them.
+Note: Apple and Android users can listen to them in any order, and can delete them as desired.
+Premium or Enhanced Visible Voicemail
+Currently not available for Visible members.
+Visible offers both basic and visual voicemail features. Basic voicemail works on all compatible phones, while Visual Voicemail allows you to manage messages directly through a screen interface on iOS and Android devices.
+Note:
+If you change carriers, your existing voicemail messages cannot be transferred.
+Switching carriers immediately clears your inbox.
+Be sure to save important messages before completing a transfer.
+Voicemail comparison
+Feature
+Basic Voicemail
+Visual Voicemail
+Compatible Operating System
+All OS (Standard Dialing)
+OS- and App-specific
+Storage Capacity
+20 messages
+40 messages
+Maximum Message Duration
+3 minutes
+Voicemail Transcription
+Not supported
+Supported (iOS 10+)
+Manage Standard Greeting
+Dial *86
+App or dial *86
+Note:
+Voicemail transcription is available on iPhones with iOS 10 or later using Apple's built-in voicemail app. This feature transcribes the first 45 seconds of a voice message so you can read it discreetly. Android devices do not support voicemail transcription on Visible.
+Setup and access your voicemail
+If you choose not to set up a personalized greeting, callers will hear a standard automated message: "I'm sorry, but the person you are trying to reach does not have a voicemail box set up."
+Basic Voicemail Setup
+Tap the Phone app
+Tap the dial pad icon.
+Dial *86 or 1 and send
+Follow the prompts to activate, create a password (4-7 digits)
+Create/choose a greeting
+iOS Devices
+Navigate to the home screen and tap Phone > Voicemail > Set Up Now
+Create a voicemail password
+Tap Done
+Enter voicemail password again to confirm
+Tap Done
+Choose a greeting option: Default or Custom (You can record a new greeting).
+Tap Save
+Android Devices
+Basic voicemail option
+Open your Phone app, access the dial pad.
+Press and hold 1 or dial *86, and follow the prompts to:
+Create a password
+Record a greeting
+Record your name
+Visual voicemail option
+Open your app store
+Install the appropriate visual voicemail application
+Open the app
+Follow activation instructions
+Note:
+Android voicemail features depend on your specific device. Certain models (such as unlocked Samsung SE smartphones) support dedicated visual voicemail apps, while others use the standard phone dialer. Please note that navigation steps and prompts may differ based on your phone's make and model.
+Don’t want to set up your voicemail? You don’t have to!
+Callers will hear an automated voicemail message if you don’t want to personalize your mailbox greeting:
+“I'm sorry, but the person you are trying to reach does not have a voicemail box set up.”
+Members can access voicemail from another phone by following these steps:
+Step
+Action
+1
+Call your number from another line.
+2
+Press #, when the voicemail message begins
+3
+Input your voicemail password to access the inbox.
+How to Save Your Voicemails
+Your voicemails are stored in the cloud, meaning your inbox contents will safely transfer if you switch devices while remaining a Visible member. However, we highly recommend saving important messages locally, as changes to your service, carrier switches, or device repairs can result in lost messages.
+Use the steps below to save your voicemail messages:
+iOS Devices
+Open the Phone app
+Navigate to Voicemail
+Tap the desired voice mail message
+Tap the Share icon (box with upward arrow).
+Choose an option to send the message as a file attachment:
+AirDrop to another Apple device
+Text or iMessage to another number
+Email
+Android Devices
+Open the Voicemail app.
+Select the voicemail message to be saved.
+Some devices may require tapping the three vertical dots for more options
+Tap Send to, and choose an option to send the message as a file attachment:
+Text
+Email
+Save to Google Drive
+Using your Voicemail
+Use the following keypad shortcuts to manage your voicemail messages while calling into your mailbox:
+Feature
+Action
+To play messages
+Press 1 to play messages.
+Press 7 to delete messages.
+Press 9 to save messages.
+Press # to skip a message.
+During a message playback
+Press 2 to pause the message.
+Press 1 to rewind the message.
+Press 3 to fast forward the message.
+Press * to return to the main menu.
+Change the personal greeting
+Press 4 for personal options.
+Press 3 for greetings and follow instructions.
+Change the password
+Press 4 for user options.
+Press 2 for administrative options.
+Press 1 and follow instructions.
+How to Change Voicemail Password on Your Device
+To change the VM password (also called PIN or passcode) on Apple:
+Step
+Action
+1
+Go to Settings.
+2
+Select Phone.
+3
+Select Voicemail Password.
+To change the VM password on Android:
+Step
+Action
+1
+Go to Phone.
+2
+Tap the three dots for more options.
+3
+Select Settings.
+4
+Select Voicemail.
+5
+Select Change PIN.
+Note:
+Updating your password through device settings requires entering your existing PIN. If you cannot recall your password, reach out to care using live chat support.
+Troubleshooting your voicemail
+If your device is asking for a mailbox number, or if it says your voicemail is full even after you have deleted all your messages, we can help reset it. Be sure to save any important voicemails before following these steps.
+Note:
+If you have any important voicemails you would like to hold onto, don’t forget to save them! See
+Save voicemails
+for more information.
+Step
+Action
+1
+Log into your Visible account
+.
+2
+Select Network Issues, in How can we help you? drop down.
+3
+Click Start chatting, In the text box type problems with voicemail.
+4
+Select Problems with Voicemail.
+5
+Follow prompts.
+Note:
+If you need to temporarily disable your voicemail, you can set up
+Call Forwarding
+to still receive calls on your device.
+If you have any important voicemails you would like to hold onto, don’t forget to save them! See
+Save voicemails
+for more information.
+WiFi Calling
+WiFi calling is a free feature that comes with all plans. This feature allows you to make calls using a WiFi connection instead of from a cell tower.
+Turning on WiFi Calling can help with signal issues when you’re in:
+A building that blocks the signal
+An area with little to no cellular coverage
+No coverage traveling outside of the US
+In order to use WiFi Calling you must have access to a strong WiFi signal.
+Making a WiFi call is no different than making a normal wireless call. You just have to enable WiFi Calling on your device and be connected to a WiFi network.
+You'll know you're connected to WiFi because your device will provide an indicator
+Look in the top left hand corner of your screen, directly next to where it says your carrier’s name – it will say WiFi, or the icon will appear.
+Here are some steps you can take to enable WiFi Calling:
+iOS Device
+Make sure you're connected to Visible's LTE network, and connect to active WiFi.
+Check that you have
+the latest iOS update installed
+.
+To check, go to
+Settings
+>
+General
+>
+Software Update
+.
+Update your carrier to Visible 46.0.
+To check, go to
+Settings
+>
+General
+>
+Abo
+ut
+.
+(See
+Apple’s instructions
+)
+Open the
+Settings
+>
+Phone
+>
+Cellular.
+Ensure
+WiFi Calling on This iPhone
+is toggled on
+(toggle will appear green).
+You may be prompted with a pop-up. Select
+Enable.
+Check that your
+emergency address is up to date
+.
+Samsung Devices
+Make sure you're connected to Visible's LTE network, and connect to active WiFi.
+Select the
+Settings > Connections > Wi-Fi Calling.
+Toggle
+WiFi Calling
+on.
+Check that your
+emergency address is up to date
+.
+Google and other Android Devices
+Make sure you're connected to Visible's LTE network, and connect to active WiFi.
+Open
+Settings
+>
+Network & Internet
+>
+SIMs
+>
+Visible
+>
+WiFi Calling.
+Navigate to
+WiFi Calling
+.
+This should open
+WiFi Preferences
+.
+Scroll to
+WiFi Calling
+.
+Toggle
+WiFi Calling
+on.
+Check that your
+emergency address is up to date
+.
+Troubleshooting WiFi Calling
+If you aren’t able to make or receive WiFi calls, there could be a few things going on:
+You don't have the latest software version for your device
+iOS device
+Samsung device
+Google device
+You don't have access to a WiFi network or you aren’t properly logged in to a WiFi connection.
+WiFi Calling isn't turned on in your Settings. See the section above to learn how to turn WiFi Calling on
+Your emergency address isn't updated
+You're not using a device that supports WiFi calling on the Visible Network
+Traveling internationally –
+WiFi Calling must be activated prior to leaving the US.
+Make sure that Visible line is turned on and is set as a default SIM for Voice when using WiFi Calling.
+If you purchased a SIM from a local provider, make sure you switch back to Visible when you want to use Wi-Fi Calling
+WiFi Calling Terms and Conditions
+WiFi Calling allows you to make and receive calls over a WiFi connection. To use WiFi Calling, you must first activate HD Voice on your smartphone, followed by accepting these
+Terms and Conditions
+and entering the U.S. address where you want emergency service sent if you call 911. It is very important that you update your 911 address (which can be done at any time through your device settings) whenever you change your location, since this is the location that will be given to emergency services when you dial 911. You must also have access to the Internet through your device's WiFi connection. If you lose your WiFi connection while on a call, your call may drop. You can disable WiFi Calling by going to Settings and toggling it off.
+Any WiFi call made to a U.S. number will be treated as a domestic call, no matter where the call originates. Any WiFi call made to a non-U.S. number will be treated as an international call. Please refer to your service description or FAQs for more information on the use of the WiFi Calling service, including any applicable charges.
+Wireless Emergency Alerts (WEA)
+There are three versions of WEA, and each has different capabilities. The Wireless Emergency Alert standard installed on any device varies. Some devices are not capable of receiving these notifications at all.
+For more information on Wireless Emergency Alerts, including but not limited to which devices have WEA capabilities, see our
+Legal Disclosures
+page. Please check your manufacturer’s website for individual WEA version information installed on your device.
+If you need assistance, feel free to
+reach out to the Care team
+through the Visible app or chat online.
+Last Updated date: Sep 23, 2026
+Follow Visible:
+Apps
+iOS
+Android
+Shop
+Shop all phones
+Shop all wearables
+Apple
+Apple Watch
+Google
+Samsung
+Motorola
+Merch Store
+Plans
+Check out our plans
+Visible coverage map
+Try Visible for free
+Global Pass
+Deals
+Upgrade Program
+Trade-in program
+Visible Payback
+Bring a Friend
+Services
+Bring your own device
+Bring your Apple Watch
+Bring your Android Watch
+Switch to Visible
+Visible Protect
+Activate service
+Affirm Financing
+Returns policy
+SIM Central
+Company
+About Us
+Blog
+Newsroom
+Connection Protection
+Affiliate Program
+Sitemap
+Terms of Use
+HAC/WEA and other Legal Disclosures
+About our Ads
+Supplemental Terms
+Mobile identity protection
+Terms & Conditions
+Privacy Portal
+Privacy Policy
+California Privacy Notice
+Your Privacy Choices
+© 2026 Visible. All rights reserved.

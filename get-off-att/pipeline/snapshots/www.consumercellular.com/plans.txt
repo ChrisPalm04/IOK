@@ -1,0 +1,66 @@
+URL: https://www.consumercellular.com/plans
+FINAL_URL: https://www.consumercellular.com/shopping/choose/plan
+STATUS: 200
+TITLE: Consumer Cellular Cell Phones & Plans | Consumer Cellular
+
+Consumer Cellular Cell Phones & Plans | Consumer Cellular
+{{topNav2025.CallUs.Text}}: {{ supportNumberDisplayText }}
+{{topNav2025.FindUs.Text}}
+{{topNav2025.Search.Open.ButtonText}}
+{{topNav2025.Search.Closed.Text}}
+{{ userState.IsLoggedIn ? topNav2025.Login.LoggedInText : topNav2025.Login.Desktop.Text }}
+{{ topNav2025.Cart.Text }}
+{{ cartItemCount }}
+{{topNav2025.CallUs.Text}}
+{{topNav2025.FindUs.Text}}
+{{topNav2025.Login.Desktop.Text}}
+{{topNav2025.Login.LoggedInText}}
+{{topNav2025.Cart.Text}}
+{{ cartItemCount }}
+{{navigationSection.Name}}
+{{category.CategoryName}}
+{{subcat.SubcategoryName}}
+Main Menu
+{{suggestion.before}}
+{{suggestion.match}}
+{{suggestion.after}}
+{{topNav2025.Search.Open.ButtonText}}
+{{ mobileNavigationSection.Name }}
+{{mobileNavigationSection.Name}}
+{{ mobileNavigationSection.Name }}
+{{category.CategoryName}}
+{{subcat.SubcategoryName}}
+{{topNav2025.Search.Open.ButtonText}}
+{{ Footer2025.CallUs.Text }}
+{{ SupportTFN }}
+{{ category.Name }}
+{{link.Name}}
+{{ link.Name }}
+© 2026 Consumer Cellular, Inc. All rights reserved. Terms and Conditions subject to change. New service activation on approved credit. Cellular service is not available in all areas and is subject to system limitations. USAA Members and customers receive an extra 5% off monthly service and 30% off select accessories with an active USAA membership ID. Does not include phones/devices, taxes or fees. If you're not completely satisfied within 45 days (data use is limited to 500MB) of activation of your service, cancel and pay nothing.
+*Most single-line unlimited plans include 35GB of high-speed data and multi-line plans include 50GB of high-speed data. Speeds are reduced when data limits are reached, unless on a rate limited plan where SmartFlex is enabled to auto-upgrade to the next higher data plan.
+*$20/month plan includes unlimited talk, unlimited text and 1GB of data.
+**Customers receive $25 for each new line activated by March 31, 2022, applied as individual $5 credits on five (5) monthly invoices. Promotional credits will be applied to customers account for each net new line, and remain valid only for lines remaining in service. If account becomes inactive for any reason prior to receiving the full amount, any remaining credits will be forfeited. Offer may be modified or discontinued at any time and may not be combined with other offers. Offer not redeemable for cash, has no cash value and is not transferable or refundable.
+†
+5% discount is included on monthly talk, text and data plans. Does not include phones/devices, taxes or fees. New service activation on approved credit. Cellular service is not available in all areas and is subject to system limitations. Phones are limited to stock on hand. If you're not completely satisfied within 30 days (data use is limited to 500MB) of activation of your service, cancel and pay nothing. For J.D. Power 2022 award information, visit jdpower.com/awards.
+**Customers receive $100 for each new line activated by December 31, 2021, applied as individual $5 credits on twenty (20) monthly invoices. Promotional credits will be applied to customers account for each net new line, and remain valid only for lines remaining in service. If account becomes inactive for any reason prior to receiving the full amount, any remaining credits will be forfeited. Offer may be modified or discontinued at any time and may not be combined with other offers. Offer not redeemable for cash, has no cash value and is not transferable or refundable.
+PCMag Readers' Choice award is a trademark of Ziff Davis, LLC. Used under license. For J.D. Power 2023 Wireless Customer Care Value Mobile Virtual Network Operator Study award information, visit
+jdpower.com/awards
+.
+USAA means United Services Automobile Association and its affiliates.
+Use of the term "member" or "membership" refers to membership in USAA Membership Services and does not convey any legal or ownership rights in USAA. Restrictions apply and are subject to change.
+The USAA Perks program is provided through USAA Alliance Services LLC, a wholly owned subsidiary of USAA. USAA Alliance Services contracts with companies not affiliated with USAA to offer their products and services to members and customers. USAA Alliance Services receives compensation from these companies based on the sale of these products or services. When you purchase a product or service from one of these companies, that company is responsible for protecting your data and its processes and procedures may differ from those of USAA. These companies have sole financial responsibility for their products and services.
+For J.D. Power 2023 Wireless Customer Care Value Mobile Virtual Network Operator Study award information, visit
+jdpower.com/awards
+The trademarks, logos and names of other companies, products and services are the property of their respective owners.
+USAA Perks provided through USAA Alliance Services, LLC, which contracts with third parties that are not a"liated with USAA to provide products and services to USAA members and receives compensation on the sale of third party products and services. Third party providers have sole financial responsibility for their products and services.
+For J.D. Power 2023 Wireless Customer Care Value Mobile Virtual Network Operator Study award information, visit
+jdpower.com/awards
+© 2022 Consumer Cellular, Inc. All rights reserved. All other products are trademarked by their respective manufacturers.
+*Most single-line unlimited plans include 35GB of high-speed data and multi-line plans include 50GB of high-speed data. Speeds are reduced when data limits are reached, unless on a rate limited plan where SmartFlex is enabled to auto-upgrade to the next higher data plan.
+Customers receive $100 for each new line activated by December 31, 2021, applied as individual $5 credits on twenty (20) monthly invoices. Promotional credits will be applied to customers account for each net new line, and remain valid only for lines remaining in service. If account becomes inactive for any reason prior to receiving the full amount, any remaining credits will be forfeited. Offer may be modified or discontinued at any time and may not be combined with other offers. Offer not redeemable for cash, has no cash value and is not transferable or refundable.
+© 2023 Consumer Cellular, Inc. All rights reserved. Learn More at
+(888) 693-7223
+. All other products are trademarked by their respective manufacturers. If you’re not completely satisfied within 30 days (data use is limited to 500MB) of activation of your service, cancel and pay nothing. For J.D. Power 2023 Wireless Customer Care Value Mobile Virtual Network Operator Study award information, visit
+jdpower.com/awards
+AARP commercial member benefits are provided by third parties, not by AARP or its affiliates. Providers pay a royalty fee to AARP for the use of its intellectual property. These fees are used for the general purposes of AARP. Some provider offers are subject to change and may have restrictions. *Annual reward indicates yearly total savings earned by applying 5% monthly discount to an AARP member’s average invoice.
+{{ Footer2025.Trademark }}

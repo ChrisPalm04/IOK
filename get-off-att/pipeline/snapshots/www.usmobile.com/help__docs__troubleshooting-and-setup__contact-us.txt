@@ -1,0 +1,118 @@
+URL: https://www.usmobile.com/help/docs/troubleshooting-and-setup/contact-us
+FINAL_URL: https://www.usmobile.com/help/docs/troubleshooting-and-setup/contact-us
+STATUS: 200
+TITLE: Contact us for help | US Mobile Help Center
+
+Contact us for help | US Mobile Help Center
+Skip to main content
+Help Center
+Getting Started
+Our Plans
+Managing Lines
+Billing & Payments
+International Travel
+Troubleshooting and Setup
+Setting up your device
+Wi-Fi calling
+Hotspot
+RCS messaging
+Voicemail
+Advanced setup
+Troubleshooting account and billing
+Troubleshooting devices
+Troubleshooting service issues
+Troubleshooting activation and SIMs
+List of APN settings
+Updating your APN settings on Android (Dark Star)
+Contact us for help
+Porting out of US Mobile
+Contact us for help
+On this page
+Contact us for help
+We're here when you need us. Here's how to get support, find answers, and solve problems quickly.
+Contact us directly
+â
+Live chat (fastest)
+Open the US Mobile app or sign in to your dashboard and start a chat. Our support team responds within minutes, and you can share screenshots or account details securely.
+Available 24/7 through:
+In the app:
+iOS
+|
+Android
+On the US Mobile website
+Phone
+Call us at 1-878-205-0088
+Available from 9 AMâ9 PM Eastern time for urgent issues or when you prefer to talk things through.
+Email
+Send detailed questions or non-urgent issues to
+[email protected]
+We typically respond within a few hours.
+Find answers yourself
+â
+Account dashboard
+Many tasks don't require contacting support:
+Check your data usage
+Change your plan
+Update payment methods
+Switch networks
+Add or remove lines
+Track activation status
+Before contacting us
+â
+Having this information ready speeds up support:
+Your phone number or account email
+A description of what's not working
+What you've already tried
+Your device model (iPhone 14, Samsung Galaxy S23, etc.)
+Which network you're using (Warp, Dark Star, or Light Speed)
+For technical issues, include:
+Error messages you're seeing
+When the problem started
+Whether it happens in specific locations or everywhere
+Feature requests and feedback
+â
+Have ideas for improving our service? Let us know through chat, email, or phone. We regularly implement customer suggestions for new features and improvements.
+Network status and outages
+â
+Experiencing widespread issues? Check:
+Our website for service announcements
+Your account dashboard for network status
+Social media for real-time updates
+We post updates during major outages or maintenance windows.
+Was this article helpful?
+Yes
+No
+Previous
+Updating your APN settings on Android (Dark Star)
+Next
+Porting out of US Mobile
+Contact us directly
+Find answers yourself
+Before contacting us
+Feature requests and feedback
+Network status and outages
+Our offerings
+Our plans
+Networks
+International roaming
+For businesses
+Shop devices
+Account
+Download the app
+App Store
+or
+Google Play
+The US Mobile website
+Create an account
+Company
+About Us
+Blog
+Careers
+Press
+Legal
+Return Policy
+Terms of Service
+Privacy Policy
+Â©
+2026
+US Mobile. All rights reserved.

@@ -1,0 +1,6 @@
+URL: https://www.mintmobile.com/esim/
+FINAL_URL: https://www.mintmobile.com/esim/
+STATUS: 403
+TITLE: Just a moment...
+
+Just a moment...

@@ -1,0 +1,211 @@
+URL: https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch
+FINAL_URL: https://www.t-mobile.com/support/new-to-tmobile/keep-and-switch
+STATUS: 200
+TITLE: Keep and Switch 
+ | T-Mobile Support: Help with Devices, Plans, Billing & More
+
+Keep and Switch
+| T-Mobile Support: Help with Devices, Plans, Billing & More
+Support
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+SUPPORT
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+We've made it easier than ever to make the switch to T-Mobile. When you switch to T-Mobile from an eligible carrier, we’ll reimburse your previous carrier's remaining device payment balance and up to $800 per line via virtual prepaid Mastercard (max of 4 per account), when you activate a new voice line, bring (port) your number to the new line, and submit proof of your eligible device financing.
+On this page:
+Requirements
+Have I already taken part in a switcher program?
+Redemption process
+Getting your reimbursements
+Legal Terms
+Requirements
+To participate in Keep and Switch, you need to meet the following requirements:
+Port in your number and activate a new voice line
+You’ll need to port in your number and activate a new voice line of service.
+Port-in must be from AT&T, Verizon, or another eligible carrier. View the complete list at
+T-Mobile.com/port
+. This offer is not available to port-ins from Prepaid carriers, including T-Mobile Prepaid and Metro by T-Mobile, free Google Voice services, and all MVNOs using T-Mobile’s network.​
+This offer is also not available to port-ins of numbers that have been used with T-Mobile service within the past 90 days.
+If you have an account with only T-Mobile Home Internet or only T-Satellite service you can participate.
+Bring an eligible phone
+You'll need to bring an eligible phone
+For the full list of devices, check
+Step 1 on the Keep and Switch page
+.
+Submit your device financing details from your final summary bill
+You'll need to submit a summary bill PDF from your old carrier showing the financing details, including carrier, device make & model, financing tenure, mobile number, and payoff amount.
+You’ll need to have had a device payment plan with your old carrier for at least 90 days
+and
+you’ve made at least three successful minimum payments.
+Did I already take part in a switcher program?
+If you submitted a mobile number for reimbursement, and you then did a port-out to another carrier, you are eligible to participate in Keep and Switch or Family Freedom again only if two years have passed since the date of the first reimbursement payout.
+Redemption process
+You’ll need to complete the activation and port-in with your new phone prior to submitting for reimbursement.
+Ready to redeem
+If you’ve completed the activation and port-in and you have downloaded a summary bill PDF, you’re ready to follow these steps to perform the online reimbursement submission.
+Scan the QR code or go to promotions.t-mobile.com within 30 days of the qualifying transaction.
+Log in with your T-Mobile ID
+and account credentials. Learn how to
+set up your T-Mobile
+.
+Select the number you want to submit Keep and Switch for.
+Enter all the required information, including:
+Transaction date
+The channel where the transaction took place
+Transaction type
+If you ported your number to T-Mobile
+Transaction category
+Select the Keep and Switch promotion.
+Under
+FINDING THE RIGHT SWITCHING OFFER
+:
+In the drop-down,
+select Voice.
+In the next drop-down,
+select Reimbursement Type: Device Financing Reimbursement
+or
+Early Termination Fee Reimbursement.
+In the next drop-down,
+select Previous Carrier,
+then select
+CONTINUE.
+Read the "Terms & Conditions" including trade-in eligibility requirements and then select the check box next to "I have read and agree to the Terms & Conditions of this promotion" and then select
+CONTINUE.
+On the next page, you'll need to "Select which numbers (max of 4 redemptions per account) you'd like to submit for Keep and Switch". Select the box next to each line you want to submit for the selected reimbursement offer.
+You'll need to
+select
+a Contact Phone Number. This is the phone number that is used to notify you once your reimbursement submission is approved and/or if there are any issues with the submission.
+T-Mobile For Business customers: You will get an input box to manually type in each number you are submitting redemption for.
+Under
+Contact Phone Number,
+"Select Number" in the drop-down. Select
+CONTINUE.
+On the next page are the
+3 Steps To Submit For Pay Off:
+How to submit your payoff information: Customer downloads a PDF of their most recent summary bill for each device being submitted.
+Upload a PDF of your most recent summary bill for each phone number:
+PDF of most recent and/or device financing details page for each selected phone number.
+Accepted formats: .pdf
+File limits: Up to 5 MB per file, with a max of 15 files
+The name and address on the summary bill do
+NOT
+have to match the info on your T-Life/T-Mobile.com account.
+Select
+SUBMIT
+for processing. Please allow up to 3 days for a status update.
+After the submission is finished processing, the page will display a message letting you know if your reimbursement was approved. Note: If it wasn't approved, it means an error was found during the submission process, and a T-Mobile rep will contact you shortly to help you with the process.
+Submission status
+You can check the status of a submission by
+logging in to the T-Mobile Redemption Center
+and selecting
+Check Status.
+Getting your reimbursements
+Device Financing reimbursements
+Here are some important things to know about device financing reimbursements:
+After submitting for reimbursement, you should know within 3 days if your submission was successful. Allow 15 days after meeting all requirements to receive your reimbursement.
+The device you’re using on our network must be the one on the device financing agreement from your previous carrier.
+Max reimbursement per line is $800.
+In order to be eligible for device financing reimbursement under the Keep and Switch promotion:
+You must have had an eligible unlocked phone on an installment plan with your previous carrier for at least 90 days,
+and
+You must have made at least three payments toward that installment plan.
+Not included in reimbursements: taxes on device financing and any current or past due monthly service charges.
+When you should expect to receive your reimbursement
+Reimbursement generally takes place 15 days after the submission is approved and trade-in per line is received.
+Prepaid virtual cards are sent via text message. If you don't get the message, you can access your prepaid virtual card information by
+logging into your check submission status page
+.
+Didn't receive or lost your Virtual Card SMS?
+If you never received the SMS, or if you did but accidentally deleted it, you can still get your virtual card info by following these steps:
+Go to
+T-Mobile's Redemption Center
+.
+Select
+GET STARTED
+.
+Sign in to T-Mobile
+with your T-Mobile ID.
+On the 'Submission Status' page, select the one that states
+PAID.
+This will expand it to get more information for that submission.
+Select
+REDEEM VIRTUAL CARD.
+You can also use the step by step walk through of this process found on our
+Switcher's overview
+.
+Confirm the mobile number.
+Accept the terms and conditions.
+Once registered, a page displays your virtual card information.
+Legal Terms
+Card typically takes 15 days after rebate submission.
+Limited time offer; subject to change. New account (or T-Mobile Home Internet or Fiber/T-Satellite accounts without voice lines) qualifying device, credit, service, and port-in (Verizon, AT&T, or another eligible carrier, see complete list at TMobile.com/port) required. You must unlock device before port-out; ask us how. Device balance (incl. lease purchase option) up to $800 paid by virtual prepaid MasterCard
+(no cash access & expires in 6 months)
+which you can use online or in-store via accepted mobile payment apps, typically within 15 days after rebate submission. Tax excluded. Submit proof of balance & 90+ days in good standing with carrier & device within 30 days of port-in and be active and in good standing when processed; allow up to 15 days. Devices previously used for Keep & Switch are not eligible. We might ask for more information. Up to 4 lines. One offer per subscriber. T-Mobile Prepaid MasterCard is rebate/reimbursement or exchange on port-in; for any tax implications, consult a tax advisor. No money has been paid by you for the card. Card is issued by Pathward® NA or Sunrise Bank N.A. Members, FDIC, pursuant to a license from Mastercard International Incorporated. Mastercard is a registered trademark of Mastercard International Incorporated. Use of this card constitutes acceptance of the terms and conditions stated in the Cardholder Agreement.
+Was this helpful?

@@ -1,0 +1,6 @@
+URL: https://www.mintmobile.com/international-roaming/
+FINAL_URL: https://www.mintmobile.com/international-roaming/
+STATUS: 403
+TITLE: Just a moment...
+
+Just a moment...

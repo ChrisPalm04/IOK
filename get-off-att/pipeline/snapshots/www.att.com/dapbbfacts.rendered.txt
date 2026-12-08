@@ -1,0 +1,28 @@
+URL: https://www.att.com/dapbbfacts
+RENDERED: headless Chromium, GetOffATT-pricecheck/1.0 (+public price verification)
+STATUS: 200
+
+Broadband facts for AT&T
+Ver en español
+AT&T
+Broadband facts
+We’ve made it easy to learn everything about plans’ cost and performance.
+Enter your address to get started
+Select product family
+WirelessWireline
+Address
+Check Availability
+Site map
+Coverage maps
+Terms of use
+Accessibility
+Broadband details
+Legal policy center
+Advertising choices
+Privacy center
+Your Privacy Choices
+Health Privacy Notice
+Cyber Security
+FCC public files
+©
+2026 AT&T Intellectual Property. All rights reserved.

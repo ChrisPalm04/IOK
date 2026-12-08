@@ -1,0 +1,491 @@
+URL: https://www.t-mobile.com/SIM
+FINAL_URL: https://www.t-mobile.com/support/devices/sim-esim
+STATUS: 200
+TITLE: SIM card & eSIM
+ | T-Mobile Support: Help with Devices, Plans, Billing & More
+
+SIM card & eSIM
+| T-Mobile Support: Help with Devices, Plans, Billing & More
+Support
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+SUPPORT
+New to T-Mobile?
+Switching is easy
+Set up your device
+Using the app
+All get started topics
+Ways to pay your bill
+All about your bill
+Line permissions
+Your T-Mobile ID
+Your PIN/Passcode
+All account resources topics
+T-Mobile network
+In-flight texting and Wi-Fi
+Wi-Fi Calling
+International roaming
+Mobile Without Borders
+All network & roaming topics
+Find the right plan
+Netflix on Us
+HotSpot plans
+Voicemail
+Use Mobile HotSpot
+All plans support topics
+Tutorials
+Troubleshooting
+Unlock your device
+Protect your device
+SIM card & eSIM
+All device assistance topics
+Get T-Mobile for Business
+Billing and payments
+Manage your account
+Orders and shopping
+Account Hub registration
+All business support topics
+The SIM card or eSIM is your device's ticket to the T-Mobile network!
+On this page:
+What's a SIM card / eSIM?
+Set up your SIM card
+Buy a SIM card
+Set up your eSIM
+Get help with your eSIM
+Watch our video on installing SIM cards
+What's a SIM card / eSIM?
+SIM card
+A SIM card is a small chip that contains information your device needs to connect to the T-Mobile network.
+T-Mobile SIM cards come with adapters to allow for use with nano, micro, or standard SIM sized devices.
+eSIM
+Embedded SIM (eSIM) is just a SIM card gone digital, so you don't have to wait for a physical SIM.
+Just download your eSIM over Wi-Fi and connect to the T-Mobile network in minutes!
+Set up your SIM card
+I’m a T-Mobile customer
+If you're an existing T-Mobile customer upgrading to a new device, you'll need to activate your new SIM first. New customers will have their SIMs shipped activated.
+Make sure
+SIM Protection
+is disabled.
+Open the T-Life app while you’re connected
+to the T-Mobile network.
+Select the
+Account
+tab and choose the line you want to change the SIM on.
+Choose
+SIM transfer or activation
+>
+Get Started
+.
+Enter the IMEI number for the device you’re transferring your SIM to, then select
+Continue
+.
+Choose to activate a SIM card, then select
+Continue
+.
+Enter the ICCID, then select
+Continue
+.
+Review the requested change and select
+Activate.
+If prompted, respond to the interactive SMS (iSMS) to confirm the change.
+Once you have your active SIM, follow these steps:
+With the device off, open the SIM card tray and insert the SIM card.
+For orders with multiple devices, use the order confirmation email to verify which SIM card goes in which device.
+Here's a
+short video
+to guide you through the process.
+Turn the device on. Your service should be working.
+If you're bringing your own device from a different carrier or company and data isn't working,
+add T-Mobile's APN settings
+.
+If you don't have bars of signal, check out
+No Service Troubleshooting
+.
+To transfer data from your old device, review
+Set up a new T-Mobile phone
+.
+I'm a T-Mobile Home Internet customer
+If you just signed up for T-Mobile Home Internet, the SIM card is already in your device and active! Check out
+T-Mobile Home Internet Support
+for information on device placement and setup.
+If you've just replaced your Home Internet Gateway, you'll need to remove the SIM card from your old gateway and insert it into the replacement. Check out
+Set up your T-Mobile Gateway & Network
+for information on replacement gateway set-up.
+Buy a SIM card
+Postpaid: Review our
+SIM card
+page to order online. You can also find one in a
+T-Mobile store
+.
+Prepaid: Review the
+Prepaid SIM Card
+page to order online. You can also
+stop by a store
+.
+Set up your eSIM
+If you're upgrading or transferring service to a new device, make sure to turn off
+SIM Protection
+before following these steps. If you don’t, you’ll receive an error.
+If you're switching between Apple & Android or don't have your old device, follow the steps for Other devices.
+To activate a new Prepaid account, check out the
+T-Mobile Prepaid eSIM app
+.
+Apple iPhone
+There are a few ways to setup your eSIM:
+During the initial setup, you'll be prompted to
+activate an eSIM
+or
+transfer one from an existing iPhone
+.
+If you've already set up your iPhone and are connected to Wi-Fi, your iPhone will prompt you when the
+T-Mobile Cellular Plan is ready to be installed
+.
+Didn't get a prompt or chose to activate later? You can
+activate your eSIM
+from the device
+Settings
+>
+Cellular
+.
+Our
+Universal Tutorials
+have steps to activate your eSIM on supported devices.
+Transfer existing SIM from Google phone to Apple iPhone after initial setup
+Confirm devices meet these requirements.
+Current device: Google Pixel 9 series
+New device: Apple iPhone 11 or newer running iOS 26 or higher
+PIN / Password enabled
+Bluetooth enabled
+Not available for Government accounts
+Place your new iPhone close to your current Google device.
+On your new iPhone, select
+Settings
+>
+Cellular
+>
+Set Up Cellular
+. If you already have another SIM set up on your iPhone, select
+Add eSIM
+.
+On ‘Transfer Your Phone Numbers screen’ select
+Other Options
+>
+Transfer from Android
+.
+Scan the QR code with your current Google device.
+On your Google device, select the line to transfer and confirm transfer.
+After the transfer is complete, select
+Done
+on both devices.
+Apple Watches (UScellular Customers)
+After moving to T-Mobile, you will need to initiate an eSIM download on your Apple Watch.
+Before you start
+Make sure:
+Your device is powered on and near your phone
+Your device is connected to Bluetooth
+Initiate the eSIM download
+Open the Watch App
+Select Cellular
+Select Add a New Plan
+Select Set Up Cellular
+Your Watch Plan will show as ready
+Select Continue with setup
+What to expect
+If the download is successful, the screen will display a checkmark, and your Watch App Cellular Plan will show T-Mobile (Activating will disappear once download is complete). Your device will now connect to the T-Mobile network when it moves out of Bluetooth range.
+Samsung
+During initial setup, you'll be prompted to
+activate an eSIM
+or
+transfer one from an existing device
+.
+If you've already set up your device and are connected to Wi-Fi, you'll be prompted to activate your eSIM when it's ready to add.
+If you didn't get the prompt or chose to activate later, select
+Settings
+>
+Connections
+>
+SIM manager
+>
+Add eSIM
+to set up a new eSIM or transfer a SIM fron another device.
+Our
+Universal Tutorials
+have steps to activate your eSIM on supported devices.
+Samsung Watches (UScellular)
+After moving to T-Mobile, you will need to initiate an eSIM download on your Samsung Watch.
+Before you start
+Make sure:
+Your device is powered on and near your phone
+Your device is connected to Bluetooth
+Initiate the eSIM download
+On your paired phone open the
+Galaxy Wearable
+app.
+Select
+Watch settings
+.
+Select
+Mobile plans.
+Skip to
+Step 9
+. if a carrier is not shown.
+Confirm UScellular is
+Off
+.
+Select
+Remove plan
+.
+Select
+I understand
+>
+Remove
+.
+Select
+Mobile plans
+.
+On 'Set up a mobile plan' screen select
+Next
+.
+On 'Set up your T-Mobile plan' screen select
+Use plan
+.
+Wait while device set up completes and restarts.
+Your Galaxy Wearable app Mobile plans will show T-Mobile as
+On
+if the download is successful.
+Your device will now connect to the T-Mobile network when it moves out of Bluetooth range.
+Google
+During initial setup, you'll be prompted to
+activate an eSIM
+or
+transfer one from an existing device
+.
+If you've already set up your device and are connected to Wi-Fi, you'll be prompted to activate your eSIM when it's ready to add.
+If you didn't get the prompt or chose to activate later, select
+Settings
+>
+Network & Internet
+>
+SIMs
+>
+Add SIM
+. Select
+Set up an eSIM
+or
+Transfer a SIM from another device
+and follow the steps to activate your T-Mobile eSIM.
+Our
+Universal Tutorials
+have steps to activate your eSIM on supported devices.
+If your device asks for a QR code,
+contact us
+so we can email it to you.
+Transfer existing SIM from Apple iPhone to Google phone after initial setup
+Confirm devices meet these requirements.
+Current device: Apple iPhone 11 or newer running iOS 26 or higher
+New device: Google Pixel 9 series or newer
+Connected to Wi-Fi
+PIN / Password enabled
+Place your new Google device close to your current iPhone.
+On your new Google device swipe up on the Home screen to view your apps.
+Select
+Settings
+>
+Network & internet
+>
+SIMs
+>
++ Add SIM
+.
+On ‘Connect to mobile network’ screen select
+Transfer a SIM from another device
+.
+On ‘Transfer a SIM from another device’ screen select
+iPhone or
+iPad
+.
+Scan the QR code with your current iPhone.
+On your iPhone, select the number you want to transfer and confirm transfer.
+Once the transfer is complete, you will see ‘T-Mobile SIM transferred’ on your new Google device, and ‘Continue on Android’ on your iPhone.
+Google Watches (UScellular)
+After moving to T-Mobile, you will need to initiate an eSIM download on your Google Watch.
+Before you start
+Make sure:
+Your device is powered on and near your phone
+Your device is connected to Bluetooth
+Initiate the eSIM download
+On your paired phone open the
+Google Pixel Watch
+app.
+Select
+Connectivity
+Select
+Mobile network
+Select
+Add another eSIM
+Select
+Connect to U.S. Cellular
+The 'T-Mobile setup' screen will show
+Complete
+.
+Your Google Pixel Watch app Mobile network will show T-Mobile eSIM
+Enabled
+and UScellular eSIM
+Disabled
+if the download is successful.
+Your device will now connect to the T-Mobile network when it moves out of Bluetooth range.
+Motorola
+During initial setup, you'll be prompted to
+activate an eSIM
+or
+transfer one from an existing device
+.
+If you've already set up your device and are connected to Wi-Fi, you'll be prompted to activate your eSIM when it's ready to add.
+If you didn't get the prompt or chose to activate later, select
+Settings
+>
+Network & Internet
+>
+SIMs & mobile network
+> +
+Download new SIM
+>
+Set up an eSIM
+.
+Our
+Universal Tutorials
+have steps to activate your eSIM on supported devices.
+If your device asks for a QR code,
+contact us
+so we can email it to you.
+TCL
+During initial setup, you'll be prompted to
+activate an eSIM
+.
+If you've already set up your device and are connected to Wi-Fi, you'll be prompted to activate your eSIM when it's ready to add.
+If you didn't get the prompt or chose to activate later, select
+Settings
+>
+Network & internet
+>
+Add SIM
+.
+You also have the option to
+transfer an existing eSIM
+from another device.
+Our
+Tutorials
+have steps for supported devices, like the
+TCL NXTPAPER 70 Pro
+.
+If your device asks for a QR code,
+contact us
+so we can email it to you.
+T-Mobile Revvl
+During initial setup, you'll be prompted to
+activate an eSIM
+or
+transfer one from an existing device
+.
+If you've already set up your device and are connected to Wi-Fi, you'll be prompted to activate your eSIM when it's ready to add.
+If you didn't get the prompt or chose to activate later, select
+Settings
+>
+Network & internet
+>
+SIMs
+>
+Add SIM
+.
+Our
+Tutorials
+have steps for supported devices, like the
+T-Mobile Revvl 8
+.
+If your device asks for a QR code,
+contact us
+so we can email it to you.
+Other devices
+Make sure
+SIM Protection
+is disabled.
+Open the T-Life app while you’re connected
+to the T-Mobile network.
+Select the
+Account
+tab and choose the line you want to change the SIM on.
+Choose
+SIM transfer or activation
+>
+Get Started
+.
+Enter the IMEI number for the device you’re transferring your eSIM to, then select
+Continue
+.
+Choose to activate an eSIM, then select
+Continue
+.
+If prompted, turn on Wi-Fi or insert the SIM card.
+Enter the EID, then select
+Continue
+.
+Review the requested change and select
+Activate.
+If prompted, respond to the interactive SMS (iSMS) to confirm the change
+Connect to Wi-Fi and scan the QR code.
+Check in
+Settings
+>
+Network & Internet
+>
+Mobile Network
+for most Androids.
+Our
+Tutorials
+have steps for supported devices.
+Get help with your eSIM
+For Apple devices, check out
+Apple eSIM troubleshooting
+.
+For Android devices, check out
+Android eSIM troubleshooting
+.
+Bringing your own device?
+Make sure it's compatible
+.
+Watch our video on installing SIM cards!
+Check it out on YouTube.
+Was this helpful?

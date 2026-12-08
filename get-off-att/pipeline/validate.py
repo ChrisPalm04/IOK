@@ -1376,7 +1376,7 @@ def check_version(R, root):
     extra = sorted(set(got) - set(want))
     if extra: R.warn("version-extra", "prefixes in version.json that no loader versions", extra)
     # total site file count (Cloudflare Pages limit 20,000 files)
-    n = sum(len([f for f in fs if not f.startswith(".")]) for dp, dn, fs in os.walk(root) if not any(x in dp for x in ("node_modules", "test-results", ".git", "playwright-report", "__pycache__")))
+    n = sum(len([f for f in fs if not f.startswith(".")]) for dp, dn, fs in os.walk(root) if not any(x in dp for x in ("node_modules", "test-results", ".git", "playwright-report", "__pycache__", "snapshots")))
     R.stat("site files", n)
     if n > 19000: R.err("site-files", f"{n} files: Cloudflare Pages allows 20,000 per deployment")
     R.flush()

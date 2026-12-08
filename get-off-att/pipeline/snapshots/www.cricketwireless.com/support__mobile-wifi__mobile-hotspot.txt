@@ -1,0 +1,263 @@
+URL: https://www.cricketwireless.com/support/mobile-wifi/mobile-hotspot
+FINAL_URL: https://www.cricketwireless.com/support/mobile-wifi/mobile-hotspot
+STATUS: 200
+TITLE: Mobile Hotspot
+
+Mobile Hotspot
+Skip to main content
+Español
+Find a Store
+Coverage
+Pay Bill
+Activate
+Help
+Chat With Us
+Chat with the Cricket Digital Assistant 24/7
+Back
+Help
+Support Center
+Account Support
+Order Support
+Billing Help
+Contact Us
+Account
+Back
+Account
+Sign In
+Welcome back
+!
+Sign Out
+Create Sign In
+Manage Account
+Pay My Bill
+Enroll in BridgePay
+Manage Auto Pay
+Add Mobile Hotspot
+Track My Order
+Activate My Device
+Phones & Devices
+Back
+Phones & Devices
+Phones
+Smartwatches
+Finance & Payment Plans
+Hotspots
+Plans
+Back
+Plans
+Phone Plans
+Multi-month Phone Plans
+Home Internet Plans
+Bring Your Own Phone
+Add on Features
+Smartwatch Plans
+Tablet Plans
+Hotspot Data Plans
+Deals
+Back
+Deals
+Device Deals
+Device Trade-in
+More
+Back
+More
+Free Trial
+Apps and Services
+How Cricket Works
+Why Choose Cricket
+Our 5G Network
+Menu
+Phones & Devices
+Back
+Phones & Devices
+Phones
+Smartwatches
+Finance & Payment Plans
+Hotspots
+Plans
+Back
+Plans
+Phone Plans
+Multi-month Phone Plans
+Home Internet Plans
+Bring Your Own Phone
+Add on Features
+Smartwatch Plans
+Tablet Plans
+Hotspot Data Plans
+Deals
+Back
+Deals
+Device Deals
+Device Trade-in
+More
+Back
+More
+Free Trial
+Apps and Services
+How Cricket Works
+Why Choose Cricket
+Our 5G Network
+Account
+Back
+Account
+Sign In
+Welcome back
+!
+Sign Out
+Create Sign In
+Manage Account
+Pay My Bill
+Enroll in BridgePay
+Manage Auto Pay
+Add Mobile Hotspot
+Track My Order
+Activate My Device
+Help
+Chat With Us
+Chat with the Cricket Digital Assistant 24/7
+Back
+Help
+Support Center
+Account Support
+Order Support
+Billing Help
+Contact Us
+Activate
+Pay Bill
+Coverage
+Find a Store
+Español
+support Home
+mobile-wifi
+mobile-hotspot
+Mobile Hotspot
+What is a Mobile Hotspot?
+Mobile Hotspot allows you to use the Cricket network on the go, wherever there is coverage in all 50 U.S. states. If you are subscribed to a $55/month or $60/month plan, you can
+add the Mobile Hotspot feature
+. This enables your cell phone to act as a Wi-Fi Hotspot,
+allowing multiple devices to connect to the internet simultaneously
+through your phone.
+Mobile Hotspot Uses
+Connect your laptop or tablet to the internet while traveling.
+Access the internet from your home when Wi-Fi is unavailable.
+Share your Hotspot with family and friends, connecting up to six (6) devices at the same time using Wi-Fi or a USB cable.
+What are the Requirements for a Mobile Hotspot?
+Is my plan eligible for Mobile Hotspot?
+Mobile Hotspot eligible plans:
+Cricket's $55/month or $60/month unlimited plans. The $60/month plan includes an allotment of Mobile Hotspot data and is eleigible to add Mobile Hotspot data, if needed.
+Eligible legacy plans (listed directly below),
+plus
+the Mobile Hotspot feature added to your rate plan:
+$50/5 GB
+$50/8 GB
+$60/12 GB
+$60 Advanced
+Is my phone eligible for Mobile Hotspot?
+You must own a compatible phone for the Mobile Hotspot feature to work.
+View Cricket's Hotspot compatible smartphones
+.
+How do I add Mobile Hotspot?
+Just follow the quick and easy steps below to add Mobile Hotspot to your current $55/month or $60/month unlimited plan. You can add it
+online
+or through the myCricket App on your phone.
+Not on an unlinlimited plan? You can upgrade your rate plan
+online
+or through the myCricket App.
+Need mobile hotspot every month? Upgrade your plan to the $60/month unlimited plan to get 15 GB of Mobile Hotspot included each month!
+Online Steps
+Already a mobile hotspot user, but need to add more?
+You can now add mobile hotspot
+online
+with no login required.
+You can add a one-time or monthly recurring Mobile Hotspot feature to your account if you are on an eligible rate plan.
+myCricket App
+Open the
+myCricket App
+and sign in.
+Tap Manage Your Lines, then select a line.
+Select Edit Features.
+Under Manage Features, tap $10/mo Mobile Hotspot; choose $10/mo Mobile Hotspot Add-on.
+If you want this feature for the current billing cycle only, select Once. Otherwise, select Monthly.
+Tap Next: Review Changes to review your changes, then select Checkout.
+Schedule your feature change for today or the start of your next billing cycle. Tap Continue.
+If your change is scheduled for today, enter your credit card information, and agree to the Terms and Conditions. Tap Submit Payment.
+If you scheduled your change to be effective at the start of your next bill cycle, tap Submit Changes.
+How Does Connecting Devices Affect High-Speed Data?
+When devices are connected to your phone with the Mobile Hotspot feature, they use your Mobile Hotspot data allotment. The more devices you connect, the faster data will be used. After your Mobile Hotspot data allotment is used, speeds are slowed to 128 Kbps for the rest of the billing cycle or until you purchase additional Mobile Hotspot data.
+Complete Mobile Hotspot Terms and Conditions
+Mobile Hotspot FAQs
+If I add or remove Mobile Hotspot in the middle of my bill cycle, will the feature be prorated on my bill?
+No.
+Data expires at the end of your rate plan billing cycle, so you may not receive a full month of add-on data in your first month
+. There are no refunds or proration for partial months. So, you should purchase add-on data at the start of your rate plan cycle for the best value.
+Example
+: Jane purchases her add-on data on May 10th. Jane's rate plan billing cycle ends on May 15th. Jane has 5 days to use the 10 GB of add-on data before it expires.
+If my phone is connected to another device, can I continue to use my phone's voice and data features?
+Yes. Mobile Hotspot allows the user to connect their phone and the Cricket network to another device while also being able to use the smartphone's features.
+Is Mobile Hotspot always running? I don't want to run out of data if I am not using it.
+No. Mobile Hotspot will power off after a period of inactivity. The Mobile Hotspot function is also defaulted to off.
+How can I tell if Mobile Hotspot is running?
+There will be a status indicator on the device showing when Mobile Hotspot is in use.
+Why am I being redirected when I try to connect to other devices from my phone?
+Connecting other devices is only available through the Cricket Mobile Hotspot feature. If you have an eligible phone but do not have the Mobile Hotspot feature, when you attempt to connect your phone you will be directed to enter this URL into your phone:
+www.cricketwireless.com/mobilehotspot
+. There, you may select the Mobile Hotspot feature for $10/month.
+Will Mobile Hotspot work if I am roaming?
+Yes, if you've added the Mobile Hotspot feature and are on the Cricket Core plan or if you have the Cricket More plan (requires a compatible device).
+For unlimited plans, for all data usage, Cricket may temporarily slow data speeds when the network is congested.
+How can I get more high-speed data for Mobile Hotspot?
+You can make the change
+online
+or through the
+myCricket App
+and purchase the 10 GB Mobile Hotspot Add-on for $10.
+Was this article helpful?
+Yes
+No
+Related Articles
+Mobile Hotspot Eligible Phones
+How to Set Up a Mobile Hotspot
+Mobile Hotspot Troubleshooting
+Related Topics
+Cricket Plan Options
+Data and Streaming
+Can't find what you need? We can help
+Contact Us
+Chat
+Store Locator
+About Us
+Why Cricket
+What We Stand For
+Sponsorships
+Coverage
+The Cricket Blog
+News
+Our Team
+Careers
+Become an Authorized Retailer
+Bridge Pay
+Phone Payment Plans
+LLMS? Click here
+Customer Support
+Accessibility
+Sitemap
+Sign in to Your Account
+Store Locator
+Track My Order
+User Guides & Device Tutorials
+Returns & Refund Policy
+Chat
+Contact Us
+Legal
+Unsubscribe
+Advertising Choices
+Privacy Notice
+Cricket Wireless Terms & Conditions of Service
+Website Terms of Use
+Other Legal Info
+Do Not Sell or Share My Personal Information
+Limit the Use of My Sensitive Personal Information
+Broadband Facts Machine Readable File (.CSV)
+©
+Cricket Wireless LLC. Cricket Wireless, AT&T, the Globe, and other marks are trademarks of AT&T Intellectual Property.

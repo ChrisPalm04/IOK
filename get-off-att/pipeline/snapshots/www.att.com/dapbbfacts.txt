@@ -1,0 +1,16 @@
+URL: https://www.att.com/dapbbfacts
+FINAL_URL: https://www.att.com/broadbandlabels/dapbbfacts
+STATUS: 200
+TITLE: Broadband facts for AT&T
+
+Broadband facts for AT&T
+Ver en español
+AT&T
+Broadband facts
+We’ve made it easy to learn everything about plans’ cost and performance.
+Enter your address to get started
+Select product family
+Wireless
+Wireline
+Address
+Check Availability
